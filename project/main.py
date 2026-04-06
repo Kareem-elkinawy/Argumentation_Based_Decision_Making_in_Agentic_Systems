@@ -4,7 +4,7 @@ from test_cases.profiles import ALL_PROFILES
 
 
 # ─────────────────────────────────────────────
-# INITIAL STATE TEMPLATE
+# INITIAL STATE
 # ─────────────────────────────────────────────
 
 def make_initial_state(profile: dict) -> dict:
@@ -12,6 +12,8 @@ def make_initial_state(profile: dict) -> dict:
         "profile": profile,
         "permit_arguments": [],
         "deny_arguments": [],
+        "rebuttal_arguments": [],
+        "counter_rebuttal_arguments": [],
         "all_arguments": [],
         "attack_relations": [],
         "accepted_arguments": [],
@@ -24,11 +26,10 @@ def make_initial_state(profile: dict) -> dict:
 
 
 # ─────────────────────────────────────────────
-# RUN A SINGLE PROFILE
+# RUN SINGLE PROFILE
 # ─────────────────────────────────────────────
 
 def run_profile(profile: dict) -> dict:
-    """Run a single profile through the full pipeline."""
     state = make_initial_state(profile)
     result = app.invoke(state)
     return result
@@ -56,10 +57,6 @@ def print_result(profile: dict, result: dict):
 # ─────────────────────────────────────────────
 
 if __name__ == "__main__":
-    # Run all profiles if no argument given
-    # Run single pattern if pattern name passed as argument
-    # e.g. python main.py pattern_1_clean_permit
-
     if len(sys.argv) > 1:
         pattern_name = sys.argv[1]
         if pattern_name not in ALL_PROFILES:
