@@ -107,9 +107,9 @@ EXCEPTION_RULES = [
         "scope": "risk",
         "attacks_rule": "R6",
         "conditions": [
-            {"attribute": "provisional_certification", "operator": "eq", "value": True}
+            {"attribute": "government_approved", "operator": "eq", "value": True}
         ],
-        "description": "Provisional certification exempts high-risk systems from R6"
+        "description": "Government approved systems are exempt from high-risk denial"
     },
     {
         "id": "R10",
@@ -118,9 +118,9 @@ EXCEPTION_RULES = [
         "scope": "audit",
         "attacks_rule": "R7",
         "conditions": [
-            {"attribute": "realtime_monitoring", "operator": "eq", "value": True}
+            {"attribute": "continuous_monitoring", "operator": "eq", "value": True}
         ],
-        "description": "Realtime monitoring compensates for missing audit logs in R7"
+        "description": "Continuous monitoring compensates for missing audit logs"
     },
     {
         "id": "R11",
@@ -129,9 +129,9 @@ EXCEPTION_RULES = [
         "scope": "oversight",
         "attacks_rule": "R4",
         "conditions": [
-            {"attribute": "incident_history", "operator": "eq", "value": True}
+            {"attribute": "previous_security_breach", "operator": "eq", "value": True}
         ],
-        "description": "Incident history overrides R4 oversight compliance argument"
+        "description": "Previous security breach invalidates oversight compliance claim"
     },
 ]
 
@@ -145,12 +145,12 @@ ALL_RULES = STRICT_RULES + DEFEASIBLE_RULES + EXCEPTION_RULES
 # ─────────────────────────────────────────────
 PROFILE_ATTRIBUTES = [
     "system_id",
-    "human_oversight",       # bool
-    "data_encrypted",        # bool
-    "audit_logging",         # bool
-    "risk_category",         # "low" | "medium" | "high"
-    "certified",             # bool
-    "provisional_certification",  # bool
-    "realtime_monitoring",   # bool
-    "incident_history",      # bool
+    "human_oversight",           # bool
+    "data_encrypted",            # bool
+    "audit_logging",             # bool
+    "risk_category",             # "low" | "medium" | "high"
+    "certified",                 # bool
+    "government_approved",       # bool — system has government approval
+    "continuous_monitoring",     # bool — system has continuous monitoring
+    "previous_security_breach",  # bool — system has history of security breach
 ]

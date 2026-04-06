@@ -1,13 +1,14 @@
 from langchain_groq import ChatGroq
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from state import ArgumentationState
 from argumentation.attack_graph import build_attack_graph
 from argumentation.semantics import compute_accepted_arguments
+from argumentation.argument import Argument
 from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.1-8b-instant", max_tokens=400)
+llm = ChatGroq(model="llama-3.1-8b-instant", max_tokens=500)
 
 
 # ─────────────────────────────────────────────
@@ -15,30 +16,40 @@ llm = ChatGroq(model="llama-3.1-8b-instant", max_tokens=400)
 # ─────────────────────────────────────────────
 
 def _generate_evaluation_explanation(
-    accepted: list,
-    defeated: list,
-    trace: list
+    accepted: list[Argument],
+    defeated: list[Argument],
+    trace: list[dict]
 ) -> str:
-    """Use LLM to explain the outcome of the argument evaluation."""
-    accepted_desc = [f"{a.id} ({a.rule_type}, {a.claim}): {a.description}" for a in accepted]
-    defeated_desc = [f"{a.id} ({a.rule_type}, {a.claim}): {a.description}" for a in defeated]
-    trace_desc = [f"- [{e['step']}] {e['argument']} → {e['result']}: {e['reason']}" for e in trace]
+    """Use LLM to explain the evaluation outcome."""
+    accepted_text = "\n".join([
+        f"- {a.id} ({a.rule_type}, {a.claim}): {a.description}"
+        for a in accepted
+    ]) or "None"
 
-    prompt = f"""You are an AI compliance evaluator explaining an argument evaluation outcome.
+    defeated_text = "\n".join([
+        f"- {a.id} ({a.rule_type}, {a.claim}): {a.description}"
+        for a in defeated
+    ]) or "None"
 
-Accepted arguments:
-{chr(10).join(accepted_desc) if accepted_desc else 'None'}
+    trace_text = "\n".join([
+        f"- [{e['step']}] {e['argument']} → {e['result']}: {e['reason']}"
+        for e in trace
+    ]) or "None"
+
+    response = llm.invoke([
+        SystemMessage(content="You are an AI compliance evaluator explaining an argument evaluation outcome."),
+        HumanMessage(content=f"""Accepted arguments:
+{accepted_text}
 
 Defeated arguments:
-{chr(10).join(defeated_desc) if defeated_desc else 'None'}
+{defeated_text}
 
 Defeat trace:
-{chr(10).join(trace_desc)}
+{trace_text}
 
-Write a concise 2-3 sentence explanation of why these arguments were accepted or defeated, 
-referencing the rule types and attack relations."""
-
-    response = llm.invoke([HumanMessage(content=prompt)])
+Write a concise 2-3 sentence explanation of why these arguments were 
+accepted or defeated, referencing rule types and attack relations.""")
+    ])
     return response.content.strip()
 
 
@@ -48,14 +59,21 @@ referencing the rule types and attack relations."""
 
 def evaluator_agent(state: ArgumentationState) -> dict:
     """
-    Evaluator agent: computes accepted and defeated arguments using ASPIC+ semantics.
+    Evaluator:
     - Builds attack graph from all_arguments and attack_relations
-    - Runs semantics to compute accepted/defeated sets
-    - Generates LLM explanation of the evaluation outcome
-    - Returns accepted_arguments, defeated_arguments, defeat_trace to state
+    - Runs ASPIC+ semantics to compute accepted/defeated sets
+    - Generates LLM explanation of the outcome
     """
     all_arguments = state["all_arguments"]
     attack_relations = state["attack_relations"]
+
+    if not all_arguments:
+        print("[Evaluator] No arguments to evaluate")
+        return {
+            "accepted_arguments": [],
+            "defeated_arguments": [],
+            "defeat_trace": [],
+        }
 
     # Build attack graph
     G = build_attack_graph(all_arguments, attack_relations)

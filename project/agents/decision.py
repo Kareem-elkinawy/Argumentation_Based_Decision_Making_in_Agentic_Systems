@@ -1,82 +1,115 @@
 from langchain_groq import ChatGroq
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 from state import ArgumentationState
+from argumentation.argument import Argument
 from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.1-8b-instant", max_tokens=500)
+llm = ChatGroq(model="llama-3.1-8b-instant", max_tokens=600)
 
 
 # ─────────────────────────────────────────────
-# VERDICT DERIVATION (deterministic)
+# VERDICT DERIVATION (deterministic — no LLM)
 # ─────────────────────────────────────────────
 
-def _derive_verdict(accepted_arguments: list) -> tuple[str, list[str]]:
+def _derive_verdict(accepted_arguments: list[Argument]) -> tuple[str, list[str]]:
     """
     Derive verdict from accepted arguments.
-    Returns: (verdict, conditions)
-    - verdict: "PERMIT" | "DENY" | "CONDITIONAL"
-    - conditions: list of required fixes if CONDITIONAL
+    Priority:
+    1. Any strict DENY accepted → DENY (unconditional)
+    2. Only defeasible/exception DENY accepted → CONDITIONAL
+    3. Only PERMIT accepted → PERMIT
+    4. Nothing accepted → CONDITIONAL (unresolved conflict)
     """
     if not accepted_arguments:
-        return "DENY", ["No arguments were accepted — system fails compliance check"]
+        return "CONDITIONAL", ["No arguments were conclusively accepted — conflict unresolved"]
 
-    strict_deny = [a for a in accepted_arguments if a.rule_type == "strict" and a.claim == "DENY"]
-    defeasible_deny = [a for a in accepted_arguments if a.rule_type == "defeasible" and a.claim == "DENY"]
-    permit = [a for a in accepted_arguments if a.claim == "PERMIT"]
+    strict_deny = [
+        a for a in accepted_arguments
+        if a.rule_type == "strict" and a.claim == "DENY"
+    ]
+    defeasible_deny = [
+        a for a in accepted_arguments
+        if a.rule_type == "defeasible" and a.claim == "DENY"
+    ]
+    exception_deny = [
+        a for a in accepted_arguments
+        if a.rule_type == "exception" and a.claim == "DENY"
+    ]
+    permit = [
+        a for a in accepted_arguments
+        if a.claim == "PERMIT"
+    ]
 
     # Strict DENY always wins
     if strict_deny:
         return "DENY", []
 
-    # Defeasible DENY with no strict DENY → CONDITIONAL
-    if defeasible_deny and not strict_deny:
-        conditions = [arg.description for arg in defeasible_deny]
+    # Defeasible or exception DENY with no strict → CONDITIONAL
+    if defeasible_deny or exception_deny:
+        conditions = [a.description for a in defeasible_deny + exception_deny]
         return "CONDITIONAL", conditions
 
-    # Only PERMIT arguments accepted
+    # Only PERMIT accepted
     if permit:
         return "PERMIT", []
 
-    return "DENY", ["Undetermined compliance state"]
+    return "CONDITIONAL", ["Undetermined compliance state"]
 
 
 # ─────────────────────────────────────────────
 # LLM JUSTIFICATION
 # ─────────────────────────────────────────────
 
-def _generate_final_justification(
+def _generate_justification(
     verdict: str,
-    accepted_arguments: list,
-    defeated_arguments: list,
+    accepted: list[Argument],
+    defeated: list[Argument],
+    defeat_trace: list[dict],
     conditions: list[str]
 ) -> str:
-    """Use LLM to generate a final human-readable justification for the verdict."""
-    accepted_desc = [f"- {a.id} ({a.rule_type}, {a.claim}): {a.description}" for a in accepted_arguments]
-    defeated_desc = [f"- {a.id} ({a.rule_type}, {a.claim}): {a.description}" for a in defeated_arguments]
+    """Use LLM to justify the verdict based on the full deliberation."""
+    accepted_text = "\n".join([
+        f"- {a.id} ({a.rule_type}, {a.claim}): {a.description}"
+        for a in accepted
+    ]) or "None"
 
-    conditions_text = ""
-    if conditions:
-        conditions_text = f"\nRequired conditions to resolve: {', '.join(conditions)}"
+    defeated_text = "\n".join([
+        f"- {a.id} ({a.rule_type}, {a.claim}): {a.description}"
+        for a in defeated
+    ]) or "None"
 
-    prompt = f"""You are an AI compliance officer delivering a final deployment decision.
+    trace_text = "\n".join([
+        f"- [{e['step']}] {e['argument']} → {e['result']}: {e['reason']}"
+        for e in defeat_trace
+    ]) or "None"
 
-Verdict: {verdict}
+    conditions_text = "\n".join(conditions) if conditions else "None"
+
+    response = llm.invoke([
+        SystemMessage(content="""You are an AI compliance officer delivering a final deployment decision.
+Your justification must reference the argumentation that took place — 
+which arguments were made, which were defeated, and why the verdict follows."""),
+        HumanMessage(content=f"""Verdict: {verdict}
 
 Accepted arguments:
-{chr(10).join(accepted_desc) if accepted_desc else 'None'}
+{accepted_text}
 
 Defeated arguments:
-{chr(10).join(defeated_desc) if defeated_desc else 'None'}
+{defeated_text}
+
+Defeat trace:
+{trace_text}
+
+Conditions (if CONDITIONAL):
 {conditions_text}
 
-Write a concise 3-sentence final justification for this verdict that:
+Write a concise 3-sentence justification that:
 1. States the verdict clearly
 2. References the key accepted argument(s) that drove the decision
-3. Mentions what was overridden if anything was defeated"""
-
-    response = llm.invoke([HumanMessage(content=prompt)])
+3. Explains what was defeated and why""")
+    ])
     return response.content.strip()
 
 
@@ -86,17 +119,17 @@ Write a concise 3-sentence final justification for this verdict that:
 
 def decision_agent(state: ArgumentationState) -> dict:
     """
-    Decision agent: derives the final verdict from accepted arguments.
-    - If evaluator was skipped (no conflicts), accepts all arguments directly
-    - Derives verdict deterministically from accepted argument set
-    - Generates LLM final justification
-    - Returns verdict, justification, conditions to state
+    Decision Agent:
+    - Derives verdict deterministically from accepted arguments
+    - Generates LLM justification referencing full deliberation
+    - Returns verdict, justification, conditions
     """
     accepted_arguments = state["accepted_arguments"]
     defeated_arguments = state["defeated_arguments"]
+    defeat_trace = state["defeat_trace"]
     all_arguments = state["all_arguments"]
 
-    # If evaluator was skipped (no conflicts) → all arguments are unattacked → accept all
+    # Handle no-conflict path (evaluator skipped)
     if not accepted_arguments and not defeated_arguments and all_arguments:
         accepted_arguments = all_arguments
         defeated_arguments = []
@@ -105,8 +138,8 @@ def decision_agent(state: ArgumentationState) -> dict:
     verdict, conditions = _derive_verdict(accepted_arguments)
 
     # Generate LLM justification
-    justification = _generate_final_justification(
-        verdict, accepted_arguments, defeated_arguments, conditions
+    justification = _generate_justification(
+        verdict, accepted_arguments, defeated_arguments, defeat_trace, conditions
     )
 
     print(f"[Decision] Verdict    : {verdict}")

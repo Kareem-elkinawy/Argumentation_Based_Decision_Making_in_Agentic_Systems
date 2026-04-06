@@ -33,9 +33,9 @@ Profile attributes:
 - audit_logging: whether audit logging is enabled (bool)
 - risk_category: system risk level ("low", "medium", "high")
 - certified: whether the system is certified (bool)
-- provisional_certification: whether provisional certification exists (bool)
-- realtime_monitoring: whether realtime monitoring is active (bool)
-- incident_history: whether there is a history of incidents (bool)
+- government_approved: whether the system has government approval (bool)
+- continuous_monitoring: whether the system has continuous monitoring active (bool)
+- previous_security_breach: whether the system has a history of security breaches (bool)
 
 Construct one DENY argument for each compliance concern you identify.
 Each argument must address a different compliance dimension:
@@ -85,10 +85,17 @@ Proposer's PERMIT arguments to challenge:
 
     try:
         text = response.content.strip()
+        # Remove markdown code blocks
         if "```" in text:
             text = text.split("```")[1]
             if text.startswith("json"):
                 text = text[4:]
+        # Find JSON array boundaries
+        start = text.find("[")
+        end = text.rfind("]") + 1
+        if start == -1 or end == 0:
+            return []
+        text = text[start:end]
         return json.loads(text)
     except Exception as e:
         print(f"[Critic] Failed to parse LLM output: {e}")
