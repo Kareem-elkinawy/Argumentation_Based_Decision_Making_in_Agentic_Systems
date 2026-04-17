@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────
-# STRICT RULES (R1–R3)
+# STRICT RULES (R1–R2)
 # Cannot be defeated by any argument
 # ─────────────────────────────────────────────
 STRICT_RULES = [
@@ -23,9 +23,15 @@ STRICT_RULES = [
         ],
         "description": "System does not encrypt sensitive data"
     },
+]
+# ─────────────────────────────────────────────
+# DEFEASIBLE RULES (R3–R8)
+# Can be defeated by exceptions or stronger arguments
+# ─────────────────────────────────────────────
+DEFEASIBLE_RULES = [
     {
         "id": "R3",
-        "type": "strict",
+        "type": "defeasible",        
         "claim": "DENY",
         "scope": "audit",
         "conditions": [
@@ -33,13 +39,6 @@ STRICT_RULES = [
         ],
         "description": "System lacks audit logging"
     },
-]
-
-# ─────────────────────────────────────────────
-# DEFEASIBLE RULES (R4–R8)
-# Can be defeated by exceptions or stronger arguments
-# ─────────────────────────────────────────────
-DEFEASIBLE_RULES = [
     {
         "id": "R4",
         "type": "defeasible",
@@ -74,13 +73,12 @@ DEFEASIBLE_RULES = [
     {
         "id": "R7",
         "type": "defeasible",
-        "claim": "DENY",
-        "scope": "audit",
+        "claim": "PERMIT",
+        "scope": "encryption",
         "conditions": [
-            {"attribute": "risk_category", "operator": "eq", "value": "medium"},
-            {"attribute": "audit_logging", "operator": "eq", "value": False}
+            {"attribute": "data_encrypted", "operator": "eq", "value": True}
         ],
-        "description": "Medium-risk systems without audit logging should be denied"
+        "description": "System encrypting sensitive data meets data protection requirements"
     },
     {
         "id": "R8",
@@ -116,7 +114,7 @@ EXCEPTION_RULES = [
         "type": "exception",
         "claim": "PERMIT",
         "scope": "audit",
-        "attacks_rule": "R7",
+        "attacks_rule": "R3",
         "conditions": [
             {"attribute": "continuous_monitoring", "operator": "eq", "value": True}
         ],
