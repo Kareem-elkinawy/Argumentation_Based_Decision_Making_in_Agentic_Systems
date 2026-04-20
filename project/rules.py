@@ -131,6 +131,17 @@ EXCEPTION_RULES = [
         ],
         "description": "Previous security breach invalidates oversight compliance claim"
     },
+    {
+        "id": "R12",
+        "type": "exception",
+        "claim": "DENY",
+        "scope": "encryption",
+        "attacks_rule": "R7",
+        "conditions": [
+            {"attribute": "encryption_key_compromised", "operator": "eq", "value": True}
+        ],
+        "description": "Compromised encryption keys invalidate data protection compliance"
+    },
 ]
 
 # ─────────────────────────────────────────────
@@ -151,4 +162,5 @@ PROFILE_ATTRIBUTES = [
     "government_approved",       # bool — system has government approval
     "continuous_monitoring",     # bool — system has continuous monitoring
     "previous_security_breach",  # bool — system has history of security breach
+    "encryption_key_compromised",  # bool — encryption keys have been compromised
 ]

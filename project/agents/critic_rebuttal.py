@@ -17,43 +17,43 @@ llm = ChatGroq(model="llama-3.1-8b-instant", max_tokens=1000)
 # ─────────────────────────────────────────────
 
 COUNTER_REBUTTAL_SYSTEM_PROMPT = """You are a compliance critic in a structured argumentation system.
-The Proposer has attempted to rebut your objections with exception-based arguments.
-Your role is to counter-rebut those exceptions.
+The Proposer has active PERMIT arguments in this case. Your role is to raise exception-based
+DENY arguments that directly challenge those PERMIT claims, using attributes in the profile
+that override or invalidate those permissions.
 
 You will be given:
 1. A case profile as JSON
-2. The Proposer's rebuttal arguments that you must challenge
+2. The Proposer's PERMIT arguments that you must challenge
 
-Examine the profile for attributes that invalidate or override the Proposer's exceptions.
-Construct one counter-rebuttal per rebuttal you can challenge.
-Only construct a counter-rebuttal if the profile clearly supports it.
-Do not fabricate counter-rebuttals not grounded in the profile.
+Examine the profile for attributes that invalidate or override the Proposer's PERMIT claims.
+Construct one exception-based DENY argument per PERMIT claim you can challenge.
+Only construct an argument if the profile clearly supports it.
+Do not fabricate arguments not grounded in the profile.
 
 Respond ONLY with a JSON array. No preamble, no explanation outside the array:
 [
   {
     "claim": "DENY",
-    "reasoning": "your counter-rebuttal reasoning here",
+    "reasoning": "your reasoning here",
     "premises": {"attribute_name": actual_value},
-    "counter_rebuts": "which rebuttal argument this counter-rebuts (e.g. ARG_R9_008)"
+    "counter_rebuts": "which PERMIT argument this challenges (e.g. ARG_R4_002)"
   }
 ]
 
-If no counter-rebuttals are possible, respond with an empty array: []"""
+If no exception-based DENY arguments are possible, respond with an empty array: []"""
 
-
-def _construct_counter_rebuttal_arguments(profile: dict, rebuttal_arguments: list[Argument]) -> list[dict]:
+def _construct_counter_rebuttal_arguments(profile: dict, permit_arguments: list[Argument]) -> list[dict]:
     profile_text = json.dumps(
         {k: v for k, v in profile.items() if k != "system_id"},
         indent=2
     )
-    rebuttal_args_text = "\n".join([
+    permit_args_text = "\n".join([
         f"- {arg.id}: {arg.description} (scope: {arg.scope})"
-        for arg in rebuttal_arguments
+        for arg in permit_arguments
     ])
     response = llm.invoke([
         SystemMessage(content=COUNTER_REBUTTAL_SYSTEM_PROMPT),
-        HumanMessage(content=f"Case profile:\n{profile_text}\n\nProposer's rebuttal arguments to counter:\n{rebuttal_args_text}")
+        HumanMessage(content=f"Case profile:\n{profile_text}\n\nProposer's PERMIT arguments to challenge:\n{permit_args_text}")
     ])
     try:
         text = response.content.strip()
@@ -73,16 +73,15 @@ def _construct_counter_rebuttal_arguments(profile: dict, rebuttal_arguments: lis
 
 def critic_rebuttal_agent(state: ArgumentationState) -> dict:
     profile = state["profile"]
-    rebuttal_arguments = state["rebuttal_arguments"]
+    permit_arguments = state["permit_arguments"]
 
-    if not rebuttal_arguments:
-        print("[Critic Rebuttal] No rebuttal arguments to counter")
+    if not permit_arguments:
+        print("[Critic Rebuttal] No PERMIT arguments to challenge")
         return {"counter_rebuttal_arguments": []}
 
-    permit_arguments = state["permit_arguments"]
-    target_rule_ids = [arg.rule_id for arg in permit_arguments + rebuttal_arguments]
+    target_rule_ids = [arg.rule_id for arg in permit_arguments]
 
-    llm_arguments = _construct_counter_rebuttal_arguments(profile, rebuttal_arguments)
+    llm_arguments = _construct_counter_rebuttal_arguments(profile, permit_arguments)
     print(f"[Critic Rebuttal] LLM constructed {len(llm_arguments)} counter-rebuttal(s)")
 
     counter_rebuttal_arguments = []

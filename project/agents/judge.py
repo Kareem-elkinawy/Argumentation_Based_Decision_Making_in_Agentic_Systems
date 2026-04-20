@@ -41,9 +41,10 @@ def _derive_verdict(accepted_arguments: list[Argument]) -> tuple[str, list[str]]
     """
     Priority:
     1. Any strict DENY accepted → DENY (unconditional)
-    2. Defeasible or exception DENY accepted (no strict) → CONDITIONAL
-    3. Only PERMIT accepted → PERMIT
-    4. Nothing accepted → CONDITIONAL (unresolved conflict)
+    2. DENY accepted (defeasible or exception) AND no PERMIT accepted → DENY
+    3. DENY accepted AND PERMIT also accepted → CONDITIONAL (genuine conflict)
+    4. Only PERMIT accepted → PERMIT
+    5. Nothing accepted → CONDITIONAL (unresolved conflict)
     """
     if not accepted_arguments:
         return "CONDITIONAL", ["No arguments were conclusively accepted — conflict unresolved"]
@@ -52,15 +53,17 @@ def _derive_verdict(accepted_arguments: list[Argument]) -> tuple[str, list[str]]
     defeasible_deny = [a for a in accepted_arguments if a.rule_type == "defeasible" and a.claim == "DENY"]
     exception_deny = [a for a in accepted_arguments if a.rule_type == "exception" and a.claim == "DENY"]
     permit = [a for a in accepted_arguments if a.claim == "PERMIT"]
+    any_deny = strict_deny + defeasible_deny + exception_deny
 
     if strict_deny:
         return "DENY", []
-    if defeasible_deny or exception_deny:
-        return "CONDITIONAL", [a.description for a in defeasible_deny + exception_deny]
+    if any_deny and not permit:
+        return "DENY", [a.description for a in any_deny]
+    if any_deny and permit:
+        return "CONDITIONAL", [a.description for a in any_deny]
     if permit:
         return "PERMIT", []
     return "CONDITIONAL", ["Undetermined compliance state"]
-
 
 # ─────────────────────────────────────────────
 # LLM JUSTIFICATION
