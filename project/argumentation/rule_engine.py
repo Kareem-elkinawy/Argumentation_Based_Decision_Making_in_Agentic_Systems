@@ -1,5 +1,4 @@
 from argumentation.argument import Argument
-from rules import STRICT_RULES, DEFEASIBLE_RULES, EXCEPTION_RULES
 
 
 # ─────────────────────────────────────────────
@@ -7,15 +6,19 @@ from rules import STRICT_RULES, DEFEASIBLE_RULES, EXCEPTION_RULES
 # ─────────────────────────────────────────────
 
 def _evaluate_condition(profile: dict, condition: dict) -> bool:
-    attr = condition["attribute"]
-    op = condition["operator"]
-    val = condition["value"]
+    attr = condition.get("attribute")
+    op = condition.get("operator")
+    val = condition.get("value")
+
+    if attr is None or op is None or val is None:
+        return False
+
     profile_val = profile.get(attr)
 
     if profile_val is None:
         return False
 
-    if op == "eq":   return profile_val == val
+    if op == "eq":    return profile_val == val
     elif op == "neq": return profile_val != val
     elif op == "gt":  return profile_val > val
     elif op == "lt":  return profile_val < val
@@ -55,7 +58,7 @@ def _build_argument(rule: dict, profile: dict, index: int) -> Argument:
 # VALIDATION — match LLM premises to a rule
 # ─────────────────────────────────────────────
 
-def validate_argument(claim: str, premises: dict, profile: dict, rule_type_filter: list = None) -> Argument | None:
+def validate_argument(claim: str, premises: dict, profile: dict, rule_type_filter: list = None, rules: list = None) -> Argument | None:
     """
     Validate an LLM-constructed argument against the rule set.
     Tries to find a rule whose conditions match the given premises and profile.
@@ -67,7 +70,7 @@ def validate_argument(claim: str, premises: dict, profile: dict, rule_type_filte
         profile: full deployment profile
         rule_type_filter: list of rule types to search ["strict", "defeasible", "exception"]
     """
-    all_rules = STRICT_RULES + DEFEASIBLE_RULES + EXCEPTION_RULES
+    all_rules = rules if rules is not None else []
 
     for i, rule in enumerate(all_rules):
         # Filter by claim
@@ -98,30 +101,28 @@ def validate_argument(claim: str, premises: dict, profile: dict, rule_type_filte
 # DIRECT EVALUATION (used for validation layer)
 # ─────────────────────────────────────────────
 
-def evaluate_strict_rules(profile: dict) -> list[Argument]:
+def evaluate_strict_rules(profile: dict, rules: list = None) -> list[Argument]:
+    strict = [r for r in (rules or []) if r["type"] == "strict"]
     triggered = []
-    for i, rule in enumerate(STRICT_RULES):
+    for i, rule in enumerate(strict):
         if _all_conditions_met(profile, rule):
             triggered.append(_build_argument(rule, profile, i))
     return triggered
 
 
-def evaluate_defeasible_rules(profile: dict) -> list[Argument]:
+def evaluate_defeasible_rules(profile: dict, rules: list = None) -> list[Argument]:
+    defeasible = [r for r in (rules or []) if r["type"] == "defeasible"]
     triggered = []
-    for i, rule in enumerate(DEFEASIBLE_RULES):
+    for i, rule in enumerate(defeasible):
         if _all_conditions_met(profile, rule):
             triggered.append(_build_argument(rule, profile, i))
     return triggered
 
 
-def evaluate_exception_rules(profile: dict, target_rule_ids: list[str] = None) -> list[Argument]:
-    """
-    Evaluate exception rules.
-    If target_rule_ids provided, only return exceptions that target those rules.
-    This ensures exceptions only fire as responses to actual attacks.
-    """
+def evaluate_exception_rules(profile: dict, target_rule_ids: list[str] = None, rules: list = None) -> list[Argument]:
+    exceptions = [r for r in (rules or []) if r["type"] == "exception"]
     triggered = []
-    for i, rule in enumerate(EXCEPTION_RULES):
+    for i, rule in enumerate(exceptions):
         if target_rule_ids and rule.get("attacks_rule") not in target_rule_ids:
             continue
         if _all_conditions_met(profile, rule):
@@ -129,8 +130,8 @@ def evaluate_exception_rules(profile: dict, target_rule_ids: list[str] = None) -
     return triggered
 
 
-def evaluate_all_rules(profile: dict) -> tuple[list[Argument], list[Argument], list[Argument]]:
-    strict = evaluate_strict_rules(profile)
-    defeasible = evaluate_defeasible_rules(profile)
-    exceptions = evaluate_exception_rules(profile)
+def evaluate_all_rules(profile: dict, rules: list = None) -> tuple[list[Argument], list[Argument], list[Argument]]:
+    strict = evaluate_strict_rules(profile, rules)
+    defeasible = evaluate_defeasible_rules(profile, rules)
+    exceptions = evaluate_exception_rules(profile, rules=rules)
     return strict, defeasible, exceptions

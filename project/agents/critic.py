@@ -70,6 +70,7 @@ def _construct_deny_arguments(profile: dict, permit_arguments: list[Argument]) -
 def critic_agent(state: ArgumentationState) -> dict:
     profile = state["profile"]
     permit_arguments = state["permit_arguments"]
+    all_rules = state.get("generated_rules", [])
 
     if not permit_arguments:
         print("[Critic] No PERMIT arguments to challenge")
@@ -86,7 +87,8 @@ def critic_agent(state: ArgumentationState) -> dict:
             claim=llm_arg.get("claim", "DENY"),
             premises=llm_arg.get("premises", {}),
             profile=profile,
-            rule_type_filter=["strict", "defeasible"]
+            rule_type_filter=["strict", "defeasible"],
+            rules=all_rules
         )
         if validated and validated.rule_id not in seen_rules:
             validated.justification = llm_arg.get("reasoning", "")

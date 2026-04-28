@@ -4,7 +4,6 @@ from langchain_core.messages import HumanMessage, SystemMessage
 from state import ArgumentationState
 from argumentation.rule_engine import validate_argument
 from argumentation.argument import Argument
-from rules import EXCEPTION_RULES
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -74,6 +73,8 @@ def _construct_counter_rebuttal_arguments(profile: dict, permit_arguments: list[
 def critic_rebuttal_agent(state: ArgumentationState) -> dict:
     profile = state["profile"]
     permit_arguments = state["permit_arguments"]
+    all_rules = state.get("generated_rules", [])
+    exception_rules = [r for r in all_rules if r["type"] == "exception"]
 
     if not permit_arguments:
         print("[Critic Rebuttal] No PERMIT arguments to challenge")
@@ -92,11 +93,12 @@ def critic_rebuttal_agent(state: ArgumentationState) -> dict:
             claim=llm_arg.get("claim", "DENY"),
             premises=llm_arg.get("premises", {}),
             profile=profile,
-            rule_type_filter=["exception"]
+            rule_type_filter=["exception"],
+            rules=all_rules          # ← pass rules here
         )
         if validated and validated.rule_id not in seen_rules:
             attacks_rule = next(
-                (r.get("attacks_rule") for r in EXCEPTION_RULES if r["id"] == validated.rule_id),
+                (r.get("attacks_rule") for r in exception_rules if r["id"] == validated.rule_id),
                 None
             )
             if attacks_rule in target_rule_ids:

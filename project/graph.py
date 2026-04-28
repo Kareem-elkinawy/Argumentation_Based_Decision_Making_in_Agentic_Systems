@@ -5,7 +5,7 @@ from agents.critic import critic_agent
 from agents.proposer_rebuttal import proposer_rebuttal_agent
 from agents.critic_rebuttal import critic_rebuttal_agent
 from agents.judge import judge_agent
-
+from agents.rule_generator import rule_generator_agent
 
 # ─────────────────────────────────────────────
 # CONDITIONAL ROUTING
@@ -30,6 +30,7 @@ def build_graph():
     graph = StateGraph(ArgumentationState)
 
     # Add nodes
+    graph.add_node("rule_generator", rule_generator_agent)
     graph.add_node("proposer", proposer_agent)
     graph.add_node("critic", critic_agent)
     graph.add_node("proposer_rebuttal", proposer_rebuttal_agent)
@@ -37,7 +38,8 @@ def build_graph():
     graph.add_node("judge", judge_agent)
 
     # Entry point
-    graph.set_entry_point("proposer")
+    graph.set_entry_point("rule_generator")
+    graph.add_edge("rule_generator", "proposer")              # ← new edge
 
     # Proposer → Critic (always)
     graph.add_edge("proposer", "critic")

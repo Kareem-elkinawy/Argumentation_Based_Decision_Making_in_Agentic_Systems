@@ -1,4 +1,4 @@
-from typing import TypedDict, Optional
+from typing import TypedDict, List, Dict, Any, Optional
 from argumentation.argument import Argument
 
 
@@ -24,3 +24,8 @@ class ArgumentationState(TypedDict):
     verdict: Optional[str]
     justification: Optional[str]
     conditions: list[str]
+
+    # --- NEW FIELDS ---
+    input_text: str                        # raw free-text input from user
+    generated_rules: List[Dict[str, Any]]  # rules output by RuleGeneratorAgent
+    generated_profile: Dict[str, Any]      # profile output by RuleGeneratorAgent
