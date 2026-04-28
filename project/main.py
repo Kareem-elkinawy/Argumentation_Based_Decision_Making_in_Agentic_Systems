@@ -1,14 +1,18 @@
 import sys
 from graph import app
+from rules import ALL_RULES
 from test_cases.profiles import ALL_PROFILES
 
 
 # ─────────────────────────────────────────────
-# INITIAL STATE
+# INITIAL STATE — hardcoded profile path
 # ─────────────────────────────────────────────
 
 def make_initial_state(profile: dict) -> dict:
     return {
+        "input_text": "",
+        "generated_rules": ALL_RULES,
+        "generated_profile": {},
         "profile": profile,
         "permit_arguments": [],
         "deny_arguments": [],
@@ -26,11 +30,38 @@ def make_initial_state(profile: dict) -> dict:
 
 
 # ─────────────────────────────────────────────
-# RUN SINGLE PROFILE
+# RUN SINGLE PROFILE — hardcoded path
 # ─────────────────────────────────────────────
 
 def run_profile(profile: dict) -> dict:
     state = make_initial_state(profile)
+    result = app.invoke(state)
+    return result
+
+
+# ─────────────────────────────────────────────
+# RUN FROM TEXT — dynamic generation path
+# ─────────────────────────────────────────────
+
+def run_from_text(text: str) -> dict:
+    state = {
+        "input_text": text,
+        "generated_rules": [],
+        "generated_profile": {},
+        "profile": {},
+        "permit_arguments": [],
+        "deny_arguments": [],
+        "rebuttal_arguments": [],
+        "counter_rebuttal_arguments": [],
+        "all_arguments": [],
+        "attack_relations": [],
+        "accepted_arguments": [],
+        "defeated_arguments": [],
+        "defeat_trace": [],
+        "verdict": None,
+        "justification": None,
+        "conditions": [],
+    }
     result = app.invoke(state)
     return result
 
@@ -53,7 +84,7 @@ def print_result(profile: dict, result: dict):
 
 
 # ─────────────────────────────────────────────
-# MAIN
+# MAIN — hardcoded test cases
 # ─────────────────────────────────────────────
 
 if __name__ == "__main__":

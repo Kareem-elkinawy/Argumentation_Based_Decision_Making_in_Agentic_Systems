@@ -133,7 +133,9 @@ def judge_agent(state: ArgumentationState) -> dict:
     strict_args     = [a for a in all_arguments if a.rule_type == "strict"]
     defeasible_args = [a for a in all_arguments if a.rule_type == "defeasible"]
     exception_args  = [a for a in all_arguments if a.rule_type == "exception"]
-    attack_relations = detect_conflicts(strict_args, defeasible_args, exception_args)
+    all_rules = state.get("generated_rules", [])
+    exception_rules = [r for r in all_rules if r["type"] == "exception"]
+    attack_relations = detect_conflicts(strict_args, defeasible_args, exception_args, exception_rules)
 
     # Step 3: Build attack graph (pure Python)
     G = build_attack_graph(all_arguments, attack_relations)

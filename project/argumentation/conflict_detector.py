@@ -40,20 +40,13 @@ def _build_rebutting_attacks(
 
 def _build_exception_attacks(
     exception_args: list[Argument],
-    all_args: list[Argument]
+    all_args: list[Argument],
+    exception_rules: list = None
 ) -> list[tuple[str, str]]:
-    """
-    Exception arguments attack the specific defeasible argument
-    whose rule_id matches the exception's attacks_rule field.
-    Exceptions never attack strict arguments.
-    """
-    from rules import EXCEPTION_RULES
-
     attacks_rule_map = {
         rule["id"]: rule.get("attacks_rule")
-        for rule in EXCEPTION_RULES
+        for rule in (exception_rules or [])
     }
-
     attacks = []
     for exc_arg in exception_args:
         target_rule_id = attacks_rule_map.get(exc_arg.rule_id)
@@ -75,7 +68,8 @@ def _build_exception_attacks(
 def detect_conflicts(
     strict_args: list[Argument],
     defeasible_args: list[Argument],
-    exception_args: list[Argument]
+    exception_args: list[Argument],
+    exception_rules: list = None
 ) -> list[tuple[str, str]]:
     """
     Detect all attack relations between arguments.
@@ -90,7 +84,7 @@ def detect_conflicts(
     deny_args = [a for a in all_args if a.claim == "DENY"]
 
     rebutting = _build_rebutting_attacks(permit_args, deny_args)
-    undercutting = _build_exception_attacks(exception_args, all_args)
+    undercutting = _build_exception_attacks(exception_args, all_args, exception_rules)
 
     all_attacks = list(set(rebutting + undercutting))
 

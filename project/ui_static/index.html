@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Argumentation-Based Decision System</title>
+  <link rel="stylesheet" href="/ui_static/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Argumentation Decision System</h1>
+</header>
+
+<main>
+  <div class="input-section">
+    <label for="input-text">AI system description</label>
+    <textarea
+      id="input-text"
+      placeholder="Describe the AI system — its purpose, oversight mechanisms, data handling, risk level, certifications, and any known incidents or exceptions. The more detailed, the better."
+    ></textarea>
+    <div class="actions">
+      <button id="run-btn" onclick="runPipeline()">Run pipeline</button>
+      <div id="status"></div>
+    </div>
+    <div id="error-box"></div>
+  </div>
+
+  <div id="results">
+
+    <div id="verdict-banner" class="verdict-banner">
+      <div class="verdict-label">Verdict</div>
+      <div class="verdict-value" id="verdict-value"></div>
+      <div class="verdict-justification" id="verdict-justification"></div>
+    </div>
+
+    <div id="conditions-section" class="section" style="display:none">
+      <div class="section-title">Conditions</div>
+      <div class="card">
+        <ul class="conditions-list" id="conditions-list"></ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Arguments</div>
+      <div class="card" id="args-list"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Extracted profile</div>
+      <div class="card">
+        <div class="profile-grid" id="profile-grid"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Generated rules</div>
+      <div class="card" id="rules-list"></div>
+    </div>
+
+  </div>
+</main>
+
+<script src="/ui_static/app.js"></script>
+</body>
+</html>

@@ -66,13 +66,15 @@ def proposer_agent(state: ArgumentationState) -> dict:
 
     permit_arguments = []
     seen_rules = set()
+    all_rules = state.get("generated_rules", [])
 
     for llm_arg in llm_arguments:
         validated = validate_argument(
             claim=llm_arg.get("claim", "PERMIT"),
             premises=llm_arg.get("premises", {}),
             profile=profile,
-            rule_type_filter=["strict", "defeasible"]
+            rule_type_filter=["strict", "defeasible"],
+            rules=all_rules
         )
         if validated and validated.rule_id not in seen_rules:
             validated.justification = llm_arg.get("reasoning", "")
