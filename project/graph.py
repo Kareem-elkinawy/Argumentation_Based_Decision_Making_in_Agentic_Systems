@@ -1,68 +1,46 @@
 from langgraph.graph import StateGraph, END
 from state import ArgumentationState
-from agents.proposer import proposer_agent
-from agents.critic import critic_agent
-from agents.proposer_rebuttal import proposer_rebuttal_agent
-from agents.critic_rebuttal import critic_rebuttal_agent
+from agents.extractor import extractor_agent
+from agents.advocate_a import advocate_a_agent
+from agents.advocate_b import advocate_b_agent
+from agents.critic_a import critic_a_agent
+from agents.critic_b import critic_b_agent
 from agents.judge import judge_agent
-from agents.rule_generator import rule_generator_agent
 
-# ─────────────────────────────────────────────
-# CONDITIONAL ROUTING
-# ─────────────────────────────────────────────
-
-def check_deny_exists(state: ArgumentationState) -> str:
-    """
-    After Critic Round 1:
-    If DENY arguments exist → proceed to rebuttal rounds
-    If no DENY arguments → skip directly to judge
-    """
-    if state["deny_arguments"]:
-        return "has_attacks"
-    return "no_attacks"
-
-
-# ─────────────────────────────────────────────
-# GRAPH CONSTRUCTION
-# ─────────────────────────────────────────────
 
 def build_graph():
     graph = StateGraph(ArgumentationState)
 
-    # Add nodes
-    graph.add_node("rule_generator", rule_generator_agent)
-    graph.add_node("proposer", proposer_agent)
-    graph.add_node("critic", critic_agent)
-    graph.add_node("proposer_rebuttal", proposer_rebuttal_agent)
-    graph.add_node("critic_rebuttal", critic_rebuttal_agent)
+    # Nodes
+    graph.add_node("extractor", extractor_agent)
+    graph.add_node("advocate_a", advocate_a_agent)
+    graph.add_node("advocate_b", advocate_b_agent)
+    graph.add_node("critic_a", critic_a_agent)
+    graph.add_node("critic_b", critic_b_agent)
     graph.add_node("judge", judge_agent)
 
-    # Entry point
-    graph.set_entry_point("rule_generator")
-    graph.add_edge("rule_generator", "proposer")              # ← new edge
+    graph.set_entry_point("extractor")
 
-    # Proposer → Critic (always)
-    graph.add_edge("proposer", "critic")
+    # Round 1: parallel advocates
+    graph.add_edge("extractor", "advocate_a")
+    graph.add_edge("extractor", "advocate_b")
 
-    # Critic → conditional routing
-    graph.add_conditional_edges(
-        "critic",
-        check_deny_exists,
-        {
-            "has_attacks": "proposer_rebuttal",
-            "no_attacks": "judge"
-        }
-    )
+    # Round 2: parallel critics
+    # Each critic needs BOTH advocates' arguments to be done before it runs
+    # (critic_a attacks option_b_arguments, critic_b attacks option_a_arguments).
+    # LangGraph fan-in: a node runs only after all its predecessors complete.
+    graph.add_edge("advocate_a", "critic_a")
+    graph.add_edge("advocate_b", "critic_a")
+    graph.add_edge("advocate_a", "critic_b")
+    graph.add_edge("advocate_b", "critic_b")
 
-    # Rebuttal rounds → judge
-    graph.add_edge("proposer_rebuttal", "critic_rebuttal")
-    graph.add_edge("critic_rebuttal", "judge")
+    # Both critics → judge
+    graph.add_edge("critic_a", "judge")
+    graph.add_edge("critic_b", "judge")
 
-    # Judge → END
     graph.add_edge("judge", END)
 
     return graph.compile()
 
 
-# Compiled app
 app = build_graph()

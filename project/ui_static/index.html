@@ -14,13 +14,13 @@
 
 <main>
   <div class="input-section">
-    <label for="input-text">AI system description</label>
+    <label for="input-text">Decision problem</label>
     <textarea
       id="input-text"
-      placeholder="Describe the AI system — its purpose, oversight mechanisms, data handling, risk level, certifications, and any known incidents or exceptions. The more detailed, the better."
+      placeholder="Describe your decision problem. State the two options, the key concern, and the relevant facts. Example: 'We need to decide between expanding to Egypt or Saudi Arabia. The main concern is long-term stability. Egypt has lower costs but political instability. Saudi Arabia has high entry costs but strong government support and a large market.'"
     ></textarea>
     <div class="actions">
-      <button id="run-btn" onclick="runPipeline()">Run pipeline</button>
+      <button id="run-btn" onclick="runPipeline()">Run argumentation</button>
       <div id="status"></div>
     </div>
     <div id="error-box"></div>
@@ -28,34 +28,65 @@
 
   <div id="results">
 
-    <div id="verdict-banner" class="verdict-banner">
-      <div class="verdict-label">Verdict</div>
-      <div class="verdict-value" id="verdict-value"></div>
-      <div class="verdict-justification" id="verdict-justification"></div>
+    <!-- Decision banner -->
+    <div id="decision-banner" class="decision-banner">
+      <div class="decision-label">Decision</div>
+      <div class="decision-value" id="decision-value"></div>
+      <div class="decision-meta" id="decision-meta"></div>
+      <div class="decision-justification" id="decision-justification"></div>
+      <div class="decision-totals" id="decision-totals"></div>
     </div>
 
-    <div id="conditions-section" class="section" style="display:none">
-      <div class="section-title">Conditions</div>
-      <div class="card">
-        <ul class="conditions-list" id="conditions-list"></ul>
+    <!-- Options + criterion -->
+    <div class="section">
+      <div class="section-title">Decision context</div>
+      <div class="card context-grid">
+        <div class="context-item">
+          <div class="context-key">Option A</div>
+          <div class="context-val option-a" id="ctx-option-a"></div>
+        </div>
+        <div class="context-item">
+          <div class="context-key">Option B</div>
+          <div class="context-val option-b" id="ctx-option-b"></div>
+        </div>
+        <div class="context-item full-width">
+          <div class="context-key">Decision criterion</div>
+          <div class="context-val criterion" id="ctx-criterion"></div>
+        </div>
       </div>
     </div>
 
+    <!-- Arguments -->
     <div class="section">
       <div class="section-title">Arguments</div>
-      <div class="card" id="args-list"></div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Extracted profile</div>
-      <div class="card">
-        <div class="profile-grid" id="profile-grid"></div>
+      <div class="args-columns">
+        <div class="args-col">
+          <div class="col-header option-a-header" id="col-header-a"></div>
+          <div id="args-option-a"></div>
+        </div>
+        <div class="args-col">
+          <div class="col-header option-b-header" id="col-header-b"></div>
+          <div id="args-option-b"></div>
+        </div>
       </div>
     </div>
 
+    <!-- Attacks (full detail) -->
+    <div id="attacks-section" class="section" style="display:none">
+      <div class="section-title">Critic attacks</div>
+      <div class="card" id="attacks-list"></div>
+    </div>
+
+    <!-- Opposing claims -->
+    <div id="opposing-claims-section" class="section" style="display:none">
+      <div class="section-title">Opposing claims (unused weaknesses)</div>
+      <div class="card" id="opposing-claims-list"></div>
+    </div>
+
+    <!-- Case facts: side-by-side per option -->
     <div class="section">
-      <div class="section-title">Generated rules</div>
-      <div class="card" id="rules-list"></div>
+      <div class="section-title">Extracted facts (per option)</div>
+      <div class="card facts-wrap" id="facts-wrap"></div>
     </div>
 
   </div>
