@@ -3,7 +3,7 @@ from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
 from state import ArgumentationState
 from argumentation.argument import Argument, Attack
-from argumentation.fact_validator import _fact_value, _fact_polarity
+from argumentation.fact_validator import _fact_value, _fact_polarity, _values_match
 from agents.json_utils import parse_json_array
 from dotenv import load_dotenv
 
@@ -55,19 +55,19 @@ OUTPUT FORMAT — ONLY a valid JSON array. No prose, no markdown, no comments.
 Each attack object:
   - "target_argument_id": must match one of the valid opposing argument ids
   - "attack_type":        "rebuttal" | "undermining" | "input_concern"
-  - "counter_support":    dict of own fact keys→values; empty {{}} for input_concern
+  - "counter_support":    dict of own fact keys→values; empty {} for input_concern
   - "input_quote":        verbatim input substring for input_concern; null otherwise
   - "reasoning":          why the target argument fails
 
 Worked example (replace "alpha"/"beta" with ACTUAL fact keys, replace ids with ACTUAL ids):
 [
-  {{
+  {
     "target_argument_id": "ARG_A_001",
     "attack_type": "rebuttal",
-    "counter_support": {{"alpha": true}},
+    "counter_support": {"alpha": true},
     "input_quote": null,
     "reasoning": "Our fact alpha=true directly overrides this claim..."
-  }}
+  }
 ]
 
 If you have no valid attacks, return: []"""
@@ -100,12 +100,12 @@ Each opposing claim object:
 
 Worked example (replace "gamma" with the ACTUAL fact key given to you):
 [
-  {{
+  {
     "dimension": "reliability_risk",
-    "support": {{"gamma": false}},
+    "support": {"gamma": false},
     "reasoning": "The fact gamma=false reveals a structural weakness in {option_a_label}
                   that directly undermines confidence in its performance on the criterion."
-  }}
+  }
 ]
 
 If none of the unused facts are meaningful, return: []"""
@@ -180,6 +180,7 @@ def _construct_attacks(
         SystemMessage(content=prompt_text),
         HumanMessage(content=user_content),
     ])
+    print(f"[Critic B] Raw LLM attack response:\n{response.content[:600]}")
     return parse_json_array(response.content)
 
 
@@ -203,8 +204,8 @@ def _validate_attack(attack: dict, valid_target_ids: set, option_b_facts: dict, 
         for k, v in counter_support.items():
             if k not in option_b_facts:
                 return False, f"key '{k}' not in option_b_facts"
-            if _fact_value(option_b_facts[k]) != v:
-                return False, f"value mismatch for key '{k}'"
+            if not _values_match(_fact_value(option_b_facts[k]), v):
+                return False, f"value mismatch for key '{k}': stored={_fact_value(option_b_facts[k])!r}, got={v!r}"
     else:
         if not input_quote:
             return False, "input_concern requires input_quote"
@@ -262,8 +263,8 @@ def _validate_opposing_claim(claim: dict, unused_opposing_facts: dict) -> tuple:
     for k, v in support.items():
         if k not in unused_opposing_facts:
             return False, f"key '{k}' not in unused opposing facts"
-        if _fact_value(unused_opposing_facts[k]) != v:
-            return False, f"value mismatch for key '{k}'"
+        if not _values_match(_fact_value(unused_opposing_facts[k]), v):
+            return False, f"value mismatch for key '{k}': stored={_fact_value(unused_opposing_facts[k])!r}, got={v!r}"
         if _fact_polarity(unused_opposing_facts[k]) != "opposing":
             return False, f"fact '{k}' is not tagged opposing"
 

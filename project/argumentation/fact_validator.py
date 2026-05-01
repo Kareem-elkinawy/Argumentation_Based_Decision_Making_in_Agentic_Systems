@@ -12,6 +12,27 @@ def _fact_value(fact_entry):
     return fact_entry
 
 
+def _values_match(stored, llm_returned) -> bool:
+    """Lenient equality check for fact values coming back from the LLM.
+
+    Handles two common LLM mistakes:
+    - String casing: "Low" vs "low"
+    - Numeric-as-string: "42" vs 42
+    """
+    if stored == llm_returned:
+        return True
+    # string case-insensitive
+    if isinstance(stored, str) and isinstance(llm_returned, str):
+        return stored.lower() == llm_returned.lower()
+    # LLM returned a string for a numeric fact
+    if isinstance(stored, (int, float)) and isinstance(llm_returned, str):
+        try:
+            return stored == type(stored)(llm_returned)
+        except (ValueError, TypeError):
+            return False
+    return False
+
+
 def _fact_polarity(fact_entry):
     """Extract polarity if present, else default to 'supporting'."""
     if isinstance(fact_entry, dict) and "polarity" in fact_entry:
@@ -37,7 +58,7 @@ def validate_argument(claim: str, dimension: str, support: dict, case_facts: dic
     for attr, val in support.items():
         if attr not in case_facts:
             return False
-        if _fact_value(case_facts[attr]) != val:
+        if not _values_match(_fact_value(case_facts[attr]), val):
             return False
     return True
 

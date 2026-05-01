@@ -44,16 +44,16 @@ Worked example of the OUTPUT SHAPE (the keys "alpha" and "beta" below are placeh
 you must replace them with the ACTUAL attribute names from the facts you are given):
 
 [
-  {{
+  {
     "dimension": "reliability",
     "reasoning": "The fact alpha=true demonstrates reliability...",
-    "support": {{"alpha": true}}
-  }},
-  {{
+    "support": {"alpha": true}
+  },
+  {
     "dimension": "cost",
     "reasoning": "Combined with beta=42, this shows cost-effectiveness...",
-    "support": {{"beta": 42}}
-  }}
+    "support": {"beta": 42}
+  }
 ]
 
 If no facts support {option_b_label}, return an empty array: []"""
