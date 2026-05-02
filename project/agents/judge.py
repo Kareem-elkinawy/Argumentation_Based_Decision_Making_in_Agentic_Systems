@@ -6,7 +6,6 @@ from state import ArgumentationState
 from argumentation.argument import Argument, Attack
 from argumentation.conflict_detector import aggregate_critic_attacks
 from argumentation.attack_graph import build_attack_graph, get_graph_summary
-from argumentation.semantics import compute_accepted_arguments
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -21,22 +20,26 @@ llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.1, max_tokens=1200)
 ARG_SCORING_SYSTEM_PROMPT = """You are a relevance scorer in an argumentation system.
 
 You will receive a decision criterion and a list of arguments. For each argument, rate how
-strongly it speaks to the decision criterion on a 1-10 integer scale:
+strongly it speaks to the decision criterion on a 1-100 INTEGER scale. Be precise and fair —
+use the full range, distinguish similar arguments with different scores, and DO NOT anchor
+on round numbers like 50, 70, 90 unless that is genuinely the right value.
 
-  10 = directly and decisively addresses the criterion
-   7 = clearly relevant to the criterion
-   5 = tangentially relevant
-   3 = weak / indirect connection to the criterion
-   1 = not relevant to the criterion at all
+Reference points:
+  95-100 = directly and decisively addresses the criterion, no clear weakness
+  80-94  = strongly addresses the criterion
+  60-79  = clearly relevant, but with some limitation
+  40-59  = moderately or partially relevant
+  20-39  = weak / indirect connection to the criterion
+  1-19   = barely relevant
 
-You are NOT judging which side wins. You are ONLY rating each argument's relevance
-to the criterion in isolation.
+You are NOT judging which side wins. You are ONLY rating each argument's relevance to the
+criterion in isolation. Score arguments fairly even if you disagree with them.
 
 Respond ONLY with this JSON, no markdown:
 {
   "scores": [
-    {"argument_id": "ARG_A_001", "score": 8, "rationale": "short justification"},
-    {"argument_id": "ARG_B_001", "score": 6, "rationale": "short justification"}
+    {"argument_id": "ARG_A_001", "score": 82, "rationale": "short justification"},
+    {"argument_id": "ARG_B_001", "score": 64, "rationale": "short justification"}
   ]
 }"""
 
@@ -48,22 +51,33 @@ and either:
   - cites a counter-fact (rebuttal/undermining), or
   - quotes a concern from the original problem text (input_concern)
 
-For each attack, rate how strongly it weakens the target argument WITH RESPECT TO THE CRITERION
-on a 1-10 integer scale:
+For each attack, you must produce TWO integer scores in [1, 100]:
 
-  10 = decisively destroys the target's relevance to the criterion
-   7 = significantly weakens the target on the criterion
-   5 = moderately weakens the target on the criterion
-   3 = weak / indirect challenge
-   1 = does not weaken the target on the criterion
+1. "criterion_score" — how strongly this attack weakens its target WITH RESPECT TO THE
+   DECISION CRITERION (assuming the attack is on-topic).
 
-For "input_concern" attacks, cap your maximum score at 6 (these surface concerns but do not
+2. "target_relevance" — how directly and meaningfully this attack actually engages with
+   the target argument's claim. A high score means the attack is squarely on point. A low
+   score means the cited counter-fact does not really address what the target is claiming
+   (e.g. attacking a "comfort" claim with a "price" counter-fact = low target relevance).
+
+Reference points (for both scores):
+  95-100 = decisive / squarely on point
+  80-94  = strong / clearly on point
+  60-79  = moderately strong / mostly on point
+  40-59  = partial / tangentially on point
+  20-39  = weak / loosely on point
+  1-19   = negligible / off-topic
+
+For "input_concern" attacks, cap criterion_score at 60 (these surface concerns but do not
 provide direct counter-evidence — they should not exceed structured fact-based attacks).
+
+Be fair, precise, and use the full range. DO NOT anchor on round numbers.
 
 Respond ONLY with this JSON, no markdown:
 {
   "scores": [
-    {"attack_id": "ATK_A_001", "score": 8, "rationale": "short justification"}
+    {"attack_id": "ATK_A_001", "criterion_score": 78, "target_relevance": 88, "rationale": "short justification"}
   ]
 }"""
 
@@ -97,9 +111,9 @@ def _score_arguments_by_criterion(arguments: list, decision_criterion: str) -> d
         parsed = json.loads(raw)
         for entry in parsed.get("scores", []):
             arg_id = entry.get("argument_id", "").strip()
-            raw_score = entry.get("score", 5)
+            raw_score = entry.get("score", 50)
             try:
-                normalized = max(1, min(10, int(raw_score))) / 10.0
+                normalized = max(1, min(100, int(raw_score))) / 100.0
             except (TypeError, ValueError):
                 normalized = 0.5
             scores[arg_id] = normalized
@@ -114,20 +128,36 @@ def _score_arguments_by_criterion(arguments: list, decision_criterion: str) -> d
     return scores
 
 
-def _score_attacks_by_criterion(attacks: list, decision_criterion: str) -> dict:
-    """Returns {attack_id: float in [0.0, 1.0]}. input_concern attacks capped at 0.6."""
+def _score_attacks_by_criterion(attacks: list, arguments: list, decision_criterion: str) -> dict:
+    """Returns {attack_id: float in [0.0, 1.0]}.
+
+    Final attack strength = (criterion_score/100) * (target_relevance/100).
+    input_concern criterion_score is capped at 0.6 before multiplication.
+    """
     if not attacks:
         return {}
 
+    arg_lookup = {a.id: a for a in arguments}
+
+    def _target_summary(atk) -> str:
+        target = arg_lookup.get(atk.target_argument_id)
+        if target is None:
+            return "target=?"
+        return (
+            f"target={target.id} dim={target.dimension} support={target.support} "
+            f"reasoning={target.reasoning[:120]}"
+        )
+
     attacks_text = "\n".join(
-        f"  - id={atk.id} | type={atk.attack_type} | target={atk.target_argument_id} | "
+        f"  - id={atk.id} | type={atk.attack_type} | {_target_summary(atk)} | "
         f"counter_support={atk.counter_support} | input_quote={atk.input_quote} | "
         f"reasoning={atk.reasoning}"
         for atk in attacks
     )
     user_content = (
         f"Decision criterion: {decision_criterion}\n\n"
-        f"Attacks to score:\n{attacks_text}"
+        f"Attacks to score (each line shows the target's dimension and support so you can\n"
+        f"judge target_relevance accurately):\n{attacks_text}"
     )
 
     response = llm.invoke([
@@ -144,24 +174,32 @@ def _score_attacks_by_criterion(attacks: list, decision_criterion: str) -> dict:
         parsed = json.loads(raw)
         for entry in parsed.get("scores", []):
             atk_id = entry.get("attack_id", "").strip()
-            raw_score = entry.get("score", 5)
             try:
-                normalized = max(1, min(10, int(raw_score))) / 10.0
+                crit = max(1, min(100, int(entry.get("criterion_score", 50)))) / 100.0
             except (TypeError, ValueError):
-                normalized = 0.5
-            scores[atk_id] = normalized
+                crit = 0.5
+            try:
+                rel = max(1, min(100, int(entry.get("target_relevance", 50)))) / 100.0
+            except (TypeError, ValueError):
+                rel = 0.5
+            scores[atk_id] = (crit, rel)
     except Exception as e:
-        print(f"[Judge] Failed to parse attack scores: {e}. Defaulting all to 0.5.")
-        scores = {atk.id: 0.5 for atk in attacks}
+        print(f"[Judge] Failed to parse attack scores: {e}. Defaulting all to (0.5, 0.5).")
+        scores = {atk.id: (0.5, 0.5) for atk in attacks}
 
-    # Fallback: any unscored attack gets 0.5; cap input_concern at 0.6
+    # Fallback for any unscored attack; cap input_concern criterion at 0.6.
+    final_scores: dict = {}
     for atk in attacks:
-        if atk.id not in scores:
-            scores[atk.id] = 0.5
+        crit, rel = scores.get(atk.id, (0.5, 0.5))
         if atk.attack_type == "input_concern":
-            scores[atk.id] = min(scores[atk.id], 0.6)
+            crit = min(crit, 0.6)
+        final_scores[atk.id] = {
+            "criterion": crit,
+            "target_relevance": rel,
+            "strength": crit * rel,
+        }
 
-    return scores
+    return final_scores
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -175,23 +213,37 @@ def _compute_gradual_scores(
     atk_scores: dict,
 ) -> None:
     """
-    In-place: assigns base_strength, survival_factor, score on each Argument
+    In-place: assigns base_strength, survival_factor, status, score on each Argument
     and strength on each Attack.
 
-    Formula:
-      base_strength(arg)    = arg_scores[arg.id]              ∈ [0, 1]
-      strength(atk)         = atk_scores[atk.id]              ∈ [0, 1]
-      survival_factor(arg)  =
-          1.0                                       if status == "accepted"
-          1.0 - max(strength(atk) for atk in defeating_attacks)  if status == "defeated"
-          0.5                                       if status == "undecided"
-      score(arg)            = base_strength × survival_factor ∈ [0, 1]
+    Gradual semantics formula (replaces grounded all-or-nothing defeat):
+      base_strength(arg)   = arg_scores[arg.id]                                 ∈ [0, 1]
+      strength(atk)        = atk_scores[atk.id]["strength"]                     ∈ [0, 1]
+                           (= criterion_score × target_relevance, both in [0,1])
+
+      For each argument with attacks targeting it:
+        a = max(strength(atk) for atk in defeating_attacks)
+        survival_factor(arg) = base_strength(arg) / (base_strength(arg) + a)
+
+      For unattacked arguments:
+        survival_factor(arg) = 1.0
+
+      score(arg) = base_strength × survival_factor                              ∈ [0, 1]
+
+    Status label (derived from survival_factor for UX/justification only):
+        survival ≥ 0.60 → "accepted"
+        survival ≤ 0.40 → "defeated"
+        otherwise       → "undecided"
     """
     # Annotate attack strengths first
     for atk in attacks:
-        atk.strength = atk_scores.get(atk.id, 0.5)
-        if atk.attack_type == "input_concern":
-            atk.strength = min(atk.strength, 0.6)
+        s = atk_scores.get(atk.id)
+        if isinstance(s, dict):
+            atk.strength = s.get("strength", 0.5)
+        elif isinstance(s, (int, float)):
+            atk.strength = float(s)
+        else:
+            atk.strength = 0.5
 
     # Index attacks by target
     attacks_by_target: dict = {}
@@ -201,18 +253,22 @@ def _compute_gradual_scores(
     # Annotate each argument
     for arg in arguments:
         arg.base_strength = arg_scores.get(arg.id, 0.5)
+        defeating = attacks_by_target.get(arg.id, [])
 
-        if arg.status == "accepted":
+        if not defeating:
             arg.survival_factor = 1.0
-        elif arg.status == "defeated":
-            defeating = attacks_by_target.get(arg.id, [])
-            if defeating:
-                max_attack_strength = max(atk.strength for atk in defeating)
-                arg.survival_factor = max(0.0, 1.0 - max_attack_strength)
-            else:
-                arg.survival_factor = 0.5  # defeated but no attack found (shouldn't happen)
-        else:  # undecided
-            arg.survival_factor = 0.5
+        else:
+            max_attack = max(atk.strength for atk in defeating)
+            denom = arg.base_strength + max_attack
+            arg.survival_factor = (arg.base_strength / denom) if denom > 0 else 0.5
+
+        # Derive status from survival_factor
+        if arg.survival_factor >= 0.60:
+            arg.status = "accepted"
+        elif arg.survival_factor <= 0.40:
+            arg.status = "defeated"
+        else:
+            arg.status = "undecided"
 
         arg.score = arg.base_strength * arg.survival_factor
 
@@ -225,6 +281,7 @@ def _build_justification(
     arguments_a: list,
     arguments_b: list,
     attacks: list,
+    opposing_claims: list,
     option_a_label: str,
     option_b_label: str,
     decision_criterion: str,
@@ -237,14 +294,26 @@ def _build_justification(
 
 You are given:
 - The decision criterion
-- Both options' arguments with their gradual scores (status, base_strength, survival_factor, score)
-- All critic attacks with their strengths
+- Both options' constructive arguments with their gradual scores
+  (status, base_strength, survival_factor, score)
+- All standalone opposing claims (negative evidence) with their scores
+- All critic attacks with their criterion score, target relevance, and final strength
 - The winning option
 
+Status terms:
+  - "accepted"  = argument survived its attacks (or was unattacked)
+  - "undecided" = argument was contested but neither side decisively won
+  - "defeated"  = argument was successfully refuted by a stronger attack
+
 Write exactly 3 sentences:
-1. State the decision and the criterion-based rationale (cite a top-scoring argument from the winning side).
-2. Acknowledge the strongest argument or attack from the losing side.
-3. State the score totals and what the gap means.
+1. State the decision. Cite the winning side's highest-scoring argument that survived
+   (status=accepted preferred; otherwise the highest-scoring undecided argument).
+   DO NOT cite an argument as the rationale if it was defeated, and DO NOT praise an
+   argument for "reframing" a weakness as a strength.
+2. Acknowledge what the losing side had going for it: their strongest surviving argument,
+   their strongest attack on the winner, OR a heavy opposing claim against the winner.
+   Use plain language ("narrowly defeated", "weakened but standing", etc.) — not just "defeated".
+3. State the score totals and what the gap means in one sentence.
 
 Respond with ONLY the 3-sentence justification text. No preamble, no JSON, no markdown."""
 
@@ -266,6 +335,15 @@ Respond with ONLY the 3-sentence justification text. No preamble, no JSON, no ma
             for atk in atks
         )
 
+    def _opp_lines(opps):
+        if not opps:
+            return "Opposing claims (negative evidence): none"
+        return "Opposing claims (negative evidence):\n" + "\n".join(
+            f"  [{o.id}] against={o.claim} | dimension={o.dimension} "
+            f"| base={o.base_strength:.2f} | penalty={abs(o.score):.2f} | {o.reasoning}"
+            for o in opps
+        )
+
     user_content = (
         f"Decision criterion: {decision_criterion}\n\n"
         f"Option A: {option_a_label}    total score: {total_a:.2f}\n"
@@ -273,7 +351,8 @@ Respond with ONLY the 3-sentence justification text. No preamble, no JSON, no ma
         f"Winner: {winner}\n\n"
         f"{_arg_lines(arguments_a, f'Option A ({option_a_label}) arguments')}\n\n"
         f"{_arg_lines(arguments_b, f'Option B ({option_b_label}) arguments')}\n\n"
-        f"{_atk_lines(attacks)}"
+        f"{_atk_lines(attacks)}\n\n"
+        f"{_opp_lines(opposing_claims)}"
     )
 
     try:
@@ -344,32 +423,20 @@ def judge_agent(state: ArgumentationState) -> dict:
             "all_opposing_claims": [],
         }
 
-    # ── Step 1-2: Build attack graph
+    # ── Step 1-2: Build attack graph (kept for traceability, not for status)
     attack_relations, synthetic_nodes = aggregate_critic_attacks(
         all_arguments, state.get("critic_a_attacks", []), state.get("critic_b_attacks", [])
     )
     G = build_attack_graph(all_arguments, attack_relations, synthetic_nodes)
     summary = get_graph_summary(G)
 
-    # ── Step 3: Grounded semantics (assigns accepted/defeated/undecided)
-    if not attack_relations:
-        accepted = list(all_arguments)
-        defeated = []
-        trace = [{"step": "no_attacks", "result": "all accepted", "reason": "No critic attacks generated"}]
-        for arg in accepted:
-            arg.status = "accepted"
-    else:
-        accepted, defeated, trace = compute_accepted_arguments(G, all_arguments)
-
     print(f"[Judge] Total arguments    : {summary['total_arguments']}")
     print(f"[Judge] Total attack nodes : {summary['total_attack_nodes']}")
     print(f"[Judge] Total attack edges : {summary['total_attacks']}")
-    print(f"[Judge] Accepted           : {[a.id for a in accepted]}")
-    print(f"[Judge] Defeated           : {[a.id for a in defeated]}")
     if all_opposing_claims:
         print(f"[Judge] Opposing claims    : {[o.id for o in all_opposing_claims]}")
 
-    # ── Step 4-5: LLM scoring (constructive arguments)
+    # ── Step 3: LLM scoring (constructive arguments)
     print(f"[Judge] Scoring {len(all_arguments)} constructive argument(s) by criterion relevance...")
     arg_scores = _score_arguments_by_criterion(all_arguments, decision_criterion)
 
@@ -381,13 +448,21 @@ def judge_agent(state: ArgumentationState) -> dict:
         opp_scores = {}
 
     if all_attacks:
-        print(f"[Judge] Scoring {len(all_attacks)} attack(s) by criterion relevance...")
-        atk_scores = _score_attacks_by_criterion(all_attacks, decision_criterion)
+        print(f"[Judge] Scoring {len(all_attacks)} attack(s) by criterion relevance × target relevance...")
+        atk_scores = _score_attacks_by_criterion(all_attacks, all_arguments, decision_criterion)
     else:
         atk_scores = {}
 
-    # ── Step 6: Compute gradual scores (constructive arguments)
+    # ── Step 4: Compute gradual scores (status is derived from survival_factor)
     _compute_gradual_scores(all_arguments, all_attacks, arg_scores, atk_scores)
+    accepted = [a for a in all_arguments if a.status == "accepted"]
+    defeated = [a for a in all_arguments if a.status == "defeated"]
+    undecided = [a for a in all_arguments if a.status == "undecided"]
+    trace = [{"step": "gradual_semantics", "accepted": [a.id for a in accepted],
+              "defeated": [a.id for a in defeated], "undecided": [a.id for a in undecided]}]
+    print(f"[Judge] Accepted           : {[a.id for a in accepted]}")
+    print(f"[Judge] Undecided          : {[a.id for a in undecided]}")
+    print(f"[Judge] Defeated           : {[a.id for a in defeated]}")
 
     # Opposing claims: accepted by default (no attacks target them), score = -base
     for opp in all_opposing_claims:
@@ -408,9 +483,13 @@ def judge_agent(state: ArgumentationState) -> dict:
     if all_attacks:
         print(f"[Judge] ── Attack breakdown ──")
         for atk in all_attacks:
+            s = atk_scores.get(atk.id, {})
+            crit = s.get("criterion", atk.strength) if isinstance(s, dict) else atk.strength
+            rel = s.get("target_relevance", 1.0) if isinstance(s, dict) else 1.0
             print(
                 f"  [{atk.id}] {atk.attack_type:<14} target={atk.target_argument_id} "
-                f"strength={atk.strength:.2f} (display={round(atk.strength * 100)})"
+                f"crit={crit:.2f} rel={rel:.2f} strength={atk.strength:.2f} "
+                f"(display={round(atk.strength * 100)})"
             )
 
     if all_opposing_claims:
@@ -453,7 +532,7 @@ def judge_agent(state: ArgumentationState) -> dict:
 
     # ── Step 8: Justification
     justification = _build_justification(
-        arguments_a, arguments_b, all_attacks,
+        arguments_a, arguments_b, all_attacks, all_opposing_claims,
         option_a_label, option_b_label, decision_criterion,
         total_a, total_b, winner,
     )

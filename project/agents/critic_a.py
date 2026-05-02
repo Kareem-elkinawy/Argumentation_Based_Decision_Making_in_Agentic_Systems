@@ -31,12 +31,15 @@ some, or all of them.
 
 There are THREE attack types:
 
-  1. "rebuttal" — Contest the CONCLUSION of the target argument. Cite a fact from your own
-     side (preferably polarity "supporting") that overrides the opposing claim on the same
-     dimension. MUST cite at least one fact in counter_support.
+  1. "rebuttal" — Contest the CONCLUSION of the target argument on the SAME dimension.
+     The fact you cite in counter_support MUST share at least one key with the target's
+     `support` dict — meaning you are contesting the same attribute the target relied on.
+     Example: target supports its claim with {"interior_quality": "best"}; your rebuttal
+     cites {"interior_quality": "good"}. MUST cite at least one fact in counter_support.
 
   2. "undermining" — Contest a PREMISE of the target argument. Cite a fact from your own side
-     showing the target's reasoning is misleading or incomplete.
+     showing the target's reasoning is misleading or incomplete. The cited fact may be on
+     a different attribute, but it must clearly bear on the target's reasoning.
      MUST cite at least one fact in counter_support.
 
   3. "input_concern" — Identify a concern in the ORIGINAL INPUT TEXT the target ignored.
@@ -44,10 +47,12 @@ There are THREE attack types:
      counter_support must be empty for this type.
 
 RULES:
-- Only attack if you have concrete grounds.
+- Only attack if you have concrete grounds AND your counter-fact is genuinely relevant
+  to the target argument's claim. Do NOT attack with a fact on an unrelated dimension.
 - Do NOT invent facts. Do NOT cite facts about {option_b_label}.
 - counter_support keys MUST come from your own facts dictionary.
 - counter_support values must match the underlying value of your fact.
+- For rebuttal: at least one counter_support key MUST match a key in the target's support.
 - For input_concern: input_quote MUST be verbatim in the input text.
 
 OUTPUT FORMAT — ONLY a valid JSON array. No prose, no markdown, no comments.
@@ -186,14 +191,14 @@ def _construct_attacks(
     return parse_json_array(response.content)
 
 
-def _validate_attack(attack: dict, valid_target_ids: set, option_a_facts: dict, input_text: str) -> tuple:
+def _validate_attack(attack: dict, target_args_by_id: dict, option_a_facts: dict, input_text: str) -> tuple:
     target_id = (attack.get("target_argument_id") or "").strip()
     attack_type = (attack.get("attack_type") or "").strip().lower()
     counter_support = attack.get("counter_support") or {}
     input_quote = (attack.get("input_quote") or "").strip()
     reasoning = (attack.get("reasoning") or "").strip()
 
-    if target_id not in valid_target_ids:
+    if target_id not in target_args_by_id:
         return False, f"target_argument_id '{target_id}' not in valid ids"
     if attack_type not in ("rebuttal", "undermining", "input_concern"):
         return False, f"invalid attack_type '{attack_type}'"
@@ -208,6 +213,16 @@ def _validate_attack(attack: dict, valid_target_ids: set, option_a_facts: dict, 
                 return False, f"key '{k}' not in option_a_facts"
             if not _values_match(_fact_value(option_a_facts[k]), v):
                 return False, f"value mismatch for key '{k}': stored={_fact_value(option_a_facts[k])!r}, got={v!r}"
+
+        # B1: rebuttal must contest at least one key from target's support
+        if attack_type == "rebuttal":
+            target_support_keys = set(target_args_by_id[target_id].support.keys())
+            counter_keys = set(counter_support.keys())
+            if not (target_support_keys & counter_keys):
+                return False, (
+                    f"rebuttal must share at least one key with target's support "
+                    f"{sorted(target_support_keys)}; got counter_support keys {sorted(counter_keys)}"
+                )
     else:
         if not input_quote:
             return False, "input_concern requires input_quote"
@@ -297,12 +312,12 @@ def critic_a_agent(state: ArgumentationState) -> dict:
         )
         print(f"[Critic A] LLM proposed {len(raw_attacks)} attack(s)")
 
-        valid_target_ids = {a.id for a in option_b_arguments}
+        target_args_by_id = {a.id: a for a in option_b_arguments}
         atk_index = 1
         for raw in raw_attacks:
             if not isinstance(raw, dict):
                 continue
-            is_valid, err = _validate_attack(raw, valid_target_ids, option_a_facts, input_text)
+            is_valid, err = _validate_attack(raw, target_args_by_id, option_a_facts, input_text)
             if not is_valid:
                 print(f"  ✗ Attack rejected: {err}")
                 continue

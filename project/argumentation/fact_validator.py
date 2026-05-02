@@ -47,6 +47,7 @@ def validate_argument(claim: str, dimension: str, support: dict, case_facts: dic
     - dimension must be a non-empty string
     - every key in support must exist in case_facts
     - every value in support must match case_facts[k]["value"] (polarity-aware)
+    - every cited fact must have polarity="supporting" (opposing facts cannot support FOR arguments)
     Returns True if valid, False otherwise.
     """
     if claim not in ("OPTION_A", "OPTION_B"):
@@ -59,6 +60,8 @@ def validate_argument(claim: str, dimension: str, support: dict, case_facts: dic
         if attr not in case_facts:
             return False
         if not _values_match(_fact_value(case_facts[attr]), val):
+            return False
+        if _fact_polarity(case_facts[attr]) != "supporting":
             return False
     return True
 

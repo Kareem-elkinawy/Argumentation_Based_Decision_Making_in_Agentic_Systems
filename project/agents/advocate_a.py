@@ -2,7 +2,7 @@ import json
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
 from state import ArgumentationState
-from argumentation.fact_validator import validate_argument, build_argument
+from argumentation.fact_validator import validate_argument, build_argument, _fact_polarity
 from agents.json_utils import parse_json_array
 from dotenv import load_dotenv
 
@@ -20,11 +20,10 @@ You will be given:
    - "opposing":   this fact disfavors {option_a_label}
 
 Your task:
-- Build arguments primarily from facts tagged "supporting".
-- You MAY use a fact tagged "opposing" only if you can REFRAME it as a strength.
-  In that case, your reasoning must explicitly acknowledge the weakness and explain
-  why it does not undermine the case for {option_a_label}.
-- Do NOT cite an "opposing" fact as if it were a strength.
+- Build arguments ONLY from facts tagged "supporting".
+- You MUST NOT cite any fact tagged "opposing" in `support`. Opposing facts are weaknesses
+  and CANNOT be used to argue FOR {option_a_label}, even if reframed.
+- If a dimension only has opposing facts, do not produce an argument for that dimension.
 - Construct one argument per dimension (aspect of the decision).
 - Each argument must cite specific fact attributes as support.
 - Each argument must cover a DISTINCT dimension — do not repeat dimensions.
@@ -115,6 +114,10 @@ def advocate_a_agent(state: ArgumentationState) -> dict:
             continue
         if dimension in seen_dimensions:
             print(f"  ⚠ Skipped: duplicate dimension '{dimension}'")
+            continue
+        opposing_keys = [k for k in support if k in option_a_facts and _fact_polarity(option_a_facts[k]) == "opposing"]
+        if opposing_keys:
+            print(f"  ✗ Rejected: dimension='{dimension}' cites opposing-polarity fact(s) {opposing_keys} as support")
             continue
         if not validate_argument("OPTION_A", dimension, support, option_a_facts):
             print(f"  ✗ Rejected: dimension='{dimension}' support={support} — not grounded in option_a_facts")
