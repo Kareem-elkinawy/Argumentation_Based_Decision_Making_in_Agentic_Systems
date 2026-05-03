@@ -16,21 +16,29 @@ def build_attacks(
     """
     Derive the attack graph deterministically from criterion-relevance scores.
 
-    Single attack type:
+    Two attack types:
 
-      preference — cross-side attack between constructive arguments.
-        For every (attacker, target) on opposite sides, if
+      1. preference — cross-side attack between constructive arguments.
+         For every (attacker, target) on opposite sides, if
             attacker.criterion_relevance > target.criterion_relevance + threshold
-        then attacker → target with strength = attacker.criterion_relevance.
+         then attacker → target with strength = attacker.criterion_relevance.
 
-    Opposing claims are NOT attackers in the graph. They exist as nodes (so they
-    appear in the visualization and breakdowns) but their effect on the verdict
-    is via direct negative score contribution to their target side, not via
-    edges. See judge_agent.
+      2. self_weakness — each opposing claim attacks EVERY constructive argument
+         on its target side at full strength = opposing_claim.criterion_relevance.
+         Semantically: "side X has weakness W" applies to side X's whole case,
+         so every argument bears the full weight of that weakness. The survival
+         formula's max-aggregation per target ensures the strongest arg survives
+         while weaker (off-criterion) args may be defeated. If the target side
+         has no constructive arguments, the opposing claim produces no edges.
+
+    The opposing claim's entire effect on the verdict flows through the
+    self_weakness edge. Opposing claims do NOT separately subtract from the
+    side's total — see judge_agent.
 
     Inputs:
       - constructive_arguments: Argument list with argument_role="constructive".
-      - opposing_claims: Argument list with argument_role="opposing".
+      - opposing_claims: Argument list with argument_role="opposing"; opp.claim is
+        the side it is AGAINST.
       - arg_relevance, opp_relevance: {id: float in [0,1]}.
 
     Returns:
@@ -41,6 +49,7 @@ def build_attacks(
     attack_relations: list = []
     counter = 1
 
+    # ── Rule 1: cross-side preference attacks ────────────────────────────────
     for attacker in constructive_arguments:
         a_rel = arg_relevance.get(attacker.id, 0.0)
         for target in constructive_arguments:
@@ -65,6 +74,33 @@ def build_attacks(
                 attacks.append(atk)
                 attack_relations.append((attacker.id, target.id))
                 counter += 1
+
+    # ── Rule 2: self-weakness — each opp claim attacks EVERY same-side arg ──
+    # The weakness applies to the side's whole case. Each argument on the target
+    # side faces the opposing claim at full strength. The survival formula's
+    # max-aggregation per target then determines which args fall (those with
+    # base_strength < ~0.43 × max_attack will be defeated).
+    for opp in opposing_claims:
+        side_args = [a for a in constructive_arguments if a.claim == opp.claim]
+        if not side_args:
+            continue  # target side made no positive case → nothing to attack
+        o_rel = opp_relevance.get(opp.id, 0.0)
+        for target_arg in side_args:
+            t_rel = arg_relevance.get(target_arg.id, 0.0)
+            atk = Attack(
+                id=f"ATK_{counter:03d}",
+                attacker_id=opp.id,
+                target_argument_id=target_arg.id,
+                attack_type="self_weakness",
+                strength=o_rel,
+                label=(
+                    f"{opp.id} ({opp.dimension}, rel={o_rel:.2f}) targets "
+                    f"{target_arg.id} ({target_arg.dimension}, rel={t_rel:.2f}) of {opp.claim}"
+                ),
+            )
+            attacks.append(atk)
+            attack_relations.append((opp.id, target_arg.id))
+            counter += 1
 
     return attacks, attack_relations
 

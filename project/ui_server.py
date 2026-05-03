@@ -71,8 +71,6 @@ def run_api():
                 "argument_role": o.argument_role,
                 "base_strength": round(o.base_strength, 3),
                 "base_strength_display": round(o.base_strength * 100),
-                "score": round(o.score, 3),
-                "penalty_display": round(abs(o.score) * 100),
             }
             for o in all_opposing
         ]

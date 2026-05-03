@@ -17,34 +17,42 @@ llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.1, max_tokens=1500)
 # LLM helpers — score arguments / opposing claims by criterion relevance (1-100)
 # ─────────────────────────────────────────────────────────────────────────────
 
-ARG_SCORING_SYSTEM_PROMPT = """You are a strict, impartial relevance scorer in an argumentation system.
+ARG_SCORING_SYSTEM_PROMPT = """You are a fair, careful relevance scorer in an argumentation system.
 
-You will receive a decision criterion and a list of arguments (each grounded in a specific
-fact). For each argument, rate how DIRECTLY the cited FACT speaks to the decision criterion
-on a 1-100 INTEGER scale.
+For each argument, rate how strongly it speaks to the decision criterion on a 1-100
+INTEGER scale.
 
-CRITICAL RULES:
-- Score the FACT'S relevance to the criterion. Do NOT be persuaded by the argument's
-  reasoning text — reasoning may be advocacy-flavored and stretch tenuous connections.
-- If the cited fact is on a DIFFERENT dimension than the criterion, score BELOW 30.
-  Do not search for indirect connections.
+The score reflects how strongly the cited FACT bears on the criterion — whether
+directly, or through a reasonable practical chain of cause and effect. The argument's
+REASONING serves as evidence for that chain: sound, non-stretched reasoning supports
+a higher score; contrived or speculative reasoning lowers it.
+
+BE FAIR. A fact that isn't a literal match for the criterion phrase can still
+genuinely bear on the criterion through a clear and short practical chain. Recognize
+these real connections. Do NOT dismiss a fact as off-topic just because it isn't a
+direct match.
+
+BE SKEPTICAL. If the connection requires multiple speculative steps, or feels
+contrived, or only holds under unusual interpretations, do not reward it. The
+reasoning should be persuasive to a thoughtful reader, not just to the side
+advocating it.
+
+Score weighting: roughly 60% the strength of the fact's bearing on the criterion
+(direct or via short reasonable chain), 40% the soundness of the reasoning that
+explains the chain.
+
+Reference bands:
+  95-100 = directly and decisively addresses the criterion
+  80-94  = strongly addresses, with a short and obvious connection
+  60-79  = meaningfully relevant; real but indirect via a reasonable chain
+  40-59  = some relevance, requires a few inferential steps but plausible
+  20-39  = weak — only via speculative or stretched reasoning
+   1-19  = essentially off-topic or nonsensical for the criterion
+
+RULES:
 - Use the FULL range. Distinguish similar arguments with different scores.
-- DO NOT anchor on round numbers (50, 70, 90) unless that is genuinely the right value.
-- Be fair across both sides. Score arguments you disagree with on their actual merit.
-
-Reference points:
-  95-100 = the fact directly and decisively addresses the criterion
-  80-94  = the fact strongly addresses the criterion
-  60-79  = clearly relevant, with some limitation
-  40-59  = partial / qualified relevance
-  20-39  = weak / indirect connection only
-   1-19  = barely relevant or off-topic
-
-Worked examples (criterion = "long-term driving comfort"):
-  - fact "interior=best"        → ~95 (interior IS comfort)
-  - fact "reliability=high"     → ~55 (less breakdown discomfort, indirect)
-  - fact "running_cost=lower"   → ~15 (cost is a different dimension; do NOT rationalize)
-  - fact "speed=faster"         → ~20 (speed isn't comfort)
+- Do NOT anchor on round numbers (50, 70, 90) unless genuinely correct.
+- Be fair across both sides. Score on merit, not on which side argues it.
 
 Respond ONLY with this JSON, no markdown:
 {
@@ -119,14 +127,14 @@ def _compute_gradual_scores(constructive_arguments: list, attacks: list) -> None
             denom = arg.base_strength + max_attack
             arg.survival_factor = (arg.base_strength / denom) if denom > 0 else 0.5
 
-        if arg.survival_factor >= 0.60:
+        # Binary status: defeated (< 0.30) means score = 0; otherwise accepted.
+        # Args with base_strength >= 0.43 cannot be defeated by any attack <= 1.0.
+        if arg.survival_factor >= 0.30:
             arg.status = "accepted"
-        elif arg.survival_factor <= 0.40:
-            arg.status = "defeated"
+            arg.score = arg.base_strength * arg.survival_factor
         else:
-            arg.status = "undecided"
-
-        arg.score = arg.base_strength * arg.survival_factor
+            arg.status = "defeated"
+            arg.score = 0.0
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -145,33 +153,35 @@ def _build_justification(
     total_b: float,
     winner: str,
 ) -> str:
-    """LLM produces a 3-sentence justification given the full picture."""
-    sys_prompt = """You write the final justification for an argumentation-based decision.
+    """LLM produces a natural-language recommendation, written for someone outside the system."""
+    sys_prompt = """You write the final recommendation for a decision the user just submitted.
+Write it the way a thoughtful colleague would summarize the case in plain English.
+The reader has NOT used this system before — they will not understand internal references
+like "ARG_B_002" or numerical scores. DO NOT include any of those in your output.
 
-You are given:
-- The decision criterion
-- Both options' constructive arguments with their gradual scores
-  (status, base_strength, survival_factor, score)
-- All standalone opposing claims (negative evidence) with their criterion-relevance
-- All attacks with their type (preference / self_weakness) and strength
-- The winning option
+You have access to (use it implicitly, do not quote it):
+- The decision criterion in plain words.
+- The two options with their human-readable labels.
+- Each argument's dimension (e.g. "comfort", "cost-effectiveness"), whether it survived,
+  was contested, or was defeated, and the underlying fact it relies on.
+- Each side's acknowledged weaknesses (opposing claims) and what dimensions they touch.
+- The winning option.
 
-Status terms (derived from survival_factor; do not invent others):
-  - "accepted"  = argument survived its attacks (or was unattacked)
-  - "undecided" = argument was contested, neither side decisively won
-  - "defeated"  = argument was successfully refuted by a stronger attacker
+Write 2 to 4 sentences. Use the option NAMES (the human labels), not "Option A" or
+"OPTION_A". Refer to arguments by their DIMENSION and the underlying fact in plain
+language (for example: "the comfort case, anchored in the better interior"), not by id.
+Do not mention numeric scores, percentages, or relevance values.
 
-Write exactly 3 sentences:
-1. State the decision. Cite the winning side's highest-scoring SURVIVING argument
-   (status=accepted preferred; otherwise highest-scoring undecided).
-   DO NOT cite a defeated argument as the rationale.
-   DO NOT praise an argument for "reframing" a weakness as a strength.
-2. Acknowledge what the losing side had going for it: their strongest surviving argument,
-   their strongest attack on the winner, OR a heavy opposing claim against the winner.
-   Use plain language ("narrowly defeated", "weakened but standing", etc.).
-3. State the score totals and what the gap means in one sentence.
+Cover, in this order:
+  1. The recommendation and the single strongest reason for it — the winning side's
+     strongest surviving point, in plain language.
+  2. What the other side had going for it — their strongest counter-point, OR a notable
+     weakness of the winner — phrased fairly, without dismissing it.
+  3. (Optional, only if helpful) one sentence saying in plain words how close or
+     decisive the call is ("a clear win", "a close call", "narrow margin").
 
-Respond with ONLY the 3-sentence justification text. No preamble, no JSON, no markdown."""
+Tone: confident but balanced. No hedging. No emojis. No headings. No bullet points.
+Just plain prose."""
 
     def _arg_lines(args, label):
         if not args:
@@ -298,18 +308,17 @@ def judge_agent(state: ArgumentationState) -> dict:
     # ── Step 3: Compute survival/score per constructive argument ─────────────
     _compute_gradual_scores(all_arguments, attacks)
     accepted = [a for a in all_arguments if a.status == "accepted"]
-    undecided = [a for a in all_arguments if a.status == "undecided"]
     defeated = [a for a in all_arguments if a.status == "defeated"]
     print(f"[Judge] Accepted           : {[a.id for a in accepted]}")
-    print(f"[Judge] Undecided          : {[a.id for a in undecided]}")
     print(f"[Judge] Defeated           : {[a.id for a in defeated]}")
 
-    # Opposing claims are standalone negative evidence (not in the attack graph as edges).
-    # They contribute negatively to their target side's total: score = -(relevance × 1.0).
+    # Opposing claims are now attackers in the graph (each targets the flagship of its
+    # target side). Their entire effect flows through that edge. They do NOT contribute
+    # directly to side totals.
     for opp in all_opposing_claims:
         opp.status = "accepted"
         opp.survival_factor = 1.0
-        opp.score = -(opp.base_strength * opp.survival_factor)
+        opp.score = 0.0
 
     # ── Argument breakdown ────────────────────────────────────────────────────
     print(f"[Judge] ── Argument breakdown ──")
@@ -333,17 +342,14 @@ def judge_agent(state: ArgumentationState) -> dict:
         for opp in all_opposing_claims:
             print(
                 f"  [{opp.id}] against={opp.claim} dimension={opp.dimension} "
-                f"relevance={opp.base_strength:.2f} score={opp.score:.2f} "
-                f"(penalty={round(abs(opp.score) * 100)})"
+                f"relevance={opp.base_strength:.2f} (display={round(opp.base_strength * 100)})"
             )
 
     # ── Step 4: Sum totals per side ──────────────────────────────────────────
-    # Constructive args contribute positively; opposing claims contribute negatively
-    # to whichever side they are AGAINST.
-    opp_a = [o for o in all_opposing_claims if o.claim == "OPTION_A"]
-    opp_b = [o for o in all_opposing_claims if o.claim == "OPTION_B"]
-    total_a = sum(a.score for a in arguments_a) + sum(o.score for o in opp_a)
-    total_b = sum(a.score for a in arguments_b) + sum(o.score for o in opp_b)
+    # Side total = sum of constructive arg scores. Opposing claims affect this
+    # via the self_weakness edges they produce (already reflected in arg.score).
+    total_a = sum(a.score for a in arguments_a)
+    total_b = sum(a.score for a in arguments_b)
     print(f"[Judge] Option A total: {total_a:.2f} (display={round(total_a * 100)})")
     print(f"[Judge] Option B total: {total_b:.2f} (display={round(total_b * 100)})")
 
@@ -375,7 +381,6 @@ def judge_agent(state: ArgumentationState) -> dict:
     trace = [{
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [a.id for a in accepted],
-        "undecided": [a.id for a in undecided],
         "defeated": [a.id for a in defeated],
     }]
 

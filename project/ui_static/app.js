@@ -120,7 +120,7 @@ function renderArguments(data) {
 
 function buildArgCard(arg) {
   const div = document.createElement('div');
-  const statusClass = arg.status; // accepted | defeated | undecided
+  const statusClass = arg.status; // accepted | defeated
   div.className = `arg-card ${statusClass}`;
 
   const supportText = Object.entries(arg.support || {})
@@ -296,11 +296,10 @@ function renderGraph(data) {
   section.style.display = 'block';
   detail.innerHTML = '<span class="detail-empty">Click a node or edge for details.</span>';
 
-  // Status colors
+  // Status colors (binary: accepted | defeated)
   const statusBorder = {
-    accepted:  '#2a8a4f',
-    undecided: '#b58600',
-    defeated:  '#b03030',
+    accepted: '#2a8a4f',
+    defeated: '#b03030',
   };
 
   // Build node list
@@ -317,7 +316,7 @@ function renderGraph(data) {
         border: statusBorder[a.status] || '#888',
         highlight: { background: fill, border: statusBorder[a.status] || '#000' },
       },
-      borderWidth: a.status === 'accepted' ? 4 : a.status === 'undecided' ? 3 : 2,
+      borderWidth: a.status === 'accepted' ? 4 : 2,
       borderWidthSelected: 5,
       shapeProperties: { borderDashes: a.status === 'defeated' ? [4, 3] : false },
       font: { color: '#fff', size: 12, multi: false, face: 'monospace' },
@@ -391,12 +390,18 @@ function renderGraph(data) {
     ];
   }
   function rowsOpp(o) {
+    // Find the self_weakness edge originating from this opp claim (if any) to
+    // show its actual target.
+    const edge = (data.attacks || []).find(
+      a => a.attacker_id === o.id && a.attack_type === 'self_weakness'
+    );
+    const targetText = edge ? `${edge.target_argument_id} (flagship of ${o.claim})` : 'no target — side has no constructive arguments';
     return [
       ['id', o.id],
       ['against', o.claim],
       ['dimension', o.dimension],
       ['relevance', `${o.base_strength_display}/100  (${o.base_strength})`],
-      ['contributes', `${-Math.round(o.base_strength * 100)} to ${o.claim} total`],
+      ['attacks', targetText],
       ['support', JSON.stringify(o.support || {})],
       ['reasoning', o.reasoning || ''],
     ];

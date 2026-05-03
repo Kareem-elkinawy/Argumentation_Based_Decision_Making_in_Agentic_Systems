@@ -9,14 +9,14 @@ class Argument:
     dimension: str                               # e.g. "cost", "stability"
     support: dict                                # fact key/value pairs that ground this argument
     reasoning: str                               # LLM-generated natural language reasoning
-    status: str = "undecided"                    # "accepted" | "defeated" | "undecided"
+    status: str = "accepted"                     # "accepted" | "defeated"
     attacks: list = field(default_factory=list)  # list of attack node ids targeting this argument
     argument_role: str = "constructive"          # "constructive" (FOR) | "opposing" (standalone negative claim)
 
     # ── Gradual scoring fields (populated by Judge) ──────────────────────────
-    base_strength: float = 0.0      # criterion relevance, 0.0-1.0 (LLM-rated /10)
-    survival_factor: float = 0.0    # 1.0 accepted | 0.5 undecided | 1.0-max_atk if defeated
-    score: float = 0.0              # constructive: +base*survival | opposing: -base*survival
+    base_strength: float = 0.0      # criterion relevance, 0.0-1.0
+    survival_factor: float = 0.0    # base / (base + max_attack), or 1.0 if unattacked. >= 0.30 → accepted, < 0.30 → defeated
+    score: float = 0.0              # base × survival if accepted, 0.0 if defeated
 
 
 @dataclass
