@@ -45,6 +45,7 @@ function renderResults(data) {
   renderDecision(data);
   renderContext(data);
   renderArguments(data);
+  renderGraph(data);
   renderAttacks(data);
   renderOpposingClaims(data);
   renderFacts(data);
@@ -160,25 +161,18 @@ function renderAttacks(data) {
 
   attacks.forEach(atk => {
     const div = document.createElement('div');
-    div.className = `attack-card ${atk.attacker.toLowerCase()} type-${atk.attack_type}`;
-
-    const groundingHtml = atk.attack_type === 'input_concern'
-      ? `<div class="attack-grounding"><strong>input quote:</strong> "${atk.input_quote}"</div>`
-      : `<div class="attack-grounding"><strong>counter-support:</strong> ${
-          Object.entries(atk.counter_support || {}).map(([k, v]) => `${k}: ${v}`).join(', ')
-        }</div>`;
+    div.className = `attack-card type-${atk.attack_type}`;
 
     div.innerHTML = `
       <div class="attack-header">
         <span class="attack-id">${atk.id}</span>
         <span class="attack-type-badge type-${atk.attack_type}">${atk.attack_type}</span>
-        <span class="attack-from">${atk.attacker.replace('_', ' ')}</span>
+        <span class="attack-from">${atk.attacker_id}</span>
         <span class="attack-arrow">→</span>
         <span class="attack-target">${atk.target_argument_id}</span>
         <span class="attack-strength">strength: <strong>${atk.strength_display}</strong></span>
       </div>
-      <div class="attack-reasoning">${atk.reasoning}</div>
-      ${groundingHtml}
+      <div class="attack-reasoning">${atk.label || ''}</div>
     `;
     attacksList.appendChild(div);
   });
@@ -263,7 +257,7 @@ function renderOpposingClaims(data) {
         <span class="opposing-claim-badge">opposing claim</span>
         <span class="opposing-claim-dimension">${opp.dimension}</span>
         <span class="opposing-claim-against">against ${againstLabel}</span>
-        <span class="opposing-claim-penalty">penalty: <strong>${opp.score_display}</strong></span>
+        <span class="opposing-claim-penalty">relevance: <strong>${opp.base_strength_display}</strong></span>
       </div>
       <div class="opposing-claim-reasoning">${opp.reasoning}</div>
       ${supportText ? `<div class="opposing-claim-support"><strong>grounded in:</strong> ${supportText}</div>` : ''}
@@ -281,3 +275,170 @@ ta.addEventListener('input', () => {
 ta.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) runPipeline();
 });
+
+// ── Attack graph (vis-network) ────────────────────────────────
+let _graphNetwork = null;
+
+function renderGraph(data) {
+  const section = document.getElementById('graph-section');
+  const container = document.getElementById('graph-container');
+  const detail = document.getElementById('graph-detail');
+  if (!section || !container) return;
+
+  const args = data.arguments || [];
+  const opps = data.opposing_claims || [];
+  const attacks = data.attacks || [];
+
+  if (args.length === 0 && opps.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  detail.innerHTML = '<span class="detail-empty">Click a node or edge for details.</span>';
+
+  // Status colors
+  const statusBorder = {
+    accepted:  '#2a8a4f',
+    undecided: '#b58600',
+    defeated:  '#b03030',
+  };
+
+  // Build node list
+  const nodes = [];
+  args.forEach(a => {
+    const sideA = a.claim === 'OPTION_A';
+    const fill = sideA ? '#4a90d9' : '#d96666';
+    nodes.push({
+      id: a.id,
+      label: `${a.id}\n${a.dimension}\nscore ${a.score_display}`,
+      shape: 'box',
+      color: {
+        background: fill,
+        border: statusBorder[a.status] || '#888',
+        highlight: { background: fill, border: statusBorder[a.status] || '#000' },
+      },
+      borderWidth: a.status === 'accepted' ? 4 : a.status === 'undecided' ? 3 : 2,
+      borderWidthSelected: 5,
+      shapeProperties: { borderDashes: a.status === 'defeated' ? [4, 3] : false },
+      font: { color: '#fff', size: 12, multi: false, face: 'monospace' },
+      _kind: 'argument',
+      _data: a,
+    });
+  });
+  opps.forEach(o => {
+    const sideA = o.claim === 'OPTION_A';
+    const fill = sideA ? '#4a90d9' : '#d96666';
+    nodes.push({
+      id: o.id,
+      label: `${o.id}\n${o.dimension}\n−${o.base_strength_display}`,
+      shape: 'diamond',
+      size: 22,
+      color: {
+        background: fill,
+        border: '#444',
+        highlight: { background: fill, border: '#000' },
+      },
+      opacity: 0.6,
+      font: { color: '#fff', size: 11, face: 'monospace', vadjust: -45 },
+      _kind: 'opposing_claim',
+      _data: o,
+    });
+  });
+
+  // Build edges
+  const edges = attacks.map(atk => ({
+    id: atk.id,
+    from: atk.attacker_id,
+    to: atk.target_argument_id,
+    label: String(atk.strength_display),
+    arrows: 'to',
+    color: { color: '#666', highlight: '#000' },
+    font: { size: 11, face: 'monospace', color: '#222', strokeWidth: 3, strokeColor: '#fff' },
+    width: 1 + 3 * (atk.strength || 0),
+    smooth: { type: 'curvedCW', roundness: 0.15 },
+    _kind: 'attack',
+    _data: atk,
+  }));
+
+  if (_graphNetwork) { _graphNetwork.destroy(); _graphNetwork = null; }
+
+  const network = new vis.Network(
+    container,
+    { nodes: new vis.DataSet(nodes), edges: new vis.DataSet(edges) },
+    {
+      physics: {
+        solver: 'forceAtlas2Based',
+        forceAtlas2Based: { gravitationalConstant: -55, springLength: 130, avoidOverlap: 0.7 },
+        stabilization: { iterations: 220 },
+      },
+      interaction: { hover: true, tooltipDelay: 100 },
+      layout: { improvedLayout: true },
+    }
+  );
+  _graphNetwork = network;
+
+  function rowsArg(a) {
+    return [
+      ['id', a.id],
+      ['side', a.claim],
+      ['dimension', a.dimension],
+      ['status', a.status],
+      ['base relevance', `${a.base_strength_display}/100  (${a.base_strength})`],
+      ['survival factor', a.survival_factor.toFixed(3)],
+      ['final score', `${a.score_display}/100  (${a.score})`],
+      ['support', JSON.stringify(a.support || {})],
+      ['reasoning', a.reasoning || ''],
+    ];
+  }
+  function rowsOpp(o) {
+    return [
+      ['id', o.id],
+      ['against', o.claim],
+      ['dimension', o.dimension],
+      ['relevance', `${o.base_strength_display}/100  (${o.base_strength})`],
+      ['contributes', `${-Math.round(o.base_strength * 100)} to ${o.claim} total`],
+      ['support', JSON.stringify(o.support || {})],
+      ['reasoning', o.reasoning || ''],
+    ];
+  }
+  function rowsAttack(atk) {
+    return [
+      ['id', atk.id],
+      ['type', atk.attack_type],
+      ['attacker → target', `${atk.attacker_id} → ${atk.target_argument_id}`],
+      ['strength', `${atk.strength_display}/100  (${atk.strength})`],
+      ['label', atk.label || ''],
+    ];
+  }
+  function showRows(rows, title) {
+    const html = rows.map(([k, v]) =>
+      `<div class="detail-row"><span class="detail-label">${k}</span> ${escapeHtml(String(v))}</div>`
+    ).join('');
+    detail.innerHTML = `<div class="detail-row"><strong>${escapeHtml(title)}</strong></div>${html}`;
+  }
+
+  network.on('selectNode', e => {
+    const id = e.nodes[0];
+    const n = nodes.find(x => x.id === id);
+    if (!n) return;
+    if (n._kind === 'argument') showRows(rowsArg(n._data), `Argument ${n._data.id}`);
+    else showRows(rowsOpp(n._data), `Opposing claim ${n._data.id}`);
+  });
+  network.on('selectEdge', e => {
+    const id = e.edges[0];
+    const ed = edges.find(x => x.id === id);
+    if (!ed) return;
+    showRows(rowsAttack(ed._data), `Attack ${ed._data.id}`);
+  });
+  network.on('deselectNode', () => { detail.innerHTML = '<span class="detail-empty">Click a node or edge for details.</span>'; });
+  network.on('deselectEdge', () => { detail.innerHTML = '<span class="detail-empty">Click a node or edge for details.</span>'; });
+}
+
+function escapeHtml(s) {
+  return s
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}

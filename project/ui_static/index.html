@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Argumentation-Based Decision System</title>
   <link rel="stylesheet" href="/ui_static/style.css">
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
 </head>
 <body>
 
@@ -71,15 +72,34 @@
       </div>
     </div>
 
+    <!-- Attack graph visualization -->
+    <div id="graph-section" class="section" style="display:none">
+      <div class="section-title">Attack graph</div>
+      <div class="card">
+        <div class="graph-legend">
+          <span class="legend-item"><span class="legend-dot legend-arg-a"></span>Constructive — Option A</span>
+          <span class="legend-item"><span class="legend-dot legend-arg-b"></span>Constructive — Option B</span>
+          <span class="legend-item"><span class="legend-dot legend-opp-a"></span>Opposing claim against A</span>
+          <span class="legend-item"><span class="legend-dot legend-opp-b"></span>Opposing claim against B</span>
+          <span class="legend-item"><span class="legend-status-accepted">accepted</span></span>
+          <span class="legend-item"><span class="legend-status-undecided">undecided</span></span>
+          <span class="legend-item"><span class="legend-status-defeated">defeated</span></span>
+          <span class="legend-item legend-arrow">━► preference attack (strength labelled)</span>
+        </div>
+        <div id="graph-container"></div>
+        <div id="graph-detail" class="graph-detail"></div>
+      </div>
+    </div>
+
     <!-- Attacks (full detail) -->
     <div id="attacks-section" class="section" style="display:none">
-      <div class="section-title">Critic attacks</div>
+      <div class="section-title">Attack edges (preference)</div>
       <div class="card" id="attacks-list"></div>
     </div>
 
     <!-- Opposing claims -->
     <div id="opposing-claims-section" class="section" style="display:none">
-      <div class="section-title">Opposing claims (unused weaknesses)</div>
+      <div class="section-title">Opposing claims (negative evidence)</div>
       <div class="card" id="opposing-claims-list"></div>
     </div>
 

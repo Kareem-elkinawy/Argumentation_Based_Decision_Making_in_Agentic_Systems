@@ -16,8 +16,6 @@ def make_initial_state(text: str) -> dict:
         "option_b_facts": {},
         "option_a_arguments": [],
         "option_b_arguments": [],
-        "critic_a_attacks": [],
-        "critic_b_attacks": [],
         "opposing_claims": [],
         "all_arguments": [],
         "all_attacks": [],
@@ -40,14 +38,10 @@ def run(text: str) -> dict:
 
 
 def _print_attack_detail(atk):
-    """Verbose terminal print for a single Attack object."""
-    print(f"  [{atk.id}] type={atk.attack_type} | attacker={atk.attacker} | target={atk.target_argument_id}")
+    """Verbose terminal print for a single Attack object (now derived structurally)."""
+    print(f"  [{atk.id}] type={atk.attack_type} | {atk.attacker_id} → {atk.target_argument_id}")
     print(f"    strength : {atk.strength:.2f} (display={round(atk.strength * 100)})")
-    if atk.attack_type == "input_concern":
-        print(f"    input_quote: \"{atk.input_quote}\"")
-    else:
-        print(f"    counter_support: {atk.counter_support}")
-    print(f"    reasoning  : {atk.reasoning}")
+    print(f"    label    : {atk.label}")
 
 
 def _print_argument_detail(arg):
@@ -84,11 +78,10 @@ def print_result(result: dict):
 
     opposing = result.get("all_opposing_claims", [])
     if opposing:
-        print(f"\n── OPPOSING CLAIMS (standalone negative evidence) ──")
+        print(f"\n── OPPOSING CLAIMS (negative evidence; routed into attacks) ──")
         for opp in opposing:
             print(f"  [{opp.id}] against {opp.claim} | dimension={opp.dimension}")
-            print(f"    base_strength : {opp.base_strength:.2f} (display={round(opp.base_strength * 100)})")
-            print(f"    score (penalty): {opp.score:.2f} (display={round(opp.score * 100)})")
+            print(f"    criterion_relevance: {opp.base_strength:.2f} (display={round(opp.base_strength * 100)})")
             print(f"    support  : {opp.support}")
             print(f"    reasoning: {opp.reasoning}")
 

@@ -50,12 +50,10 @@ def run_api():
         attacks_detail = [
             {
                 "id": atk.id,
-                "attacker": atk.attacker,
+                "attacker_id": atk.attacker_id,
                 "target_argument_id": atk.target_argument_id,
                 "attack_type": atk.attack_type,
-                "counter_support": atk.counter_support,
-                "input_quote": atk.input_quote,
-                "reasoning": atk.reasoning,
+                "label": atk.label,
                 "strength": round(atk.strength, 3),
                 "strength_display": round(atk.strength * 100),
             }
@@ -72,9 +70,9 @@ def run_api():
                 "reasoning": o.reasoning,
                 "argument_role": o.argument_role,
                 "base_strength": round(o.base_strength, 3),
-                "score": round(o.score, 3),
-                "score_display": round(abs(o.score) * 100),
                 "base_strength_display": round(o.base_strength * 100),
+                "score": round(o.score, 3),
+                "penalty_display": round(abs(o.score) * 100),
             }
             for o in all_opposing
         ]

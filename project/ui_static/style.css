@@ -721,3 +721,55 @@ button#run-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   border-radius: 4px;
   padding: 0.4rem 0.6rem;
 }
+
+/* ── Attack graph visualization ─────────────────────────────── */
+.graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 0.4rem 0.6rem 0.6rem 0.6rem;
+  border-bottom: 0.5px solid var(--border);
+  margin-bottom: 0.6rem;
+}
+.legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.legend-dot {
+  display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.2);
+}
+.legend-dot.legend-arg-a { background: #4a90d9; }
+.legend-dot.legend-arg-b { background: #d96666; }
+.legend-dot.legend-opp-a { background: #4a90d9; opacity: 0.45; }
+.legend-dot.legend-opp-b { background: #d96666; opacity: 0.45; }
+.legend-status-accepted, .legend-status-undecided, .legend-status-defeated {
+  font-family: monospace; font-size: 10px; padding: 1px 6px; border-radius: 3px;
+  border: 1px solid currentColor;
+}
+.legend-status-accepted { color: #2a8a4f; }
+.legend-status-undecided { color: #b58600; }
+.legend-status-defeated { color: #b03030; }
+.legend-arrow { font-family: monospace; }
+
+#graph-container {
+  width: 100%;
+  height: 520px;
+  border: 0.5px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.graph-detail {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: 4px;
+  min-height: 1.6em;
+}
+.graph-detail .detail-empty { color: var(--text-muted); }
+.graph-detail .detail-row { margin: 2px 0; }
+.graph-detail .detail-label { color: var(--text-muted); display: inline-block; min-width: 110px; }

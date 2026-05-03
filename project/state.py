@@ -20,18 +20,15 @@ class ArgumentationState(TypedDict):
     option_b_arguments: Annotated[List, operator.add]
 
     # ── Round 2: parallel critics ───────────────────────────
-    # Phase 1: attacks against opposing FOR arguments
-    critic_a_attacks: Annotated[List, operator.add]
-    critic_b_attacks: Annotated[List, operator.add]
-    # Phase 2: opposing claims from unused opponent opposing facts
-    # opposing_claims are Argument objects with argument_role="opposing"
+    # Critics produce only opposing claims (standalone negative evidence).
+    # Argument objects with argument_role="opposing"
     # claim="OPTION_A" means this claim is AGAINST Option A (negative evidence against A)
     # claim="OPTION_B" means this claim is AGAINST Option B (negative evidence against B)
     opposing_claims: Annotated[List, operator.add]
 
-    # ── Conflict resolution ────────────────────────────────
+    # ── Conflict resolution (Judge derives attacks from relevance) ─────────
     all_arguments: List        # constructive arguments only (FOR arguments)
-    all_attacks: List          # Attack objects from both critics
+    all_attacks: List          # Attack objects derived deterministically by the Judge
     all_opposing_claims: List  # opposing Argument objects (negative claims)
     attack_relations: List     # (attacker_id, target_id) tuples for the graph
     accepted_arguments: List
