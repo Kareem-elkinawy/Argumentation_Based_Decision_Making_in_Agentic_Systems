@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.3, max_tokens=1500)
+llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.0, max_tokens=2500)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Opposing-claims prompt — Critic A's only job is to surface BMW's (option_b's)
@@ -76,19 +76,32 @@ def _construct_opposing_claims(
     facts_text = _format_facts_for_prompt(opposing_facts)
     available_keys = list(opposing_facts.keys())
 
-    user_content = (
+    base_user_content = (
         f"Decision criterion: {decision_criterion}\n\n"
         f"Opposing facts of {option_b_label} (each confirmed polarity='opposing'):\n{facts_text}\n\n"
         f"Available fact keys for 'support': {available_keys}\n\n"
         f"Produce the JSON array of opposing claims."
     )
 
-    response = llm.invoke([
-        SystemMessage(content=prompt_text),
-        HumanMessage(content=user_content),
-    ])
-    print(f"[Critic A] Raw LLM opposing-claims response:\n{response.content[:500]}")
-    return parse_json_array(response.content)
+    for attempt in range(3):
+        user_content = base_user_content if attempt == 0 else (
+            base_user_content
+            + "\n\nYour previous output failed to parse as a JSON array. "
+              "Return ONLY a valid JSON array, no prose, no truncation. "
+              "Keep each reasoning field on a single line."
+        )
+        response = llm.invoke([
+            SystemMessage(content=prompt_text),
+            HumanMessage(content=user_content),
+        ])
+        print(f"[Critic A] Attempt {attempt + 1} raw response:\n{response.content[:500]}")
+        claims = parse_json_array(response.content)
+        if claims or response.content.strip().startswith("[]"):
+            return claims
+        print(f"[Critic A] Attempt {attempt + 1}: JSON parse failed, retrying...")
+
+    print("[Critic A] All 3 attempts failed to produce valid JSON. Returning empty.")
+    return []
 
 
 def _validate_opposing_claim(claim: dict, opposing_facts: dict) -> tuple:
