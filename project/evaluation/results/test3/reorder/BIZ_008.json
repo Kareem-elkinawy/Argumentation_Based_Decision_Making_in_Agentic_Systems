@@ -1,0 +1,544 @@
+{
+  "case_id": "BIZ_008",
+  "perturbation": "reorder",
+  "case_definition": {
+    "case_id": "BIZ_008",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "Our B2B analytics company is deciding between a flat monthly subscription fee or a usage-based pricing model. The primary concern is aligning our revenue with the value customers extract from the product. Flat subscription pricing offers predictability and simpler procurement conversations, but recent customer interviews show heavy users pay the same as light users, with the heaviest 15 percent of accounts generating 80 percent of platform load. Usage-based pricing scales revenue directly with queries processed and data volume ingested, mirrors how customers measure value internally, and is the dominant pricing model among recently funded competitors in our space. Our finance team has confirmed both models are operationally feasible.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Usage-based pricing",
+    "rationale": "Criterion is revenue-value alignment. Usage-based directly couples revenue to platform load (where 15% of accounts drive 80% of usage), matches customer value framing, and is the industry direction. Flat fee actively misaligns.",
+    "expected_criterion": "aligning revenue with the value customers extract",
+    "expected_key_facts_a": [
+      "predictable_revenue",
+      "simpler_procurement",
+      "value_misalignment",
+      "heavy_user_concentration"
+    ],
+    "expected_key_facts_b": [
+      "scales_with_usage",
+      "matches_customer_value_metric",
+      "industry_standard"
+    ]
+  },
+  "perturbed_input_text": "Our finance team has confirmed both models are operationally feasible. The primary concern is aligning our revenue with the value customers extract from the product. Our B2B analytics company is deciding between a flat monthly subscription fee or a usage-based pricing model. Usage-based pricing scales revenue directly with queries processed and data volume ingested, mirrors how customers measure value internally, and is the dominant pricing model among recently funded competitors in our space. Flat subscription pricing offers predictability and simpler procurement conversations, but recent customer interviews show heavy users pay the same as light users, with the heaviest 15 percent of accounts generating 80 percent of platform load.",
+  "result": {
+    "input_text": "Our finance team has confirmed both models are operationally feasible. The primary concern is aligning our revenue with the value customers extract from the product. Our B2B analytics company is deciding between a flat monthly subscription fee or a usage-based pricing model. Usage-based pricing scales revenue directly with queries processed and data volume ingested, mirrors how customers measure value internally, and is the dominant pricing model among recently funded competitors in our space. Flat subscription pricing offers predictability and simpler procurement conversations, but recent customer interviews show heavy users pay the same as light users, with the heaviest 15 percent of accounts generating 80 percent of platform load.",
+    "case_id": "CASE_002",
+    "option_a_label": "flat monthly subscription fee",
+    "option_b_label": "usage-based pricing model",
+    "decision_criterion": "aligning revenue with customer value",
+    "option_a_facts": {
+      "predictability": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "simpler_procurement": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "heavy_users_same_cost": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "predictable_revenue": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "scales_revenue_directly": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "mirrors_customer_value": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "dominant_pricing_model": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "usage_based": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "heavy_users_pay_more": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "80_percent_platform_load": {
+        "value": 0.8,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "revenue_alignment",
+        "support": {
+          "predictability": true,
+          "predictable_revenue": true
+        },
+        "reasoning": "The predictable nature of revenue allows for better alignment with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4060606060606061,
+        "score": 0.2720606060606061
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "procurement_ease",
+        "support": {
+          "simpler_procurement": true
+        },
+        "reasoning": "Simpler procurement processes enable customers to more easily align their spending with their value.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.21,
+        "survival_factor": 0.17647058823529413,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "revenue_alignment",
+        "support": {
+          "scales_revenue_directly": true
+        },
+        "reasoning": "The fact that usage-based pricing model scales revenue directly with customer usage supports aligning revenue with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.94,
+        "survival_factor": 1.0,
+        "score": 0.94
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "value_reflection",
+        "support": {
+          "mirrors_customer_value": true
+        },
+        "reasoning": "The fact that usage-based pricing model mirrors customer value ensures that revenue is aligned with the value provided to customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.98
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "industry_adoption",
+        "support": {
+          "dominant_pricing_model": true
+        },
+        "reasoning": "The fact that usage-based pricing model is the dominant pricing model in the industry suggests widespread adoption and acceptance of this approach.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.34313725490196073,
+        "score": 0.12009803921568625
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "fairness",
+        "support": {
+          "heavy_users_pay_more": true
+        },
+        "reasoning": "The fact that heavy users pay more in a usage-based pricing model ensures that customers are charged fairly based on their usage.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "heavy_users_same_cost": true
+        },
+        "reasoning": "The fact that heavy users incur the same cost as light users reveals a lack of cost alignment with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "revenue_alignment",
+        "support": {
+          "predictability": true,
+          "predictable_revenue": true
+        },
+        "reasoning": "The predictable nature of revenue allows for better alignment with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4060606060606061,
+        "score": 0.2720606060606061
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "procurement_ease",
+        "support": {
+          "simpler_procurement": true
+        },
+        "reasoning": "Simpler procurement processes enable customers to more easily align their spending with their value.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.21,
+        "survival_factor": 0.17647058823529413,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "revenue_alignment",
+        "support": {
+          "scales_revenue_directly": true
+        },
+        "reasoning": "The fact that usage-based pricing model scales revenue directly with customer usage supports aligning revenue with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.94,
+        "survival_factor": 1.0,
+        "score": 0.94
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "value_reflection",
+        "support": {
+          "mirrors_customer_value": true
+        },
+        "reasoning": "The fact that usage-based pricing model mirrors customer value ensures that revenue is aligned with the value provided to customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.98
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "industry_adoption",
+        "support": {
+          "dominant_pricing_model": true
+        },
+        "reasoning": "The fact that usage-based pricing model is the dominant pricing model in the industry suggests widespread adoption and acceptance of this approach.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.34313725490196073,
+        "score": 0.12009803921568625
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "fairness",
+        "support": {
+          "heavy_users_pay_more": true
+        },
+        "reasoning": "The fact that heavy users pay more in a usage-based pricing model ensures that customers are charged fairly based on their usage.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.67,
+        "label": "ARG_A_001 (revenue_alignment, rel=0.67) preferred over ARG_B_003 (industry_adoption, rel=0.35) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.94,
+        "label": "ARG_B_001 (revenue_alignment, rel=0.94) preferred over ARG_A_001 (revenue_alignment, rel=0.67) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.94,
+        "label": "ARG_B_001 (revenue_alignment, rel=0.94) preferred over ARG_A_002 (procurement_ease, rel=0.21) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_002 (value_reflection, rel=0.98) preferred over ARG_A_001 (revenue_alignment, rel=0.67) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_002 (value_reflection, rel=0.98) preferred over ARG_A_002 (procurement_ease, rel=0.21) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "ARG_B_003",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.35,
+        "label": "ARG_B_003 (industry_adoption, rel=0.35) preferred over ARG_A_002 (procurement_ease, rel=0.21) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "ARG_B_004",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_B_004 (fairness, rel=0.85) preferred over ARG_A_001 (revenue_alignment, rel=0.67) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "ARG_B_004",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_B_004 (fairness, rel=0.85) preferred over ARG_A_002 (procurement_ease, rel=0.21) on criterion 'aligning revenue with customer value'"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (cost_effectiveness, rel=0.67) targets ARG_A_001 (revenue_alignment, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (cost_effectiveness, rel=0.67) targets ARG_A_002 (procurement_ease, rel=0.21) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "heavy_users_same_cost": true
+        },
+        "reasoning": "The fact that heavy users incur the same cost as light users reveals a lack of cost alignment with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_003",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_004",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_004",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "revenue_alignment",
+        "support": {
+          "predictability": true,
+          "predictable_revenue": true
+        },
+        "reasoning": "The predictable nature of revenue allows for better alignment with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4060606060606061,
+        "score": 0.2720606060606061
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "revenue_alignment",
+        "support": {
+          "scales_revenue_directly": true
+        },
+        "reasoning": "The fact that usage-based pricing model scales revenue directly with customer usage supports aligning revenue with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.94,
+        "survival_factor": 1.0,
+        "score": 0.94
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "value_reflection",
+        "support": {
+          "mirrors_customer_value": true
+        },
+        "reasoning": "The fact that usage-based pricing model mirrors customer value ensures that revenue is aligned with the value provided to customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.98
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "industry_adoption",
+        "support": {
+          "dominant_pricing_model": true
+        },
+        "reasoning": "The fact that usage-based pricing model is the dominant pricing model in the industry suggests widespread adoption and acceptance of this approach.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.34313725490196073,
+        "score": 0.12009803921568625
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "fairness",
+        "support": {
+          "heavy_users_pay_more": true
+        },
+        "reasoning": "The fact that heavy users pay more in a usage-based pricing model ensures that customers are charged fairly based on their usage.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "procurement_ease",
+        "support": {
+          "simpler_procurement": true
+        },
+        "reasoning": "Simpler procurement processes enable customers to more easily align their spending with their value.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.21,
+        "survival_factor": 0.17647058823529413,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003",
+          "ARG_B_004"
+        ],
+        "defeated": [
+          "ARG_A_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "usage-based pricing model",
+    "justification": "Based on the decision criterion of aligning revenue with customer value, I recommend choosing the usage-based pricing model. The strongest reason for this choice is that it directly scales revenue with customer usage, ensuring that revenue is aligned with the value provided to customers. \n\nWhile the flat monthly subscription fee has some advantages, such as simpler procurement processes, the usage-based pricing model has a notable strength in mirroring customer value, which is a key aspect of aligning revenue with customer value. This decision is a clear win for the usage-based pricing model.",
+    "option_a_total_score": 0.2720606060606061,
+    "option_b_total_score": 2.8900980392156863
+  },
+  "metadata": {
+    "input_tokens": 5954,
+    "output_tokens": 1256,
+    "total_tokens": 7210,
+    "llm_calls": 8
+  }
+}

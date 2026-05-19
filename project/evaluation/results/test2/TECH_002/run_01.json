@@ -1,0 +1,361 @@
+{
+  "case_id": "TECH_002",
+  "run_id": 1,
+  "case_definition": {
+    "case_id": "TECH_002",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The primary concern is time-to-deploy a working production stack within a six-month project window. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. The project must reach production within six months to meet a regulatory deadline.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "AWS",
+    "rationale": "AWS is deployable within the 6-month window; self-hosting takes 8-10 months. The regulatory deadline makes the criterion hard.",
+    "expected_criterion": "time-to-deploy a working production stack within six months",
+    "expected_key_facts_a": [
+      "managed_services",
+      "iac_templates",
+      "team_familiarity"
+    ],
+    "expected_key_facts_b": [
+      "hardware_procurement_required",
+      "kubernetes_setup_required",
+      "estimated_months",
+      "observability_setup_required"
+    ]
+  },
+  "result": {
+    "input_text": "We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The primary concern is time-to-deploy a working production stack within a six-month project window. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. The project must reach production within six months to meet a regulatory deadline.",
+    "case_id": "CASE_001",
+    "option_a_label": "AWS managed services",
+    "option_b_label": "self-hosted Kubernetes cluster",
+    "decision_criterion": "time-to-deploy a working production stack",
+    "option_a_facts": {
+      "managed_databases": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "load_balancers": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "queues": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "authentication": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "infrastructure_as_code": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "procurement_time": {
+        "value": 8,
+        "polarity": "opposing"
+      },
+      "configuration_time": {
+        "value": 10,
+        "polarity": "opposing"
+      },
+      "feature_parity_time": {
+        "value": 10,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "infrastructure_speed",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "The fact infrastructure_as_code=true enables rapid deployment of infrastructure, contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "service_availability",
+        "support": {
+          "load_balancers": true
+        },
+        "reasoning": "The fact load_balancers=true provides a scalable and available service, reducing downtime and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "data_availability",
+        "support": {
+          "managed_databases": true
+        },
+        "reasoning": "The fact managed_databases=true provides a managed database service, ensuring data availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.31
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "communication_availability",
+        "support": {
+          "queues": true
+        },
+        "reasoning": "The fact queues=true provides a message queue service, ensuring communication availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.25,
+        "survival_factor": 1.0,
+        "score": 0.25
+      },
+      {
+        "id": "ARG_A_005",
+        "claim": "OPTION_A",
+        "dimension": "security_availability",
+        "support": {
+          "authentication": true
+        },
+        "reasoning": "The fact authentication=true provides a secure authentication service, ensuring security availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 1.0,
+        "score": 0.18
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "deployment_complexity",
+        "support": {
+          "procurement_time": 8
+        },
+        "reasoning": "A procurement time of 8 indicates that self-hosted Kubernetes cluster requires significant upfront effort, contributing to its complexity and negatively impacting time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "infrastructure_speed",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "The fact infrastructure_as_code=true enables rapid deployment of infrastructure, contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "service_availability",
+        "support": {
+          "load_balancers": true
+        },
+        "reasoning": "The fact load_balancers=true provides a scalable and available service, reducing downtime and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "data_availability",
+        "support": {
+          "managed_databases": true
+        },
+        "reasoning": "The fact managed_databases=true provides a managed database service, ensuring data availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.31
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "communication_availability",
+        "support": {
+          "queues": true
+        },
+        "reasoning": "The fact queues=true provides a message queue service, ensuring communication availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.25,
+        "survival_factor": 1.0,
+        "score": 0.25
+      },
+      {
+        "id": "ARG_A_005",
+        "claim": "OPTION_A",
+        "dimension": "security_availability",
+        "support": {
+          "authentication": true
+        },
+        "reasoning": "The fact authentication=true provides a secure authentication service, ensuring security availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 1.0,
+        "score": 0.18
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "deployment_complexity",
+        "support": {
+          "procurement_time": 8
+        },
+        "reasoning": "A procurement time of 8 indicates that self-hosted Kubernetes cluster requires significant upfront effort, contributing to its complexity and negatively impacting time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "infrastructure_speed",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "The fact infrastructure_as_code=true enables rapid deployment of infrastructure, contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "service_availability",
+        "support": {
+          "load_balancers": true
+        },
+        "reasoning": "The fact load_balancers=true provides a scalable and available service, reducing downtime and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "data_availability",
+        "support": {
+          "managed_databases": true
+        },
+        "reasoning": "The fact managed_databases=true provides a managed database service, ensuring data availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.31
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "communication_availability",
+        "support": {
+          "queues": true
+        },
+        "reasoning": "The fact queues=true provides a message queue service, ensuring communication availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.25,
+        "survival_factor": 1.0,
+        "score": 0.25
+      },
+      {
+        "id": "ARG_A_005",
+        "claim": "OPTION_A",
+        "dimension": "security_availability",
+        "support": {
+          "authentication": true
+        },
+        "reasoning": "The fact authentication=true provides a secure authentication service, ensuring security availability and contributing to faster time-to-deploy.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 1.0,
+        "score": 0.18
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_A_004",
+          "ARG_A_005"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "AWS managed services",
+    "justification": "Based on the decision criterion of time-to-deploy a working production stack, I recommend choosing AWS managed services. The strongest reason for this choice is that AWS managed services enable rapid deployment of infrastructure, thanks to the fact that infrastructure can be defined as code, which significantly speeds up the deployment process.\n\nWhile self-hosted Kubernetes cluster does have some drawbacks, one notable weakness of AWS managed services is that it may require significant upfront effort to set up and manage, which could add to the overall complexity of the deployment process. However, the benefits of AWS managed services in terms of speed and scalability outweigh this potential drawback. This was a clear win for AWS managed services.",
+    "option_a_total_score": 1.83,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 4754,
+    "output_tokens": 1170,
+    "total_tokens": 5924,
+    "llm_calls": 7
+  }
+}

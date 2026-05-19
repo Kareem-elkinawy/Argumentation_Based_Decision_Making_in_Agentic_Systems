@@ -1,0 +1,300 @@
+{
+  "case_id": "HIRE_002",
+  "ablation": "judge",
+  "case_definition": {
+    "case_id": "HIRE_002",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a junior developer for our product team. The primary concern is ability to ship working features in the first 90 days. Candidate Alpha is a bootcamp graduate with a public portfolio of six shipped side projects on GitHub, two with real users, and contributes weekly to an open-source project. Candidate Beta holds a strong CS degree from a respected university with high marks in algorithms and theory but has no shipped projects, no public code, and self-describes as more interested in research than product work. Both candidates have similar communication scores from screening.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Bootcamp graduate",
+    "rationale": "Shipping in 90 days favors the candidate who has demonstrably shipped (Alpha) over the one with theory but no ship record (Beta). Clear.",
+    "expected_criterion": "ability to ship working features in the first 90 days",
+    "expected_key_facts_a": [
+      "bootcamp_background",
+      "public_portfolio",
+      "projects_with_users",
+      "open_source_contributions"
+    ],
+    "expected_key_facts_b": [
+      "cs_degree",
+      "algorithm_strength",
+      "no_shipped_projects",
+      "research_orientation"
+    ]
+  },
+  "result": {
+    "input_text": "We are hiring a junior developer for our product team. The primary concern is ability to ship working features in the first 90 days. Candidate Alpha is a bootcamp graduate with a public portfolio of six shipped side projects on GitHub, two with real users, and contributes weekly to an open-source project. Candidate Beta holds a strong CS degree from a respected university with high marks in algorithms and theory but has no shipped projects, no public code, and self-describes as more interested in research than product work. Both candidates have similar communication scores from screening.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "ability to ship working features in the first 90 days",
+    "option_a_facts": {
+      "public_portfolio": {
+        "value": 6,
+        "polarity": "supporting"
+      },
+      "side_projects_with_users": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "open_source_contributions": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "education": {
+        "value": "bootcamp",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "education": {
+        "value": "CS degree",
+        "polarity": "supporting"
+      },
+      "algorithm_marks": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "theory_marks": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "public_code": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "shipped_projects": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "research_interest": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "collaboration",
+        "support": {
+          "open_source_contributions": "value=true"
+        },
+        "reasoning": "Candidate Alpha has contributed to open source projects, demonstrating ability to collaborate and ship features in a team environment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_skills",
+        "support": {
+          "education": "CS degree",
+          "algorithm_marks": "high",
+          "theory_marks": "high"
+        },
+        "reasoning": "A high CS degree and strong marks in algorithms and theory demonstrate a solid foundation in technical skills, making Candidate Beta well-equipped to handle complex tasks.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "code_availability",
+        "support": {
+          "public_code": false
+        },
+        "reasoning": "The fact public_code=false indicates that Candidate Beta's code is not publicly accessible, hindering collaboration and review, which are crucial for shipping working features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "shipping_history",
+        "support": {
+          "shipped_projects": false
+        },
+        "reasoning": "The fact shipped_projects=false suggests that Candidate Beta lacks a track record of shipping projects, making it uncertain whether it can meet the deadline for shipping working features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_speed",
+        "support": {
+          "education": "bootcamp"
+        },
+        "reasoning": "A bootcamp education may not provide the same level of depth and breadth as a traditional degree, potentially hindering Candidate Alpha's ability to quickly grasp and implement complex features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "collaboration",
+        "support": {
+          "open_source_contributions": "value=true"
+        },
+        "reasoning": "Candidate Alpha has contributed to open source projects, demonstrating ability to collaborate and ship features in a team environment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_skills",
+        "support": {
+          "education": "CS degree",
+          "algorithm_marks": "high",
+          "theory_marks": "high"
+        },
+        "reasoning": "A high CS degree and strong marks in algorithms and theory demonstrate a solid foundation in technical skills, making Candidate Beta well-equipped to handle complex tasks.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "code_availability",
+        "support": {
+          "public_code": false
+        },
+        "reasoning": "The fact public_code=false indicates that Candidate Beta's code is not publicly accessible, hindering collaboration and review, which are crucial for shipping working features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "shipping_history",
+        "support": {
+          "shipped_projects": false
+        },
+        "reasoning": "The fact shipped_projects=false suggests that Candidate Beta lacks a track record of shipping projects, making it uncertain whether it can meet the deadline for shipping working features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_speed",
+        "support": {
+          "education": "bootcamp"
+        },
+        "reasoning": "A bootcamp education may not provide the same level of depth and breadth as a traditional degree, potentially hindering Candidate Alpha's ability to quickly grasp and implement complex features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "collaboration",
+        "support": {
+          "open_source_contributions": "value=true"
+        },
+        "reasoning": "Candidate Alpha has contributed to open source projects, demonstrating ability to collaborate and ship features in a team environment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_skills",
+        "support": {
+          "education": "CS degree",
+          "algorithm_marks": "high",
+          "theory_marks": "high"
+        },
+        "reasoning": "A high CS degree and strong marks in algorithms and theory demonstrate a solid foundation in technical skills, making Candidate Beta well-equipped to handle complex tasks.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "ablated_judge_net_count",
+        "a_args": 1,
+        "b_args": 1,
+        "opp_against_a": 1,
+        "opp_against_b": 2,
+        "score_a": 0,
+        "score_b": -1
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Candidate Alpha",
+    "justification": "[ablation:judge] Candidate Alpha selected by net-count rule: A score = 0 (1 args - 1 opposing), B score = -1 (1 args - 2 opposing).",
+    "option_a_total_score": 0.0,
+    "option_b_total_score": -1.0
+  },
+  "metadata": {
+    "input_tokens": 3349,
+    "output_tokens": 828,
+    "total_tokens": 4177,
+    "llm_calls": 6
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "case_id": "BIZ_001",
+  "run_id": 5,
+  "case_definition": {
+    "case_id": "BIZ_001",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "FleetCo",
+    "rationale": "FleetCo ~4.8M over 5y with maintenance included; RentMax ~5.8M net plus a 6M capital shock the company cannot absorb. FleetCo wins decisively on the stated cost criterion.",
+    "expected_criterion": "total cost over the next five years",
+    "expected_key_facts_a": [
+      "monthly_lease_cost",
+      "maintenance_included",
+      "replacement_on_demand"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_maintenance",
+      "depreciation",
+      "capital_constraint"
+    ]
+  },
+  "result": {
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "case_id": "CASE_001",
+    "option_a_label": "lease from FleetCo",
+    "option_b_label": "buy from RentMax",
+    "decision_criterion": "total cost over the next five years",
+    "option_a_facts": {
+      "monthly_lease": {
+        "value": 80000,
+        "polarity": "supporting"
+      },
+      "maintenance_included": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "replacement_vehicles_on_demand": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_purchase": {
+        "value": 6000000,
+        "polarity": "opposing"
+      },
+      "maintenance_costs": {
+        "value": 200000,
+        "polarity": "supporting"
+      },
+      "vehicle_depreciation": {
+        "value": 0.2,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included, reducing costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4240506329113924,
+        "score": 0.2841139240506329
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_savings",
+        "support": {
+          "replacement_vehicles_on_demand": true
+        },
+        "reasoning": "Replacement vehicles are available on demand, potentially reducing costs.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 0.2540983606557377,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "longevity",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "Low vehicle depreciation (0.2) indicates a long lifespan, which can reduce total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.4662921348314607,
+        "score": 0.38702247191011235
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "operational_costs",
+        "support": {
+          "maintenance_costs": 200000
+        },
+        "reasoning": "Lower maintenance costs (200000) contribute to lower total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.91,
+        "survival_factor": 0.48924731182795705,
+        "score": 0.44521505376344095
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost_five_years",
+        "support": {
+          "upfront_purchase": 6000000
+        },
+        "reasoning": "The upfront purchase cost of 6,000,000 directly contributes to the total cost over the next five years, making it a significant factor in the overall expense.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included, reducing costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4240506329113924,
+        "score": 0.2841139240506329
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_savings",
+        "support": {
+          "replacement_vehicles_on_demand": true
+        },
+        "reasoning": "Replacement vehicles are available on demand, potentially reducing costs.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 0.2540983606557377,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "longevity",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "Low vehicle depreciation (0.2) indicates a long lifespan, which can reduce total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.4662921348314607,
+        "score": 0.38702247191011235
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "operational_costs",
+        "support": {
+          "maintenance_costs": 200000
+        },
+        "reasoning": "Lower maintenance costs (200000) contribute to lower total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.91,
+        "survival_factor": 0.48924731182795705,
+        "score": 0.44521505376344095
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_B_001 (longevity, rel=0.83) preferred over ARG_A_001 (cost_control, rel=0.67) on criterion 'total cost over the next five years'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_B_001 (longevity, rel=0.83) preferred over ARG_A_002 (cost_savings, rel=0.31) on criterion 'total cost over the next five years'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.91,
+        "label": "ARG_B_002 (operational_costs, rel=0.91) preferred over ARG_A_001 (cost_control, rel=0.67) on criterion 'total cost over the next five years'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.91,
+        "label": "ARG_B_002 (operational_costs, rel=0.91) preferred over ARG_A_002 (cost_savings, rel=0.31) on criterion 'total cost over the next five years'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_B_001 (total_cost_five_years, rel=0.95) targets ARG_B_001 (longevity, rel=0.83) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_B_001 (total_cost_five_years, rel=0.95) targets ARG_B_002 (operational_costs, rel=0.91) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost_five_years",
+        "support": {
+          "upfront_purchase": 6000000
+        },
+        "reasoning": "The upfront purchase cost of 6,000,000 directly contributes to the total cost over the next five years, making it a significant factor in the overall expense.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included, reducing costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4240506329113924,
+        "score": 0.2841139240506329
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "longevity",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "Low vehicle depreciation (0.2) indicates a long lifespan, which can reduce total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.4662921348314607,
+        "score": 0.38702247191011235
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "operational_costs",
+        "support": {
+          "maintenance_costs": 200000
+        },
+        "reasoning": "Lower maintenance costs (200000) contribute to lower total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.91,
+        "survival_factor": 0.48924731182795705,
+        "score": 0.44521505376344095
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_savings",
+        "support": {
+          "replacement_vehicles_on_demand": true
+        },
+        "reasoning": "Replacement vehicles are available on demand, potentially reducing costs.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 0.2540983606557377,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": [
+          "ARG_A_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "buy from RentMax",
+    "justification": "Based on the decision criterion of total cost over the next five years, I recommend buying from RentMax. The strongest reason for this recommendation is that the vehicles from RentMax will have lower maintenance costs, which will contribute to lower total cost over the next five years.\n\nWhile leasing from FleetCo has some advantages, such as including maintenance in the costs, the opposing claim against buying from RentMax highlights the significant upfront purchase cost of 6,000,000, which directly contributes to the total cost over the next five years. This is a notable weakness of the winning option.\n\nThis is a clear win for buying from RentMax, as the advantages of lower maintenance costs and lower total cost over the next five years outweigh the benefits of leasing from FleetCo.",
+    "option_a_total_score": 0.2841139240506329,
+    "option_b_total_score": 0.8322375256735532
+  },
+  "metadata": {
+    "input_tokens": 4926,
+    "output_tokens": 894,
+    "total_tokens": 5820,
+    "llm_calls": 7
+  }
+}

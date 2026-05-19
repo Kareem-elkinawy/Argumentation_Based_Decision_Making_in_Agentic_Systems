@@ -1,0 +1,55 @@
+{
+  "case_id": "TECH_005",
+  "ablation": "extractor",
+  "case_definition": {
+    "case_id": "TECH_005",
+    "domain": "tech",
+    "difficulty": "borderline",
+    "input_text": "We must pick the implementation language for a new latency-critical service between Rust and Go. The primary concern is achieving the lowest possible p99 latency under heavy concurrent load. Rust offers zero-cost abstractions, no garbage collector, and benchmarked p99 latencies 20 to 30 percent lower than Go for comparable workloads in independent studies. Go has a garbage collector that introduces small but measurable pause times, ships with mature concurrency primitives, has faster development velocity for our team given prior experience, and is currently used by every other service in our stack. Our team has limited prior Rust experience.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Rust",
+    "rationale": "Pure p99 latency: Rust wins by 20-30% via no-GC and zero-cost abstractions. Borderline because Go's velocity, ecosystem fit, and team experience could plausibly outweigh raw latency for a less hot-path service. The criterion strictly tips Rust.",
+    "expected_criterion": "lowest possible p99 latency under heavy concurrent load",
+    "expected_key_facts_a": [
+      "zero_cost_abstractions",
+      "no_garbage_collector",
+      "p99_latency_advantage"
+    ],
+    "expected_key_facts_b": [
+      "garbage_collector_pauses",
+      "concurrency_primitives",
+      "team_experience",
+      "stack_consistency"
+    ]
+  },
+  "result": {
+    "input_text": "We must pick the implementation language for a new latency-critical service between Rust and Go. The primary concern is achieving the lowest possible p99 latency under heavy concurrent load. Rust offers zero-cost abstractions, no garbage collector, and benchmarked p99 latencies 20 to 30 percent lower than Go for comparable workloads in independent studies. Go has a garbage collector that introduces small but measurable pause times, ships with mature concurrency primitives, has faster development velocity for our team given prior experience, and is currently used by every other service in our stack. Our team has limited prior Rust experience.",
+    "case_id": "ABLATED",
+    "option_a_label": "Option A",
+    "option_b_label": "Option B",
+    "decision_criterion": "",
+    "option_a_facts": {},
+    "option_b_facts": {},
+    "option_a_arguments": [],
+    "option_b_arguments": [],
+    "opposing_claims": [],
+    "all_arguments": [],
+    "all_attacks": [],
+    "all_opposing_claims": [],
+    "attack_relations": [],
+    "accepted_arguments": [],
+    "defeated_arguments": [],
+    "defeat_trace": [],
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "No arguments were generated for either option — the extractor could not identify any structured facts from the input text.",
+    "option_a_total_score": null,
+    "option_b_total_score": null
+  },
+  "metadata": {
+    "input_tokens": 1076,
+    "output_tokens": 4,
+    "total_tokens": 1080,
+    "llm_calls": 2
+  }
+}

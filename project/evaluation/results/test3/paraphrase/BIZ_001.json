@@ -1,0 +1,443 @@
+{
+  "case_id": "BIZ_001",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "BIZ_001",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "FleetCo",
+    "rationale": "FleetCo ~4.8M over 5y with maintenance included; RentMax ~5.8M net plus a 6M capital shock the company cannot absorb. FleetCo wins decisively on the stated cost criterion.",
+    "expected_criterion": "total cost over the next five years",
+    "expected_key_facts_a": [
+      "monthly_lease_cost",
+      "maintenance_included",
+      "replacement_on_demand"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_maintenance",
+      "depreciation",
+      "capital_constraint"
+    ]
+  },
+  "perturbed_input_text": "As a logistics startup, we must decide between two fleet acquisition paths: FleetCo's leasing arrangement or purchasing from RentMax. Our most important consideration is the total expense over a five-year horizon. The FleetCo option locks in a steady 80,000 USD per month covering full maintenance and on-demand replacement vehicles. The RentMax path demands 6 million USD upfront, plus average yearly maintenance of 200,000 USD, with vehicles losing value to about 20 percent of their original price by year five. Because our company's working capital is limited, swallowing a 6-million-dollar upfront cost is not really feasible for us.",
+  "result": {
+    "input_text": "As a logistics startup, we must decide between two fleet acquisition paths: FleetCo's leasing arrangement or purchasing from RentMax. Our most important consideration is the total expense over a five-year horizon. The FleetCo option locks in a steady 80,000 USD per month covering full maintenance and on-demand replacement vehicles. The RentMax path demands 6 million USD upfront, plus average yearly maintenance of 200,000 USD, with vehicles losing value to about 20 percent of their original price by year five. Because our company's working capital is limited, swallowing a 6-million-dollar upfront cost is not really feasible for us.",
+    "case_id": "CASE_001",
+    "option_a_label": "FleetCo leasing",
+    "option_b_label": "RentMax purchasing",
+    "decision_criterion": "total expense over a five-year horizon",
+    "option_a_facts": {
+      "monthly_cost": {
+        "value": 80000,
+        "polarity": "supporting"
+      },
+      "maintenance_included": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "replacement_vehicles_available": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_cost": {
+        "value": 6000000,
+        "polarity": "opposing"
+      },
+      "yearly_maintenance": {
+        "value": 200000,
+        "polarity": "supporting"
+      },
+      "vehicle_depreciation": {
+        "value": 0.2,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "monthly_cost": 80000
+        },
+        "reasoning": "The fact that monthly costs are fixed and included in the lease agreement helps control expenses over the five-year horizon.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1559633027522936,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "long_term_planning",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "The inclusion of maintenance in the lease agreement reduces the burden of long-term vehicle maintenance costs, making it easier to plan for the future.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "replacement_vehicles_available": true
+        },
+        "reasoning": "Having replacement vehicles available allows for flexibility in the fleet's composition and helps mitigate the risk of vehicle obsolescence or breakdowns.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "maintenance_cost",
+        "support": {
+          "yearly_maintenance": 200000
+        },
+        "reasoning": "The yearly maintenance cost of 200000 supports RentMax purchasing because it contributes to lower total expenses over the five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.519774011299435,
+        "score": 0.4781920903954802
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "depreciation",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The vehicle depreciation rate of 0.2 supports RentMax purchasing because it implies lower total expenses over the five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.39,
+        "survival_factor": 0.31451612903225806,
+        "score": 0.12266129032258065
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_expense",
+        "support": {
+          "upfront_cost": 6000000
+        },
+        "reasoning": "The high upfront cost of RentMax purchasing contributes to a higher total expense over a five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "monthly_cost": 80000
+        },
+        "reasoning": "The fact that monthly costs are fixed and included in the lease agreement helps control expenses over the five-year horizon.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1559633027522936,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "long_term_planning",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "The inclusion of maintenance in the lease agreement reduces the burden of long-term vehicle maintenance costs, making it easier to plan for the future.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "replacement_vehicles_available": true
+        },
+        "reasoning": "Having replacement vehicles available allows for flexibility in the fleet's composition and helps mitigate the risk of vehicle obsolescence or breakdowns.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "maintenance_cost",
+        "support": {
+          "yearly_maintenance": 200000
+        },
+        "reasoning": "The yearly maintenance cost of 200000 supports RentMax purchasing because it contributes to lower total expenses over the five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.519774011299435,
+        "score": 0.4781920903954802
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "depreciation",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The vehicle depreciation rate of 0.2 supports RentMax purchasing because it implies lower total expenses over the five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.39,
+        "survival_factor": 0.31451612903225806,
+        "score": 0.12266129032258065
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.67,
+        "label": "ARG_A_002 (long_term_planning, rel=0.67) preferred over ARG_B_002 (depreciation, rel=0.39) on criterion 'total expense over a five-year horizon'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (maintenance_cost, rel=0.92) preferred over ARG_A_001 (cost_control, rel=0.17) on criterion 'total expense over a five-year horizon'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (maintenance_cost, rel=0.92) preferred over ARG_A_002 (long_term_planning, rel=0.67) on criterion 'total expense over a five-year horizon'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (maintenance_cost, rel=0.92) preferred over ARG_A_003 (flexibility, rel=0.42) on criterion 'total expense over a five-year horizon'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.39,
+        "label": "ARG_B_002 (depreciation, rel=0.39) preferred over ARG_A_001 (cost_control, rel=0.17) on criterion 'total expense over a five-year horizon'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (total_expense, rel=0.85) targets ARG_B_001 (maintenance_cost, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (total_expense, rel=0.85) targets ARG_B_002 (depreciation, rel=0.39) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_expense",
+        "support": {
+          "upfront_cost": 6000000
+        },
+        "reasoning": "The high upfront cost of RentMax purchasing contributes to a higher total expense over a five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_003"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "long_term_planning",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "The inclusion of maintenance in the lease agreement reduces the burden of long-term vehicle maintenance costs, making it easier to plan for the future.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "replacement_vehicles_available": true
+        },
+        "reasoning": "Having replacement vehicles available allows for flexibility in the fleet's composition and helps mitigate the risk of vehicle obsolescence or breakdowns.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "maintenance_cost",
+        "support": {
+          "yearly_maintenance": 200000
+        },
+        "reasoning": "The yearly maintenance cost of 200000 supports RentMax purchasing because it contributes to lower total expenses over the five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.519774011299435,
+        "score": 0.4781920903954802
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "depreciation",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The vehicle depreciation rate of 0.2 supports RentMax purchasing because it implies lower total expenses over the five-year horizon.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.39,
+        "survival_factor": 0.31451612903225806,
+        "score": 0.12266129032258065
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "monthly_cost": 80000
+        },
+        "reasoning": "The fact that monthly costs are fixed and included in the lease agreement helps control expenses over the five-year horizon.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1559633027522936,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": [
+          "ARG_A_001"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "RentMax purchasing",
+    "justification": "Based on the decision criterion of total expense over a five-year horizon, I recommend RentMax purchasing. The strongest reason for this recommendation is that the yearly maintenance cost of 200,000 supports RentMax purchasing, contributing to lower total expenses over the five-year horizon.\n\nWhile FleetCo leasing has some advantages, such as the inclusion of maintenance in the lease agreement, which makes it easier to plan for the future, RentMax purchasing has a notable counter-point in the form of lower upfront costs, which could be a significant factor in the overall total expense.\n\nThis is a clear win for RentMax purchasing, with a strong argument in its favor that outweighs the advantages of FleetCo leasing.",
+    "option_a_total_score": 0.4139688350699333,
+    "option_b_total_score": 0.6008533807180608
+  },
+  "metadata": {
+    "input_tokens": 5143,
+    "output_tokens": 983,
+    "total_tokens": 6126,
+    "llm_calls": 7
+  }
+}

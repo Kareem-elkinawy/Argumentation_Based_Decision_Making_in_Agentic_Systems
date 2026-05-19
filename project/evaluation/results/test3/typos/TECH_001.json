@@ -1,0 +1,411 @@
+{
+  "case_id": "TECH_001",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "TECH_001",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The main concern is strong data consistency for monetary transactions. MongoDB offers a flexible schema and high horizontal scalability but provides only eventual consistency by default and limited multi-document ACID guarantees. PostgreSQL provides full ACID compliance, mature transactional guarantees, and decades of use in banking systems, though it scales horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "PostgreSQL",
+    "rationale": "Criterion is strong consistency for monetary transactions. PostgreSQL has full ACID and a banking track record; MongoDB's default eventual consistency directly violates the criterion. Scaling/schema points are off-criterion.",
+    "expected_criterion": "strong data consistency for monetary transactions",
+    "expected_key_facts_a": [
+      "flexible_schema",
+      "horizontal_scalability",
+      "eventual_consistency",
+      "limited_acid"
+    ],
+    "expected_key_facts_b": [
+      "full_acid_compliance",
+      "transactional_guarantees",
+      "banking_track_record",
+      "stricter_schema"
+    ]
+  },
+  "perturbed_input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The main concern is STRONG data consistency for monetary transactions. MongoDB offers a FLEXIBLE schema and high horizontal scalabilty but provides only eventual consistency by default and limited multi-document ACID guarantees. PostgreSQL PROVIDES full ACDI compliance, mature transactional guarantees, and decades of use in banking systems, though it sacles horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems.",
+  "result": {
+    "input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The main concern is STRONG data consistency for monetary transactions. MongoDB offers a FLEXIBLE schema and high horizontal scalabilty but provides only eventual consistency by default and limited multi-document ACID guarantees. PostgreSQL PROVIDES full ACDI compliance, mature transactional guarantees, and decades of use in banking systems, though it sacles horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems.",
+    "case_id": "CASE_001",
+    "option_a_label": "MongoDB",
+    "option_b_label": "PostgreSQL",
+    "decision_criterion": "data consistency",
+    "option_a_facts": {
+      "schema_flexibility": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "horizontal_scalability": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "consistency": {
+        "value": "eventual",
+        "polarity": "opposing"
+      },
+      "acidi_compliance": {
+        "value": "limited",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "acidi_compliance": {
+        "value": "full",
+        "polarity": "supporting"
+      },
+      "transactional_guarantees": {
+        "value": "mature",
+        "polarity": "supporting"
+      },
+      "horizontal_scalability": {
+        "value": "low",
+        "polarity": "opposing"
+      },
+      "schema_strictness": {
+        "value": "strict",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "schema_design",
+        "support": {
+          "schema_flexibility": "high"
+        },
+        "reasoning": "MongoDB's high schema flexibility allows for adaptability in data structure, which is beneficial for data consistency.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.18333333333333335,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "system_capacity",
+        "support": {
+          "horizontal_scalability": "high"
+        },
+        "reasoning": "MongoDB's high horizontal scalability enables it to handle large amounts of data and scale with increasing demands, which contributes to data consistency.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 0.15517241379310345,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency",
+        "support": {
+          "acidi_compliance": "full",
+          "transactional_guarantees": "mature"
+        },
+        "reasoning": "PostgreSQL's full ACID compliance and mature transactional guarantees ensure data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.593939393939394,
+        "score": 0.5820606060606061
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency_horizontal",
+        "support": {
+          "horizontal_scalability": "low"
+        },
+        "reasoning": "PostgreSQL's low horizontal scalability increases the likelihood of data inconsistencies across distributed systems.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.21,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency_schema",
+        "support": {
+          "schema_strictness": "strict"
+        },
+        "reasoning": "PostgreSQL's strict schema enforcement can lead to data inconsistencies when dealing with flexible or evolving data structures.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "data_consistency",
+        "support": {
+          "consistency": "eventual"
+        },
+        "reasoning": "MongoDB's eventual consistency model undermines data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.39,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "schema_design",
+        "support": {
+          "schema_flexibility": "high"
+        },
+        "reasoning": "MongoDB's high schema flexibility allows for adaptability in data structure, which is beneficial for data consistency.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.18333333333333335,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "system_capacity",
+        "support": {
+          "horizontal_scalability": "high"
+        },
+        "reasoning": "MongoDB's high horizontal scalability enables it to handle large amounts of data and scale with increasing demands, which contributes to data consistency.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 0.15517241379310345,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency",
+        "support": {
+          "acidi_compliance": "full",
+          "transactional_guarantees": "mature"
+        },
+        "reasoning": "PostgreSQL's full ACID compliance and mature transactional guarantees ensure data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.593939393939394,
+        "score": 0.5820606060606061
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_001 (data_consistency, rel=0.98) preferred over ARG_A_001 (schema_design, rel=0.22) on criterion 'data consistency'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_001 (data_consistency, rel=0.98) preferred over ARG_A_002 (system_capacity, rel=0.18) on criterion 'data consistency'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.21,
+        "label": "OPP_B_001 (data_consistency_horizontal, rel=0.21) targets ARG_B_001 (data_consistency, rel=0.98) of OPTION_B"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_002 (data_consistency_schema, rel=0.67) targets ARG_B_001 (data_consistency, rel=0.98) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.39,
+        "label": "OPP_A_001 (data_consistency, rel=0.39) targets ARG_A_001 (schema_design, rel=0.22) of OPTION_A"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.39,
+        "label": "OPP_A_001 (data_consistency, rel=0.39) targets ARG_A_002 (system_capacity, rel=0.18) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency_horizontal",
+        "support": {
+          "horizontal_scalability": "low"
+        },
+        "reasoning": "PostgreSQL's low horizontal scalability increases the likelihood of data inconsistencies across distributed systems.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.21,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency_schema",
+        "support": {
+          "schema_strictness": "strict"
+        },
+        "reasoning": "PostgreSQL's strict schema enforcement can lead to data inconsistencies when dealing with flexible or evolving data structures.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "data_consistency",
+        "support": {
+          "consistency": "eventual"
+        },
+        "reasoning": "MongoDB's eventual consistency model undermines data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.39,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency",
+        "support": {
+          "acidi_compliance": "full",
+          "transactional_guarantees": "mature"
+        },
+        "reasoning": "PostgreSQL's full ACID compliance and mature transactional guarantees ensure data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.593939393939394,
+        "score": 0.5820606060606061
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "schema_design",
+        "support": {
+          "schema_flexibility": "high"
+        },
+        "reasoning": "MongoDB's high schema flexibility allows for adaptability in data structure, which is beneficial for data consistency.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.18333333333333335,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "system_capacity",
+        "support": {
+          "horizontal_scalability": "high"
+        },
+        "reasoning": "MongoDB's high horizontal scalability enables it to handle large amounts of data and scale with increasing demands, which contributes to data consistency.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 0.15517241379310345,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "PostgreSQL",
+    "justification": "Based on the decision criterion of data consistency, I recommend PostgreSQL as the better choice. The strongest reason for this is PostgreSQL's full ACID compliance and mature transactional guarantees, which ensure data consistency. \n\nWhile MongoDB's high schema flexibility and horizontal scalability are beneficial, they do not outweigh the importance of data consistency. In fact, MongoDB's eventual consistency model undermines data consistency, which is a notable weakness. \n\nThis is a clear win for PostgreSQL, as its strengths in data consistency far outweigh any potential benefits of MongoDB's flexibility and scalability.",
+    "option_a_total_score": 0.0,
+    "option_b_total_score": 0.5820606060606061
+  },
+  "metadata": {
+    "input_tokens": 5756,
+    "output_tokens": 1131,
+    "total_tokens": 6887,
+    "llm_calls": 9
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "case_id": "BIZ_002",
+  "case_definition": {
+    "case_id": "BIZ_002",
+    "domain": "business",
+    "difficulty": "borderline",
+    "input_text": "Our SaaS company needs to choose between expanding into Germany or France as our next European market. The primary concern is short-term revenue growth in the first 18 months. Germany has a larger software market overall and stronger purchasing power per company, but enterprise sales cycles average nine months and procurement processes are notoriously slow. France has a slightly smaller market and somewhat lower per-customer deal sizes, but sales cycles average four months, our existing French-speaking sales lead is available immediately, and we already have two warm enterprise leads in Paris. Our runway extends for 20 months.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "France",
+    "rationale": "France's 4-month sales cycle and existing warm leads beat Germany's 9-month cycle within an 18-month horizon. Germany's market-size advantage is real but won't materialize in time. Borderline because Germany's higher deal sizes could plausibly close the gap.",
+    "expected_criterion": "short-term revenue growth in the first 18 months",
+    "expected_key_facts_a": [
+      "market_size",
+      "purchasing_power",
+      "long_sales_cycle"
+    ],
+    "expected_key_facts_b": [
+      "smaller_market",
+      "lower_deal_sizes",
+      "short_sales_cycle",
+      "sales_lead_available",
+      "warm_enterprise_leads"
+    ]
+  },
+  "result": {
+    "input_text": "Our SaaS company needs to choose between expanding into Germany or France as our next European market. The primary concern is short-term revenue growth in the first 18 months. Germany has a larger software market overall and stronger purchasing power per company, but enterprise sales cycles average nine months and procurement processes are notoriously slow. France has a slightly smaller market and somewhat lower per-customer deal sizes, but sales cycles average four months, our existing French-speaking sales lead is available immediately, and we already have two warm enterprise leads in Paris. Our runway extends for 20 months.",
+    "case_id": "CASE_001",
+    "option_a_label": "Germany",
+    "option_b_label": "France",
+    "decision_criterion": "short-term revenue growth in the first 18 months",
+    "option_a_facts": {
+      "market_size": {
+        "value": "larger",
+        "polarity": "supporting"
+      },
+      "purchasing_power": {
+        "value": "stronger",
+        "polarity": "supporting"
+      },
+      "sales_cycle_length": {
+        "value": 9,
+        "polarity": "opposing"
+      },
+      "procurement_process_speed": {
+        "value": "slow",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "market_size": {
+        "value": "smaller",
+        "polarity": "opposing"
+      },
+      "deal_size": {
+        "value": "lower",
+        "polarity": "opposing"
+      },
+      "sales_cycle_length": {
+        "value": 4,
+        "polarity": "supporting"
+      },
+      "available_sales_lead": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "warm_leads": {
+        "value": 2,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "market_potential",
+        "support": {
+          "market_size": "larger"
+        },
+        "reasoning": "Germany's larger market size indicates a greater potential for revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "customer_affordability",
+        "support": {
+          "purchasing_power": "stronger"
+        },
+        "reasoning": "Germany's stronger purchasing power suggests that customers can afford products or services, contributing to revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.48,
+        "survival_factor": 0.34285714285714286,
+        "score": 0.16457142857142856
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "sales_cycle_length",
+        "support": {
+          "sales_cycle_length": 4
+        },
+        "reasoning": "A sales cycle length of 4 months allows for more frequent sales and thus contributes to short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "lead_availability",
+        "support": {
+          "available_sales_lead": true
+        },
+        "reasoning": "The availability of sales leads indicates a strong pipeline, which supports short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.62,
+        "survival_factor": 0.48062015503875966,
+        "score": 0.297984496124031
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "lead_quantity",
+        "support": {
+          "warm_leads": 2
+        },
+        "reasoning": "Having 2 warm leads available suggests a promising sales pipeline, contributing to short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.38,
+        "survival_factor": 0.3619047619047619,
+        "score": 0.13752380952380952
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "revenue_potential",
+        "support": {
+          "market_size": "smaller"
+        },
+        "reasoning": "A smaller market size indicates limited opportunities for revenue growth, making it challenging for France to achieve significant short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "slow_sales_cycle",
+        "support": {
+          "sales_cycle_length": 9
+        },
+        "reasoning": "A sales cycle length of 9 indicates a prolonged period between sales, hindering short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "inefficient_procurement",
+        "support": {
+          "procurement_process_speed": "slow"
+        },
+        "reasoning": "A slow procurement process undermines the ability to quickly adapt to changing market conditions and capitalize on short-term revenue opportunities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "market_potential",
+        "support": {
+          "market_size": "larger"
+        },
+        "reasoning": "Germany's larger market size indicates a greater potential for revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "customer_affordability",
+        "support": {
+          "purchasing_power": "stronger"
+        },
+        "reasoning": "Germany's stronger purchasing power suggests that customers can afford products or services, contributing to revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.48,
+        "survival_factor": 0.34285714285714286,
+        "score": 0.16457142857142856
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "sales_cycle_length",
+        "support": {
+          "sales_cycle_length": 4
+        },
+        "reasoning": "A sales cycle length of 4 months allows for more frequent sales and thus contributes to short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "lead_availability",
+        "support": {
+          "available_sales_lead": true
+        },
+        "reasoning": "The availability of sales leads indicates a strong pipeline, which supports short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.62,
+        "survival_factor": 0.48062015503875966,
+        "score": 0.297984496124031
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "lead_quantity",
+        "support": {
+          "warm_leads": 2
+        },
+        "reasoning": "Having 2 warm leads available suggests a promising sales pipeline, contributing to short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.38,
+        "survival_factor": 0.3619047619047619,
+        "score": 0.13752380952380952
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (sales_cycle_length, rel=0.92) preferred over ARG_A_001 (market_potential, rel=0.42) on criterion 'short-term revenue growth in the first 18 months'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (sales_cycle_length, rel=0.92) preferred over ARG_A_002 (customer_affordability, rel=0.48) on criterion 'short-term revenue growth in the first 18 months'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.62,
+        "label": "ARG_B_002 (lead_availability, rel=0.62) preferred over ARG_A_001 (market_potential, rel=0.42) on criterion 'short-term revenue growth in the first 18 months'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.62,
+        "label": "ARG_B_002 (lead_availability, rel=0.62) preferred over ARG_A_002 (customer_affordability, rel=0.48) on criterion 'short-term revenue growth in the first 18 months'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (revenue_potential, rel=0.67) targets ARG_B_001 (sales_cycle_length, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (revenue_potential, rel=0.67) targets ARG_B_002 (lead_availability, rel=0.62) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (revenue_potential, rel=0.67) targets ARG_B_003 (lead_quantity, rel=0.38) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_A_001 (slow_sales_cycle, rel=0.83) targets ARG_A_001 (market_potential, rel=0.42) of OPTION_A"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_A_001 (slow_sales_cycle, rel=0.83) targets ARG_A_002 (customer_affordability, rel=0.48) of OPTION_A"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.58,
+        "label": "OPP_A_002 (inefficient_procurement, rel=0.58) targets ARG_A_001 (market_potential, rel=0.42) of OPTION_A"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.58,
+        "label": "OPP_A_002 (inefficient_procurement, rel=0.58) targets ARG_A_002 (customer_affordability, rel=0.48) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "revenue_potential",
+        "support": {
+          "market_size": "smaller"
+        },
+        "reasoning": "A smaller market size indicates limited opportunities for revenue growth, making it challenging for France to achieve significant short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "slow_sales_cycle",
+        "support": {
+          "sales_cycle_length": 9
+        },
+        "reasoning": "A sales cycle length of 9 indicates a prolonged period between sales, hindering short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "inefficient_procurement",
+        "support": {
+          "procurement_process_speed": "slow"
+        },
+        "reasoning": "A slow procurement process undermines the ability to quickly adapt to changing market conditions and capitalize on short-term revenue opportunities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "market_potential",
+        "support": {
+          "market_size": "larger"
+        },
+        "reasoning": "Germany's larger market size indicates a greater potential for revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "customer_affordability",
+        "support": {
+          "purchasing_power": "stronger"
+        },
+        "reasoning": "Germany's stronger purchasing power suggests that customers can afford products or services, contributing to revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.48,
+        "survival_factor": 0.34285714285714286,
+        "score": 0.16457142857142856
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "sales_cycle_length",
+        "support": {
+          "sales_cycle_length": 4
+        },
+        "reasoning": "A sales cycle length of 4 months allows for more frequent sales and thus contributes to short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "lead_availability",
+        "support": {
+          "available_sales_lead": true
+        },
+        "reasoning": "The availability of sales leads indicates a strong pipeline, which supports short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.62,
+        "survival_factor": 0.48062015503875966,
+        "score": 0.297984496124031
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "lead_quantity",
+        "support": {
+          "warm_leads": 2
+        },
+        "reasoning": "Having 2 warm leads available suggests a promising sales pipeline, contributing to short-term revenue growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.38,
+        "survival_factor": 0.3619047619047619,
+        "score": 0.13752380952380952
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "France",
+    "justification": "Based on the decision criterion of short-term revenue growth in the first 18 months, I recommend choosing France. The strongest reason for this recommendation is that France has a shorter sales cycle length, allowing for more frequent sales and thus contributing to short-term revenue growth.\n\nWhile Germany has a larger market size, which could potentially lead to greater revenue growth, France's lead availability indicates a strong pipeline, which supports short-term revenue growth. However, it's worth noting that Germany's stronger purchasing power could be a notable weakness in France's case, as it may limit the opportunities for revenue growth. This decision is a clear win for France, with a strong advantage in terms of sales cycle length and lead availability.",
+    "option_a_total_score": 0.29621321961620467,
+    "option_b_total_score": 0.9678353496729978
+  },
+  "metadata": {
+    "input_tokens": 6417,
+    "output_tokens": 1453,
+    "total_tokens": 7870,
+    "llm_calls": 9
+  }
+}

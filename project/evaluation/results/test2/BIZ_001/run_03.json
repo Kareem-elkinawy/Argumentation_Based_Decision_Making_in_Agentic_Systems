@@ -1,0 +1,363 @@
+{
+  "case_id": "BIZ_001",
+  "run_id": 3,
+  "case_definition": {
+    "case_id": "BIZ_001",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "FleetCo",
+    "rationale": "FleetCo ~4.8M over 5y with maintenance included; RentMax ~5.8M net plus a 6M capital shock the company cannot absorb. FleetCo wins decisively on the stated cost criterion.",
+    "expected_criterion": "total cost over the next five years",
+    "expected_key_facts_a": [
+      "monthly_lease_cost",
+      "maintenance_included",
+      "replacement_on_demand"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_maintenance",
+      "depreciation",
+      "capital_constraint"
+    ]
+  },
+  "result": {
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "case_id": "CASE_001",
+    "option_a_label": "Lease from FleetCo",
+    "option_b_label": "Buy from RentMax",
+    "decision_criterion": "total cost over the next five years",
+    "option_a_facts": {
+      "monthly_lease": {
+        "value": 80000,
+        "polarity": "supporting"
+      },
+      "maintenance_included": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "replacement_vehicles_on_demand": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_purchase": {
+        "value": 6000000,
+        "polarity": "opposing"
+      },
+      "maintenance_costs": {
+        "value": 200000,
+        "polarity": "supporting"
+      },
+      "vehicle_depreciation": {
+        "value": 0.2,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_costs",
+        "support": {
+          "monthly_lease": 80000
+        },
+        "reasoning": "The fact that monthly lease costs are fixed at $80000 per month helps to predict total costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4060606060606061,
+        "score": 0.2720606060606061
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_savings",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included in the lease, which reduces costs and contributes to lower total costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.73,
+        "survival_factor": 0.4269005847953216,
+        "score": 0.31163742690058477
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "replacement_vehicles_on_demand": true
+        },
+        "reasoning": "Replacement vehicles on demand means that FleetCo can adapt to changing needs without incurring additional costs, which helps to manage total costs over the next five years.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.2949640287769784,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_cost",
+        "support": {
+          "maintenance_costs": 200000,
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The maintenance costs of 200000 and vehicle depreciation of 0.2 support Buy from RentMax as they contribute to lower long-term costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.53551912568306,
+        "score": 0.5248087431693989
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost_five_years",
+        "support": {
+          "upfront_purchase": 6000000
+        },
+        "reasoning": "The high upfront purchase cost of 6000000 directly contributes to the total cost over the next five years, making it a significant factor in the overall expense.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_costs",
+        "support": {
+          "monthly_lease": 80000
+        },
+        "reasoning": "The fact that monthly lease costs are fixed at $80000 per month helps to predict total costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4060606060606061,
+        "score": 0.2720606060606061
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_savings",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included in the lease, which reduces costs and contributes to lower total costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.73,
+        "survival_factor": 0.4269005847953216,
+        "score": 0.31163742690058477
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "replacement_vehicles_on_demand": true
+        },
+        "reasoning": "Replacement vehicles on demand means that FleetCo can adapt to changing needs without incurring additional costs, which helps to manage total costs over the next five years.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.2949640287769784,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_cost",
+        "support": {
+          "maintenance_costs": 200000,
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The maintenance costs of 200000 and vehicle depreciation of 0.2 support Buy from RentMax as they contribute to lower long-term costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.53551912568306,
+        "score": 0.5248087431693989
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_001 (long_term_cost, rel=0.98) preferred over ARG_A_001 (predictable_costs, rel=0.67) on criterion 'total cost over the next five years'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_001 (long_term_cost, rel=0.98) preferred over ARG_A_002 (cost_savings, rel=0.73) on criterion 'total cost over the next five years'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_001 (long_term_cost, rel=0.98) preferred over ARG_A_003 (flexibility, rel=0.41) on criterion 'total cost over the next five years'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (total_cost_five_years, rel=0.85) targets ARG_B_001 (long_term_cost, rel=0.98) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost_five_years",
+        "support": {
+          "upfront_purchase": 6000000
+        },
+        "reasoning": "The high upfront purchase cost of 6000000 directly contributes to the total cost over the next five years, making it a significant factor in the overall expense.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_003"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_costs",
+        "support": {
+          "monthly_lease": 80000
+        },
+        "reasoning": "The fact that monthly lease costs are fixed at $80000 per month helps to predict total costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4060606060606061,
+        "score": 0.2720606060606061
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_savings",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included in the lease, which reduces costs and contributes to lower total costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.73,
+        "survival_factor": 0.4269005847953216,
+        "score": 0.31163742690058477
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_cost",
+        "support": {
+          "maintenance_costs": 200000,
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The maintenance costs of 200000 and vehicle depreciation of 0.2 support Buy from RentMax as they contribute to lower long-term costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.53551912568306,
+        "score": 0.5248087431693989
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "replacement_vehicles_on_demand": true
+        },
+        "reasoning": "Replacement vehicles on demand means that FleetCo can adapt to changing needs without incurring additional costs, which helps to manage total costs over the next five years.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.2949640287769784,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_A_003"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Lease from FleetCo",
+    "justification": "Based on the decision criterion of total cost over the next five years, I recommend leasing from FleetCo. The strongest reason for this recommendation is that the lease from FleetCo offers predictable costs, with fixed monthly payments of $80,000, which helps to accurately forecast total costs over the next five years.\n\nWhile buying from RentMax has some advantages, including lower long-term costs due to maintenance and vehicle depreciation, it is also associated with a high upfront purchase cost of $6,000,000, which significantly contributes to the total cost over the next five years. This is a notable weakness of the buy option that cannot be ignored.\n\nThis is a clear win for leasing from FleetCo, as its predictable costs and cost savings through included maintenance make it the more cost-effective choice over the next five years.",
+    "option_a_total_score": 0.5836980329611909,
+    "option_b_total_score": 0.5248087431693989
+  },
+  "metadata": {
+    "input_tokens": 4889,
+    "output_tokens": 938,
+    "total_tokens": 5827,
+    "llm_calls": 7
+  }
+}

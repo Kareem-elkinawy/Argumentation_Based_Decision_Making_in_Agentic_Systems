@@ -1,0 +1,305 @@
+{
+  "case_id": "TECH_006",
+  "perturbation": "reorder",
+  "case_definition": {
+    "case_id": "TECH_006",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Docker + Kubernetes",
+    "rationale": "On scaling responsiveness: 15-30s vs 4-6 min, against a minute-long 5x spike profile. Kubernetes is the only option that can actually scale fast enough.",
+    "expected_criterion": "horizontal scaling responsiveness during sudden traffic spikes",
+    "expected_key_facts_a": [
+      "autoscale_time_seconds",
+      "rolling_deployments",
+      "observability_integration"
+    ],
+    "expected_key_facts_b": [
+      "provision_time_minutes",
+      "custom_scripting_required"
+    ]
+  },
+  "perturbed_input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances.",
+  "result": {
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances.",
+    "case_id": "CASE_001",
+    "option_a_label": "containerized deployment with Docker plus Kubernetes",
+    "option_b_label": "bare virtual machines",
+    "decision_criterion": "horizontal scaling responsiveness during sudden traffic spikes",
+    "option_a_facts": {
+      "autoscaling_speed": {
+        "value": 15,
+        "polarity": "supporting"
+      },
+      "autoscaling_speed_max": {
+        "value": 30,
+        "polarity": "supporting"
+      },
+      "rolling_deployments": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "observability_integration": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "image_baking_time": {
+        "value": 4,
+        "polarity": "opposing"
+      },
+      "image_baking_time_max": {
+        "value": 6,
+        "polarity": "opposing"
+      },
+      "provisioning_time": {
+        "value": 4,
+        "polarity": "opposing"
+      },
+      "provisioning_time_max": {
+        "value": 6,
+        "polarity": "opposing"
+      },
+      "load_balancer_integration_complexity": {
+        "value": "custom scripting",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 15,
+          "autoscaling_speed_max": 30
+        },
+        "reasoning": "The ability to scale quickly in response to sudden traffic spikes is crucial, and the fact that autoscaling_speed is 15 and autoscaling_speed_max is 30 demonstrates that containerized deployment with Docker plus Kubernetes can handle this requirement.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.17
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_strategy",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "Containerized deployment with Docker plus Kubernetes supports rolling deployments, which is essential for minimizing downtime during scaling.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "monitoring_and_troubleshooting",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "With observability integration, containerized deployment with Docker plus Kubernetes provides the necessary visibility to quickly identify and resolve issues during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_latency",
+        "support": {
+          "image_baking_time": 4
+        },
+        "reasoning": "The fact that image baking time is 4 seconds indicates a non-negligible delay in creating new instances, which can hinder responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_complexity",
+        "support": {
+          "load_balancer_integration_complexity": "custom scripting"
+        },
+        "reasoning": "The custom scripting required for load balancer integration in bare virtual machines introduces additional complexity, which can hinder the ability to scale horizontally in response to sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 15,
+          "autoscaling_speed_max": 30
+        },
+        "reasoning": "The ability to scale quickly in response to sudden traffic spikes is crucial, and the fact that autoscaling_speed is 15 and autoscaling_speed_max is 30 demonstrates that containerized deployment with Docker plus Kubernetes can handle this requirement.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.17
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_strategy",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "Containerized deployment with Docker plus Kubernetes supports rolling deployments, which is essential for minimizing downtime during scaling.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "monitoring_and_troubleshooting",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "With observability integration, containerized deployment with Docker plus Kubernetes provides the necessary visibility to quickly identify and resolve issues during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_latency",
+        "support": {
+          "image_baking_time": 4
+        },
+        "reasoning": "The fact that image baking time is 4 seconds indicates a non-negligible delay in creating new instances, which can hinder responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_complexity",
+        "support": {
+          "load_balancer_integration_complexity": "custom scripting"
+        },
+        "reasoning": "The custom scripting required for load balancer integration in bare virtual machines introduces additional complexity, which can hinder the ability to scale horizontally in response to sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 15,
+          "autoscaling_speed_max": 30
+        },
+        "reasoning": "The ability to scale quickly in response to sudden traffic spikes is crucial, and the fact that autoscaling_speed is 15 and autoscaling_speed_max is 30 demonstrates that containerized deployment with Docker plus Kubernetes can handle this requirement.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.17
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_strategy",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "Containerized deployment with Docker plus Kubernetes supports rolling deployments, which is essential for minimizing downtime during scaling.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "monitoring_and_troubleshooting",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "With observability integration, containerized deployment with Docker plus Kubernetes provides the necessary visibility to quickly identify and resolve issues during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "containerized deployment with Docker plus Kubernetes",
+    "justification": "Based on the decision criterion of horizontal scaling responsiveness during sudden traffic spikes, I recommend containerized deployment with Docker plus Kubernetes. The strongest reason for this recommendation is that containerized deployment with Docker plus Kubernetes can scale quickly in response to sudden traffic spikes, thanks to its autoscaling capabilities and rolling deployments. \n\nWhile bare virtual machines do not have any direct arguments against them, the opposing claims against containerized deployment with Docker plus Kubernetes highlight some potential weaknesses. For instance, the custom scripting required for load balancer integration in bare virtual machines introduces additional complexity, which can hinder the ability to scale horizontally in response to sudden traffic spikes. However, this weakness is not a decisive factor in this case, given the strong advantages of containerized deployment with Docker plus Kubernetes. This is a clear win for containerized deployment with Docker plus Kubernetes.",
+    "option_a_total_score": 1.26,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 4843,
+    "output_tokens": 1378,
+    "total_tokens": 6221,
+    "llm_calls": 7
+  }
+}

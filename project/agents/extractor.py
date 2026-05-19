@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -151,6 +152,18 @@ def _format_facts_for_log(facts: dict) -> str:
 
 
 def extractor_agent(state: dict) -> dict:
+    if os.getenv("ABLATE") == "extractor":
+        print("[Extractor] ABLATED — returning empty extraction.")
+        return {
+            **state,
+            "case_id": "ABLATED",
+            "option_a_label": "Option A",
+            "option_b_label": "Option B",
+            "decision_criterion": "",
+            "option_a_facts": {},
+            "option_b_facts": {},
+        }
+
     input_text = state.get("input_text", "").strip()
     if not input_text:
         raise ValueError("[Extractor] No input text provided")

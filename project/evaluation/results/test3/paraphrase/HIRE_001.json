@@ -1,0 +1,679 @@
+{
+  "case_id": "HIRE_001",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "HIRE_001",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a senior backend engineer and have narrowed it to two finalists. The main concern is immediate productivity on our existing Go microservices in production. Candidate Alpha has eight years of writing JavaScript and Node.js, recently completed a three-month Go bootcamp, and presents excellent communication skills. Candidate Beta has six years of production Go experience at two payments companies, has contributed to two popular open-source Go libraries, and is comfortable with our exact stack of Go plus Kubernetes plus PostgreSQL. Both are available to start within two weeks.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Candidate Beta",
+    "rationale": "Immediate Go productivity: Beta has 6y production Go + stack match; Alpha has 3 months post-bootcamp. Clear.",
+    "expected_criterion": "immediate productivity on existing Go microservices",
+    "expected_key_facts_a": [
+      "years_javascript",
+      "go_bootcamp_recent",
+      "communication_skills"
+    ],
+    "expected_key_facts_b": [
+      "years_production_go",
+      "open_source_go_libraries",
+      "stack_match"
+    ]
+  },
+  "perturbed_input_text": "We're hiring a senior backend engineer and have shortlisted two finalists. What matters most is immediate productivity working on our existing Go microservices in production. Candidate Alpha brings eight years of JavaScript and Node.js experience, recently finished a three-month Go bootcamp, and shows excellent communication skills. Candidate Beta has six years of production Go experience across two payments companies, has contributed to two popular open-source Go libraries, and is at home with our exact stack of Go, Kubernetes, and PostgreSQL. Both candidates can start within two weeks.",
+  "result": {
+    "input_text": "We're hiring a senior backend engineer and have shortlisted two finalists. What matters most is immediate productivity working on our existing Go microservices in production. Candidate Alpha brings eight years of JavaScript and Node.js experience, recently finished a three-month Go bootcamp, and shows excellent communication skills. Candidate Beta has six years of production Go experience across two payments companies, has contributed to two popular open-source Go libraries, and is at home with our exact stack of Go, Kubernetes, and PostgreSQL. Both candidates can start within two weeks.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "immediate productivity working on existing Go microservices",
+    "option_a_facts": {
+      "javascript_experience": {
+        "value": 8,
+        "polarity": "supporting"
+      },
+      "node_js_experience": {
+        "value": 8,
+        "polarity": "supporting"
+      },
+      "go_bootcamp": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "communication_skills": {
+        "value": "excellent",
+        "polarity": "supporting"
+      },
+      "go_experience": {
+        "value": 0,
+        "polarity": "opposing"
+      },
+      "open_source_contributions": {
+        "value": 0,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "go_experience": {
+        "value": 6,
+        "polarity": "supporting"
+      },
+      "open_source_contributions": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "stack_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "go_bootcamp": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "communication_skills": {
+        "value": "unknown",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "language_skills",
+        "support": {
+          "javascript_experience": 8,
+          "node_js_experience": 8
+        },
+        "reasoning": "Candidate Alpha has significant experience with JavaScript and Node.js, which are closely related to Go and can be leveraged for immediate productivity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.5,
+        "score": 0.335
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "training_and_adaptability",
+        "support": {
+          "go_bootcamp": true
+        },
+        "reasoning": "Candidate Alpha has completed a Go bootcamp, demonstrating their ability to quickly adapt to new technologies and start working on existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.5533333333333333,
+        "score": 0.45926666666666666
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "teamwork_and_communication",
+        "support": {
+          "communication_skills": "excellent"
+        },
+        "reasoning": "Candidate Alpha possesses excellent communication skills, which are essential for effective collaboration and ensuring the success of Go microservices projects.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3796296296296296,
+        "score": 0.15564814814814812
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "go_expertise",
+        "support": {
+          "go_experience": 6
+        },
+        "reasoning": "Candidate Beta's experience with Go (value=6) demonstrates their ability to work effectively with existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 0.41134751773049644,
+        "score": 0.2385815602836879
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "open_source_contributions",
+        "support": {
+          "open_source_contributions": 2
+        },
+        "reasoning": "Candidate Beta's open source contributions (value=2) indicate their ability to collaborate and adapt to existing codebases.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.2966101694915254,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "stack_familiarity",
+        "support": {
+          "stack_experience": true
+        },
+        "reasoning": "Candidate Beta's experience with the stack (value=true) ensures a smooth transition to working on existing Go microservices.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.29,
+        "survival_factor": 0.25892857142857145,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "go_expertise",
+        "support": {
+          "go_bootcamp": false
+        },
+        "reasoning": "The fact that Candidate Beta did not attend a Go bootcamp indicates a lack of direct training in Go, which is a crucial skill for immediate productivity working on existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "go_expertise",
+        "support": {
+          "go_experience": 0
+        },
+        "reasoning": "A go_experience of 0 indicates a lack of hands-on experience with Go, which is crucial for immediate productivity working on existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "community_network",
+        "support": {
+          "open_source_contributions": 0
+        },
+        "reasoning": "No open_source_contributions suggest a limited professional network and lack of exposure to the Go community, hindering immediate productivity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.43,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "language_skills",
+        "support": {
+          "javascript_experience": 8,
+          "node_js_experience": 8
+        },
+        "reasoning": "Candidate Alpha has significant experience with JavaScript and Node.js, which are closely related to Go and can be leveraged for immediate productivity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.5,
+        "score": 0.335
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "training_and_adaptability",
+        "support": {
+          "go_bootcamp": true
+        },
+        "reasoning": "Candidate Alpha has completed a Go bootcamp, demonstrating their ability to quickly adapt to new technologies and start working on existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.5533333333333333,
+        "score": 0.45926666666666666
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "teamwork_and_communication",
+        "support": {
+          "communication_skills": "excellent"
+        },
+        "reasoning": "Candidate Alpha possesses excellent communication skills, which are essential for effective collaboration and ensuring the success of Go microservices projects.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3796296296296296,
+        "score": 0.15564814814814812
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "go_expertise",
+        "support": {
+          "go_experience": 6
+        },
+        "reasoning": "Candidate Beta's experience with Go (value=6) demonstrates their ability to work effectively with existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 0.41134751773049644,
+        "score": 0.2385815602836879
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "open_source_contributions",
+        "support": {
+          "open_source_contributions": 2
+        },
+        "reasoning": "Candidate Beta's open source contributions (value=2) indicate their ability to collaborate and adapt to existing codebases.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.2966101694915254,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "stack_familiarity",
+        "support": {
+          "stack_experience": true
+        },
+        "reasoning": "Candidate Beta's experience with the stack (value=true) ensures a smooth transition to working on existing Go microservices.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.29,
+        "survival_factor": 0.25892857142857145,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.67,
+        "label": "ARG_A_001 (language_skills, rel=0.67) preferred over ARG_B_002 (open_source_contributions, rel=0.35) on criterion 'immediate productivity working on existing Go microservices'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.67,
+        "label": "ARG_A_001 (language_skills, rel=0.67) preferred over ARG_B_003 (stack_familiarity, rel=0.29) on criterion 'immediate productivity working on existing Go microservices'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_A_002 (training_and_adaptability, rel=0.83) preferred over ARG_B_001 (go_expertise, rel=0.58) on criterion 'immediate productivity working on existing Go microservices'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_A_002 (training_and_adaptability, rel=0.83) preferred over ARG_B_002 (open_source_contributions, rel=0.35) on criterion 'immediate productivity working on existing Go microservices'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_A_002 (training_and_adaptability, rel=0.83) preferred over ARG_B_003 (stack_familiarity, rel=0.29) on criterion 'immediate productivity working on existing Go microservices'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.41,
+        "label": "ARG_A_003 (teamwork_and_communication, rel=0.41) preferred over ARG_B_003 (stack_familiarity, rel=0.29) on criterion 'immediate productivity working on existing Go microservices'"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.58,
+        "label": "ARG_B_001 (go_expertise, rel=0.58) preferred over ARG_A_003 (teamwork_and_communication, rel=0.41) on criterion 'immediate productivity working on existing Go microservices'"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.17,
+        "label": "OPP_B_001 (go_expertise, rel=0.17) targets ARG_B_001 (go_expertise, rel=0.58) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.17,
+        "label": "OPP_B_001 (go_expertise, rel=0.17) targets ARG_B_002 (open_source_contributions, rel=0.35) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.17,
+        "label": "OPP_B_001 (go_expertise, rel=0.17) targets ARG_B_003 (stack_familiarity, rel=0.29) of OPTION_B"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (go_expertise, rel=0.67) targets ARG_A_001 (language_skills, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (go_expertise, rel=0.67) targets ARG_A_002 (training_and_adaptability, rel=0.83) of OPTION_A"
+      },
+      {
+        "id": "ATK_013",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (go_expertise, rel=0.67) targets ARG_A_003 (teamwork_and_communication, rel=0.41) of OPTION_A"
+      },
+      {
+        "id": "ATK_014",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.43,
+        "label": "OPP_A_002 (community_network, rel=0.43) targets ARG_A_001 (language_skills, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_015",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.43,
+        "label": "OPP_A_002 (community_network, rel=0.43) targets ARG_A_002 (training_and_adaptability, rel=0.83) of OPTION_A"
+      },
+      {
+        "id": "ATK_016",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.43,
+        "label": "OPP_A_002 (community_network, rel=0.43) targets ARG_A_003 (teamwork_and_communication, rel=0.41) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "go_expertise",
+        "support": {
+          "go_bootcamp": false
+        },
+        "reasoning": "The fact that Candidate Beta did not attend a Go bootcamp indicates a lack of direct training in Go, which is a crucial skill for immediate productivity working on existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "go_expertise",
+        "support": {
+          "go_experience": 0
+        },
+        "reasoning": "A go_experience of 0 indicates a lack of hands-on experience with Go, which is crucial for immediate productivity working on existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "community_network",
+        "support": {
+          "open_source_contributions": 0
+        },
+        "reasoning": "No open_source_contributions suggest a limited professional network and lack of exposure to the Go community, hindering immediate productivity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.43,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_003"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_003"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_003"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "language_skills",
+        "support": {
+          "javascript_experience": 8,
+          "node_js_experience": 8
+        },
+        "reasoning": "Candidate Alpha has significant experience with JavaScript and Node.js, which are closely related to Go and can be leveraged for immediate productivity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.5,
+        "score": 0.335
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "training_and_adaptability",
+        "support": {
+          "go_bootcamp": true
+        },
+        "reasoning": "Candidate Alpha has completed a Go bootcamp, demonstrating their ability to quickly adapt to new technologies and start working on existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.5533333333333333,
+        "score": 0.45926666666666666
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "teamwork_and_communication",
+        "support": {
+          "communication_skills": "excellent"
+        },
+        "reasoning": "Candidate Alpha possesses excellent communication skills, which are essential for effective collaboration and ensuring the success of Go microservices projects.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3796296296296296,
+        "score": 0.15564814814814812
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "go_expertise",
+        "support": {
+          "go_experience": 6
+        },
+        "reasoning": "Candidate Beta's experience with Go (value=6) demonstrates their ability to work effectively with existing Go microservices.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 0.41134751773049644,
+        "score": 0.2385815602836879
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "open_source_contributions",
+        "support": {
+          "open_source_contributions": 2
+        },
+        "reasoning": "Candidate Beta's open source contributions (value=2) indicate their ability to collaborate and adapt to existing codebases.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.2966101694915254,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "stack_familiarity",
+        "support": {
+          "stack_experience": true
+        },
+        "reasoning": "Candidate Beta's experience with the stack (value=true) ensures a smooth transition to working on existing Go microservices.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.29,
+        "survival_factor": 0.25892857142857145,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_B_002",
+          "ARG_B_003"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Candidate Alpha",
+    "justification": "Based on the decision criterion of immediate productivity working on existing Go microservices, I recommend Candidate Alpha. The strongest reason for this recommendation is that Candidate Alpha has significant experience with JavaScript and Node.js, which are closely related to Go and can be leveraged for immediate productivity. This is a key advantage over Candidate Beta, who, although has experience with Go, did not attend a Go bootcamp and therefore lacks direct training in Go.\n\nIt's worth noting that Candidate Beta's experience with Go is a notable strength, but it's not enough to overcome the lack of direct training in Go. Additionally, the decision is a clear win for Candidate Alpha, with a significant advantage in terms of immediate productivity working on existing Go microservices.",
+    "option_a_total_score": 0.9499148148148148,
+    "option_b_total_score": 0.2385815602836879
+  },
+  "metadata": {
+    "input_tokens": 7029,
+    "output_tokens": 1660,
+    "total_tokens": 8689,
+    "llm_calls": 9
+  }
+}

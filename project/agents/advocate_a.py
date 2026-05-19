@@ -1,4 +1,5 @@
 import json
+import os
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
 from state import ArgumentationState
@@ -93,6 +94,10 @@ def _construct_arguments(option_label: str, decision_criterion: str, facts: dict
 
 
 def advocate_a_agent(state: ArgumentationState) -> dict:
+    if os.getenv("ABLATE") == "advocate_a":
+        print("[Advocate A] ABLATED — returning no arguments.")
+        return {"option_a_arguments": []}
+
     option_a_label = state["option_a_label"]
     decision_criterion = state["decision_criterion"]
     option_a_facts = state["option_a_facts"]

@@ -1,4 +1,5 @@
 import json
+import os
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
 from state import ArgumentationState
@@ -132,6 +133,10 @@ def _validate_opposing_claim(claim: dict, opposing_facts: dict) -> tuple:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def critic_b_agent(state: ArgumentationState) -> dict:
+    if os.getenv("ABLATE") == "critic_b":
+        print("[Critic B] ABLATED — returning no opposing claims.")
+        return {"opposing_claims": []}
+
     option_a_label = state["option_a_label"]
     decision_criterion = state["decision_criterion"]
     option_a_facts = state["option_a_facts"]

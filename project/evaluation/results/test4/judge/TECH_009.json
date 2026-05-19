@@ -1,0 +1,363 @@
+{
+  "case_id": "TECH_009",
+  "ablation": "judge",
+  "case_definition": {
+    "case_id": "TECH_009",
+    "domain": "tech",
+    "difficulty": "borderline",
+    "input_text": "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes of user-uploaded video that is served globally. The primary concern is egress bandwidth cost over the next 12 months. S3 charges 0.09 USD per gigabyte for egress to the internet, has the most mature ecosystem of integrations, and our existing infrastructure already uses S3 SDKs throughout the codebase. R2 charges zero for egress bandwidth, offers an S3-compatible API our existing code would work against with minor configuration changes, but is a newer service with less proven track record at our projected scale and somewhat fewer third-party integration tools available.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Cloudflare R2",
+    "rationale": "On egress cost: R2 is zero vs S3's 0.09/GB on 800TB of globally-served video — that's hundreds of thousands of dollars annually. Borderline because R2's maturity concerns and ecosystem gap could plausibly justify the premium for risk-averse teams.",
+    "expected_criterion": "egress bandwidth cost over the next 12 months",
+    "expected_key_facts_a": [
+      "egress_cost_per_gb",
+      "mature_ecosystem",
+      "existing_sdk_integration"
+    ],
+    "expected_key_facts_b": [
+      "zero_egress_cost",
+      "s3_compatible_api",
+      "newer_service",
+      "fewer_integrations"
+    ]
+  },
+  "result": {
+    "input_text": "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes of user-uploaded video that is served globally. The primary concern is egress bandwidth cost over the next 12 months. S3 charges 0.09 USD per gigabyte for egress to the internet, has the most mature ecosystem of integrations, and our existing infrastructure already uses S3 SDKs throughout the codebase. R2 charges zero for egress bandwidth, offers an S3-compatible API our existing code would work against with minor configuration changes, but is a newer service with less proven track record at our projected scale and somewhat fewer third-party integration tools available.",
+    "case_id": "CASE_001",
+    "option_a_label": "Amazon S3",
+    "option_b_label": "Cloudflare R2",
+    "decision_criterion": "egress bandwidth cost",
+    "option_a_facts": {
+      "egress_cost_per_gigabyte": {
+        "value": 0.09,
+        "polarity": "supporting"
+      },
+      "mature_ecosystem": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "existing_infrastructure_support": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "egress_cost_per_gigabyte": {
+        "value": 0,
+        "polarity": "opposing"
+      },
+      "s3_compatible_api": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "newer_service": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "proven_track_record": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "third_party_integration_tools": {
+        "value": "fewer",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0.09
+        },
+        "reasoning": "Amazon S3's low egress cost per gigabyte makes it a cost-effective option.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "mature_ecosystem": true,
+          "existing_infrastructure_support": true
+        },
+        "reasoning": "With a mature ecosystem and existing infrastructure support, Amazon S3 can handle large-scale operations.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "api_compatibility",
+        "support": {
+          "s3_compatible_api": true
+        },
+        "reasoning": "Cloudflare R2's S3-compatible API ensures seamless integration with existing infrastructure.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0
+        },
+        "reasoning": "A zero egress cost per gigabyte directly undermines the cost-effectiveness of Cloudflare R2 for egress bandwidth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "maturity",
+        "support": {
+          "newer_service": true
+        },
+        "reasoning": "Being a newer service indicates a lack of maturity, which is a concern for egress bandwidth cost, as it may not have been thoroughly tested or optimized.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "reliability",
+        "support": {
+          "proven_track_record": false
+        },
+        "reasoning": "The absence of a proven track record suggests that Cloudflare R2 may not have a reliable history of handling egress bandwidth costs, which could impact its overall performance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "third_party_integration_tools": "fewer"
+        },
+        "reasoning": "Having fewer third-party integration tools may increase the complexity of integrating Cloudflare R2 with other services, which could lead to additional costs or difficulties in managing egress bandwidth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0.09
+        },
+        "reasoning": "Amazon S3's low egress cost per gigabyte makes it a cost-effective option.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "mature_ecosystem": true,
+          "existing_infrastructure_support": true
+        },
+        "reasoning": "With a mature ecosystem and existing infrastructure support, Amazon S3 can handle large-scale operations.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "api_compatibility",
+        "support": {
+          "s3_compatible_api": true
+        },
+        "reasoning": "Cloudflare R2's S3-compatible API ensures seamless integration with existing infrastructure.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0
+        },
+        "reasoning": "A zero egress cost per gigabyte directly undermines the cost-effectiveness of Cloudflare R2 for egress bandwidth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "maturity",
+        "support": {
+          "newer_service": true
+        },
+        "reasoning": "Being a newer service indicates a lack of maturity, which is a concern for egress bandwidth cost, as it may not have been thoroughly tested or optimized.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "reliability",
+        "support": {
+          "proven_track_record": false
+        },
+        "reasoning": "The absence of a proven track record suggests that Cloudflare R2 may not have a reliable history of handling egress bandwidth costs, which could impact its overall performance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "third_party_integration_tools": "fewer"
+        },
+        "reasoning": "Having fewer third-party integration tools may increase the complexity of integrating Cloudflare R2 with other services, which could lead to additional costs or difficulties in managing egress bandwidth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0.09
+        },
+        "reasoning": "Amazon S3's low egress cost per gigabyte makes it a cost-effective option.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "mature_ecosystem": true,
+          "existing_infrastructure_support": true
+        },
+        "reasoning": "With a mature ecosystem and existing infrastructure support, Amazon S3 can handle large-scale operations.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "api_compatibility",
+        "support": {
+          "s3_compatible_api": true
+        },
+        "reasoning": "Cloudflare R2's S3-compatible API ensures seamless integration with existing infrastructure.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "ablated_judge_net_count",
+        "a_args": 2,
+        "b_args": 1,
+        "opp_against_a": 0,
+        "opp_against_b": 4,
+        "score_a": 2,
+        "score_b": -3
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Amazon S3",
+    "justification": "[ablation:judge] Amazon S3 selected by net-count rule: A score = 2 (2 args - 0 opposing), B score = -3 (1 args - 4 opposing).",
+    "option_a_total_score": 2.0,
+    "option_b_total_score": -3.0
+  },
+  "metadata": {
+    "input_tokens": 2591,
+    "output_tokens": 660,
+    "total_tokens": 3251,
+    "llm_calls": 4
+  }
+}

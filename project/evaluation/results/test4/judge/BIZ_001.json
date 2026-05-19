@@ -1,0 +1,265 @@
+{
+  "case_id": "BIZ_001",
+  "ablation": "judge",
+  "case_definition": {
+    "case_id": "BIZ_001",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "FleetCo",
+    "rationale": "FleetCo ~4.8M over 5y with maintenance included; RentMax ~5.8M net plus a 6M capital shock the company cannot absorb. FleetCo wins decisively on the stated cost criterion.",
+    "expected_criterion": "total cost over the next five years",
+    "expected_key_facts_a": [
+      "monthly_lease_cost",
+      "maintenance_included",
+      "replacement_on_demand"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_maintenance",
+      "depreciation",
+      "capital_constraint"
+    ]
+  },
+  "result": {
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "case_id": "CASE_001",
+    "option_a_label": "leasing from FleetCo",
+    "option_b_label": "buying from RentMax",
+    "decision_criterion": "total cost over the next five years",
+    "option_a_facts": {
+      "monthly_rent": {
+        "value": 80000,
+        "polarity": "supporting"
+      },
+      "maintenance_included": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "replacement_vehicles_available": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_purchase_cost": {
+        "value": 6000000,
+        "polarity": "opposing"
+      },
+      "maintenance_cost": {
+        "value": 200000,
+        "polarity": "supporting"
+      },
+      "vehicle_depreciation": {
+        "value": 0.2,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "monthly_rent": 80000
+        },
+        "reasoning": "Having a fixed monthly rent of 80000 ensures predictable costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_reduction",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included, which reduces the overall cost burden over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "maintenance_cost": 200000,
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The maintenance cost of 200000 and vehicle depreciation of 0.2 demonstrate long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost_five_years",
+        "support": {
+          "upfront_purchase_cost": 6000000
+        },
+        "reasoning": "A high upfront purchase cost from RentMax directly contributes to a higher total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "monthly_rent": 80000
+        },
+        "reasoning": "Having a fixed monthly rent of 80000 ensures predictable costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_reduction",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included, which reduces the overall cost burden over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "maintenance_cost": 200000,
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The maintenance cost of 200000 and vehicle depreciation of 0.2 demonstrate long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost_five_years",
+        "support": {
+          "upfront_purchase_cost": 6000000
+        },
+        "reasoning": "A high upfront purchase cost from RentMax directly contributes to a higher total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_control",
+        "support": {
+          "monthly_rent": 80000
+        },
+        "reasoning": "Having a fixed monthly rent of 80000 ensures predictable costs over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost_reduction",
+        "support": {
+          "maintenance_included": true
+        },
+        "reasoning": "Maintenance is included, which reduces the overall cost burden over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "maintenance_cost": 200000,
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The maintenance cost of 200000 and vehicle depreciation of 0.2 demonstrate long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "ablated_judge_net_count",
+        "a_args": 2,
+        "b_args": 1,
+        "opp_against_a": 0,
+        "opp_against_b": 1,
+        "score_a": 2,
+        "score_b": 0
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "leasing from FleetCo",
+    "justification": "[ablation:judge] leasing from FleetCo selected by net-count rule: A score = 2 (2 args - 0 opposing), B score = 0 (1 args - 1 opposing).",
+    "option_a_total_score": 2.0,
+    "option_b_total_score": 0.0
+  },
+  "metadata": {
+    "input_tokens": 2454,
+    "output_tokens": 419,
+    "total_tokens": 2873,
+    "llm_calls": 4
+  }
+}

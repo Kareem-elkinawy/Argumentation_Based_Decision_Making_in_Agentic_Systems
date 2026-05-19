@@ -1,0 +1,54 @@
+{
+  "case_id": "TECH_004",
+  "ablation": "extractor",
+  "case_definition": {
+    "case_id": "TECH_004",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We need to choose a message queue between Kafka and RabbitMQ for our event-processing platform. The primary concern is sustaining high-throughput event streaming above one million events per second. Kafka is designed around a log-based architecture, has documented production deployments handling tens of millions of events per second at major tech companies, and supports horizontal partitioning natively. RabbitMQ is a traditional message broker tuned for low-latency task queues, typically handles up to roughly 50,000 messages per second per node in production, and is operationally simpler to deploy for smaller workloads. Our projected sustained throughput at launch is around 2 million events per second.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Kafka",
+    "rationale": "2M events/sec target. Kafka handles tens of millions in production; RabbitMQ tops out around 50k/node. Decisive on stated throughput criterion.",
+    "expected_criterion": "sustaining high-throughput event streaming above one million events per second",
+    "expected_key_facts_a": [
+      "log_based_architecture",
+      "throughput_capacity",
+      "horizontal_partitioning"
+    ],
+    "expected_key_facts_b": [
+      "traditional_broker",
+      "throughput_per_node",
+      "operational_simplicity"
+    ]
+  },
+  "result": {
+    "input_text": "We need to choose a message queue between Kafka and RabbitMQ for our event-processing platform. The primary concern is sustaining high-throughput event streaming above one million events per second. Kafka is designed around a log-based architecture, has documented production deployments handling tens of millions of events per second at major tech companies, and supports horizontal partitioning natively. RabbitMQ is a traditional message broker tuned for low-latency task queues, typically handles up to roughly 50,000 messages per second per node in production, and is operationally simpler to deploy for smaller workloads. Our projected sustained throughput at launch is around 2 million events per second.",
+    "case_id": "ABLATED",
+    "option_a_label": "Option A",
+    "option_b_label": "Option B",
+    "decision_criterion": "",
+    "option_a_facts": {},
+    "option_b_facts": {},
+    "option_a_arguments": [],
+    "option_b_arguments": [],
+    "opposing_claims": [],
+    "all_arguments": [],
+    "all_attacks": [],
+    "all_opposing_claims": [],
+    "attack_relations": [],
+    "accepted_arguments": [],
+    "defeated_arguments": [],
+    "defeat_trace": [],
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "No arguments were generated for either option — the extractor could not identify any structured facts from the input text.",
+    "option_a_total_score": null,
+    "option_b_total_score": null
+  },
+  "metadata": {
+    "input_tokens": 1076,
+    "output_tokens": 4,
+    "total_tokens": 1080,
+    "llm_calls": 2
+  }
+}

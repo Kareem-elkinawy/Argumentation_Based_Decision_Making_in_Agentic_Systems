@@ -1,0 +1,632 @@
+{
+  "case_id": "OPS_005",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "OPS_005",
+    "domain": "operations",
+    "difficulty": "borderline",
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Lease",
+    "rationale": "On 3-year TCO: lease 36k fixed vs buy 39k expected, plus buy carries surprise-repair exposure and a 12k upfront cash-flow hit. Lease wins by ~3k plus risk transfer. Borderline because the gap is small and operational preferences (asset ownership, depreciation) could plausibly justify buying.",
+    "expected_criterion": "total cost of ownership over three years",
+    "expected_key_facts_a": [
+      "monthly_lease_fee",
+      "service_included",
+      "three_year_total",
+      "no_repair_surprises"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_consumables",
+      "annual_service_estimate",
+      "three_year_total",
+      "surprise_repair_exposure",
+      "cash_flow_strain"
+    ]
+  },
+  "perturbed_input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or BUYING mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasign includes servcie contracts, toner, parts, AND unlimited service calls at 1,000 USD per MONTH for three units totaling 36,000 USD over three years with no exposure to repair sruprises. Buying three mid-tier UITS coSts 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD ACROSS THREE years, plus an estimtaed 4,000 USD per yer in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected WIH additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD UP front, which strains our quarterly CASH flow.",
+  "result": {
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or BUYING mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasign includes servcie contracts, toner, parts, AND unlimited service calls at 1,000 USD per MONTH for three units totaling 36,000 USD over three years with no exposure to repair sruprises. Buying three mid-tier UITS coSts 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD ACROSS THREE years, plus an estimtaed 4,000 USD per yer in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected WIH additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD UP front, which strains our quarterly CASH flow.",
+    "case_id": "CASE_001",
+    "option_a_label": "leasing enterprise printer-copier units",
+    "option_b_label": "buying mid-tier multifunction printers",
+    "decision_criterion": "total cost of ownership over three years",
+    "option_a_facts": {
+      "monthly_service_cost": {
+        "value": 1000,
+        "polarity": "supporting"
+      },
+      "total_service_cost": {
+        "value": 36000,
+        "polarity": "supporting"
+      },
+      "exposure_to_repair_surprises": {
+        "value": false,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_cost": {
+        "value": 12000,
+        "polarity": "opposing"
+      },
+      "annual_toner_and_parts": {
+        "value": 5000,
+        "polarity": "supporting"
+      },
+      "total_toner_and_parts": {
+        "value": 15000,
+        "polarity": "supporting"
+      },
+      "annual_service_calls": {
+        "value": 4000,
+        "polarity": "opposing"
+      },
+      "total_service_calls": {
+        "value": 12000,
+        "polarity": "opposing"
+      },
+      "exposure_to_repair_surprises": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_service_cost": 1000
+        },
+        "reasoning": "The monthly service cost is predictable and can be budgeted for.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.24444444444444444,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "total_cost",
+        "support": {
+          "total_service_cost": 36000
+        },
+        "reasoning": "The total service cost over three years is significantly lower, indicating cost-effectiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "maintenance_risk",
+        "support": {
+          "exposure_to_repair_surprises": false
+        },
+        "reasoning": "The exposure to repair surprises is minimized, reducing maintenance risk.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3818181818181818,
+        "score": 0.16036363636363635
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "total_toner_and_parts": 15000
+        },
+        "reasoning": "The total toner and parts cost over three years is significantly lower than the upfront cost, indicating long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 0.425,
+        "score": 0.28900000000000003
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reduced_maintenance_expenses",
+        "support": {
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "The annual toner and parts cost is substantial, indicating a need for regular maintenance, but the total cost is still lower than the upfront cost.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 0.38666666666666666,
+        "score": 0.22426666666666664
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "upfront_expenses",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "The high upfront cost of mid-tier multifunction printers directly contributes to the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ongoing_expenses",
+        "support": {
+          "annual_service_calls": 4000
+        },
+        "reasoning": "The high annual service calls for mid-tier multifunction printers contribute to the ongoing expenses, increasing the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "total_expenses",
+        "support": {
+          "total_service_calls": 12000
+        },
+        "reasoning": "The high total service calls for mid-tier multifunction printers directly impact the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "predictability",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "The exposure to repair surprises associated with mid-tier multifunction printers makes it difficult to accurately predict the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.41,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_service_cost": 1000
+        },
+        "reasoning": "The monthly service cost is predictable and can be budgeted for.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.24444444444444444,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "total_cost",
+        "support": {
+          "total_service_cost": 36000
+        },
+        "reasoning": "The total service cost over three years is significantly lower, indicating cost-effectiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "maintenance_risk",
+        "support": {
+          "exposure_to_repair_surprises": false
+        },
+        "reasoning": "The exposure to repair surprises is minimized, reducing maintenance risk.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3818181818181818,
+        "score": 0.16036363636363635
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "total_toner_and_parts": 15000
+        },
+        "reasoning": "The total toner and parts cost over three years is significantly lower than the upfront cost, indicating long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 0.425,
+        "score": 0.28900000000000003
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reduced_maintenance_expenses",
+        "support": {
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "The annual toner and parts cost is substantial, indicating a need for regular maintenance, but the total cost is still lower than the upfront cost.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 0.38666666666666666,
+        "score": 0.22426666666666664
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.88,
+        "label": "ARG_A_002 (total_cost, rel=0.88) preferred over ARG_B_001 (long_term_savings, rel=0.68) on criterion 'total cost of ownership over three years'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.88,
+        "label": "ARG_A_002 (total_cost, rel=0.88) preferred over ARG_B_002 (reduced_maintenance_expenses, rel=0.58) on criterion 'total cost of ownership over three years'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.68,
+        "label": "ARG_B_001 (long_term_savings, rel=0.68) preferred over ARG_A_001 (predictable_expenses, rel=0.22) on criterion 'total cost of ownership over three years'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.68,
+        "label": "ARG_B_001 (long_term_savings, rel=0.68) preferred over ARG_A_003 (maintenance_risk, rel=0.42) on criterion 'total cost of ownership over three years'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.58,
+        "label": "ARG_B_002 (reduced_maintenance_expenses, rel=0.58) preferred over ARG_A_001 (predictable_expenses, rel=0.22) on criterion 'total cost of ownership over three years'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.58,
+        "label": "ARG_B_002 (reduced_maintenance_expenses, rel=0.58) preferred over ARG_A_003 (maintenance_risk, rel=0.42) on criterion 'total cost of ownership over three years'"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (upfront_expenses, rel=0.67) targets ARG_B_001 (long_term_savings, rel=0.68) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (upfront_expenses, rel=0.67) targets ARG_B_002 (reduced_maintenance_expenses, rel=0.58) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_002 (ongoing_expenses, rel=0.83) targets ARG_B_001 (long_term_savings, rel=0.68) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_002 (ongoing_expenses, rel=0.83) targets ARG_B_002 (reduced_maintenance_expenses, rel=0.58) of OPTION_B"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_B_003 (total_expenses, rel=0.92) targets ARG_B_001 (long_term_savings, rel=0.68) of OPTION_B"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_B_003 (total_expenses, rel=0.92) targets ARG_B_002 (reduced_maintenance_expenses, rel=0.58) of OPTION_B"
+      },
+      {
+        "id": "ATK_013",
+        "attacker_id": "OPP_B_004",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.41,
+        "label": "OPP_B_004 (predictability, rel=0.41) targets ARG_B_001 (long_term_savings, rel=0.68) of OPTION_B"
+      },
+      {
+        "id": "ATK_014",
+        "attacker_id": "OPP_B_004",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.41,
+        "label": "OPP_B_004 (predictability, rel=0.41) targets ARG_B_002 (reduced_maintenance_expenses, rel=0.58) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "upfront_expenses",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "The high upfront cost of mid-tier multifunction printers directly contributes to the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ongoing_expenses",
+        "support": {
+          "annual_service_calls": 4000
+        },
+        "reasoning": "The high annual service calls for mid-tier multifunction printers contribute to the ongoing expenses, increasing the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "total_expenses",
+        "support": {
+          "total_service_calls": 12000
+        },
+        "reasoning": "The high total service calls for mid-tier multifunction printers directly impact the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "predictability",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "The exposure to repair surprises associated with mid-tier multifunction printers makes it difficult to accurately predict the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.41,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_003"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_003"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_004",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_004",
+        "ARG_B_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "total_cost",
+        "support": {
+          "total_service_cost": 36000
+        },
+        "reasoning": "The total service cost over three years is significantly lower, indicating cost-effectiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "maintenance_risk",
+        "support": {
+          "exposure_to_repair_surprises": false
+        },
+        "reasoning": "The exposure to repair surprises is minimized, reducing maintenance risk.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3818181818181818,
+        "score": 0.16036363636363635
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "total_toner_and_parts": 15000
+        },
+        "reasoning": "The total toner and parts cost over three years is significantly lower than the upfront cost, indicating long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 0.425,
+        "score": 0.28900000000000003
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reduced_maintenance_expenses",
+        "support": {
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "The annual toner and parts cost is substantial, indicating a need for regular maintenance, but the total cost is still lower than the upfront cost.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 0.38666666666666666,
+        "score": 0.22426666666666664
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_service_cost": 1000
+        },
+        "reasoning": "The monthly service cost is predictable and can be budgeted for.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.24444444444444444,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": [
+          "ARG_A_001"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "leasing enterprise printer-copier units",
+    "justification": "Based on the decision criterion of total cost of ownership over three years, I recommend leasing enterprise printer-copier units. The strongest reason for this recommendation is that leasing these units results in significantly lower total service costs over three years, making it a cost-effective option.\n\nWhile buying mid-tier multifunction printers has some advantages, such as potentially lower toner and parts costs over time, it also comes with higher upfront costs and ongoing expenses that can increase the total cost of ownership. The high upfront cost of these printers is a notable weakness of this option.\n\nThis is a clear win for leasing enterprise printer-copier units, with a decisive advantage in terms of total cost of ownership over three years.",
+    "option_a_total_score": 1.0403636363636364,
+    "option_b_total_score": 0.5132666666666666
+  },
+  "metadata": {
+    "input_tokens": 6232,
+    "output_tokens": 1413,
+    "total_tokens": 7645,
+    "llm_calls": 7
+  }
+}

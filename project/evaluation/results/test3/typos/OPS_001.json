@@ -1,0 +1,437 @@
+{
+  "case_id": "OPS_001",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "OPS_001",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "We need to pick a parcel shipping partner for our e-commerce business. The main concern is on-time delivery reliability for next-day shipments. SwiftShip publishes an on-time delivery rate of 96 percent for next-day service, has next-day coverage in 47 of 50 states, and provides automated real-time tracking. BudgetPost charges 30 percent less per parcel, has on-time delivery rates between 70 and 80 percent for next-day shipments, covers only 30 states with next-day service, and provides tracking that updates once per day. Our customers have consistently flagged late deliveries as the top complaint.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "SwiftShip",
+    "rationale": "Reliability criterion: SwiftShip dominates on every relevant dimension. Cost advantage is off-criterion. Clear.",
+    "expected_criterion": "on-time delivery reliability for next-day shipments",
+    "expected_key_facts_a": [
+      "on_time_delivery_rate",
+      "next_day_coverage",
+      "real_time_tracking"
+    ],
+    "expected_key_facts_b": [
+      "lower_cost",
+      "on_time_delivery_rate",
+      "next_day_coverage",
+      "daily_tracking_only"
+    ]
+  },
+  "perturbed_input_text": "We NEED to pick a parcel shipping partner for our e-commerce business. The main concern is on-time delivery reliability for next-day shipments. SwiftShip publishes an oN-time delivery rate of 96 percent for next-day service, has next-dya coverage in 47 of 50 states, and provides autOmated real-time tracking. BudgetPost charges 30 percent less per parcel, has on-time delivery rtaes between 70 and 80 PERCENT FOR next-day shipments, covers only 30 states WITH next-day service, and provides tracking THAT updates once per da.y Our customers HAVE consistently FLAGGED LATE deliveries as THE top complaint.",
+  "result": {
+    "input_text": "We NEED to pick a parcel shipping partner for our e-commerce business. The main concern is on-time delivery reliability for next-day shipments. SwiftShip publishes an oN-time delivery rate of 96 percent for next-day service, has next-dya coverage in 47 of 50 states, and provides autOmated real-time tracking. BudgetPost charges 30 percent less per parcel, has on-time delivery rtaes between 70 and 80 PERCENT FOR next-day shipments, covers only 30 states WITH next-day service, and provides tracking THAT updates once per da.y Our customers HAVE consistently FLAGGED LATE deliveries as THE top complaint.",
+    "case_id": "CASE_001",
+    "option_a_label": "SwiftShip",
+    "option_b_label": "BudgetPost",
+    "decision_criterion": "on-time delivery reliability",
+    "option_a_facts": {
+      "on_time_delivery_rate": {
+        "value": 96,
+        "polarity": "supporting"
+      },
+      "next_day_coverage_states": {
+        "value": 47,
+        "polarity": "supporting"
+      },
+      "automated_tracking": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "cost_per_parcel": {
+        "value": 0.7,
+        "polarity": "supporting"
+      },
+      "on_time_delivery_rate": {
+        "value": 75,
+        "polarity": "opposing"
+      },
+      "next_day_coverage_states": {
+        "value": 30,
+        "polarity": "opposing"
+      },
+      "tracking_updates_frequency": {
+        "value": 1,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "on_time_delivery",
+        "support": {
+          "on_time_delivery_rate": 96
+        },
+        "reasoning": "A 96% on-time delivery rate indicates a high level of reliability for meeting delivery deadlines.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "geographic_coverage",
+        "support": {
+          "next_day_coverage_states": 47
+        },
+        "reasoning": "SwiftShip's ability to cover 47 states next day demonstrates a wide geographic reach and reliability in meeting delivery needs across a large area.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.17
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "logistical_efficiency",
+        "support": {
+          "automated_tracking": true
+        },
+        "reasoning": "The implementation of automated tracking enhances logistical efficiency and reliability by providing real-time visibility into the delivery process.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "cost_per_parcel": 0.7
+        },
+        "reasoning": "A cost per parcel of 0.7 indicates cost-effectiveness.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1517857142857143,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "on_time_delivery",
+        "support": {
+          "on_time_delivery_rate": 75
+        },
+        "reasoning": "A 75% on-time delivery rate is below the expected standard for reliable on-time delivery, indicating a weakness in BudgetPost's ability to meet this criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "geographic_coverage",
+        "support": {
+          "next_day_coverage_states": 30
+        },
+        "reasoning": "BudgetPost's limited next-day coverage in 30 states suggests a weakness in its ability to provide reliable on-time delivery across a wide geographic area.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "tracking_transparency",
+        "support": {
+          "tracking_updates_frequency": 1
+        },
+        "reasoning": "BudgetPost's infrequent tracking updates (only 1 update) undermine transparency and trust in its on-time delivery reliability, making it difficult for customers to track their packages.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "on_time_delivery",
+        "support": {
+          "on_time_delivery_rate": 96
+        },
+        "reasoning": "A 96% on-time delivery rate indicates a high level of reliability for meeting delivery deadlines.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "geographic_coverage",
+        "support": {
+          "next_day_coverage_states": 47
+        },
+        "reasoning": "SwiftShip's ability to cover 47 states next day demonstrates a wide geographic reach and reliability in meeting delivery needs across a large area.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.17
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "logistical_efficiency",
+        "support": {
+          "automated_tracking": true
+        },
+        "reasoning": "The implementation of automated tracking enhances logistical efficiency and reliability by providing real-time visibility into the delivery process.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "cost_per_parcel": 0.7
+        },
+        "reasoning": "A cost per parcel of 0.7 indicates cost-effectiveness.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1517857142857143,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (on_time_delivery, rel=0.95) preferred over ARG_B_001 (cost_effectiveness, rel=0.17) on criterion 'on-time delivery reliability'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.67,
+        "label": "ARG_A_003 (logistical_efficiency, rel=0.67) preferred over ARG_B_001 (cost_effectiveness, rel=0.17) on criterion 'on-time delivery reliability'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (on_time_delivery, rel=0.85) targets ARG_B_001 (cost_effectiveness, rel=0.17) of OPTION_B"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_B_002 (geographic_coverage, rel=0.60) targets ARG_B_001 (cost_effectiveness, rel=0.17) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.4,
+        "label": "OPP_B_003 (tracking_transparency, rel=0.40) targets ARG_B_001 (cost_effectiveness, rel=0.17) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "on_time_delivery",
+        "support": {
+          "on_time_delivery_rate": 75
+        },
+        "reasoning": "A 75% on-time delivery rate is below the expected standard for reliable on-time delivery, indicating a weakness in BudgetPost's ability to meet this criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "geographic_coverage",
+        "support": {
+          "next_day_coverage_states": 30
+        },
+        "reasoning": "BudgetPost's limited next-day coverage in 30 states suggests a weakness in its ability to provide reliable on-time delivery across a wide geographic area.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "tracking_transparency",
+        "support": {
+          "tracking_updates_frequency": 1
+        },
+        "reasoning": "BudgetPost's infrequent tracking updates (only 1 update) undermine transparency and trust in its on-time delivery reliability, making it difficult for customers to track their packages.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "on_time_delivery",
+        "support": {
+          "on_time_delivery_rate": 96
+        },
+        "reasoning": "A 96% on-time delivery rate indicates a high level of reliability for meeting delivery deadlines.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "geographic_coverage",
+        "support": {
+          "next_day_coverage_states": 47
+        },
+        "reasoning": "SwiftShip's ability to cover 47 states next day demonstrates a wide geographic reach and reliability in meeting delivery needs across a large area.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.17
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "logistical_efficiency",
+        "support": {
+          "automated_tracking": true
+        },
+        "reasoning": "The implementation of automated tracking enhances logistical efficiency and reliability by providing real-time visibility into the delivery process.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "cost_per_parcel": 0.7
+        },
+        "reasoning": "A cost per parcel of 0.7 indicates cost-effectiveness.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1517857142857143,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003"
+        ],
+        "defeated": [
+          "ARG_B_001"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "SwiftShip",
+    "justification": "Based on the decision criterion of on-time delivery reliability, I recommend SwiftShip as the preferred option. The strongest reason for this recommendation is SwiftShip's high on-time delivery rate of 96%, which indicates a high level of reliability in meeting delivery deadlines. While BudgetPost's cost-effectiveness is a notable advantage, it is outweighed by its weaker on-time delivery record and limited geographic coverage.\n\nIt's worth noting that BudgetPost's limited next-day coverage in 30 states and its infrequent tracking updates do raise concerns about its ability to provide reliable on-time delivery across a wide geographic area and maintain transparency in its delivery process. However, SwiftShip's strong on-time delivery record and wide geographic reach make it the more reliable choice for meeting delivery deadlines. This is a clear win for SwiftShip.",
+    "option_a_total_score": 1.79,
+    "option_b_total_score": 0.0
+  },
+  "metadata": {
+    "input_tokens": 5130,
+    "output_tokens": 1092,
+    "total_tokens": 6222,
+    "llm_calls": 7
+  }
+}

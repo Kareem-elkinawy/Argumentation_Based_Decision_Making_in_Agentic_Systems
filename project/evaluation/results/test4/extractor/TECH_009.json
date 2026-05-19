@@ -1,0 +1,55 @@
+{
+  "case_id": "TECH_009",
+  "ablation": "extractor",
+  "case_definition": {
+    "case_id": "TECH_009",
+    "domain": "tech",
+    "difficulty": "borderline",
+    "input_text": "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes of user-uploaded video that is served globally. The primary concern is egress bandwidth cost over the next 12 months. S3 charges 0.09 USD per gigabyte for egress to the internet, has the most mature ecosystem of integrations, and our existing infrastructure already uses S3 SDKs throughout the codebase. R2 charges zero for egress bandwidth, offers an S3-compatible API our existing code would work against with minor configuration changes, but is a newer service with less proven track record at our projected scale and somewhat fewer third-party integration tools available.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Cloudflare R2",
+    "rationale": "On egress cost: R2 is zero vs S3's 0.09/GB on 800TB of globally-served video — that's hundreds of thousands of dollars annually. Borderline because R2's maturity concerns and ecosystem gap could plausibly justify the premium for risk-averse teams.",
+    "expected_criterion": "egress bandwidth cost over the next 12 months",
+    "expected_key_facts_a": [
+      "egress_cost_per_gb",
+      "mature_ecosystem",
+      "existing_sdk_integration"
+    ],
+    "expected_key_facts_b": [
+      "zero_egress_cost",
+      "s3_compatible_api",
+      "newer_service",
+      "fewer_integrations"
+    ]
+  },
+  "result": {
+    "input_text": "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes of user-uploaded video that is served globally. The primary concern is egress bandwidth cost over the next 12 months. S3 charges 0.09 USD per gigabyte for egress to the internet, has the most mature ecosystem of integrations, and our existing infrastructure already uses S3 SDKs throughout the codebase. R2 charges zero for egress bandwidth, offers an S3-compatible API our existing code would work against with minor configuration changes, but is a newer service with less proven track record at our projected scale and somewhat fewer third-party integration tools available.",
+    "case_id": "ABLATED",
+    "option_a_label": "Option A",
+    "option_b_label": "Option B",
+    "decision_criterion": "",
+    "option_a_facts": {},
+    "option_b_facts": {},
+    "option_a_arguments": [],
+    "option_b_arguments": [],
+    "opposing_claims": [],
+    "all_arguments": [],
+    "all_attacks": [],
+    "all_opposing_claims": [],
+    "attack_relations": [],
+    "accepted_arguments": [],
+    "defeated_arguments": [],
+    "defeat_trace": [],
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "No arguments were generated for either option — the extractor could not identify any structured facts from the input text.",
+    "option_a_total_score": null,
+    "option_b_total_score": null
+  },
+  "metadata": {
+    "input_tokens": 1076,
+    "output_tokens": 4,
+    "total_tokens": 1080,
+    "llm_calls": 2
+  }
+}

@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -253,6 +254,54 @@ def judge_agent(state: ArgumentationState) -> dict:
       4. Sum scores per side → winner.
       5. LLM produces a 3-sentence justification.
     """
+    # Ablation: replace the entire judge with a trivial "side with more arguments wins" rule.
+    # Bypasses LLM relevance scoring, attack graph, gradual semantics, and justification.
+    if os.getenv("ABLATE") == "judge":
+        print("[Judge] ABLATED - net-count baseline: (FOR-args) - (opposing claims against this side).")
+        a_args = state.get("option_a_arguments", []) or []
+        b_args = state.get("option_b_arguments", []) or []
+        opposing = state.get("opposing_claims", []) or []
+        a_label = state.get("option_a_label", "Option A")
+        b_label = state.get("option_b_label", "Option B")
+
+        # Opposing claim's `.claim` field names the side it is AGAINST
+        opp_against_a = sum(1 for o in opposing if getattr(o, "claim", None) == "OPTION_A"
+                            or (isinstance(o, dict) and o.get("claim") == "OPTION_A"))
+        opp_against_b = sum(1 for o in opposing if getattr(o, "claim", None) == "OPTION_B"
+                            or (isinstance(o, dict) and o.get("claim") == "OPTION_B"))
+
+        score_a = len(a_args) - opp_against_a
+        score_b = len(b_args) - opp_against_b
+
+        if score_a >= score_b:
+            winner, winner_label = "OPTION_A", a_label
+        else:
+            winner, winner_label = "OPTION_B", b_label
+
+        return {
+            "all_arguments": a_args + b_args,
+            "all_attacks": [],
+            "all_opposing_claims": opposing,
+            "attack_relations": [],
+            "accepted_arguments": a_args + b_args,
+            "defeated_arguments": [],
+            "defeat_trace": [{
+                "step": "ablated_judge_net_count",
+                "a_args": len(a_args), "b_args": len(b_args),
+                "opp_against_a": opp_against_a, "opp_against_b": opp_against_b,
+                "score_a": score_a, "score_b": score_b,
+            }],
+            "decision": winner,
+            "decision_label": winner_label,
+            "justification": (
+                f"[ablation:judge] {winner_label} selected by net-count rule: "
+                f"A score = {score_a} ({len(a_args)} args - {opp_against_a} opposing), "
+                f"B score = {score_b} ({len(b_args)} args - {opp_against_b} opposing)."
+            ),
+            "option_a_total_score": float(score_a),
+            "option_b_total_score": float(score_b),
+        }
+    
     option_a_label = state["option_a_label"]
     option_b_label = state["option_b_label"]
     decision_criterion = state["decision_criterion"]

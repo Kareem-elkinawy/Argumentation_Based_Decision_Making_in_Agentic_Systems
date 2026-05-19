@@ -1,0 +1,53 @@
+{
+  "case_id": "TECH_006",
+  "ablation": "extractor",
+  "case_definition": {
+    "case_id": "TECH_006",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Docker + Kubernetes",
+    "rationale": "On scaling responsiveness: 15-30s vs 4-6 min, against a minute-long 5x spike profile. Kubernetes is the only option that can actually scale fast enough.",
+    "expected_criterion": "horizontal scaling responsiveness during sudden traffic spikes",
+    "expected_key_facts_a": [
+      "autoscale_time_seconds",
+      "rolling_deployments",
+      "observability_integration"
+    ],
+    "expected_key_facts_b": [
+      "provision_time_minutes",
+      "custom_scripting_required"
+    ]
+  },
+  "result": {
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+    "case_id": "ABLATED",
+    "option_a_label": "Option A",
+    "option_b_label": "Option B",
+    "decision_criterion": "",
+    "option_a_facts": {},
+    "option_b_facts": {},
+    "option_a_arguments": [],
+    "option_b_arguments": [],
+    "opposing_claims": [],
+    "all_arguments": [],
+    "all_attacks": [],
+    "all_opposing_claims": [],
+    "attack_relations": [],
+    "accepted_arguments": [],
+    "defeated_arguments": [],
+    "defeat_trace": [],
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "No arguments were generated for either option — the extractor could not identify any structured facts from the input text.",
+    "option_a_total_score": null,
+    "option_b_total_score": null
+  },
+  "metadata": {
+    "input_tokens": 1076,
+    "output_tokens": 4,
+    "total_tokens": 1080,
+    "llm_calls": 2
+  }
+}

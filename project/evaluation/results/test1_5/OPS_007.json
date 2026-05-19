@@ -1,0 +1,392 @@
+{
+  "case_id": "OPS_007",
+  "case_definition": {
+    "case_id": "OPS_007",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements for our new government client. The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Tier-3 colocation",
+    "rationale": "Physical security certification criterion: colocation already has SOC2 + ISO + FedRAMP; on-prem needs 12-18 months and capex. Decisive against the client deadline.",
+    "expected_criterion": "meeting physical security certification requirements",
+    "expected_key_facts_a": [
+      "badge_access",
+      "guard_rounds",
+      "no_third_party_certifications",
+      "certification_timeline_months",
+      "capex_required"
+    ],
+    "expected_key_facts_b": [
+      "soc2_iso_fedramp_certified",
+      "armed_security",
+      "biometric_access",
+      "third_party_pentest_reports"
+    ]
+  },
+  "result": {
+    "input_text": "Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements for our new government client. The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+    "case_id": "CASE_001",
+    "option_a_label": "on-premises data center",
+    "option_b_label": "Tier-3 colocation facility",
+    "decision_criterion": "meeting physical security certification requirements",
+    "option_a_facts": {
+      "security_team_experience": {
+        "value": "12 to 18 months",
+        "polarity": "opposing"
+      },
+      "capex_required": {
+        "value": "significant",
+        "polarity": "opposing"
+      },
+      "security_guard_schedule": {
+        "value": "night-only",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "third_party_certifications": {
+        "value": "SOC 2 Type II, ISO 27001, FedRAMP Moderate",
+        "polarity": "supporting"
+      },
+      "security_guard_schedule": {
+        "value": "24-7",
+        "polarity": "supporting"
+      },
+      "security_staff": {
+        "value": "armed",
+        "polarity": "supporting"
+      },
+      "biometric_access_controls": {
+        "value": "multi-factor",
+        "polarity": "supporting"
+      },
+      "penetration_test_reports": {
+        "value": "quarterly",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "compliance",
+        "support": {
+          "third_party_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+        },
+        "reasoning": "The presence of SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications demonstrates compliance with physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "physical_presence",
+        "support": {
+          "security_guard_schedule": "24-7"
+        },
+        "reasoning": "The 24-7 security guard schedule ensures a physical presence at all times, enhancing physical security.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "armed_response",
+        "support": {
+          "security_staff": "armed"
+        },
+        "reasoning": "The presence of armed security staff enables an immediate and effective response to potential security threats.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.93,
+        "survival_factor": 1.0,
+        "score": 0.93
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "biometric_access_controls": "multi-factor"
+        },
+        "reasoning": "The use of multi-factor biometric access controls ensures that only authorized personnel can access the facility.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.78
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "vulnerability_identification",
+        "support": {
+          "penetration_test_reports": "quarterly"
+        },
+        "reasoning": "Regular quarterly penetration test reports help identify vulnerabilities and ensure the facility's physical security is regularly assessed.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_cost",
+        "support": {
+          "capex_required": "significant"
+        },
+        "reasoning": "The significant capex required for on-premises data center indicates a substantial upfront cost, which may be a barrier to meeting physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.43,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_coverage",
+        "support": {
+          "security_guard_schedule": "night-only"
+        },
+        "reasoning": "The limited security guard schedule of night-only may not provide adequate coverage to meet physical security certification requirements, which often require around-the-clock monitoring.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "compliance",
+        "support": {
+          "third_party_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+        },
+        "reasoning": "The presence of SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications demonstrates compliance with physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "physical_presence",
+        "support": {
+          "security_guard_schedule": "24-7"
+        },
+        "reasoning": "The 24-7 security guard schedule ensures a physical presence at all times, enhancing physical security.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "armed_response",
+        "support": {
+          "security_staff": "armed"
+        },
+        "reasoning": "The presence of armed security staff enables an immediate and effective response to potential security threats.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.93,
+        "survival_factor": 1.0,
+        "score": 0.93
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "biometric_access_controls": "multi-factor"
+        },
+        "reasoning": "The use of multi-factor biometric access controls ensures that only authorized personnel can access the facility.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.78
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "vulnerability_identification",
+        "support": {
+          "penetration_test_reports": "quarterly"
+        },
+        "reasoning": "Regular quarterly penetration test reports help identify vulnerabilities and ensure the facility's physical security is regularly assessed.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_cost",
+        "support": {
+          "capex_required": "significant"
+        },
+        "reasoning": "The significant capex required for on-premises data center indicates a substantial upfront cost, which may be a barrier to meeting physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.43,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_coverage",
+        "support": {
+          "security_guard_schedule": "night-only"
+        },
+        "reasoning": "The limited security guard schedule of night-only may not provide adequate coverage to meet physical security certification requirements, which often require around-the-clock monitoring.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "compliance",
+        "support": {
+          "third_party_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+        },
+        "reasoning": "The presence of SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications demonstrates compliance with physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "physical_presence",
+        "support": {
+          "security_guard_schedule": "24-7"
+        },
+        "reasoning": "The 24-7 security guard schedule ensures a physical presence at all times, enhancing physical security.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "armed_response",
+        "support": {
+          "security_staff": "armed"
+        },
+        "reasoning": "The presence of armed security staff enables an immediate and effective response to potential security threats.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.93,
+        "survival_factor": 1.0,
+        "score": 0.93
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "biometric_access_controls": "multi-factor"
+        },
+        "reasoning": "The use of multi-factor biometric access controls ensures that only authorized personnel can access the facility.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.78
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "vulnerability_identification",
+        "support": {
+          "penetration_test_reports": "quarterly"
+        },
+        "reasoning": "Regular quarterly penetration test reports help identify vulnerabilities and ensure the facility's physical security is regularly assessed.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003",
+          "ARG_B_004",
+          "ARG_B_005"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Tier-3 colocation facility",
+    "justification": "Based on the decision criterion of meeting physical security certification requirements, I recommend choosing the Tier-3 colocation facility. The strongest reason for this recommendation is that it has a robust physical security presence, anchored in the presence of 24-7 security guards, armed security staff, and multi-factor biometric access controls. While the on-premises data center has some notable weaknesses, including a significant upfront cost and limited security guard coverage, the colocation facility's comprehensive security measures make it a more suitable choice. This is a clear win, with the colocation facility's advantages outweighing the data center's limitations.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 3.65
+  },
+  "metadata": {
+    "input_tokens": 4962,
+    "output_tokens": 1203,
+    "total_tokens": 6165,
+    "llm_calls": 7
+  }
+}

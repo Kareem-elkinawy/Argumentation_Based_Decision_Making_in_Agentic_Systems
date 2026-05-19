@@ -1,0 +1,355 @@
+{
+  "case_id": "OPS_005",
+  "ablation": "judge",
+  "case_definition": {
+    "case_id": "OPS_005",
+    "domain": "operations",
+    "difficulty": "borderline",
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Lease",
+    "rationale": "On 3-year TCO: lease 36k fixed vs buy 39k expected, plus buy carries surprise-repair exposure and a 12k upfront cash-flow hit. Lease wins by ~3k plus risk transfer. Borderline because the gap is small and operational preferences (asset ownership, depreciation) could plausibly justify buying.",
+    "expected_criterion": "total cost of ownership over three years",
+    "expected_key_facts_a": [
+      "monthly_lease_fee",
+      "service_included",
+      "three_year_total",
+      "no_repair_surprises"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_consumables",
+      "annual_service_estimate",
+      "three_year_total",
+      "surprise_repair_exposure",
+      "cash_flow_strain"
+    ]
+  },
+  "result": {
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow.",
+    "case_id": "CASE_001",
+    "option_a_label": "leasing enterprise printer-copier units",
+    "option_b_label": "buying mid-tier multifunction printers",
+    "decision_criterion": "total cost of ownership over three years",
+    "option_a_facts": {
+      "monthly_service_cost": {
+        "value": 1000,
+        "polarity": "supporting"
+      },
+      "total_service_cost": {
+        "value": 36000,
+        "polarity": "supporting"
+      },
+      "exposure_to_repair_surprises": {
+        "value": false,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_cost": {
+        "value": 12000,
+        "polarity": "opposing"
+      },
+      "annual_toner_and_parts": {
+        "value": 5000,
+        "polarity": "supporting"
+      },
+      "total_toner_and_parts": {
+        "value": 45000,
+        "polarity": "supporting"
+      },
+      "annual_service_calls": {
+        "value": 4000,
+        "polarity": "supporting"
+      },
+      "total_service_calls": {
+        "value": 12000,
+        "polarity": "supporting"
+      },
+      "exposure_to_repair_surprises": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_service_cost": 1000
+        },
+        "reasoning": "Leasing enterprise printer-copier units allows for predictable monthly service costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "total_service_cost",
+        "support": {
+          "total_service_cost": 36000
+        },
+        "reasoning": "The total service cost over three years is $36,000, which is a significant portion of the total cost of ownership.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "total_toner_and_parts": 45000,
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "The total cost of toner and parts over three years is $45,000, and the annual cost of toner and parts is $5,000, indicating significant long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "annual_expenses",
+        "support": {
+          "annual_service_calls": 4000
+        },
+        "reasoning": "The annual cost of service calls is $4,000, which contributes to the overall annual expenses of owning a mid-tier multifunction printer.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "upfront_expenses",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "The high upfront cost of mid-tier multifunction printers directly contributes to a higher total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reliability_uncertainty",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "The potential for repair surprises associated with mid-tier multifunction printers introduces uncertainty and increases the likelihood of unexpected expenses, negatively impacting the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_service_cost": 1000
+        },
+        "reasoning": "Leasing enterprise printer-copier units allows for predictable monthly service costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "total_service_cost",
+        "support": {
+          "total_service_cost": 36000
+        },
+        "reasoning": "The total service cost over three years is $36,000, which is a significant portion of the total cost of ownership.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "total_toner_and_parts": 45000,
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "The total cost of toner and parts over three years is $45,000, and the annual cost of toner and parts is $5,000, indicating significant long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "annual_expenses",
+        "support": {
+          "annual_service_calls": 4000
+        },
+        "reasoning": "The annual cost of service calls is $4,000, which contributes to the overall annual expenses of owning a mid-tier multifunction printer.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "upfront_expenses",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "The high upfront cost of mid-tier multifunction printers directly contributes to a higher total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reliability_uncertainty",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "The potential for repair surprises associated with mid-tier multifunction printers introduces uncertainty and increases the likelihood of unexpected expenses, negatively impacting the total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_service_cost": 1000
+        },
+        "reasoning": "Leasing enterprise printer-copier units allows for predictable monthly service costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "total_service_cost",
+        "support": {
+          "total_service_cost": 36000
+        },
+        "reasoning": "The total service cost over three years is $36,000, which is a significant portion of the total cost of ownership.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_savings",
+        "support": {
+          "total_toner_and_parts": 45000,
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "The total cost of toner and parts over three years is $45,000, and the annual cost of toner and parts is $5,000, indicating significant long-term savings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "annual_expenses",
+        "support": {
+          "annual_service_calls": 4000
+        },
+        "reasoning": "The annual cost of service calls is $4,000, which contributes to the overall annual expenses of owning a mid-tier multifunction printer.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "ablated_judge_net_count",
+        "a_args": 2,
+        "b_args": 2,
+        "opp_against_a": 0,
+        "opp_against_b": 2,
+        "score_a": 2,
+        "score_b": 0
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "leasing enterprise printer-copier units",
+    "justification": "[ablation:judge] leasing enterprise printer-copier units selected by net-count rule: A score = 2 (2 args - 0 opposing), B score = 0 (2 args - 2 opposing).",
+    "option_a_total_score": 2.0,
+    "option_b_total_score": 0.0
+  },
+  "metadata": {
+    "input_tokens": 2691,
+    "output_tokens": 721,
+    "total_tokens": 3412,
+    "llm_calls": 4
+  }
+}

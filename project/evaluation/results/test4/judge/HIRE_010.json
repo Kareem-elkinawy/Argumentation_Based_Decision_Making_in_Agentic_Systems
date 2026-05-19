@@ -1,0 +1,345 @@
+{
+  "case_id": "HIRE_010",
+  "ablation": "judge",
+  "case_definition": {
+    "case_id": "HIRE_010",
+    "domain": "hiring",
+    "difficulty": "borderline",
+    "input_text": "We must fill our VP of Engineering role and have two finalists. The primary concern is scaling the engineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has scaled engineering from 30 to 200 at a similar-stage SaaS company, brings a network of senior engineering leaders willing to follow her, but has been described in references as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of our current engineering director with three years at the company, strong existing culture fit, deep technical credibility with the existing team, but has only ever managed up to 25 people directly and has no prior experience leading 4x growth.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Internal promotion",
+    "rationale": "4x scaling criterion. Alpha has the direct scaling outcome and recruiting network; Beta caps at 25 and has no scaling track record. But borderline because culture preservation + existing trust could plausibly outweigh raw scaling experience for a culture-sensitive org. Tipping to internal as defensible on continuity through transition.",
+    "expected_criterion": "scaling engineering organization from 20 to 80 in 18 months",
+    "expected_key_facts_a": [
+      "prior_scaling_experience",
+      "leader_recruiting_network",
+      "heavy_handed_reference"
+    ],
+    "expected_key_facts_b": [
+      "years_at_company",
+      "culture_fit",
+      "technical_credibility",
+      "max_team_managed",
+      "no_scaling_experience"
+    ]
+  },
+  "result": {
+    "input_text": "We must fill our VP of Engineering role and have two finalists. The primary concern is scaling the engineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has scaled engineering from 30 to 200 at a similar-stage SaaS company, brings a network of senior engineering leaders willing to follow her, but has been described in references as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of our current engineering director with three years at the company, strong existing culture fit, deep technical credibility with the existing team, but has only ever managed up to 25 people directly and has no prior experience leading 4x growth.",
+    "case_id": "CASE_001",
+    "option_a_label": "External Hire",
+    "option_b_label": "Internal Promotion",
+    "decision_criterion": "Scaling the engineering organization",
+    "option_a_facts": {
+      "prior_scaling_experience": {
+        "value": 170,
+        "polarity": "supporting"
+      },
+      "network_of_leaders": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "heavy_handed": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "culture_fit": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "technical_credibility": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "direct_management_experience": {
+        "value": 25,
+        "polarity": "supporting"
+      },
+      "prior_leadership_experience": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_experience",
+        "support": {
+          "prior_scaling_experience": 170
+        },
+        "reasoning": "The individual has prior scaling experience of 170, indicating they can effectively scale the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership_network",
+        "support": {
+          "network_of_leaders": true
+        },
+        "reasoning": "The individual has a network of leaders, which can be leveraged to support the scaling of the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_potential",
+        "support": {
+          "culture_fit": true,
+          "technical_credibility": true
+        },
+        "reasoning": "The fact culture_fit=true and technical_credibility=true demonstrate a strong foundation for leadership within the organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "management_depth",
+        "support": {
+          "direct_management_experience": 25
+        },
+        "reasoning": "With direct_management_experience=25, the candidate has a significant amount of experience in managing teams.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_ability",
+        "support": {
+          "prior_leadership_experience": false
+        },
+        "reasoning": "The fact prior_leadership_experience=false suggests a lack of proven leadership skills, which is crucial for scaling the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_style",
+        "support": {
+          "heavy_handed": true
+        },
+        "reasoning": "External Hire's heavy-handed approach may hinder effective scaling of the engineering organization, as it may not adapt well to the unique needs and challenges of a growing team.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_experience",
+        "support": {
+          "prior_scaling_experience": 170
+        },
+        "reasoning": "The individual has prior scaling experience of 170, indicating they can effectively scale the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership_network",
+        "support": {
+          "network_of_leaders": true
+        },
+        "reasoning": "The individual has a network of leaders, which can be leveraged to support the scaling of the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_potential",
+        "support": {
+          "culture_fit": true,
+          "technical_credibility": true
+        },
+        "reasoning": "The fact culture_fit=true and technical_credibility=true demonstrate a strong foundation for leadership within the organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "management_depth",
+        "support": {
+          "direct_management_experience": 25
+        },
+        "reasoning": "With direct_management_experience=25, the candidate has a significant amount of experience in managing teams.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_ability",
+        "support": {
+          "prior_leadership_experience": false
+        },
+        "reasoning": "The fact prior_leadership_experience=false suggests a lack of proven leadership skills, which is crucial for scaling the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_style",
+        "support": {
+          "heavy_handed": true
+        },
+        "reasoning": "External Hire's heavy-handed approach may hinder effective scaling of the engineering organization, as it may not adapt well to the unique needs and challenges of a growing team.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_experience",
+        "support": {
+          "prior_scaling_experience": 170
+        },
+        "reasoning": "The individual has prior scaling experience of 170, indicating they can effectively scale the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership_network",
+        "support": {
+          "network_of_leaders": true
+        },
+        "reasoning": "The individual has a network of leaders, which can be leveraged to support the scaling of the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_potential",
+        "support": {
+          "culture_fit": true,
+          "technical_credibility": true
+        },
+        "reasoning": "The fact culture_fit=true and technical_credibility=true demonstrate a strong foundation for leadership within the organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "management_depth",
+        "support": {
+          "direct_management_experience": 25
+        },
+        "reasoning": "With direct_management_experience=25, the candidate has a significant amount of experience in managing teams.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "ablated_judge_net_count",
+        "a_args": 2,
+        "b_args": 2,
+        "opp_against_a": 1,
+        "opp_against_b": 1,
+        "score_a": 1,
+        "score_b": 1
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "External Hire",
+    "justification": "[ablation:judge] External Hire selected by net-count rule: A score = 1 (2 args - 1 opposing), B score = 1 (2 args - 1 opposing).",
+    "option_a_total_score": 1.0,
+    "option_b_total_score": 1.0
+  },
+  "metadata": {
+    "input_tokens": 3239,
+    "output_tokens": 611,
+    "total_tokens": 3850,
+    "llm_calls": 6
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "TECH_001",
+  "ablation": "extractor",
+  "case_definition": {
+    "case_id": "TECH_001",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The main concern is strong data consistency for monetary transactions. MongoDB offers a flexible schema and high horizontal scalability but provides only eventual consistency by default and limited multi-document ACID guarantees. PostgreSQL provides full ACID compliance, mature transactional guarantees, and decades of use in banking systems, though it scales horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "PostgreSQL",
+    "rationale": "Criterion is strong consistency for monetary transactions. PostgreSQL has full ACID and a banking track record; MongoDB's default eventual consistency directly violates the criterion. Scaling/schema points are off-criterion.",
+    "expected_criterion": "strong data consistency for monetary transactions",
+    "expected_key_facts_a": [
+      "flexible_schema",
+      "horizontal_scalability",
+      "eventual_consistency",
+      "limited_acid"
+    ],
+    "expected_key_facts_b": [
+      "full_acid_compliance",
+      "transactional_guarantees",
+      "banking_track_record",
+      "stricter_schema"
+    ]
+  },
+  "result": {
+    "input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The main concern is strong data consistency for monetary transactions. MongoDB offers a flexible schema and high horizontal scalability but provides only eventual consistency by default and limited multi-document ACID guarantees. PostgreSQL provides full ACID compliance, mature transactional guarantees, and decades of use in banking systems, though it scales horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems.",
+    "case_id": "ABLATED",
+    "option_a_label": "Option A",
+    "option_b_label": "Option B",
+    "decision_criterion": "",
+    "option_a_facts": {},
+    "option_b_facts": {},
+    "option_a_arguments": [],
+    "option_b_arguments": [],
+    "opposing_claims": [],
+    "all_arguments": [],
+    "all_attacks": [],
+    "all_opposing_claims": [],
+    "attack_relations": [],
+    "accepted_arguments": [],
+    "defeated_arguments": [],
+    "defeat_trace": [],
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "No arguments were generated for either option — the extractor could not identify any structured facts from the input text.",
+    "option_a_total_score": null,
+    "option_b_total_score": null
+  },
+  "metadata": {
+    "input_tokens": 1076,
+    "output_tokens": 4,
+    "total_tokens": 1080,
+    "llm_calls": 2
+  }
+}
