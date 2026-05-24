@@ -1,0 +1,481 @@
+{
+  "case_id": "HIRE_002",
+  "ablation": "critic_a",
+  "case_definition": {
+    "case_id": "HIRE_002",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a junior developer for our product team. The primary concern is ability to ship working features in the first 90 days. Candidate Alpha is a bootcamp graduate with a public portfolio of six shipped side projects on GitHub, two with real users, and contributes weekly to an open-source project. Candidate Beta holds a strong CS degree from a respected university with high marks in algorithms and theory but has no shipped projects, no public code, and self-describes as more interested in research than product work. Both candidates have similar communication scores from screening.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Bootcamp graduate",
+    "rationale": "Shipping in 90 days favors the candidate who has demonstrably shipped (Alpha) over the one with theory but no ship record (Beta). Clear.",
+    "expected_criterion": "ability to ship working features in the first 90 days",
+    "expected_key_facts_a": [
+      "bootcamp_background",
+      "public_portfolio",
+      "projects_with_users",
+      "open_source_contributions"
+    ],
+    "expected_key_facts_b": [
+      "cs_degree",
+      "algorithm_strength",
+      "no_shipped_projects",
+      "research_orientation"
+    ]
+  },
+  "result": {
+    "input_text": "We are hiring a junior developer for our product team. The primary concern is ability to ship working features in the first 90 days. Candidate Alpha is a bootcamp graduate with a public portfolio of six shipped side projects on GitHub, two with real users, and contributes weekly to an open-source project. Candidate Beta holds a strong CS degree from a respected university with high marks in algorithms and theory but has no shipped projects, no public code, and self-describes as more interested in research than product work. Both candidates have similar communication scores from screening.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "ability to ship working features in the first 90 days",
+    "option_a_facts": {
+      "public_portfolio": {
+        "value": 6,
+        "polarity": "supporting"
+      },
+      "side_projects_with_users": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "open_source_contributions": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "shipped_projects": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "education": {
+        "value": "bootcamp",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "education": {
+        "value": "CS degree",
+        "polarity": "supporting"
+      },
+      "marks_in_algorithms": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "marks_in_theory": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "research_interests": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "public_code": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "shipped_projects": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_history",
+        "support": {
+          "shipped_projects": true
+        },
+        "reasoning": "The fact that Candidate Alpha has shipped projects in the past indicates their ability to meet the 90-day deadline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "collaboration",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open-source contributions demonstrate their ability to work with others and potentially collaborate on shipping features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "public_profile",
+        "support": {
+          "public_portfolio": 6
+        },
+        "reasoning": "A public portfolio with 6 items suggests that Candidate Alpha has a strong track record of creating and sharing their work, which can help them meet the 90-day deadline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.51,
+        "survival_factor": 0.3566433566433566,
+        "score": 0.18188811188811188
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "user_engagement",
+        "support": {
+          "side_projects_with_users": 2
+        },
+        "reasoning": "Having side projects with users indicates that Candidate Alpha has experience working with real people and can potentially leverage this to ship features that meet user needs within the first 90 days.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 0.25203252032520324,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_background",
+        "support": {
+          "education": "CS degree",
+          "marks_in_algorithms": "high",
+          "marks_in_theory": "high"
+        },
+        "reasoning": "A CS degree and high marks in algorithms and theory demonstrate a strong technical background, indicating the ability to understand and implement complex systems.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_speed",
+        "support": {
+          "education": "bootcamp"
+        },
+        "reasoning": "A bootcamp education may not provide the same level of depth and breadth as a traditional degree, potentially hindering Candidate Alpha's ability to quickly grasp and implement complex features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.29,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_history",
+        "support": {
+          "shipped_projects": true
+        },
+        "reasoning": "The fact that Candidate Alpha has shipped projects in the past indicates their ability to meet the 90-day deadline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "collaboration",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open-source contributions demonstrate their ability to work with others and potentially collaborate on shipping features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "public_profile",
+        "support": {
+          "public_portfolio": 6
+        },
+        "reasoning": "A public portfolio with 6 items suggests that Candidate Alpha has a strong track record of creating and sharing their work, which can help them meet the 90-day deadline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.51,
+        "survival_factor": 0.3566433566433566,
+        "score": 0.18188811188811188
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "user_engagement",
+        "support": {
+          "side_projects_with_users": 2
+        },
+        "reasoning": "Having side projects with users indicates that Candidate Alpha has experience working with real people and can potentially leverage this to ship features that meet user needs within the first 90 days.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 0.25203252032520324,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_background",
+        "support": {
+          "education": "CS degree",
+          "marks_in_algorithms": "high",
+          "marks_in_theory": "high"
+        },
+        "reasoning": "A CS degree and high marks in algorithms and theory demonstrate a strong technical background, indicating the ability to understand and implement complex systems.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (technical_background, rel=0.92) preferred over ARG_A_001 (shipping_history, rel=0.67) on criterion 'ability to ship working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (technical_background, rel=0.92) preferred over ARG_A_002 (collaboration, rel=0.42) on criterion 'ability to ship working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (technical_background, rel=0.92) preferred over ARG_A_003 (public_profile, rel=0.51) on criterion 'ability to ship working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_004",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (technical_background, rel=0.92) preferred over ARG_A_004 (user_engagement, rel=0.31) on criterion 'ability to ship working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.29,
+        "label": "OPP_A_001 (shipping_speed, rel=0.29) targets ARG_A_001 (shipping_history, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.29,
+        "label": "OPP_A_001 (shipping_speed, rel=0.29) targets ARG_A_002 (collaboration, rel=0.42) of OPTION_A"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.29,
+        "label": "OPP_A_001 (shipping_speed, rel=0.29) targets ARG_A_003 (public_profile, rel=0.51) of OPTION_A"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_004",
+        "attack_type": "self_weakness",
+        "strength": 0.29,
+        "label": "OPP_A_001 (shipping_speed, rel=0.29) targets ARG_A_004 (user_engagement, rel=0.31) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_speed",
+        "support": {
+          "education": "bootcamp"
+        },
+        "reasoning": "A bootcamp education may not provide the same level of depth and breadth as a traditional degree, potentially hindering Candidate Alpha's ability to quickly grasp and implement complex features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.29,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_003"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_004"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_004"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_history",
+        "support": {
+          "shipped_projects": true
+        },
+        "reasoning": "The fact that Candidate Alpha has shipped projects in the past indicates their ability to meet the 90-day deadline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "collaboration",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open-source contributions demonstrate their ability to work with others and potentially collaborate on shipping features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "public_profile",
+        "support": {
+          "public_portfolio": 6
+        },
+        "reasoning": "A public portfolio with 6 items suggests that Candidate Alpha has a strong track record of creating and sharing their work, which can help them meet the 90-day deadline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.51,
+        "survival_factor": 0.3566433566433566,
+        "score": 0.18188811188811188
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_background",
+        "support": {
+          "education": "CS degree",
+          "marks_in_algorithms": "high",
+          "marks_in_theory": "high"
+        },
+        "reasoning": "A CS degree and high marks in algorithms and theory demonstrate a strong technical background, indicating the ability to understand and implement complex systems.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "user_engagement",
+        "support": {
+          "side_projects_with_users": 2
+        },
+        "reasoning": "Having side projects with users indicates that Candidate Alpha has experience working with real people and can potentially leverage this to ship features that meet user needs within the first 90 days.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 0.25203252032520324,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_A_004"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Candidate Beta",
+    "justification": "Based on the decision criterion of shipping working features in the first 90 days, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's technical background, which demonstrates a strong ability to understand and implement complex systems. This is a significant advantage, as it directly addresses the ability to ship working features within the first 90 days.\n\nWhile Candidate Alpha has some strengths, such as a history of shipping projects and experience working with others, Candidate Beta's technical background is a more compelling argument. Additionally, it's worth noting that Candidate Alpha's bootcamp education may potentially hinder their ability to quickly grasp and implement complex features, which is a notable weakness.\n\nThis is a clear win for Candidate Beta, with a strong technical background that gives them a significant advantage in meeting the 90-day deadline.",
+    "option_a_total_score": 0.5958569469580453,
+    "option_b_total_score": 0.92
+  },
+  "metadata": {
+    "input_tokens": 5343,
+    "output_tokens": 1251,
+    "total_tokens": 6594,
+    "llm_calls": 7
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "case_id": "HIRE_005",
+  "ablation": "critic_a",
+  "case_definition": {
+    "case_id": "HIRE_005",
+    "domain": "hiring",
+    "difficulty": "borderline",
+    "input_text": "We must fill our engineering tech lead role and have narrowed to two candidates. The primary concern is team continuity and morale during a critical product transition. Candidate Alpha is an internal promotion of a senior engineer with four years on the team, strong existing relationships, deep familiarity with our codebase and culture, but has never formally led a team and her last performance review noted concerns about handling conflict. Candidate Beta is an external hire from a direct competitor, has six years of team-lead experience including leading two successful product transitions, brings fresh outside perspective, but our team has expressed worry about an outsider in this role during a stressful period.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Internal promotion",
+    "rationale": "Team continuity criterion favors the internal candidate with relationships + culture fit during a stressful transition, despite leadership gap. Borderline because Beta's proven transition experience could plausibly outweigh team morale concerns.",
+    "expected_criterion": "team continuity and morale during product transition",
+    "expected_key_facts_a": [
+      "years_on_team",
+      "existing_relationships",
+      "codebase_familiarity",
+      "culture_fit",
+      "no_lead_experience",
+      "conflict_handling_concern"
+    ],
+    "expected_key_facts_b": [
+      "lead_experience_years",
+      "product_transition_track_record",
+      "outside_perspective",
+      "team_concerned_about_outsider"
+    ]
+  },
+  "result": {
+    "input_text": "We must fill our engineering tech lead role and have narrowed to two candidates. The primary concern is team continuity and morale during a critical product transition. Candidate Alpha is an internal promotion of a senior engineer with four years on the team, strong existing relationships, deep familiarity with our codebase and culture, but has never formally led a team and her last performance review noted concerns about handling conflict. Candidate Beta is an external hire from a direct competitor, has six years of team-lead experience including leading two successful product transitions, brings fresh outside perspective, but our team has expressed worry about an outsider in this role during a stressful period.",
+    "case_id": "CASE_001",
+    "option_a_label": "Internal Promotion",
+    "option_b_label": "External Hire",
+    "decision_criterion": "Team Continuity and Morale",
+    "option_a_facts": {
+      "existing_relationships": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "familiarity_with_codebase": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "team_leadership_experience": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "conflict_handling": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "team_leadership_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "fresh_perspective": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "outside_hire": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "team_continuity",
+        "support": {
+          "existing_relationships": true,
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Existing relationships and familiarity with the codebase contribute to team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4466666666666667,
+        "score": 0.29926666666666674
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "morale",
+        "support": {
+          "existing_relationships": true,
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Existing relationships and familiarity with the codebase support morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4466666666666667,
+        "score": 0.29926666666666674
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "continuity",
+        "support": {
+          "team_leadership_experience": true
+        },
+        "reasoning": "The fact team_leadership_experience=true suggests that the external hire has leadership experience, which can help maintain continuity within the team.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "morale",
+        "support": {
+          "fresh_perspective": true
+        },
+        "reasoning": "A fresh perspective, as indicated by fresh_perspective=true, can boost team morale and create a more positive work environment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "leadership_capability",
+        "support": {
+          "team_leadership_experience": false
+        },
+        "reasoning": "Lack of team leadership experience undermines the ability to maintain team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "conflict_resolution",
+        "support": {
+          "conflict_handling": false
+        },
+        "reasoning": "Inability to handle conflicts negatively impacts team morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "team_continuity",
+        "support": {
+          "existing_relationships": true,
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Existing relationships and familiarity with the codebase contribute to team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4466666666666667,
+        "score": 0.29926666666666674
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "morale",
+        "support": {
+          "existing_relationships": true,
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Existing relationships and familiarity with the codebase support morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4466666666666667,
+        "score": 0.29926666666666674
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "continuity",
+        "support": {
+          "team_leadership_experience": true
+        },
+        "reasoning": "The fact team_leadership_experience=true suggests that the external hire has leadership experience, which can help maintain continuity within the team.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "morale",
+        "support": {
+          "fresh_perspective": true
+        },
+        "reasoning": "A fresh perspective, as indicated by fresh_perspective=true, can boost team morale and create a more positive work environment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_B_001 (continuity, rel=0.83) preferred over ARG_A_001 (team_continuity, rel=0.67) on criterion 'Team Continuity and Morale'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_B_001 (continuity, rel=0.83) preferred over ARG_A_002 (morale, rel=0.67) on criterion 'Team Continuity and Morale'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_B_002 (morale, rel=0.83) preferred over ARG_A_001 (team_continuity, rel=0.67) on criterion 'Team Continuity and Morale'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.83,
+        "label": "ARG_B_002 (morale, rel=0.83) preferred over ARG_A_002 (morale, rel=0.67) on criterion 'Team Continuity and Morale'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.22,
+        "label": "OPP_A_001 (leadership_capability, rel=0.22) targets ARG_A_001 (team_continuity, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.22,
+        "label": "OPP_A_001 (leadership_capability, rel=0.22) targets ARG_A_002 (morale, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.68,
+        "label": "OPP_A_002 (conflict_resolution, rel=0.68) targets ARG_A_001 (team_continuity, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.68,
+        "label": "OPP_A_002 (conflict_resolution, rel=0.68) targets ARG_A_002 (morale, rel=0.67) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "leadership_capability",
+        "support": {
+          "team_leadership_experience": false
+        },
+        "reasoning": "Lack of team leadership experience undermines the ability to maintain team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "conflict_resolution",
+        "support": {
+          "conflict_handling": false
+        },
+        "reasoning": "Inability to handle conflicts negatively impacts team morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "team_continuity",
+        "support": {
+          "existing_relationships": true,
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Existing relationships and familiarity with the codebase contribute to team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4466666666666667,
+        "score": 0.29926666666666674
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "morale",
+        "support": {
+          "existing_relationships": true,
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Existing relationships and familiarity with the codebase support morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.4466666666666667,
+        "score": 0.29926666666666674
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "continuity",
+        "support": {
+          "team_leadership_experience": true
+        },
+        "reasoning": "The fact team_leadership_experience=true suggests that the external hire has leadership experience, which can help maintain continuity within the team.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "morale",
+        "support": {
+          "fresh_perspective": true
+        },
+        "reasoning": "A fresh perspective, as indicated by fresh_perspective=true, can boost team morale and create a more positive work environment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "External Hire",
+    "justification": "Based on the decision criterion of Team Continuity and Morale, I recommend choosing External Hire (Option B) as the best option. The strongest reason for this recommendation is that an external hire with leadership experience can help maintain continuity within the team, as indicated by the fact that they have leadership experience. \n\nWhile Internal Promotion (Option A) has some advantages, such as existing relationships and familiarity with the codebase, which can contribute to team continuity and morale, it is ultimately outweighed by the benefits of an external hire. Notably, an external hire can bring a fresh perspective that can boost team morale and create a more positive work environment. This is a clear win for Option B.",
+    "option_a_total_score": 0.5985333333333335,
+    "option_b_total_score": 1.66
+  },
+  "metadata": {
+    "input_tokens": 5540,
+    "output_tokens": 1111,
+    "total_tokens": 6651,
+    "llm_calls": 8
+  }
+}

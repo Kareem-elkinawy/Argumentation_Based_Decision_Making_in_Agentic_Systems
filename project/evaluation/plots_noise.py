@@ -11,7 +11,7 @@ Reads CSVs from metrics_noise.py and produces:
 Requires: matplotlib, numpy
 
 Usage:
-    python evaluation/plots_noise.py
+    C:\Python313\python.exe evaluation/plots_noise.py
 """
 
 import csv
@@ -267,7 +267,7 @@ def plot_overview(rows: list, noise_floor: float, baseline_acc: float,
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylim(0, max(n_vals, default=10) + 2)
-    ax.set_ylabel("Count (out of n=10)")
+    ax.set_ylabel(f"Count (out of n={max(n_vals, default=0)})")
     ax.set_title("Raw counts: flips vs correct")
     ax.legend(loc="upper right", fontsize=9)
 

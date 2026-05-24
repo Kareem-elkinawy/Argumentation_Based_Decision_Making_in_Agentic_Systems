@@ -1,0 +1,445 @@
+{
+  "case_id": "HIRE_007",
+  "ablation": "critic_b",
+  "case_definition": {
+    "case_id": "HIRE_007",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a sales representative for our planned German market expansion. The main concern is winning enterprise deals in Germany within the first year. Candidate Alpha is a generalist with seven years of strong domestic enterprise sales, speaks no German, has never sold into the EU, and has no German enterprise network. Candidate Beta is bilingual in German and English, has eight years of enterprise SaaS sales experience in the DACH region, brings an established network including four prior buyer-side relationships at our target German accounts, and has lived in Munich for the past decade. Both candidates pass our character and team-fit screens.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Candidate Beta",
+    "rationale": "Winning German enterprise deals: Beta has language, region, network, and target-account relationships. Alpha has none of these. Clear.",
+    "expected_criterion": "winning enterprise deals in Germany within the first year",
+    "expected_key_facts_a": [
+      "domestic_sales_years",
+      "no_german_language",
+      "no_eu_experience",
+      "no_german_network"
+    ],
+    "expected_key_facts_b": [
+      "bilingual",
+      "dach_sales_years",
+      "buyer_relationships_at_targets",
+      "local_residency_years"
+    ]
+  },
+  "result": {
+    "input_text": "We are hiring a sales representative for our planned German market expansion. The main concern is winning enterprise deals in Germany within the first year. Candidate Alpha is a generalist with seven years of strong domestic enterprise sales, speaks no German, has never sold into the EU, and has no German enterprise network. Candidate Beta is bilingual in German and English, has eight years of enterprise SaaS sales experience in the DACH region, brings an established network including four prior buyer-side relationships at our target German accounts, and has lived in Munich for the past decade. Both candidates pass our character and team-fit screens.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "winning enterprise deals in Germany within the first year",
+    "option_a_facts": {
+      "years_of_sales_experience": {
+        "value": 7,
+        "polarity": "supporting"
+      },
+      "language_skills": {
+        "value": "no German",
+        "polarity": "opposing"
+      },
+      "eu_sales_experience": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "german_network": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "language_skills": {
+        "value": "bilingual",
+        "polarity": "supporting"
+      },
+      "years_of_sales_experience": {
+        "value": 8,
+        "polarity": "supporting"
+      },
+      "eu_sales_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "german_network": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "local_knowledge": {
+        "value": "Munich",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "sales_experience",
+        "support": {
+          "years_of_sales_experience": 7
+        },
+        "reasoning": "Seven years of sales experience increases the chances of winning enterprise deals in Germany within the first year.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1847826086956522,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "language_skills",
+        "support": {
+          "language_skills": "bilingual"
+        },
+        "reasoning": "Candidate Beta's bilingual language skills enable effective communication with German clients.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.28
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "sales_experience",
+        "support": {
+          "years_of_sales_experience": 8
+        },
+        "reasoning": "With 8 years of sales experience, Candidate Beta has the necessary expertise to close deals.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "eu_sales_experience",
+        "support": {
+          "eu_sales_experience": true
+        },
+        "reasoning": "Candidate Beta's experience in EU sales will be beneficial in winning deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "local_network",
+        "support": {
+          "german_network": true
+        },
+        "reasoning": "Candidate Beta's established network in Germany will facilitate successful deal-making.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.62,
+        "survival_factor": 1.0,
+        "score": 0.62
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "local_knowledge",
+        "support": {
+          "local_knowledge": "Munich"
+        },
+        "reasoning": "Candidate Beta's knowledge of Munich will help them navigate the local market and identify opportunities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.31
+      }
+    ],
+    "opposing_claims": [],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "sales_experience",
+        "support": {
+          "years_of_sales_experience": 7
+        },
+        "reasoning": "Seven years of sales experience increases the chances of winning enterprise deals in Germany within the first year.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1847826086956522,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "language_skills",
+        "support": {
+          "language_skills": "bilingual"
+        },
+        "reasoning": "Candidate Beta's bilingual language skills enable effective communication with German clients.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.28
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "sales_experience",
+        "support": {
+          "years_of_sales_experience": 8
+        },
+        "reasoning": "With 8 years of sales experience, Candidate Beta has the necessary expertise to close deals.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "eu_sales_experience",
+        "support": {
+          "eu_sales_experience": true
+        },
+        "reasoning": "Candidate Beta's experience in EU sales will be beneficial in winning deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "local_network",
+        "support": {
+          "german_network": true
+        },
+        "reasoning": "Candidate Beta's established network in Germany will facilitate successful deal-making.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.62,
+        "survival_factor": 1.0,
+        "score": 0.62
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "local_knowledge",
+        "support": {
+          "local_knowledge": "Munich"
+        },
+        "reasoning": "Candidate Beta's knowledge of Munich will help them navigate the local market and identify opportunities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.31
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.28,
+        "label": "ARG_B_001 (language_skills, rel=0.28) preferred over ARG_A_001 (sales_experience, rel=0.17) on criterion 'winning enterprise deals in Germany within the first year'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.75,
+        "label": "ARG_B_002 (sales_experience, rel=0.75) preferred over ARG_A_001 (sales_experience, rel=0.17) on criterion 'winning enterprise deals in Germany within the first year'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_003",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.42,
+        "label": "ARG_B_003 (eu_sales_experience, rel=0.42) preferred over ARG_A_001 (sales_experience, rel=0.17) on criterion 'winning enterprise deals in Germany within the first year'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_004",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.62,
+        "label": "ARG_B_004 (local_network, rel=0.62) preferred over ARG_A_001 (sales_experience, rel=0.17) on criterion 'winning enterprise deals in Germany within the first year'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_005",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.31,
+        "label": "ARG_B_005 (local_knowledge, rel=0.31) preferred over ARG_A_001 (sales_experience, rel=0.17) on criterion 'winning enterprise deals in Germany within the first year'"
+      }
+    ],
+    "all_opposing_claims": [],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_003",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_004",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_005",
+        "ARG_A_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "language_skills",
+        "support": {
+          "language_skills": "bilingual"
+        },
+        "reasoning": "Candidate Beta's bilingual language skills enable effective communication with German clients.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.28
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "sales_experience",
+        "support": {
+          "years_of_sales_experience": 8
+        },
+        "reasoning": "With 8 years of sales experience, Candidate Beta has the necessary expertise to close deals.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "eu_sales_experience",
+        "support": {
+          "eu_sales_experience": true
+        },
+        "reasoning": "Candidate Beta's experience in EU sales will be beneficial in winning deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "local_network",
+        "support": {
+          "german_network": true
+        },
+        "reasoning": "Candidate Beta's established network in Germany will facilitate successful deal-making.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.62,
+        "survival_factor": 1.0,
+        "score": 0.62
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "local_knowledge",
+        "support": {
+          "local_knowledge": "Munich"
+        },
+        "reasoning": "Candidate Beta's knowledge of Munich will help them navigate the local market and identify opportunities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.31
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "sales_experience",
+        "support": {
+          "years_of_sales_experience": 7
+        },
+        "reasoning": "Seven years of sales experience increases the chances of winning enterprise deals in Germany within the first year.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.17,
+        "survival_factor": 0.1847826086956522,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003",
+          "ARG_B_004",
+          "ARG_B_005"
+        ],
+        "defeated": [
+          "ARG_A_001"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Candidate Beta",
+    "justification": "Based on the decision criterion of winning enterprise deals in Germany within the first year, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's extensive sales experience, which significantly increases their chances of success in this area. \n\nWhile Candidate Alpha has some experience in sales, Candidate Beta's stronger sales experience and additional skills, such as language skills and knowledge of the local market, give them a significant advantage. \n\nThis was a clear win for Candidate Beta, with a strong set of arguments that demonstrate their ability to succeed in winning enterprise deals in Germany within the first year.",
+    "option_a_total_score": 0.0,
+    "option_b_total_score": 2.38
+  },
+  "metadata": {
+    "input_tokens": 4038,
+    "output_tokens": 953,
+    "total_tokens": 4991,
+    "llm_calls": 5
+  }
+}

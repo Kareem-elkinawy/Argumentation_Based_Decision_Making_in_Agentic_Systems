@@ -1,0 +1,257 @@
+{
+  "case_id": "TECH_005",
+  "ablation": "advocate_b",
+  "case_definition": {
+    "case_id": "TECH_005",
+    "domain": "tech",
+    "difficulty": "borderline",
+    "input_text": "We must pick the implementation language for a new latency-critical service between Rust and Go. The primary concern is achieving the lowest possible p99 latency under heavy concurrent load. Rust offers zero-cost abstractions, no garbage collector, and benchmarked p99 latencies 20 to 30 percent lower than Go for comparable workloads in independent studies. Go has a garbage collector that introduces small but measurable pause times, ships with mature concurrency primitives, has faster development velocity for our team given prior experience, and is currently used by every other service in our stack. Our team has limited prior Rust experience.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Rust",
+    "rationale": "Pure p99 latency: Rust wins by 20-30% via no-GC and zero-cost abstractions. Borderline because Go's velocity, ecosystem fit, and team experience could plausibly outweigh raw latency for a less hot-path service. The criterion strictly tips Rust.",
+    "expected_criterion": "lowest possible p99 latency under heavy concurrent load",
+    "expected_key_facts_a": [
+      "zero_cost_abstractions",
+      "no_garbage_collector",
+      "p99_latency_advantage"
+    ],
+    "expected_key_facts_b": [
+      "garbage_collector_pauses",
+      "concurrency_primitives",
+      "team_experience",
+      "stack_consistency"
+    ]
+  },
+  "result": {
+    "input_text": "We must pick the implementation language for a new latency-critical service between Rust and Go. The primary concern is achieving the lowest possible p99 latency under heavy concurrent load. Rust offers zero-cost abstractions, no garbage collector, and benchmarked p99 latencies 20 to 30 percent lower than Go for comparable workloads in independent studies. Go has a garbage collector that introduces small but measurable pause times, ships with mature concurrency primitives, has faster development velocity for our team given prior experience, and is currently used by every other service in our stack. Our team has limited prior Rust experience.",
+    "case_id": "CASE_001",
+    "option_a_label": "Rust",
+    "option_b_label": "Go",
+    "decision_criterion": "lowest possible p99 latency under heavy concurrent load",
+    "option_a_facts": {
+      "zero_cost_abstractions": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "no_garbage_collector": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "p99_latency": {
+        "value": 30,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "garbage_collector": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "pause_times": {
+        "value": "small but measurable",
+        "polarity": "opposing"
+      },
+      "mature_concurrency_primitives": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "development_velocity": {
+        "value": "faster",
+        "polarity": "supporting"
+      },
+      "prior_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "current_usage": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "concurrency",
+        "support": {
+          "zero_cost_abstractions": true
+        },
+        "reasoning": "Rust's zero-cost abstractions enable efficient concurrent programming, making it suitable for heavy concurrent loads.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "latency",
+        "support": {
+          "p99_latency": 30
+        },
+        "reasoning": "Rust's p99 latency of 30 indicates low latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "concurrency_overhead",
+        "support": {
+          "garbage_collector": true
+        },
+        "reasoning": "The presence of a garbage collector in Go introduces additional overhead under heavy concurrent load, which can negatively impact p99 latency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "latency_variability",
+        "support": {
+          "pause_times": "small but measurable"
+        },
+        "reasoning": "The existence of small but measurable pause times in Go indicates variability in latency, which can increase p99 latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "concurrency",
+        "support": {
+          "zero_cost_abstractions": true
+        },
+        "reasoning": "Rust's zero-cost abstractions enable efficient concurrent programming, making it suitable for heavy concurrent loads.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "latency",
+        "support": {
+          "p99_latency": 30
+        },
+        "reasoning": "Rust's p99 latency of 30 indicates low latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "concurrency_overhead",
+        "support": {
+          "garbage_collector": true
+        },
+        "reasoning": "The presence of a garbage collector in Go introduces additional overhead under heavy concurrent load, which can negatively impact p99 latency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "latency_variability",
+        "support": {
+          "pause_times": "small but measurable"
+        },
+        "reasoning": "The existence of small but measurable pause times in Go indicates variability in latency, which can increase p99 latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "concurrency",
+        "support": {
+          "zero_cost_abstractions": true
+        },
+        "reasoning": "Rust's zero-cost abstractions enable efficient concurrent programming, making it suitable for heavy concurrent loads.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "latency",
+        "support": {
+          "p99_latency": 30
+        },
+        "reasoning": "Rust's p99 latency of 30 indicates low latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Rust",
+    "justification": "Based on the decision criterion of achieving the lowest possible p99 latency under heavy concurrent load, I recommend choosing Rust. The strongest reason for this choice is that Rust's zero-cost abstractions enable efficient concurrent programming, making it suitable for heavy concurrent loads. While Go's lack of arguments in favor of it may seem like a disadvantage, it's worth noting that Rust's p99 latency of 30 is a notable advantage, but it's also worth considering that Go's garbage collector could introduce additional overhead under heavy concurrent load, which could negatively impact p99 latency. This was a clear win for Rust.",
+    "option_a_total_score": 1.5,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 3784,
+    "output_tokens": 861,
+    "total_tokens": 4645,
+    "llm_calls": 6
+  }
+}

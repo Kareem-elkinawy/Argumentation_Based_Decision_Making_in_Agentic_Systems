@@ -1,0 +1,248 @@
+{
+  "case_id": "TECH_003",
+  "ablation": "critic_a",
+  "case_definition": {
+    "case_id": "TECH_003",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We are choosing between React and Vue.js for the frontend of our new product. The main concern is developer hiring pool in our local market over the next two years. React has approximately 4,800 listed developers in our regional job market with median 3 years of experience, and dominates the frontend market share in our industry at 71 percent. Vue.js has approximately 700 listed developers locally with median 2 years of experience, holds a smaller 10 percent industry market share, and has a steeper plateau of advanced practitioners available locally. Both frameworks would technically meet our product requirements.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "React",
+    "rationale": "On hiring pool: React 4,800 vs Vue 700, 71% vs 10% market share. Decisive on the criterion. Technical fit is equal so doesn't tip the balance.",
+    "expected_criterion": "developer hiring pool in our local market",
+    "expected_key_facts_a": [
+      "local_developer_count",
+      "median_experience_years",
+      "industry_market_share"
+    ],
+    "expected_key_facts_b": [
+      "local_developer_count",
+      "median_experience_years",
+      "industry_market_share",
+      "fewer_advanced_practitioners"
+    ]
+  },
+  "result": {
+    "input_text": "We are choosing between React and Vue.js for the frontend of our new product. The main concern is developer hiring pool in our local market over the next two years. React has approximately 4,800 listed developers in our regional job market with median 3 years of experience, and dominates the frontend market share in our industry at 71 percent. Vue.js has approximately 700 listed developers locally with median 2 years of experience, holds a smaller 10 percent industry market share, and has a steeper plateau of advanced practitioners available locally. Both frameworks would technically meet our product requirements.",
+    "case_id": "CASE_001",
+    "option_a_label": "React",
+    "option_b_label": "Vue.js",
+    "decision_criterion": "developer hiring pool in our local market",
+    "option_a_facts": {
+      "market_share": {
+        "value": 71,
+        "polarity": "supporting"
+      },
+      "listed_developers": {
+        "value": 4800,
+        "polarity": "supporting"
+      },
+      "median_experience": {
+        "value": 3,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "market_share": {
+        "value": 10,
+        "polarity": "opposing"
+      },
+      "listed_developers": {
+        "value": 700,
+        "polarity": "supporting"
+      },
+      "median_experience": {
+        "value": 2,
+        "polarity": "opposing"
+      },
+      "advanced_practitioners": {
+        "value": "steeper plateau",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": 4800
+        },
+        "reasoning": "React's large developer pool, with 4800 listed developers, indicates a strong talent base for hiring.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "developer_experience",
+        "support": {
+          "median_experience": 3
+        },
+        "reasoning": "The median experience of 3 years for React developers suggests a well-established and experienced talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 1.0,
+        "score": 0.41
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": "700"
+        },
+        "reasoning": "The fact that there are 700 listed developers indicates a large pool of potential candidates.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.34313725490196073,
+        "score": 0.12009803921568625
+      }
+    ],
+    "opposing_claims": [],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": 4800
+        },
+        "reasoning": "React's large developer pool, with 4800 listed developers, indicates a strong talent base for hiring.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "developer_experience",
+        "support": {
+          "median_experience": 3
+        },
+        "reasoning": "The median experience of 3 years for React developers suggests a well-established and experienced talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 1.0,
+        "score": 0.41
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": "700"
+        },
+        "reasoning": "The fact that there are 700 listed developers indicates a large pool of potential candidates.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.34313725490196073,
+        "score": 0.12009803921568625
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.67,
+        "label": "ARG_A_001 (developer_pool_size, rel=0.67) preferred over ARG_B_001 (developer_pool_size, rel=0.35) on criterion 'developer hiring pool in our local market'"
+      }
+    ],
+    "all_opposing_claims": [],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": 4800
+        },
+        "reasoning": "React's large developer pool, with 4800 listed developers, indicates a strong talent base for hiring.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "developer_experience",
+        "support": {
+          "median_experience": 3
+        },
+        "reasoning": "The median experience of 3 years for React developers suggests a well-established and experienced talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 1.0,
+        "score": 0.41
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": "700"
+        },
+        "reasoning": "The fact that there are 700 listed developers indicates a large pool of potential candidates.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.35,
+        "survival_factor": 0.34313725490196073,
+        "score": 0.12009803921568625
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "React",
+    "justification": "Based on the decision criterion of developer hiring pool in our local market, I recommend choosing React. The strongest reason for this choice is React's large and established talent pool, with 4800 listed developers, which provides a strong foundation for hiring.\n\nWhile Vue.js also has a sizable pool of potential candidates, with 700 listed developers, it falls short of React's depth and experience. Notably, React's median developer experience of 3 years is a significant advantage, suggesting a well-established and experienced talent pool.\n\nThis is a clear win for React, with a decisive advantage in terms of talent pool size and experience.",
+    "option_a_total_score": 1.08,
+    "option_b_total_score": 0.12009803921568625
+  },
+  "metadata": {
+    "input_tokens": 3420,
+    "output_tokens": 683,
+    "total_tokens": 4103,
+    "llm_calls": 5
+  }
+}

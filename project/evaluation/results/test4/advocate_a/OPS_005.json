@@ -1,0 +1,316 @@
+{
+  "case_id": "OPS_005",
+  "ablation": "advocate_a",
+  "case_definition": {
+    "case_id": "OPS_005",
+    "domain": "operations",
+    "difficulty": "borderline",
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Lease",
+    "rationale": "On 3-year TCO: lease 36k fixed vs buy 39k expected, plus buy carries surprise-repair exposure and a 12k upfront cash-flow hit. Lease wins by ~3k plus risk transfer. Borderline because the gap is small and operational preferences (asset ownership, depreciation) could plausibly justify buying.",
+    "expected_criterion": "total cost of ownership over three years",
+    "expected_key_facts_a": [
+      "monthly_lease_fee",
+      "service_included",
+      "three_year_total",
+      "no_repair_surprises"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_consumables",
+      "annual_service_estimate",
+      "three_year_total",
+      "surprise_repair_exposure",
+      "cash_flow_strain"
+    ]
+  },
+  "result": {
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow.",
+    "case_id": "CASE_001",
+    "option_a_label": "leasing",
+    "option_b_label": "buying",
+    "decision_criterion": "total cost of ownership over three years",
+    "option_a_facts": {
+      "monthly_service_cost": {
+        "value": 1000,
+        "polarity": "supporting"
+      },
+      "total_service_cost": {
+        "value": 36000,
+        "polarity": "supporting"
+      },
+      "exposure_to_repair_surprises": {
+        "value": false,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_cost": {
+        "value": 12000,
+        "polarity": "opposing"
+      },
+      "annual_toner_and_parts": {
+        "value": 5000,
+        "polarity": "supporting"
+      },
+      "total_toner_and_parts": {
+        "value": 45000,
+        "polarity": "supporting"
+      },
+      "annual_service_calls": {
+        "value": 4000,
+        "polarity": "supporting"
+      },
+      "total_service_calls": {
+        "value": 12000,
+        "polarity": "supporting"
+      },
+      "exposure_to_repair_surprises": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "recurring_costs",
+        "support": {
+          "annual_toner_and_parts": 5000,
+          "total_toner_and_parts": 45000
+        },
+        "reasoning": "The annual toner and parts cost of $5000 and the total toner and parts cost of $45000 demonstrate the significant recurring costs associated with buying.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.5,
+        "score": 0.335
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "maintenance_costs",
+        "support": {
+          "annual_service_calls": 4000,
+          "total_service_calls": 12000
+        },
+        "reasoning": "The annual service calls cost of $4000 and the total service calls cost of $12000 indicate the maintenance costs associated with buying.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3796296296296296,
+        "score": 0.15564814814814812
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_expense",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "A high upfront cost can lead to increased total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "predictability",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "Exposure to repair surprises can make it difficult to accurately predict and budget for total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "recurring_costs",
+        "support": {
+          "annual_toner_and_parts": 5000,
+          "total_toner_and_parts": 45000
+        },
+        "reasoning": "The annual toner and parts cost of $5000 and the total toner and parts cost of $45000 demonstrate the significant recurring costs associated with buying.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.5,
+        "score": 0.335
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "maintenance_costs",
+        "support": {
+          "annual_service_calls": 4000,
+          "total_service_calls": 12000
+        },
+        "reasoning": "The annual service calls cost of $4000 and the total service calls cost of $12000 indicate the maintenance costs associated with buying.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3796296296296296,
+        "score": 0.15564814814814812
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (long_term_expense, rel=0.67) targets ARG_B_001 (recurring_costs, rel=0.67) of OPTION_B"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (long_term_expense, rel=0.67) targets ARG_B_002 (maintenance_costs, rel=0.41) of OPTION_B"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.58,
+        "label": "OPP_B_002 (predictability, rel=0.58) targets ARG_B_001 (recurring_costs, rel=0.67) of OPTION_B"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.58,
+        "label": "OPP_B_002 (predictability, rel=0.58) targets ARG_B_002 (maintenance_costs, rel=0.41) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "long_term_expense",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "A high upfront cost can lead to increased total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "predictability",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "Exposure to repair surprises can make it difficult to accurately predict and budget for total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "recurring_costs",
+        "support": {
+          "annual_toner_and_parts": 5000,
+          "total_toner_and_parts": 45000
+        },
+        "reasoning": "The annual toner and parts cost of $5000 and the total toner and parts cost of $45000 demonstrate the significant recurring costs associated with buying.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.5,
+        "score": 0.335
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "maintenance_costs",
+        "support": {
+          "annual_service_calls": 4000,
+          "total_service_calls": 12000
+        },
+        "reasoning": "The annual service calls cost of $4000 and the total service calls cost of $12000 indicate the maintenance costs associated with buying.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3796296296296296,
+        "score": 0.15564814814814812
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "buying",
+    "justification": "Based on the total cost of ownership over three years, I recommend buying. The strongest reason for this is that buying comes with significant recurring costs, including annual toner and parts expenses of $5000 and a total cost of $45,000 over three years. While leasing has some notable weaknesses, including the unpredictability of repair costs, buying's recurring costs are a major factor in its overall cost.\n\nIt's worth noting that leasing's strongest counter-point is that buying can be unpredictable due to repair surprises, which can make it difficult to accurately budget for total cost of ownership. However, buying's recurring costs are a significant factor that outweighs this concern.\n\nThis was a clear win for buying, with a strong argument that its recurring costs are a major factor in its overall cost.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 0.49064814814814817
+  },
+  "metadata": {
+    "input_tokens": 4218,
+    "output_tokens": 979,
+    "total_tokens": 5197,
+    "llm_calls": 6
+  }
+}

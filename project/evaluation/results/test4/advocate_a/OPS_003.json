@@ -1,0 +1,278 @@
+{
+  "case_id": "OPS_003",
+  "ablation": "advocate_a",
+  "case_definition": {
+    "case_id": "OPS_003",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "We must pick a warehouse management software for our distribution center. The primary concern is reliable integration with our existing SAP S/4HANA ERP system. ManhattanWMS is an established enterprise WMS with documented SAP S/4HANA connectors, certified by SAP, and used by three of our peer distributors with their SAP integrations running stably for years. CheapWMS is a newer startup offering 60 percent lower licensing costs, provides no native SAP connector, and has documented case studies showing customers required 4 to 6 months of custom middleware development to integrate with SAP. Our integration deadline is 3 months.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "ManhattanWMS",
+    "rationale": "SAP integration criterion + 3-month deadline. ManhattanWMS ships certified connectors; CheapWMS needs 4-6 months of middleware. Decisive.",
+    "expected_criterion": "reliable integration with existing SAP S/4HANA ERP",
+    "expected_key_facts_a": [
+      "sap_connector_certified",
+      "peer_references",
+      "established_vendor"
+    ],
+    "expected_key_facts_b": [
+      "lower_license_cost",
+      "no_native_connector",
+      "custom_middleware_months"
+    ]
+  },
+  "result": {
+    "input_text": "We must pick a warehouse management software for our distribution center. The primary concern is reliable integration with our existing SAP S/4HANA ERP system. ManhattanWMS is an established enterprise WMS with documented SAP S/4HANA connectors, certified by SAP, and used by three of our peer distributors with their SAP integrations running stably for years. CheapWMS is a newer startup offering 60 percent lower licensing costs, provides no native SAP connector, and has documented case studies showing customers required 4 to 6 months of custom middleware development to integrate with SAP. Our integration deadline is 3 months.",
+    "case_id": "CASE_001",
+    "option_a_label": "ManhattanWMS",
+    "option_b_label": "CheapWMS",
+    "decision_criterion": "reliable integration with existing SAP S/4HANA ERP system",
+    "option_a_facts": {
+      "established_enterprise": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "sap_certified": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "peer_distributor_usage": {
+        "value": 3,
+        "polarity": "supporting"
+      },
+      "integration_stability": {
+        "value": "stable",
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "newer_startup": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "lower_licensing_cost": {
+        "value": 0.6,
+        "polarity": "supporting"
+      },
+      "native_sap_connector": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "custom_integration_time": {
+        "value": 5,
+        "polarity": "opposing"
+      },
+      "integration_deadline_met": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "lower_licensing_cost": 0.6
+        },
+        "reasoning": "The lower licensing cost of CheapWMS, at 0.6, demonstrates cost-effectiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.39,
+        "survival_factor": 0.3644859813084112,
+        "score": 0.14214953271028039
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "native_sap_connector": false
+        },
+        "reasoning": "The lack of a native SAP connector increases the complexity of integration with existing SAP S/4HANA ERP system, making it more challenging for CheapWMS to provide reliable integration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_efficiency",
+        "support": {
+          "custom_integration_time": 5
+        },
+        "reasoning": "The extended custom integration time of 5 indicates that CheapWMS may not be able to efficiently integrate with existing SAP S/4HANA ERP system, potentially leading to delays and decreased productivity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "integration_reliability",
+        "support": {
+          "integration_deadline_met": false
+        },
+        "reasoning": "The failure to meet the integration deadline raises concerns about the reliability of CheapWMS's integration with existing SAP S/4HANA ERP system, potentially leading to errors and data inconsistencies.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "lower_licensing_cost": 0.6
+        },
+        "reasoning": "The lower licensing cost of CheapWMS, at 0.6, demonstrates cost-effectiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.39,
+        "survival_factor": 0.3644859813084112,
+        "score": 0.14214953271028039
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.28,
+        "label": "OPP_B_001 (integration_complexity, rel=0.28) targets ARG_B_001 (cost_effectiveness, rel=0.39) of OPTION_B"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.42,
+        "label": "OPP_B_002 (integration_efficiency, rel=0.42) targets ARG_B_001 (cost_effectiveness, rel=0.39) of OPTION_B"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.68,
+        "label": "OPP_B_003 (integration_reliability, rel=0.68) targets ARG_B_001 (cost_effectiveness, rel=0.39) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "native_sap_connector": false
+        },
+        "reasoning": "The lack of a native SAP connector increases the complexity of integration with existing SAP S/4HANA ERP system, making it more challenging for CheapWMS to provide reliable integration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_efficiency",
+        "support": {
+          "custom_integration_time": 5
+        },
+        "reasoning": "The extended custom integration time of 5 indicates that CheapWMS may not be able to efficiently integrate with existing SAP S/4HANA ERP system, potentially leading to delays and decreased productivity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "integration_reliability",
+        "support": {
+          "integration_deadline_met": false
+        },
+        "reasoning": "The failure to meet the integration deadline raises concerns about the reliability of CheapWMS's integration with existing SAP S/4HANA ERP system, potentially leading to errors and data inconsistencies.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "lower_licensing_cost": 0.6
+        },
+        "reasoning": "The lower licensing cost of CheapWMS, at 0.6, demonstrates cost-effectiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.39,
+        "survival_factor": 0.3644859813084112,
+        "score": 0.14214953271028039
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "CheapWMS",
+    "justification": "Based on the decision criterion of reliable integration with existing SAP S/4HANA ERP system, I recommend CheapWMS as the best option. The strongest reason for this recommendation is that CheapWMS offers a lower licensing cost, which demonstrates its cost-effectiveness. \n\nWhile ManhattanWMS does not have any arguments in its favor, CheapWMS's strongest point is somewhat countered by the opposing claim that its integration with SAP S/4HANA ERP system may be more complex due to the lack of a native SAP connector. However, it's worth noting that CheapWMS's integration reliability is a concern, as it failed to meet the integration deadline. \n\nThis was a close call, with CheapWMS's cost-effectiveness ultimately tipping the balance in its favor.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 0.14214953271028039
+  },
+  "metadata": {
+    "input_tokens": 4203,
+    "output_tokens": 984,
+    "total_tokens": 5187,
+    "llm_calls": 6
+  }
+}

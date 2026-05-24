@@ -1,0 +1,271 @@
+{
+  "case_id": "HIRE_006",
+  "ablation": "advocate_b",
+  "case_definition": {
+    "case_id": "HIRE_006",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "Our company must decide between adopting a structured hybrid model with two mandatory office days or going fully remote. The primary concern is effectively onboarding the 14 new graduate engineers starting next quarter. Hybrid would let new graduates spend Tuesdays and Thursdays alongside senior engineers and team leads in person, which the engineering managers cite as critical for early-career mentorship based on past experience. Fully remote would offer geographic flexibility for the hires and lower commute costs for the company, but our last fully remote graduate cohort had a 35 percent attrition rate within 12 months versus 8 percent for the prior in-office cohort, with exit interviews citing isolation and lack of mentorship.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Hybrid model",
+    "rationale": "On onboarding new graduates: in-person mentorship is critical and prior fully-remote cohort had 35% attrition vs 8% in-office. Decisive against fully remote.",
+    "expected_criterion": "onboarding new graduate engineers effectively",
+    "expected_key_facts_a": [
+      "in_person_days",
+      "mentorship_access",
+      "manager_endorsement"
+    ],
+    "expected_key_facts_b": [
+      "geographic_flexibility",
+      "lower_commute_cost",
+      "remote_cohort_attrition_rate",
+      "isolation_feedback"
+    ]
+  },
+  "result": {
+    "input_text": "Our company must decide between adopting a structured hybrid model with two mandatory office days or going fully remote. The primary concern is effectively onboarding the 14 new graduate engineers starting next quarter. Hybrid would let new graduates spend Tuesdays and Thursdays alongside senior engineers and team leads in person, which the engineering managers cite as critical for early-career mentorship based on past experience. Fully remote would offer geographic flexibility for the hires and lower commute costs for the company, but our last fully remote graduate cohort had a 35 percent attrition rate within 12 months versus 8 percent for the prior in-office cohort, with exit interviews citing isolation and lack of mentorship.",
+    "case_id": "CASE_001",
+    "option_a_label": "structured hybrid model",
+    "option_b_label": "fully remote",
+    "decision_criterion": "effective onboarding of new graduate engineers",
+    "option_a_facts": {
+      "mentorship": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "office_days": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "commute_costs": {
+        "value": "high",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "geographic_flexibility": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "commute_costs": {
+        "value": "low",
+        "polarity": "supporting"
+      },
+      "attrition_rate": {
+        "value": 35,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "structured_learning",
+        "support": {
+          "mentorship": true
+        },
+        "reasoning": "The structured approach with mentorship=true ensures effective onboarding of new graduate engineers by providing guidance and support.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.6146788990825688,
+        "score": 0.41183486238532113
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "office_days": 2
+        },
+        "reasoning": "The hybrid model allows for a balance between structured learning and flexibility, as evidenced by office_days=2, which suggests a reasonable number of days in the office.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.4939759036144578,
+        "score": 0.2025301204819277
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "onboarding_success",
+        "support": {
+          "attrition_rate": 35
+        },
+        "reasoning": "A high attrition rate of 35% indicates that fully remote may struggle to retain new graduate engineers, negatively impacting its effectiveness in onboarding them.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "commute_costs": "high"
+        },
+        "reasoning": "High commute costs may deter new graduate engineers from joining the team, impacting effective onboarding.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "structured_learning",
+        "support": {
+          "mentorship": true
+        },
+        "reasoning": "The structured approach with mentorship=true ensures effective onboarding of new graduate engineers by providing guidance and support.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.6146788990825688,
+        "score": 0.41183486238532113
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "office_days": 2
+        },
+        "reasoning": "The hybrid model allows for a balance between structured learning and flexibility, as evidenced by office_days=2, which suggests a reasonable number of days in the office.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.4939759036144578,
+        "score": 0.2025301204819277
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.42,
+        "label": "OPP_A_001 (cost_effectiveness, rel=0.42) targets ARG_A_001 (structured_learning, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.42,
+        "label": "OPP_A_001 (cost_effectiveness, rel=0.42) targets ARG_A_002 (flexibility, rel=0.41) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "onboarding_success",
+        "support": {
+          "attrition_rate": 35
+        },
+        "reasoning": "A high attrition rate of 35% indicates that fully remote may struggle to retain new graduate engineers, negatively impacting its effectiveness in onboarding them.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "commute_costs": "high"
+        },
+        "reasoning": "High commute costs may deter new graduate engineers from joining the team, impacting effective onboarding.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "structured_learning",
+        "support": {
+          "mentorship": true
+        },
+        "reasoning": "The structured approach with mentorship=true ensures effective onboarding of new graduate engineers by providing guidance and support.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.6146788990825688,
+        "score": 0.41183486238532113
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "flexibility",
+        "support": {
+          "office_days": 2
+        },
+        "reasoning": "The hybrid model allows for a balance between structured learning and flexibility, as evidenced by office_days=2, which suggests a reasonable number of days in the office.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.4939759036144578,
+        "score": 0.2025301204819277
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "structured hybrid model",
+    "justification": "Based on the decision criterion of effective onboarding of new graduate engineers, I recommend the structured hybrid model. The strongest reason for this recommendation is that this model ensures effective onboarding by providing guidance and support through a structured approach with mentorship. \n\nWhile the fully remote option has some drawbacks, it's worth noting that the hybrid model may not be the most cost-effective option, as high commute costs could deter new graduate engineers from joining the team. However, the benefits of the hybrid model's structured approach and flexibility outweigh this concern. This was a clear win for the hybrid model.",
+    "option_a_total_score": 0.6143649828672488,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 4744,
+    "output_tokens": 871,
+    "total_tokens": 5615,
+    "llm_calls": 8
+  }
+}

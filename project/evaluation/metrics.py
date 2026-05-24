@@ -24,7 +24,7 @@ Outputs:
 Pure local computation — no LLM calls.
 
 Usage:
-    python evaluation/metrics.py
+    C:\Python313\python.exe evaluation/metrics.py
 """
 
 import csv

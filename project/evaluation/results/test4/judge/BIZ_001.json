@@ -29,7 +29,7 @@
     "option_b_label": "buying from RentMax",
     "decision_criterion": "total cost over the next five years",
     "option_a_facts": {
-      "monthly_rent": {
+      "monthly_lease": {
         "value": 80000,
         "polarity": "supporting"
       },
@@ -37,17 +37,17 @@
         "value": true,
         "polarity": "supporting"
       },
-      "replacement_vehicles_available": {
+      "replacement_vehicles_on_demand": {
         "value": true,
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
-      "upfront_purchase_cost": {
+      "upfront_purchase": {
         "value": 6000000,
         "polarity": "opposing"
       },
-      "maintenance_cost": {
+      "maintenance_costs": {
         "value": 200000,
         "polarity": "supporting"
       },
@@ -62,9 +62,9 @@
         "claim": "OPTION_A",
         "dimension": "cost_control",
         "support": {
-          "monthly_rent": 80000
+          "maintenance_included": true
         },
-        "reasoning": "Having a fixed monthly rent of 80000 ensures predictable costs over the next five years.",
+        "reasoning": "The fact that maintenance is included in the lease reduces overall costs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -75,11 +75,26 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "cost_reduction",
+        "dimension": "flexibility",
         "support": {
-          "maintenance_included": true
+          "replacement_vehicles_on_demand": true
         },
-        "reasoning": "Maintenance is included, which reduces the overall cost burden over the next five years.",
+        "reasoning": "Replacement vehicles on demand allows for adaptability in changing business needs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_lease": 80000
+        },
+        "reasoning": "A fixed monthly lease amount helps with budgeting and cost forecasting.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -92,12 +107,12 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "long_term_savings",
+        "dimension": "long_term_cost",
         "support": {
-          "maintenance_cost": 200000,
+          "maintenance_costs": 200000,
           "vehicle_depreciation": 0.2
         },
-        "reasoning": "The maintenance cost of 200000 and vehicle depreciation of 0.2 demonstrate long-term savings.",
+        "reasoning": "The low vehicle depreciation rate and reasonable maintenance costs indicate a lower total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -112,9 +127,9 @@
         "claim": "OPTION_B",
         "dimension": "total_cost_five_years",
         "support": {
-          "upfront_purchase_cost": 6000000
+          "upfront_purchase": 6000000
         },
-        "reasoning": "A high upfront purchase cost from RentMax directly contributes to a higher total cost over the next five years.",
+        "reasoning": "The high upfront purchase cost of 6000000 from RentMax directly contributes to a higher total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -129,9 +144,9 @@
         "claim": "OPTION_A",
         "dimension": "cost_control",
         "support": {
-          "monthly_rent": 80000
+          "maintenance_included": true
         },
-        "reasoning": "Having a fixed monthly rent of 80000 ensures predictable costs over the next five years.",
+        "reasoning": "The fact that maintenance is included in the lease reduces overall costs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -142,11 +157,26 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "cost_reduction",
+        "dimension": "flexibility",
         "support": {
-          "maintenance_included": true
+          "replacement_vehicles_on_demand": true
         },
-        "reasoning": "Maintenance is included, which reduces the overall cost burden over the next five years.",
+        "reasoning": "Replacement vehicles on demand allows for adaptability in changing business needs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "predictable_expenses",
+        "support": {
+          "monthly_lease": 80000
+        },
+        "reasoning": "A fixed monthly lease amount helps with budgeting and cost forecasting.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -157,12 +187,12 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "long_term_savings",
+        "dimension": "long_term_cost",
         "support": {
-          "maintenance_cost": 200000,
+          "maintenance_costs": 200000,
           "vehicle_depreciation": 0.2
         },
-        "reasoning": "The maintenance cost of 200000 and vehicle depreciation of 0.2 demonstrate long-term savings.",
+        "reasoning": "The low vehicle depreciation rate and reasonable maintenance costs indicate a lower total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -178,9 +208,9 @@
         "claim": "OPTION_B",
         "dimension": "total_cost_five_years",
         "support": {
-          "upfront_purchase_cost": 6000000
+          "upfront_purchase": 6000000
         },
-        "reasoning": "A high upfront purchase cost from RentMax directly contributes to a higher total cost over the next five years.",
+        "reasoning": "The high upfront purchase cost of 6000000 from RentMax directly contributes to a higher total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -190,76 +220,23 @@
       }
     ],
     "attack_relations": [],
-    "accepted_arguments": [
-      {
-        "id": "ARG_A_001",
-        "claim": "OPTION_A",
-        "dimension": "cost_control",
-        "support": {
-          "monthly_rent": 80000
-        },
-        "reasoning": "Having a fixed monthly rent of 80000 ensures predictable costs over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "cost_reduction",
-        "support": {
-          "maintenance_included": true
-        },
-        "reasoning": "Maintenance is included, which reduces the overall cost burden over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "long_term_savings",
-        "support": {
-          "maintenance_cost": 200000,
-          "vehicle_depreciation": 0.2
-        },
-        "reasoning": "The maintenance cost of 200000 and vehicle depreciation of 0.2 demonstrate long-term savings.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      }
-    ],
+    "accepted_arguments": [],
     "defeated_arguments": [],
     "defeat_trace": [
       {
-        "step": "ablated_judge_net_count",
-        "a_args": 2,
-        "b_args": 1,
-        "opp_against_a": 0,
-        "opp_against_b": 1,
-        "score_a": 2,
-        "score_b": 0
+        "step": "ablated_judge_no_computation"
       }
     ],
-    "decision": "OPTION_A",
-    "decision_label": "leasing from FleetCo",
-    "justification": "[ablation:judge] leasing from FleetCo selected by net-count rule: A score = 2 (2 args - 0 opposing), B score = 0 (1 args - 1 opposing).",
-    "option_a_total_score": 2.0,
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "[ablation:judge] No argumentation framework — decision suppressed.",
+    "option_a_total_score": 0.0,
     "option_b_total_score": 0.0
   },
   "metadata": {
     "input_tokens": 2454,
-    "output_tokens": 419,
-    "total_tokens": 2873,
+    "output_tokens": 462,
+    "total_tokens": 2916,
     "llm_calls": 4
   }
 }

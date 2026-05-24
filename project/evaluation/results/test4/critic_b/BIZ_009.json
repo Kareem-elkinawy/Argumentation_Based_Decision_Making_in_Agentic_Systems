@@ -1,0 +1,407 @@
+{
+  "case_id": "BIZ_009",
+  "ablation": "critic_b",
+  "case_definition": {
+    "case_id": "BIZ_009",
+    "domain": "business",
+    "difficulty": "borderline",
+    "input_text": "Our consumer electronics brand must decide whether to manufacture our next product line in India or Vietnam. The primary concern is exposure to potential US import tariffs over the next three years. India has a larger industrial base and stronger English-language ecosystem with established suppliers we already use, but recent US trade rhetoric has named India in tariff threats and existing duties on certain electronics categories sit at 7.5 percent. Vietnam has a smaller but rapidly maturing supplier base, has signed favorable trade agreements that keep current US duties at 3 percent, and has been explicitly excluded from recent tariff threats, although infrastructure outside Ho Chi Minh City remains less developed.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Vietnam",
+    "rationale": "On tariff exposure: Vietnam's 3% vs India's 7.5%, plus Vietnam's exclusion from threats. India's existing supplier ecosystem is a real cost but off-criterion. Borderline because tariff policy is uncertain and infrastructure gap could erode advantage.",
+    "expected_criterion": "exposure to potential US import tariffs over the next three years",
+    "expected_key_facts_a": [
+      "industrial_base",
+      "existing_suppliers",
+      "english_ecosystem",
+      "current_tariff_rate",
+      "tariff_threat_named"
+    ],
+    "expected_key_facts_b": [
+      "smaller_supplier_base",
+      "favorable_trade_agreement",
+      "current_tariff_rate",
+      "excluded_from_threats",
+      "infrastructure_gaps"
+    ]
+  },
+  "result": {
+    "input_text": "Our consumer electronics brand must decide whether to manufacture our next product line in India or Vietnam. The primary concern is exposure to potential US import tariffs over the next three years. India has a larger industrial base and stronger English-language ecosystem with established suppliers we already use, but recent US trade rhetoric has named India in tariff threats and existing duties on certain electronics categories sit at 7.5 percent. Vietnam has a smaller but rapidly maturing supplier base, has signed favorable trade agreements that keep current US duties at 3 percent, and has been explicitly excluded from recent tariff threats, although infrastructure outside Ho Chi Minh City remains less developed.",
+    "case_id": "CASE_001",
+    "option_a_label": "India",
+    "option_b_label": "Vietnam",
+    "decision_criterion": "exposure to potential US import tariffs",
+    "option_a_facts": {
+      "industrial_base": {
+        "value": "larger",
+        "polarity": "supporting"
+      },
+      "english_language_ecosystem": {
+        "value": "stronger",
+        "polarity": "supporting"
+      },
+      "established_suppliers": {
+        "value": "true",
+        "polarity": "supporting"
+      },
+      "existing_duties": {
+        "value": 7.5,
+        "polarity": "opposing"
+      },
+      "tariff_threats": {
+        "value": "named",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "supplier_base": {
+        "value": "smaller",
+        "polarity": "opposing"
+      },
+      "trade_agreements": {
+        "value": "favorable",
+        "polarity": "supporting"
+      },
+      "current_duties": {
+        "value": 3,
+        "polarity": "supporting"
+      },
+      "tariff_threats": {
+        "value": "excluded",
+        "polarity": "supporting"
+      },
+      "infrastructure": {
+        "value": "less developed",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "export_potential",
+        "support": {
+          "industrial_base": "larger",
+          "english_language_ecosystem": "stronger"
+        },
+        "reasoning": "India's larger industrial base and stronger English language ecosystem indicate a strong foundation for export-oriented industries, which could help mitigate the impact of potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "supply_chain_resilience",
+        "support": {
+          "established_suppliers": "true"
+        },
+        "reasoning": "Established suppliers in India demonstrate a level of maturity and stability in the supply chain, which could help the country navigate potential disruptions caused by US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.74,
+        "survival_factor": 0.4457831325301204,
+        "score": 0.3298795180722891
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "favorable_trade_environment",
+        "support": {
+          "trade_agreements": "favorable",
+          "tariff_threats": "excluded"
+        },
+        "reasoning": "Vietnam's favorable trade agreements and exclusion from tariff threats create a favorable trade environment, reducing exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "low_tariff_burden",
+        "support": {
+          "current_duties": 3
+        },
+        "reasoning": "Vietnam's current duties are low, which reduces exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3565217391304348,
+        "score": 0.14617391304347824
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "tariff_vulnerability",
+        "support": {
+          "supplier_base": "smaller"
+        },
+        "reasoning": "A smaller supplier base makes Vietnam more vulnerable to potential US import tariffs, as it has fewer options to mitigate the impact of tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "export_potential",
+        "support": {
+          "industrial_base": "larger",
+          "english_language_ecosystem": "stronger"
+        },
+        "reasoning": "India's larger industrial base and stronger English language ecosystem indicate a strong foundation for export-oriented industries, which could help mitigate the impact of potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "supply_chain_resilience",
+        "support": {
+          "established_suppliers": "true"
+        },
+        "reasoning": "Established suppliers in India demonstrate a level of maturity and stability in the supply chain, which could help the country navigate potential disruptions caused by US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.74,
+        "survival_factor": 0.4457831325301204,
+        "score": 0.3298795180722891
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "favorable_trade_environment",
+        "support": {
+          "trade_agreements": "favorable",
+          "tariff_threats": "excluded"
+        },
+        "reasoning": "Vietnam's favorable trade agreements and exclusion from tariff threats create a favorable trade environment, reducing exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "low_tariff_burden",
+        "support": {
+          "current_duties": 3
+        },
+        "reasoning": "Vietnam's current duties are low, which reduces exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3565217391304348,
+        "score": 0.14617391304347824
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.67,
+        "label": "ARG_A_001 (export_potential, rel=0.67) preferred over ARG_B_002 (low_tariff_burden, rel=0.41) on criterion 'exposure to potential US import tariffs'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.74,
+        "label": "ARG_A_002 (supply_chain_resilience, rel=0.74) preferred over ARG_B_002 (low_tariff_burden, rel=0.41) on criterion 'exposure to potential US import tariffs'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (favorable_trade_environment, rel=0.92) preferred over ARG_A_001 (export_potential, rel=0.67) on criterion 'exposure to potential US import tariffs'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (favorable_trade_environment, rel=0.92) preferred over ARG_A_002 (supply_chain_resilience, rel=0.74) on criterion 'exposure to potential US import tariffs'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (tariff_vulnerability, rel=0.67) targets ARG_B_001 (favorable_trade_environment, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (tariff_vulnerability, rel=0.67) targets ARG_B_002 (low_tariff_burden, rel=0.41) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "tariff_vulnerability",
+        "support": {
+          "supplier_base": "smaller"
+        },
+        "reasoning": "A smaller supplier base makes Vietnam more vulnerable to potential US import tariffs, as it has fewer options to mitigate the impact of tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "export_potential",
+        "support": {
+          "industrial_base": "larger",
+          "english_language_ecosystem": "stronger"
+        },
+        "reasoning": "India's larger industrial base and stronger English language ecosystem indicate a strong foundation for export-oriented industries, which could help mitigate the impact of potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.42138364779874216,
+        "score": 0.28232704402515724
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "supply_chain_resilience",
+        "support": {
+          "established_suppliers": "true"
+        },
+        "reasoning": "Established suppliers in India demonstrate a level of maturity and stability in the supply chain, which could help the country navigate potential disruptions caused by US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.74,
+        "survival_factor": 0.4457831325301204,
+        "score": 0.3298795180722891
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "favorable_trade_environment",
+        "support": {
+          "trade_agreements": "favorable",
+          "tariff_threats": "excluded"
+        },
+        "reasoning": "Vietnam's favorable trade agreements and exclusion from tariff threats create a favorable trade environment, reducing exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "low_tariff_burden",
+        "support": {
+          "current_duties": 3
+        },
+        "reasoning": "Vietnam's current duties are low, which reduces exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.3565217391304348,
+        "score": 0.14617391304347824
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Vietnam",
+    "justification": "Based on the decision criterion of exposure to potential US import tariffs, I recommend Vietnam as the better option. The strongest reason for this recommendation is Vietnam's favorable trade agreements and exclusion from tariff threats, which create a favorable trade environment and reduce exposure to potential US import tariffs.\n\nWhile India has a larger industrial base and stronger English language ecosystem, which could help mitigate the impact of potential US import tariffs, Vietnam's current low duties also reduce exposure to potential US import tariffs. It's worth noting that Vietnam's smaller supplier base does make it more vulnerable to potential US import tariffs, but this weakness is somewhat mitigated by its favorable trade agreements.\n\nThis is a clear win for Vietnam, as its advantages in terms of trade agreements and low duties outweigh India's advantages in terms of industrial base and supply chain resilience.",
+    "option_a_total_score": 0.6122065620974464,
+    "option_b_total_score": 0.6785009570686356
+  },
+  "metadata": {
+    "input_tokens": 5089,
+    "output_tokens": 1145,
+    "total_tokens": 6234,
+    "llm_calls": 7
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "case_id": "HIRE_007",
+  "ablation": "advocate_a",
+  "case_definition": {
+    "case_id": "HIRE_007",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a sales representative for our planned German market expansion. The main concern is winning enterprise deals in Germany within the first year. Candidate Alpha is a generalist with seven years of strong domestic enterprise sales, speaks no German, has never sold into the EU, and has no German enterprise network. Candidate Beta is bilingual in German and English, has eight years of enterprise SaaS sales experience in the DACH region, brings an established network including four prior buyer-side relationships at our target German accounts, and has lived in Munich for the past decade. Both candidates pass our character and team-fit screens.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Candidate Beta",
+    "rationale": "Winning German enterprise deals: Beta has language, region, network, and target-account relationships. Alpha has none of these. Clear.",
+    "expected_criterion": "winning enterprise deals in Germany within the first year",
+    "expected_key_facts_a": [
+      "domestic_sales_years",
+      "no_german_language",
+      "no_eu_experience",
+      "no_german_network"
+    ],
+    "expected_key_facts_b": [
+      "bilingual",
+      "dach_sales_years",
+      "buyer_relationships_at_targets",
+      "local_residency_years"
+    ]
+  },
+  "result": {
+    "input_text": "We are hiring a sales representative for our planned German market expansion. The main concern is winning enterprise deals in Germany within the first year. Candidate Alpha is a generalist with seven years of strong domestic enterprise sales, speaks no German, has never sold into the EU, and has no German enterprise network. Candidate Beta is bilingual in German and English, has eight years of enterprise SaaS sales experience in the DACH region, brings an established network including four prior buyer-side relationships at our target German accounts, and has lived in Munich for the past decade. Both candidates pass our character and team-fit screens.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "winning enterprise deals in Germany within the first year",
+    "option_a_facts": {
+      "years_of_experience": {
+        "value": 7,
+        "polarity": "supporting"
+      },
+      "domestic_sales_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "speaks_german": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "eu_sales_experience": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "german_network": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "bilingual_in_german": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "enterprise_saaS_sales_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "dach_region_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "established_network": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "prior_buyer_side_relationships": {
+        "value": 4,
+        "polarity": "supporting"
+      },
+      "lived_in_munich": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "german_market_readiness",
+        "support": {
+          "bilingual_in_german": true,
+          "lived_in_munich": true
+        },
+        "reasoning": "Candidate Beta's bilingual skills in German and experience living in Munich demonstrate a strong readiness to operate in the German market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "enterprise_deal_sourcing",
+        "support": {
+          "established_network": true,
+          "prior_buyer_side_relationships": 4
+        },
+        "reasoning": "With established network connections and prior buyer-side relationships, Candidate Beta is well-positioned to source enterprise deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "deal_closing_skills",
+        "support": {
+          "enterprise_saaS_sales_experience": true,
+          "dach_region_experience": true
+        },
+        "reasoning": "Candidate Beta's experience with enterprise SaaS sales and DACH region experience demonstrate the skills necessary to close deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.58
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "language_skills",
+        "support": {
+          "speaks_german": false
+        },
+        "reasoning": "The fact that Candidate Alpha does not speak German undermines its ability to effectively communicate with German clients and close deals within the first year.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "sales_experience",
+        "support": {
+          "eu_sales_experience": false
+        },
+        "reasoning": "The lack of EU sales experience, including Germany, indicates that Candidate Alpha may not have the necessary knowledge and skills to navigate the complex German market and win deals within the first year.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "local_connections",
+        "support": {
+          "german_network": false
+        },
+        "reasoning": "The absence of a German network suggests that Candidate Alpha may not have the necessary local connections and relationships to effectively promote its services and win deals in Germany within the first year.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "german_market_readiness",
+        "support": {
+          "bilingual_in_german": true,
+          "lived_in_munich": true
+        },
+        "reasoning": "Candidate Beta's bilingual skills in German and experience living in Munich demonstrate a strong readiness to operate in the German market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "enterprise_deal_sourcing",
+        "support": {
+          "established_network": true,
+          "prior_buyer_side_relationships": 4
+        },
+        "reasoning": "With established network connections and prior buyer-side relationships, Candidate Beta is well-positioned to source enterprise deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "deal_closing_skills",
+        "support": {
+          "enterprise_saaS_sales_experience": true,
+          "dach_region_experience": true
+        },
+        "reasoning": "Candidate Beta's experience with enterprise SaaS sales and DACH region experience demonstrate the skills necessary to close deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.58
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "language_skills",
+        "support": {
+          "speaks_german": false
+        },
+        "reasoning": "The fact that Candidate Alpha does not speak German undermines its ability to effectively communicate with German clients and close deals within the first year.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "sales_experience",
+        "support": {
+          "eu_sales_experience": false
+        },
+        "reasoning": "The lack of EU sales experience, including Germany, indicates that Candidate Alpha may not have the necessary knowledge and skills to navigate the complex German market and win deals within the first year.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "local_connections",
+        "support": {
+          "german_network": false
+        },
+        "reasoning": "The absence of a German network suggests that Candidate Alpha may not have the necessary local connections and relationships to effectively promote its services and win deals in Germany within the first year.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "german_market_readiness",
+        "support": {
+          "bilingual_in_german": true,
+          "lived_in_munich": true
+        },
+        "reasoning": "Candidate Beta's bilingual skills in German and experience living in Munich demonstrate a strong readiness to operate in the German market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.67
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "enterprise_deal_sourcing",
+        "support": {
+          "established_network": true,
+          "prior_buyer_side_relationships": 4
+        },
+        "reasoning": "With established network connections and prior buyer-side relationships, Candidate Beta is well-positioned to source enterprise deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.83
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "deal_closing_skills",
+        "support": {
+          "enterprise_saaS_sales_experience": true,
+          "dach_region_experience": true
+        },
+        "reasoning": "Candidate Beta's experience with enterprise SaaS sales and DACH region experience demonstrate the skills necessary to close deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.58
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Candidate Beta",
+    "justification": "Based on the decision criterion of winning enterprise deals in Germany within the first year, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's demonstrated readiness to operate in the German market, anchored in their bilingual skills and experience living in Munich. This gives them a significant advantage in effectively communicating with German clients and navigating the local market.\n\nWhile Candidate Alpha's lack of German language skills and EU sales experience do raise concerns, it's worth noting that Candidate Beta's strongest surviving point is not entirely unchallenged, as their deal-closing skills, although demonstrated, are not as strong as their market readiness. \n\nThis was a clear win for Candidate Beta, with a significant gap in their favor.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 2.08
+  },
+  "metadata": {
+    "input_tokens": 4214,
+    "output_tokens": 1225,
+    "total_tokens": 5439,
+    "llm_calls": 6
+  }
+}

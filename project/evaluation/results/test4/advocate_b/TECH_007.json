@@ -1,0 +1,243 @@
+{
+  "case_id": "TECH_007",
+  "ablation": "advocate_b",
+  "case_definition": {
+    "case_id": "TECH_007",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We are deciding between building authentication in-house or integrating Auth0 for our new SaaS product. The primary concern is achieving SOC 2 and GDPR compliance before our enterprise launch in three months. Auth0 ships with documented SOC 2 Type II certification, GDPR compliance documentation, and pre-built compliance reports our auditors accept directly. Building in-house would require us to implement password hashing, multi-factor authentication, session management, audit logging, and pass an independent SOC 2 audit which typically takes 6 to 9 months from start to certification. Auth0 pricing at our projected scale is 18,000 USD annually.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Auth0",
+    "rationale": "Criterion is SOC 2 + GDPR compliance in 3 months. Auth0 ships with certifications; in-house audit takes 6-9 months. Decisive.",
+    "expected_criterion": "achieving SOC 2 and GDPR compliance before enterprise launch in three months",
+    "expected_key_facts_a": [
+      "control_over_codebase",
+      "no_annual_license_fee",
+      "audit_duration_months",
+      "implementation_required"
+    ],
+    "expected_key_facts_b": [
+      "soc2_certified",
+      "gdpr_documentation",
+      "auditor_acceptance",
+      "annual_license_cost"
+    ]
+  },
+  "result": {
+    "input_text": "We are deciding between building authentication in-house or integrating Auth0 for our new SaaS product. The primary concern is achieving SOC 2 and GDPR compliance before our enterprise launch in three months. Auth0 ships with documented SOC 2 Type II certification, GDPR compliance documentation, and pre-built compliance reports our auditors accept directly. Building in-house would require us to implement password hashing, multi-factor authentication, session management, audit logging, and pass an independent SOC 2 audit which typically takes 6 to 9 months from start to certification. Auth0 pricing at our projected scale is 18,000 USD annually.",
+    "case_id": "CASE_001",
+    "option_a_label": "in-house",
+    "option_b_label": "Auth0",
+    "decision_criterion": "achieving SOC 2 and GDPR compliance",
+    "option_a_facts": {
+      "password_hashing": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "multi_factor_authentication": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "session_management": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "audit_logging": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "soc_2_audit_time": {
+        "value": 6,
+        "polarity": "opposing"
+      },
+      "soc_2_audit_time_max": {
+        "value": 9,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "soc_2_certification": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "gdpr_compliance": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "compliance_reports": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "auditor_acceptance": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "pricing": {
+        "value": 18000,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_controls",
+        "support": {
+          "password_hashing": true,
+          "multi_factor_authentication": true,
+          "session_management": true,
+          "audit_logging": true
+        },
+        "reasoning": "The implementation of password hashing, multi-factor authentication, session management, and audit logging demonstrates a strong commitment to compliance controls.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.5533333333333333,
+        "score": 0.45926666666666666
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "pricing": 18000
+        },
+        "reasoning": "The high pricing of Auth0 may make it difficult for some organizations to achieve SOC 2 and GDPR compliance, as they may struggle to justify the costs within their compliance budgets.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_efficiency",
+        "support": {
+          "soc_2_audit_time": 6
+        },
+        "reasoning": "The fact soc_2_audit_time=6 indicates that in-house requires less time than the maximum allowed, but still takes a considerable amount of time to complete the SOC 2 audit, which may be inefficient.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_controls",
+        "support": {
+          "password_hashing": true,
+          "multi_factor_authentication": true,
+          "session_management": true,
+          "audit_logging": true
+        },
+        "reasoning": "The implementation of password hashing, multi-factor authentication, session management, and audit logging demonstrates a strong commitment to compliance controls.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.5533333333333333,
+        "score": 0.45926666666666666
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (compliance_efficiency, rel=0.67) targets ARG_A_001 (compliance_controls, rel=0.83) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "pricing": 18000
+        },
+        "reasoning": "The high pricing of Auth0 may make it difficult for some organizations to achieve SOC 2 and GDPR compliance, as they may struggle to justify the costs within their compliance budgets.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_efficiency",
+        "support": {
+          "soc_2_audit_time": 6
+        },
+        "reasoning": "The fact soc_2_audit_time=6 indicates that in-house requires less time than the maximum allowed, but still takes a considerable amount of time to complete the SOC 2 audit, which may be inefficient.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_controls",
+        "support": {
+          "password_hashing": true,
+          "multi_factor_authentication": true,
+          "session_management": true,
+          "audit_logging": true
+        },
+        "reasoning": "The implementation of password hashing, multi-factor authentication, session management, and audit logging demonstrates a strong commitment to compliance controls.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.83,
+        "survival_factor": 0.5533333333333333,
+        "score": 0.45926666666666666
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "in-house",
+    "justification": "Based on the decision criterion of achieving SOC 2 and GDPR compliance, I recommend choosing the in-house option. The strongest reason for this recommendation is that the in-house approach demonstrates a strong commitment to compliance controls, anchored in the implementation of robust security measures such as password hashing, multi-factor authentication, and audit logging. \n\nWhile the Auth0 option has some notable drawbacks, including concerns about cost-effectiveness due to its high pricing, the in-house option's efficiency in completing the SOC 2 audit, albeit with some time required, is a notable counter-point. This decision was a clear win for the in-house option.",
+    "option_a_total_score": 0.45926666666666666,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 4738,
+    "output_tokens": 1115,
+    "total_tokens": 5853,
+    "llm_calls": 8
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "case_id": "HIRE_008",
+  "ablation": "critic_b",
+  "case_definition": {
+    "case_id": "HIRE_008",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a data scientist to take ownership of productionizing our ML pipeline. The primary concern is shipping our existing models reliably into production within the next two quarters. Candidate Alpha holds a PhD in statistics with strong publications in causal inference, deep theoretical depth in experimental design, but has never deployed a model to production and self-describes as research-focused. Candidate Beta has five years as a senior ML engineer with deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment, and has shipped a dozen production models at scale, although she has only a master's degree and limited research publications. Our existing models were built by our research team and just need to ship.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Candidate Beta",
+    "rationale": "Productionizing existing models favors the MLOps practitioner with 12 production ships over the researcher with zero deployments. Clear.",
+    "expected_criterion": "shipping existing models reliably into production within two quarters",
+    "expected_key_facts_a": [
+      "phd_statistics",
+      "research_publications",
+      "no_production_experience",
+      "research_focus"
+    ],
+    "expected_key_facts_b": [
+      "mlops_years",
+      "production_ships",
+      "monitoring_experience",
+      "ab_test_deployment"
+    ]
+  },
+  "result": {
+    "input_text": "We are hiring a data scientist to take ownership of productionizing our ML pipeline. The primary concern is shipping our existing models reliably into production within the next two quarters. Candidate Alpha holds a PhD in statistics with strong publications in causal inference, deep theoretical depth in experimental design, but has never deployed a model to production and self-describes as research-focused. Candidate Beta has five years as a senior ML engineer with deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment, and has shipped a dozen production models at scale, although she has only a master's degree and limited research publications. Our existing models were built by our research team and just need to ship.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "production experience and reliability",
+    "option_a_facts": {
+      "education": {
+        "value": "PhD",
+        "polarity": "supporting"
+      },
+      "research_publications": {
+        "value": "strong",
+        "polarity": "supporting"
+      },
+      "theoretical_depth": {
+        "value": "deep",
+        "polarity": "supporting"
+      },
+      "deployment_experience": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "research_focus": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "education": {
+        "value": "master's",
+        "polarity": "opposing"
+      },
+      "research_publications": {
+        "value": "limited",
+        "polarity": "opposing"
+      },
+      "production_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "mlops_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "deployment_scale": {
+        "value": "dozen",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "theoretical_understanding",
+        "support": {
+          "education": "PhD",
+          "theoretical_depth": "deep"
+        },
+        "reasoning": "A deep theoretical understanding is crucial for a candidate, and Candidate Alpha's PhD and deep theoretical depth demonstrate this.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.04,
+        "survival_factor": 0.0392156862745098,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "research_ability",
+        "support": {
+          "research_publications": "strong",
+          "research_focus": true
+        },
+        "reasoning": "Candidate Alpha's strong research publications and focus on research demonstrate their ability to produce high-quality research.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.21,
+        "survival_factor": 0.17647058823529413,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_experience",
+        "support": {
+          "production_experience": true
+        },
+        "reasoning": "Candidate Beta has direct experience in production, ensuring they can effectively handle real-world challenges.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.5414364640883977,
+        "score": 0.5306077348066298
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reliability",
+        "support": {
+          "mlops_experience": true
+        },
+        "reasoning": "With experience in MLOps, Candidate Beta is well-equipped to handle complex systems and ensure reliable deployment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.33064516129032256,
+        "score": 0.13556451612903225
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "scalability",
+        "support": {
+          "deployment_scale": "dozen"
+        },
+        "reasoning": "Candidate Beta's experience with deploying at a scale of a dozen demonstrates their ability to handle growing demands.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 0.1782178217821782,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_experience",
+        "support": {
+          "education": "master's"
+        },
+        "reasoning": "A master's degree may not provide sufficient preparation for hands-on production experience, which is crucial for reliability.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reliability",
+        "support": {
+          "research_publications": "limited"
+        },
+        "reasoning": "Limited research publications suggest a lack of rigorous testing and validation, which are essential for ensuring reliability.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "theoretical_understanding",
+        "support": {
+          "education": "PhD",
+          "theoretical_depth": "deep"
+        },
+        "reasoning": "A deep theoretical understanding is crucial for a candidate, and Candidate Alpha's PhD and deep theoretical depth demonstrate this.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.04,
+        "survival_factor": 0.0392156862745098,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "research_ability",
+        "support": {
+          "research_publications": "strong",
+          "research_focus": true
+        },
+        "reasoning": "Candidate Alpha's strong research publications and focus on research demonstrate their ability to produce high-quality research.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.21,
+        "survival_factor": 0.17647058823529413,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_experience",
+        "support": {
+          "production_experience": true
+        },
+        "reasoning": "Candidate Beta has direct experience in production, ensuring they can effectively handle real-world challenges.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.5414364640883977,
+        "score": 0.5306077348066298
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reliability",
+        "support": {
+          "mlops_experience": true
+        },
+        "reasoning": "With experience in MLOps, Candidate Beta is well-equipped to handle complex systems and ensure reliable deployment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.33064516129032256,
+        "score": 0.13556451612903225
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "scalability",
+        "support": {
+          "deployment_scale": "dozen"
+        },
+        "reasoning": "Candidate Beta's experience with deploying at a scale of a dozen demonstrates their ability to handle growing demands.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 0.1782178217821782,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_001 (production_experience, rel=0.98) preferred over ARG_A_001 (theoretical_understanding, rel=0.04) on criterion 'production experience and reliability'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.98,
+        "label": "ARG_B_001 (production_experience, rel=0.98) preferred over ARG_A_002 (research_ability, rel=0.21) on criterion 'production experience and reliability'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.41,
+        "label": "ARG_B_002 (reliability, rel=0.41) preferred over ARG_A_001 (theoretical_understanding, rel=0.04) on criterion 'production experience and reliability'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.41,
+        "label": "ARG_B_002 (reliability, rel=0.41) preferred over ARG_A_002 (research_ability, rel=0.21) on criterion 'production experience and reliability'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_003",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.18,
+        "label": "ARG_B_003 (scalability, rel=0.18) preferred over ARG_A_001 (theoretical_understanding, rel=0.04) on criterion 'production experience and reliability'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.28,
+        "label": "OPP_B_001 (production_experience, rel=0.28) targets ARG_B_001 (production_experience, rel=0.98) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.28,
+        "label": "OPP_B_001 (production_experience, rel=0.28) targets ARG_B_002 (reliability, rel=0.41) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.28,
+        "label": "OPP_B_001 (production_experience, rel=0.28) targets ARG_B_003 (scalability, rel=0.18) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_002 (reliability, rel=0.83) targets ARG_B_001 (production_experience, rel=0.98) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_002 (reliability, rel=0.83) targets ARG_B_002 (reliability, rel=0.41) of OPTION_B"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_002 (reliability, rel=0.83) targets ARG_B_003 (scalability, rel=0.18) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_experience",
+        "support": {
+          "education": "master's"
+        },
+        "reasoning": "A master's degree may not provide sufficient preparation for hands-on production experience, which is crucial for reliability.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reliability",
+        "support": {
+          "research_publications": "limited"
+        },
+        "reasoning": "Limited research publications suggest a lack of rigorous testing and validation, which are essential for ensuring reliability.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_003",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_003"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_experience",
+        "support": {
+          "production_experience": true
+        },
+        "reasoning": "Candidate Beta has direct experience in production, ensuring they can effectively handle real-world challenges.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.5414364640883977,
+        "score": 0.5306077348066298
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "reliability",
+        "support": {
+          "mlops_experience": true
+        },
+        "reasoning": "With experience in MLOps, Candidate Beta is well-equipped to handle complex systems and ensure reliable deployment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.41,
+        "survival_factor": 0.33064516129032256,
+        "score": 0.13556451612903225
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "theoretical_understanding",
+        "support": {
+          "education": "PhD",
+          "theoretical_depth": "deep"
+        },
+        "reasoning": "A deep theoretical understanding is crucial for a candidate, and Candidate Alpha's PhD and deep theoretical depth demonstrate this.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.04,
+        "survival_factor": 0.0392156862745098,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "research_ability",
+        "support": {
+          "research_publications": "strong",
+          "research_focus": true
+        },
+        "reasoning": "Candidate Alpha's strong research publications and focus on research demonstrate their ability to produce high-quality research.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.21,
+        "survival_factor": 0.17647058823529413,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "scalability",
+        "support": {
+          "deployment_scale": "dozen"
+        },
+        "reasoning": "Candidate Beta's experience with deploying at a scale of a dozen demonstrates their ability to handle growing demands.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 0.1782178217821782,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_003"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Candidate Beta",
+    "justification": "Based on the decision criterion of production experience and reliability, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's direct experience in production, which ensures they can effectively handle real-world challenges. This is a significant advantage over Candidate Alpha, who, despite having a deep theoretical understanding and strong research publications, lacks direct production experience.\n\nWhile Candidate Alpha's research ability is notable, it is not as crucial as production experience and reliability in this context. Additionally, Candidate Beta's experience with MLOps and deployment at a scale of a dozen demonstrates their ability to handle complex systems and ensure reliable deployment. However, it's worth noting that Candidate Alpha's theoretical understanding and research ability are still valuable assets, and their limitations in production experience and reliability should not be dismissed entirely.",
+    "option_a_total_score": 0.0,
+    "option_b_total_score": 0.666172250935662
+  },
+  "metadata": {
+    "input_tokens": 5454,
+    "output_tokens": 1107,
+    "total_tokens": 6561,
+    "llm_calls": 7
+  }
+}

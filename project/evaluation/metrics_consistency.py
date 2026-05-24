@@ -21,7 +21,7 @@ Outputs:
 Pure local computation, no LLM calls.
 
 Usage:
-    python evaluation/metrics_consistency.py
+    C:\Python313\python.exe evaluation/metrics_consistency.py
 """
 
 import csv

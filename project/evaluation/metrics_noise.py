@@ -17,7 +17,7 @@ Outputs:
 Pure local computation, no LLM calls.
 
 Usage:
-    python evaluation/metrics_noise.py
+    C:\Python313\python.exe evaluation/metrics_noise.py
 """
 
 import csv

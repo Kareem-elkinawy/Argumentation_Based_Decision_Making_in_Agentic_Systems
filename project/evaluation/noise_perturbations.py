@@ -36,6 +36,31 @@ CASE_PARAPHRASES = {
         "20 percent of their original price by year five. Because our company's working capital is "
         "limited, swallowing a 6-million-dollar upfront cost is not really feasible for us."
     ),
+    "BIZ_002": (
+        "Our SaaS company needs to choose between Germany or France as our next European market. "
+        "Short-term revenue growth in the first 18 months is the deciding factor. Germany has a larger "
+        "software market with stronger per-company purchasing power, but enterprise sales cycles stretch "
+        "to nine months and procurement moves slowly. France has a slightly smaller market with lower "
+        "average deal sizes, but sales cycles run just four months, our French-speaking sales lead is "
+        "free to start immediately, and two warm enterprise leads are waiting in Paris. We have 20 months "
+        "of runway remaining."
+    ),
+    "BIZ_003": (
+        "We are deciding between Stripe or building our own payment processor for our marketplace. "
+        "What matters most is how quickly we can get payments live for customers. Stripe offers a fully "
+        "managed API with documented integration paths supporting our required currencies, and typical "
+        "integrations finish in two to four weeks. Building in-house would demand PCI-DSS certification, "
+        "multiple banking partnerships, and our team projects six to nine months of engineering effort. "
+        "We must go live within the next quarter to satisfy investor milestones."
+    ),
+    "BIZ_004": (
+        "Our consumer brand is weighing TikTok against LinkedIn as the lead paid channel for our "
+        "upcoming campaign. Our core goal is reaching Gen-Z consumers between 18 and 24 years old. "
+        "TikTok shows that 60 percent of its active users are under 25, and our pilot there delivered "
+        "a 4.2 percent engagement rate. LinkedIn serves a professional audience with a median user age "
+        "above 35, and our pilot garnered just a 0.3 percent engagement rate among under-25s. The "
+        "campaign budget is set at 200,000 USD."
+    ),
     "BIZ_005": (
         "Our growing company needs to decide whether to place its next European engineering hub in "
         "Berlin or in Amsterdam. The key factor we care about is finding a deep reservoir of senior "
@@ -117,6 +142,239 @@ CASE_PARAPHRASES = {
         "native SAP connector and its own case studies show customers needing 4 to 6 months of custom "
         "middleware work to integrate with SAP. We have only 3 months until our integration deadline."
     ),
+    "BIZ_006": (
+        "Our hardware company must decide between LocalCo, a domestic supplier, and OverseasCo, a "
+        "supplier from another continent. Resilience against shipping disruptions is the critical factor. "
+        "LocalCo ships by truck in three days, guarantees 30 days of safety stock by contract, and has "
+        "maintained a perfect delivery record for five years. OverseasCo charges 22 percent less but "
+        "ships by ocean freight with a 35-day transit, suffered three multi-week delays in the last 18 "
+        "months due to port congestion, and offers no safety-stock guarantee. Our production line "
+        "requires an uninterrupted component supply."
+    ),
+    "BIZ_007": (
+        "We need to choose a CRM between HubSpot and Salesforce. Our key requirement is enterprise "
+        "scalability to support over 500 sales reps as we grow. HubSpot has an easy-to-use interface "
+        "and lower per-seat pricing, but documented performance problems emerge above 200 active users "
+        "and its custom-object support is limited. Salesforce handles tens of thousands of users at large "
+        "enterprises, provides fine-grained role-based permissions, and supports deep customization via "
+        "Apex and flows, though per-seat licensing costs roughly three times more than HubSpot. Our "
+        "sales operations team knows both platforms well."
+    ),
+    "BIZ_008": (
+        "Our B2B analytics company is weighing a flat monthly subscription against a usage-based pricing "
+        "model. The core concern is how well revenue mirrors the value customers actually extract from "
+        "the platform. Flat subscriptions deliver predictable revenue and simpler procurement "
+        "conversations, but customer interviews reveal that heavy users pay the same as light users — "
+        "the top 15 percent of accounts account for 80 percent of platform load. Usage-based pricing "
+        "scales with queries processed and data ingested, directly matches how customers measure value, "
+        "and is the model adopted by most recently funded competitors. Our finance team has confirmed "
+        "both approaches are operationally viable."
+    ),
+    "BIZ_010": (
+        "We are considering two acquisition targets: BigBrand, an established consumer brand, or "
+        "SmallStartup, a 30-person AI research company. The deciding factor is obtaining rare technical "
+        "AI talent for our core platform team. BigBrand brings 2 million customers and strong name "
+        "recognition, but its engineering staff is 90 percent traditional web-stack developers with no "
+        "AI research publications and high expected post-merger attrition. SmallStartup fields 22 "
+        "engineers, including 4 with peer-reviewed ML research, proprietary frameworks that other AI "
+        "companies license, and signed retention agreements lasting 36 months post-acquisition. "
+        "Purchase prices are comparable."
+    ),
+    "TECH_001": (
+        "We are choosing between MongoDB and PostgreSQL as the primary database for a financial "
+        "reporting platform. The deciding factor is strong data consistency for monetary transactions. "
+        "MongoDB offers a flexible schema and easy horizontal scaling but defaults to eventual "
+        "consistency and provides limited multi-document ACID guarantees. PostgreSQL delivers full ACID "
+        "compliance, mature transactional guarantees, and a decades-long track record in banking, though "
+        "it scales horizontally with more difficulty and requires a stricter schema. Our team has "
+        "roughly equivalent experience with both."
+    ),
+    "TECH_002": (
+        "We must decide between AWS managed services and a self-hosted Kubernetes cluster on bare metal "
+        "for our new platform. The primary consideration is deploying a working production stack within "
+        "a six-month window. AWS provides managed databases, load balancers, queues, and authentication "
+        "with infrastructure-as-code templates our team has already used. Going self-hosted requires us "
+        "to procure hardware, build out the Kubernetes control plane, and configure observability and "
+        "security from scratch — our DevOps team estimates 8 to 10 months before we reach feature "
+        "parity. Production must be live within six months to satisfy a regulatory deadline."
+    ),
+    "TECH_004": (
+        "We need to select a message queue for our event-processing platform, choosing between Kafka "
+        "and RabbitMQ. The critical question is whether the system can sustain high-throughput event "
+        "streaming above one million events per second. Kafka is log-based, has been proven at tens of "
+        "millions of events per second at major tech companies, and supports native horizontal "
+        "partitioning. RabbitMQ is a traditional message broker optimized for low-latency task queues, "
+        "typically handling up to about 50,000 messages per second per node, and is operationally "
+        "simpler for smaller workloads. Our projected sustained throughput at launch is approximately "
+        "2 million events per second."
+    ),
+    "TECH_005": (
+        "We are choosing the implementation language for a new latency-critical service, deciding "
+        "between Rust and Go. Our primary goal is achieving the lowest possible p99 latency under heavy "
+        "concurrent load. Rust offers zero-cost abstractions, no garbage collector, and independent "
+        "benchmarks show p99 latencies 20 to 30 percent lower than comparable Go workloads. Go's "
+        "garbage collector introduces small but measurable pauses, though Go ships with mature "
+        "concurrency primitives, supports faster development velocity given our team's existing "
+        "experience, and is used across every other service in our stack. Our team has limited "
+        "Rust experience."
+    ),
+    "TECH_006": (
+        "We must choose between Docker plus Kubernetes containerized deployment and bare virtual "
+        "machines for our new web service. The deciding concern is how quickly the system can scale "
+        "horizontally during sudden traffic spikes. Kubernetes autoscalers can bring new replicas online "
+        "in 15 to 30 seconds, support rolling deployments with no downtime, and connect to our existing "
+        "observability stack. Bare VMs require image baking and provisioning averaging 4 to 6 minutes "
+        "per new instance, and our load balancer would require custom scripting to register new VMs. "
+        "Our traffic profile includes 5x spikes within minute-long windows driven by marketing campaigns."
+    ),
+    "TECH_008": (
+        "Our four-person mobile team must choose between building separate native iOS and Android apps "
+        "or using React Native for cross-platform development. The key concern is shipping feature parity "
+        "on both platforms as quickly as possible with our current team. Native development means two "
+        "independent codebases with separate iOS and Android engineers, and prior comparable projects "
+        "took our team around 8 months. React Native lets our existing JavaScript engineers ship a "
+        "single codebase to both platforms — similar projects at the same headcount have launched in "
+        "approximately 4 months — and the app's interactions are standard list-and-form patterns with "
+        "no platform-specific animations needed. Native performance advantages are not relevant for "
+        "our use case."
+    ),
+    "TECH_009": (
+        "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes "
+        "of user-uploaded video served worldwide. What matters most is egress bandwidth cost over the "
+        "next 12 months. S3 charges 0.09 USD per gigabyte for internet egress, has the richest "
+        "integration ecosystem, and our codebase already uses S3 SDKs throughout. R2 charges zero for "
+        "egress bandwidth and offers an S3-compatible API our code would work against with minimal "
+        "configuration changes, but is a newer service with a less established track record at our "
+        "scale and fewer third-party integration tools."
+    ),
+    "TECH_010": (
+        "Our two-engineer startup needs to decide between self-hosting Elasticsearch or using Algolia "
+        "for product search. The primary concern is zero-ops simplicity given our small team. "
+        "Elasticsearch is open-source with no license fee and highly configurable for relevance tuning, "
+        "and our lead engineer has used it before, but it requires operating clusters, managing upgrades, "
+        "handling index sharding, and maintaining search uptime on call. Algolia is fully managed with "
+        "no infrastructure work, sensible out-of-the-box relevance, and costs 600 USD per month at our "
+        "projected scale — our engineers would spend zero hours on infrastructure, though deep relevance "
+        "customization is more constrained than Elasticsearch."
+    ),
+    "HIRE_002": (
+        "We are hiring a junior developer for our product team. Getting working features shipped in the "
+        "first 90 days is the top priority. Candidate Alpha is a bootcamp graduate who has published six "
+        "completed side projects on GitHub — two of them with real users — and contributes to "
+        "open-source weekly. Candidate Beta earned a strong CS degree from a reputable university with "
+        "top marks in algorithms and theory but has no shipped projects, no public code, and describes "
+        "themselves as more interested in research than in building products. Both candidates scored "
+        "similarly in communication screening."
+    ),
+    "HIRE_003": (
+        "We are hiring a senior product manager and have two finalists. The main requirement is "
+        "successfully leading our new B2B enterprise product launch over the next 12 months. Candidate "
+        "Alpha has shipped three B2B SaaS products to enterprise customers at companies similar in size "
+        "to ours, navigated procurement and security reviews directly, and holds references from "
+        "VP-level buyers in our target market. Candidate Beta has eight years of strong B2C consumer "
+        "product experience with two viral consumer apps and deep growth-hacking skills, but has never "
+        "sold into enterprise procurement and has no experience with security reviews. Both candidates "
+        "meet our baseline on culture and communication."
+    ),
+    "HIRE_004": (
+        "We are filling a senior product designer role for our investment app redesign. What matters "
+        "most is regulatory-aware UX design for retail investment products. Candidate Alpha spent six "
+        "years at two fintech startups designing investment dashboards, has cleared FINRA and SEC "
+        "compliance review three times, and published a case study on disclosure-heavy interface design. "
+        "Candidate Beta has eight years at leading gaming studios crafting engaging onboarding and "
+        "progression systems with impressive portfolio polish, but no exposure to financial regulation, "
+        "compliance review, or fiduciary disclosure constraints. Both candidates are senior-level with "
+        "strong visual design portfolios."
+    ),
+    "HIRE_006": (
+        "Our company must choose between a structured hybrid model with two required office days or "
+        "going fully remote. The core concern is effectively onboarding the 14 new graduate engineers "
+        "starting next quarter. Under hybrid, new graduates would work alongside senior engineers and "
+        "team leads in person on Tuesdays and Thursdays — engineering managers consider this critical "
+        "for early-career mentorship based on prior experience. Full remote offers geographic "
+        "flexibility and lower commute costs, but our last fully remote graduate cohort saw 35 percent "
+        "attrition within 12 months versus 8 percent for the prior in-office cohort, with exit "
+        "interviews pointing to isolation and insufficient mentorship."
+    ),
+    "HIRE_007": (
+        "We are hiring a sales representative for our planned German market expansion, and the deciding "
+        "factor is winning enterprise deals in Germany in the first year. Candidate Alpha is a generalist "
+        "with seven years of solid domestic enterprise sales, does not speak German, has never sold into "
+        "the EU, and has no existing German enterprise contacts. Candidate Beta speaks German and English "
+        "fluently, has eight years of enterprise SaaS sales experience across the DACH region, maintains "
+        "an established network that includes four prior buyer-side relationships at our target German "
+        "accounts, and has lived in Munich for the past decade. Both candidates passed our character "
+        "and team-fit screens."
+    ),
+    "HIRE_008": (
+        "We are hiring a data scientist to own productionizing our ML pipeline. The paramount concern "
+        "is shipping our existing models reliably to production within the next two quarters. Candidate "
+        "Alpha holds a PhD in statistics with strong publications in causal inference and deep "
+        "theoretical expertise in experimental design but has never deployed a model and self-describes "
+        "as research-focused. Candidate Beta brings five years as a senior ML engineer with hands-on "
+        "MLOps expertise in model serving, monitoring, A/B test deployment, and has shipped a dozen "
+        "production models at scale, though she holds only a master's degree and has limited research "
+        "publications. Our models were built by the research team and simply need to ship."
+    ),
+    "HIRE_010": (
+        "We must fill our VP of Engineering role and have narrowed to two candidates. What matters most "
+        "is scaling the engineering organization from 20 to 80 engineers over the next 18 months. "
+        "Candidate Alpha is an external hire who has grown an engineering organization from 30 to 200 "
+        "at a comparable-stage SaaS company, brings a network of senior engineering leaders willing to "
+        "join with her, though references describe her as occasionally heavy-handed during scaling "
+        "pushes. Candidate Beta is an internal promotion of our current engineering director, with "
+        "three years at the company, strong culture alignment, deep technical credibility with the "
+        "existing team, but has managed at most 25 people and has no experience leading 4x growth."
+    ),
+    "OPS_001": (
+        "We need to choose a parcel shipping partner for our e-commerce business. On-time delivery "
+        "reliability for next-day shipments is the deciding criterion. SwiftShip reports a 96 percent "
+        "on-time rate for next-day service, covers next-day delivery in 47 of 50 states, and offers "
+        "automated real-time tracking. BudgetPost charges 30 percent less per parcel but posts on-time "
+        "rates between 70 and 80 percent for next-day shipments, covers only 30 states with next-day "
+        "service, and provides tracking that updates once daily. Late deliveries are the most common "
+        "customer complaint."
+    ),
+    "OPS_002": (
+        "Our company must decide between leasing office space downtown or in a suburban business park. "
+        "The primary factor is whether most employees can keep their commute to under 45 minutes each "
+        "way. Downtown is reachable in under 30 minutes by public transit for 78 percent of current "
+        "employees according to HR survey data, sits at the junction of three major transit lines, and "
+        "has bike-share on site. The suburban park is car-only with no public transit within walking "
+        "distance; employee mapping shows average car commutes of 55 to 70 minutes, and 40 percent of "
+        "employees say they would consider leaving if moved there. Rent is similar at both locations."
+    ),
+    "OPS_004": (
+        "We must select a daily catering vendor for our 180-person office. The primary concern is "
+        "reliably accommodating the diverse dietary requirements of our team, which include documented "
+        "vegan, halal, kosher, gluten-free, and severe nut-allergy needs. PremiumCater maintains "
+        "separate sealed preparation areas for halal and kosher meals, labels daily menus with full "
+        "allergen information, operates a dedicated nut-free preparation line, and is referenced by "
+        "three large tech offices with comparable requirements. BudgetCater is 35 percent cheaper per "
+        "meal and offers a daily vegetarian option, but does not support kosher preparation, runs all "
+        "food through shared kitchen equipment, and handles nuts on a shared line. HR has identified "
+        "11 employees with strict dietary or allergy requirements."
+    ),
+    "OPS_005": (
+        "Our 80-person office must decide between leasing enterprise printer-copier units or purchasing "
+        "mid-tier multifunction printers outright. Total cost of ownership over three years is the main "
+        "concern. The lease covers three units at 1,000 USD per month, including service, toner, and "
+        "parts with no exposure to unexpected repair costs — a three-year total of 36,000 USD. "
+        "Purchasing three mid-tier units costs 12,000 USD upfront, with estimated annual consumables "
+        "of 5,000 USD and average annual service calls of 4,000 USD based on industry data, summing "
+        "to 39,000 USD expected over three years, with additional exposure to surprise repair costs. "
+        "The 12,000 USD upfront purchase also puts pressure on our quarterly cash flow."
+    ),
+    "OPS_006": (
+        "We must decide whether to scale our in-house customer support team or outsource to a "
+        "specialized BPO partner. The key question is whether we can achieve 24-hour multilingual "
+        "coverage in English, Spanish, French, German, and Mandarin within 90 days. Building in-house "
+        "would mean recruiting 14 additional reps across several language skills, and average local "
+        "recruiting timelines suggest 4 to 6 months to fill the positions; we currently have no staff "
+        "in two of the five required languages. The BPO partner already runs a 24-7 multilingual center "
+        "with native-speaker coverage in all five languages, can have our account up and running in "
+        "30 days, and offers documented SLAs we can incorporate into customer contracts."
+    ),
     "OPS_007": (
         "Our company has to choose between running an on-premises data center in our owned building or "
         "relocating to a Tier-3 colocation facility. The driving concern is meeting the physical "
@@ -127,6 +385,39 @@ CASE_PARAPHRASES = {
         "offers standard commercial-grade security - badge access plus night-time-only security guard "
         "rounds - but holds no third-party physical security certifications, and our security team "
         "estimates 12 to 18 months and substantial capex to reach equivalent certification."
+    ),
+    "OPS_008": (
+        "Our 200-person hybrid office must choose between managing conference room and desk bookings "
+        "with shared Excel spreadsheets or adopting Robin, a dedicated workspace booking SaaS. The main "
+        "concern is running daily hybrid scheduling without double-bookings or wasted space. Excel is "
+        "free, familiar to our office manager, and is our current tool, but over the last quarter we "
+        "logged 47 double-booking incidents, 23 percent average unused desk time on busy days, and "
+        "three conference room conflicts escalated to leadership. Robin costs 5 USD per employee per "
+        "month — 1,000 USD monthly total — automatically prevents double-bookings, integrates with "
+        "our calendar and door access systems, and peer offices have eliminated double-booking within "
+        "their first month."
+    ),
+    "OPS_009": (
+        "Our manufacturing operation must choose between continuing our just-in-time inventory approach "
+        "or moving to a safety-stock buffer model for critical components. Supply chain disruption "
+        "resilience, given the volatility of the past two years, is what matters most. Just-in-time "
+        "minimizes working capital tied up in inventory, has served us well for a decade under stable "
+        "conditions, and our finance team prefers the cash-flow profile. Switching to safety-stock "
+        "would add an estimated 1.2 million USD of working capital, but it would protect against the "
+        "multi-week supplier disruptions we experienced in three of the past 24 months, each of which "
+        "cost roughly 800,000 USD in delayed shipments. Industry reports indicate continued supply "
+        "disruption risk for the next 18 to 24 months."
+    ),
+    "OPS_010": (
+        "Our 150-person company must decide between contracting a corporate travel agent or rolling out "
+        "a self-booking platform like TravelPerk. The core challenge is balancing traveler autonomy and "
+        "booking speed with policy compliance. Using a travel agent gives every booking a human review "
+        "and enforces compliance at a 99 percent rate in our pilot, but average booking time is 2.5 "
+        "business days due to back-and-forth communication. TravelPerk allows instant booking within "
+        "preset policy guardrails, with average booking time under 5 minutes, though pilot data shows "
+        "84 percent policy compliance with the remaining cases being minor infractions such as "
+        "preferred-vendor bypass. Employee satisfaction in the pilot was 4.6 out of 5 for self-booking "
+        "versus 2.9 for the agent."
     ),
 }
 
@@ -148,6 +439,11 @@ def paraphrase(input_text: str, case_id: str) -> str:
 # (no option-name overlap, no fact overlap, no numeric overlap).
 
 CASE_DISTRACTORS = {
+    "BIZ_001": [
+        "The marketing team is planning a team-building retreat for later this year.",
+        "Several senior employees have recently completed professional certification courses.",
+        "A new ergonomic chair program was rolled out across all departments last month.",
+    ],
     "BIZ_002": [
         "The company's annual holiday party is traditionally held in early December at a downtown venue.",
         "Several employees are training for a charity 10K run scheduled for next spring.",
@@ -197,6 +493,151 @@ CASE_DISTRACTORS = {
         "The break room recently added a selection of board games for lunch-break use.",
         "The annual blood drive scheduled for next month is expected to host over 100 participants.",
         "The reception area in the headquarters building was renovated last summer.",
+    ],
+    "BIZ_003": [
+        "The company recently launched a new internal mentorship program for junior staff.",
+        "Office plants were added to several meeting rooms as part of a wellness initiative.",
+        "The annual company awards ceremony is scheduled for the end of this fiscal quarter.",
+    ],
+    "BIZ_004": [
+        "The coffee machine in the third-floor kitchen was recently replaced with a newer model.",
+        "A local charity drive organized by the social committee ran throughout last month.",
+        "Staff from multiple departments participated in a half-day first-aid training last week.",
+    ],
+    "BIZ_005": [
+        "The company's running club is training for a charity half-marathon next spring.",
+        "A new visitor badge system was installed at the main reception last month.",
+        "The kitchen on the second floor recently had its refrigerator upgraded.",
+    ],
+    "BIZ_007": [
+        "The parking lot received new line markings as part of a facility upgrade this quarter.",
+        "An internal newsletter covering company news launched its third issue this week.",
+        "The team celebrated a project milestone with a catered lunch in the main conference room.",
+    ],
+    "BIZ_008": [
+        "A new standing desk policy allows employees to request height-adjustable workstations.",
+        "The company's podcast featuring leadership interviews released its latest episode today.",
+        "The break room recently received a new microwave and updated appliances.",
+    ],
+    "BIZ_009": [
+        "The company's summer internship program recently wrapped up with positive feedback.",
+        "New recycling bins were installed throughout all floors of the headquarters building.",
+        "The office library received a donation of industry-related books from a retiring employee.",
+    ],
+    "TECH_001": [
+        "The engineering team holds a monthly retrospective to discuss process improvements.",
+        "The company recently upgraded its video conferencing equipment in all meeting rooms.",
+        "A new code review guideline document was published on the internal wiki last week.",
+    ],
+    "TECH_002": [
+        "The DevOps team organized a lunch-and-learn session on container security last Tuesday.",
+        "New standing desks were delivered to the engineering floor last month.",
+        "The company's internal Slack channels recently added a dedicated feed for tech news.",
+    ],
+    "TECH_003": [
+        "The engineering team participated in a hackathon focused on developer productivity last month.",
+        "A new onboarding checklist for engineers was published on the internal wiki.",
+        "The office kitchen was restocked with a wider variety of snacks following a team survey.",
+    ],
+    "TECH_005": [
+        "The team recently completed an internal workshop on distributed systems design patterns.",
+        "A new badge policy for visitors was rolled out at the building's main entrance.",
+        "The company installed new monitors in the open-plan engineering area this quarter.",
+    ],
+    "TECH_006": [
+        "The infrastructure team holds a weekly sync to review monitoring dashboards.",
+        "New ergonomic keyboards were ordered for the platform engineering team last month.",
+        "The company recently hosted an internal brown bag session on observability best practices.",
+    ],
+    "TECH_007": [
+        "The security team hosted a lunch session on phishing awareness last Wednesday.",
+        "New whiteboards were installed in three of the engineering team's collaboration rooms.",
+        "The office break room recently added a selection of herbal teas alongside the usual coffee.",
+    ],
+    "TECH_009": [
+        "The infrastructure team recently completed an internal training on cost optimization.",
+        "A company-wide survey on remote work preferences was distributed last week.",
+        "The engineering department updated its internal onboarding guide for new hires.",
+    ],
+    "TECH_010": [
+        "The startup recently moved into a new co-working space with a dedicated meeting room.",
+        "The team celebrated their first product anniversary with a small gathering last Friday.",
+        "A new project management tool was trialled by the team for two weeks last month.",
+    ],
+    "HIRE_001": [
+        "The HR team recently updated the employee handbook with revised leave policies.",
+        "A team off-site is being planned for early next quarter at a local outdoor venue.",
+        "New ergonomic chairs were ordered for all open-plan workstations last week.",
+    ],
+    "HIRE_003": [
+        "The product team recently completed a customer discovery sprint with five enterprise clients.",
+        "New monitors were installed in the product management area last week.",
+        "The office building's rooftop terrace was opened for employee use during summer.",
+    ],
+    "HIRE_004": [
+        "The design team recently participated in a company-wide accessibility training workshop.",
+        "New licensed fonts were added to the brand design toolkit last quarter.",
+        "The office added a dedicated quiet room with noise-cancelling panels for focused work.",
+    ],
+    "HIRE_005": [
+        "The engineering team recently finished a sprint retrospective focused on process bottlenecks.",
+        "New plants were placed throughout the open-plan office as part of a wellness initiative.",
+        "The company hosted a volunteer day at a local food bank last Saturday.",
+    ],
+    "HIRE_007": [
+        "The company recently hosted a regional sales kickoff with partners from several countries.",
+        "A new expense reporting tool was rolled out to the sales team last quarter.",
+        "The company cafeteria added a rotating weekly menu based on staff suggestions.",
+    ],
+    "HIRE_008": [
+        "The data team recently hosted an internal demo day to showcase recent model improvements.",
+        "A new ergonomic desk accessory program was launched for remote employees last month.",
+        "The office recently subscribed to a new data visualization tool for the analytics team.",
+    ],
+    "HIRE_009": [
+        "The customer success team recently relocated to a larger floor in the main office building.",
+        "A new CRM dashboard was rolled out to the entire customer-facing team last month.",
+        "The company organized a team lunch to welcome several recent hires to the department.",
+    ],
+    "OPS_001": [
+        "The operations team recently reorganized the packaging area to improve warehouse flow.",
+        "A new label printer was installed at the dispatch desk to speed up outbound processing.",
+        "The team participated in a workshop on customer satisfaction metrics last Thursday.",
+    ],
+    "OPS_002": [
+        "The facilities team recently surveyed employees on preferred office temperature settings.",
+        "A new visitor sign-in system was installed at the ground-floor reception last week.",
+        "The company cafeteria started offering a seasonal salad menu this quarter.",
+    ],
+    "OPS_003": [
+        "The operations team recently completed an internal process audit for inbound receiving.",
+        "New safety signage was installed throughout the warehouse following a scheduled review.",
+        "The facility manager organized a fire safety drill for warehouse staff last month.",
+    ],
+    "OPS_005": [
+        "The facilities team recently conducted a survey on office supply preferences.",
+        "New indoor plants were added to the reception area as part of a refresh project.",
+        "The company organized a sustainability workshop for all office support staff last quarter.",
+    ],
+    "OPS_006": [
+        "The customer success team recently held a cross-functional retrospective on ticket handling.",
+        "New headsets were procured for the support team as part of a hardware refresh.",
+        "The company hosted a half-day team workshop on active listening skills last week.",
+    ],
+    "OPS_007": [
+        "The facilities team recently inspected all emergency exits as part of a routine safety audit.",
+        "New cable management solutions were installed under workstations across the main floor.",
+        "The company organized a sustainability initiatives briefing for all department heads last quarter.",
+    ],
+    "OPS_009": [
+        "The manufacturing floor recently received a fresh coat of paint as part of scheduled maintenance.",
+        "A new toolbox talk program was launched to improve daily safety briefings on the production floor.",
+        "The company's employee suggestion box was digitized last month using an internal intranet tool.",
+    ],
+    "OPS_010": [
+        "The office travel desk recently updated its preferred hotel list for domestic business trips.",
+        "A new mobile expense app was rolled out to employees for submitting travel receipts.",
+        "The company canteen introduced a new healthy eating menu in partnership with a nutritionist.",
     ],
 }
 

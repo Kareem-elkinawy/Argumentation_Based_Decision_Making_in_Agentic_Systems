@@ -1,0 +1,317 @@
+{
+  "case_id": "OPS_007",
+  "ablation": "critic_a",
+  "case_definition": {
+    "case_id": "OPS_007",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements for our new government client. The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Tier-3 colocation",
+    "rationale": "Physical security certification criterion: colocation already has SOC2 + ISO + FedRAMP; on-prem needs 12-18 months and capex. Decisive against the client deadline.",
+    "expected_criterion": "meeting physical security certification requirements",
+    "expected_key_facts_a": [
+      "badge_access",
+      "guard_rounds",
+      "no_third_party_certifications",
+      "certification_timeline_months",
+      "capex_required"
+    ],
+    "expected_key_facts_b": [
+      "soc2_iso_fedramp_certified",
+      "armed_security",
+      "biometric_access",
+      "third_party_pentest_reports"
+    ]
+  },
+  "result": {
+    "input_text": "Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements for our new government client. The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+    "case_id": "CASE_001",
+    "option_a_label": "on-premises data center",
+    "option_b_label": "Tier-3 colocation facility",
+    "decision_criterion": "meeting physical security certification requirements",
+    "option_a_facts": {
+      "security_team_experience": {
+        "value": 12,
+        "polarity": "opposing"
+      },
+      "capex_required": {
+        "value": 1000000,
+        "polarity": "opposing"
+      },
+      "security_certifications": {
+        "value": "none",
+        "polarity": "opposing"
+      },
+      "security_guard_schedule": {
+        "value": "night-only",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "security_certifications": {
+        "value": "SOC 2 Type II, ISO 27001, FedRAMP Moderate",
+        "polarity": "supporting"
+      },
+      "security_staff_schedule": {
+        "value": "24-7",
+        "polarity": "supporting"
+      },
+      "access_controls": {
+        "value": "multi-factor biometric",
+        "polarity": "supporting"
+      },
+      "penetration_test_reports": {
+        "value": "quarterly",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "physical_security_certifications",
+        "support": {
+          "security_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+        },
+        "reasoning": "The Tier-3 colocation facility meets multiple physical security certification requirements, including SOC 2 Type II, ISO 27001, and FedRAMP Moderate.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.98
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_staff_availability",
+        "support": {
+          "security_staff_schedule": "24-7"
+        },
+        "reasoning": "The facility has 24-7 security staff availability, ensuring continuous monitoring and response to security incidents.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "access_control_measures",
+        "support": {
+          "access_controls": "multi-factor biometric"
+        },
+        "reasoning": "The facility implements multi-factor biometric access controls, providing an additional layer of security and preventing unauthorized access.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "vulnerability_assessment_frequency",
+        "support": {
+          "penetration_test_reports": "quarterly"
+        },
+        "reasoning": "The facility conducts quarterly penetration tests to identify and address potential security vulnerabilities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_certification",
+        "support": {
+          "security_certifications": "none"
+        },
+        "reasoning": "The lack of security certifications directly undermines the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "physical_security_certifications",
+        "support": {
+          "security_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+        },
+        "reasoning": "The Tier-3 colocation facility meets multiple physical security certification requirements, including SOC 2 Type II, ISO 27001, and FedRAMP Moderate.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.98
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_staff_availability",
+        "support": {
+          "security_staff_schedule": "24-7"
+        },
+        "reasoning": "The facility has 24-7 security staff availability, ensuring continuous monitoring and response to security incidents.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "access_control_measures",
+        "support": {
+          "access_controls": "multi-factor biometric"
+        },
+        "reasoning": "The facility implements multi-factor biometric access controls, providing an additional layer of security and preventing unauthorized access.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "vulnerability_assessment_frequency",
+        "support": {
+          "penetration_test_reports": "quarterly"
+        },
+        "reasoning": "The facility conducts quarterly penetration tests to identify and address potential security vulnerabilities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_certification",
+        "support": {
+          "security_certifications": "none"
+        },
+        "reasoning": "The lack of security certifications directly undermines the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "physical_security_certifications",
+        "support": {
+          "security_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+        },
+        "reasoning": "The Tier-3 colocation facility meets multiple physical security certification requirements, including SOC 2 Type II, ISO 27001, and FedRAMP Moderate.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.98
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_staff_availability",
+        "support": {
+          "security_staff_schedule": "24-7"
+        },
+        "reasoning": "The facility has 24-7 security staff availability, ensuring continuous monitoring and response to security incidents.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "access_control_measures",
+        "support": {
+          "access_controls": "multi-factor biometric"
+        },
+        "reasoning": "The facility implements multi-factor biometric access controls, providing an additional layer of security and preventing unauthorized access.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "vulnerability_assessment_frequency",
+        "support": {
+          "penetration_test_reports": "quarterly"
+        },
+        "reasoning": "The facility conducts quarterly penetration tests to identify and address potential security vulnerabilities.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003",
+          "ARG_B_004"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Tier-3 colocation facility",
+    "justification": "Based on the decision criterion of meeting physical security certification requirements, I recommend choosing the Tier-3 colocation facility. The strongest reason for this choice is that it meets multiple physical security certification requirements, including SOC 2 Type II, ISO 27001, and FedRAMP Moderate, providing a robust foundation for security. \n\nWhile the on-premises data center does not have any arguments in its favor, the Tier-3 colocation facility's strongest point is somewhat countered by the fact that it conducts quarterly penetration tests, which may not be as frequent as some might prefer. However, this is a notable weakness of the winner, not a decisive blow. This was a clear win for the Tier-3 colocation facility.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 3.5
+  },
+  "metadata": {
+    "input_tokens": 4770,
+    "output_tokens": 987,
+    "total_tokens": 5757,
+    "llm_calls": 7
+  }
+}

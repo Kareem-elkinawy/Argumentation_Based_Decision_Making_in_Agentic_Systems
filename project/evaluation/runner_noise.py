@@ -18,11 +18,11 @@ Results saved to evaluation/results/test3/<perturbation>/<case_id>.json. The
 saved JSON includes the perturbed input_text so we can inspect what was used.
 
 Usage:
-    python evaluation/runner_noise.py                              # all 4 perturbations x 40 cases
-    python evaluation/runner_noise.py --perturb paraphrase         # one perturbation only
-    python evaluation/runner_noise.py --perturb typos --limit 3
-    python evaluation/runner_noise.py --sleep 120
-    python evaluation/runner_noise.py --force
+    C:\Python313\python.exe evaluation/runner_noise.py                              # all 4 perturbations x 40 cases
+    C:\Python313\python.exe evaluation/runner_noise.py --perturb paraphrase         # one perturbation only
+    C:\Python313\python.exe evaluation/runner_noise.py --perturb typos --limit 3
+    C:\Python313\python.exe evaluation/runner_noise.py --sleep 120
+    C:\Python313\python.exe evaluation/runner_noise.py --force
 """
 
 import argparse

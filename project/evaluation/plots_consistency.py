@@ -13,7 +13,7 @@ Pure local computation, no LLM calls.
 Requires: matplotlib, numpy
 
 Usage:
-    python evaluation/plots_consistency.py
+    C:\Python313\python.exe evaluation/plots_consistency.py
 """
 
 import csv

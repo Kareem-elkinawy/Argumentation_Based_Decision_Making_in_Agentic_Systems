@@ -1,0 +1,518 @@
+{
+  "case_id": "TECH_010",
+  "run_id": 2,
+  "case_definition": {
+    "case_id": "TECH_010",
+    "domain": "tech",
+    "difficulty": "borderline",
+    "input_text": "Our two-engineer startup must choose between self-hosting Elasticsearch or using Algolia for product search. The primary concern is zero-ops simplicity given our small team. Elasticsearch is open-source and free of license costs, provides extensive configurability for relevance tuning, and our lead engineer has previous Elasticsearch experience, but it requires us to operate clusters, manage upgrades, handle index sharding, and on-call rotation for search uptime. Algolia is a fully managed service requiring no operational work, ships with sensible default relevance tuning, costs 600 USD per month at our projected scale, and our engineers would spend zero time on infrastructure, although deep relevance customization is more constrained than Elasticsearch allows.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Algolia",
+    "rationale": "On zero-ops simplicity for a 2-engineer team: Algolia wins decisively. Borderline because Elasticsearch's free license + customization could plausibly outweigh ops for a more experienced team — but criterion strictly tips Algolia.",
+    "expected_criterion": "zero-ops simplicity given small team",
+    "expected_key_facts_a": [
+      "free_license",
+      "configurability",
+      "team_experience",
+      "operations_burden",
+      "upgrade_management",
+      "on_call_required"
+    ],
+    "expected_key_facts_b": [
+      "fully_managed",
+      "default_relevance",
+      "monthly_cost",
+      "no_ops_time",
+      "limited_customization"
+    ]
+  },
+  "result": {
+    "input_text": "Our two-engineer startup must choose between self-hosting Elasticsearch or using Algolia for product search. The primary concern is zero-ops simplicity given our small team. Elasticsearch is open-source and free of license costs, provides extensive configurability for relevance tuning, and our lead engineer has previous Elasticsearch experience, but it requires us to operate clusters, manage upgrades, handle index sharding, and on-call rotation for search uptime. Algolia is a fully managed service requiring no operational work, ships with sensible default relevance tuning, costs 600 USD per month at our projected scale, and our engineers would spend zero time on infrastructure, although deep relevance customization is more constrained than Elasticsearch allows.",
+    "case_id": "CASE_001",
+    "option_a_label": "self-hosting Elasticsearch",
+    "option_b_label": "using Algolia",
+    "decision_criterion": "zero-ops simplicity",
+    "option_a_facts": {
+      "is_free": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "has_configurability": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "has_previous_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "requires_operational_work": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "has_index_sharding": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "has_on_call_rotation": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "is_managed_service": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "has_default_relevance_tuning": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "has_operational_costs": {
+        "value": 600,
+        "polarity": "opposing"
+      },
+      "requires_infrastructure_time": {
+        "value": false,
+        "polarity": "supporting"
+      },
+      "has_relevance_customization_constraints": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "zero_ops_simplicity",
+        "support": {
+          "has_previous_experience": true
+        },
+        "reasoning": "Having previous experience with Elasticsearch simplifies zero-ops setup and maintenance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "zero_ops_simplicity",
+        "support": {
+          "is_managed_service": true
+        },
+        "reasoning": "Algolia's managed service model eliminates the need for infrastructure setup and management, aligning with the zero-ops simplicity criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.575,
+        "score": 0.529
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "search_tuning",
+        "support": {
+          "has_default_relevance_tuning": true
+        },
+        "reasoning": "Algolia's default relevance tuning provides a pre-configured solution for search results relevance, reducing the complexity associated with zero-ops simplicity.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 0.2916666666666667,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost",
+        "support": {
+          "has_operational_costs": 600
+        },
+        "reasoning": "High operational costs associated with Algolia directly impact zero-ops simplicity by introducing additional expenses that must be managed.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "customizability",
+        "support": {
+          "has_relevance_customization_constraints": true
+        },
+        "reasoning": "Algolia's relevance customization constraints limit zero-ops simplicity by requiring manual adjustments to achieve optimal results.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "ops_overhead",
+        "support": {
+          "requires_operational_work": true
+        },
+        "reasoning": "Self-hosting Elasticsearch requires operational work, which directly increases the complexity and overhead of zero-ops simplicity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability_complexity",
+        "support": {
+          "has_index_sharding": true
+        },
+        "reasoning": "Self-hosting Elasticsearch has index sharding, which adds complexity to scaling and managing the system, undermining zero-ops simplicity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "management_complexity",
+        "support": {
+          "has_on_call_rotation": true
+        },
+        "reasoning": "Self-hosting Elasticsearch requires on-call rotation, indicating a need for human intervention and management, which complicates zero-ops simplicity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.32,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "zero_ops_simplicity",
+        "support": {
+          "has_previous_experience": true
+        },
+        "reasoning": "Having previous experience with Elasticsearch simplifies zero-ops setup and maintenance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "zero_ops_simplicity",
+        "support": {
+          "is_managed_service": true
+        },
+        "reasoning": "Algolia's managed service model eliminates the need for infrastructure setup and management, aligning with the zero-ops simplicity criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.575,
+        "score": 0.529
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "search_tuning",
+        "support": {
+          "has_default_relevance_tuning": true
+        },
+        "reasoning": "Algolia's default relevance tuning provides a pre-configured solution for search results relevance, reducing the complexity associated with zero-ops simplicity.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 0.2916666666666667,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.42,
+        "label": "ARG_A_001 (zero_ops_simplicity, rel=0.42) preferred over ARG_B_002 (search_tuning, rel=0.28) on criterion 'zero-ops simplicity'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (zero_ops_simplicity, rel=0.92) preferred over ARG_A_001 (zero_ops_simplicity, rel=0.42) on criterion 'zero-ops simplicity'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.22,
+        "label": "OPP_B_001 (cost, rel=0.22) targets ARG_B_001 (zero_ops_simplicity, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.22,
+        "label": "OPP_B_001 (cost, rel=0.22) targets ARG_B_002 (search_tuning, rel=0.28) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.68,
+        "label": "OPP_B_002 (customizability, rel=0.68) targets ARG_B_001 (zero_ops_simplicity, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.68,
+        "label": "OPP_B_002 (customizability, rel=0.68) targets ARG_B_002 (search_tuning, rel=0.28) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.42,
+        "label": "OPP_A_001 (ops_overhead, rel=0.42) targets ARG_A_001 (zero_ops_simplicity, rel=0.42) of OPTION_A"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.58,
+        "label": "OPP_A_002 (scalability_complexity, rel=0.58) targets ARG_A_001 (zero_ops_simplicity, rel=0.42) of OPTION_A"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_A_003",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.32,
+        "label": "OPP_A_003 (management_complexity, rel=0.32) targets ARG_A_001 (zero_ops_simplicity, rel=0.42) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost",
+        "support": {
+          "has_operational_costs": 600
+        },
+        "reasoning": "High operational costs associated with Algolia directly impact zero-ops simplicity by introducing additional expenses that must be managed.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "customizability",
+        "support": {
+          "has_relevance_customization_constraints": true
+        },
+        "reasoning": "Algolia's relevance customization constraints limit zero-ops simplicity by requiring manual adjustments to achieve optimal results.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "ops_overhead",
+        "support": {
+          "requires_operational_work": true
+        },
+        "reasoning": "Self-hosting Elasticsearch requires operational work, which directly increases the complexity and overhead of zero-ops simplicity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability_complexity",
+        "support": {
+          "has_index_sharding": true
+        },
+        "reasoning": "Self-hosting Elasticsearch has index sharding, which adds complexity to scaling and managing the system, undermining zero-ops simplicity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "management_complexity",
+        "support": {
+          "has_on_call_rotation": true
+        },
+        "reasoning": "Self-hosting Elasticsearch requires on-call rotation, indicating a need for human intervention and management, which complicates zero-ops simplicity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.32,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_003",
+        "ARG_A_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "zero_ops_simplicity",
+        "support": {
+          "has_previous_experience": true
+        },
+        "reasoning": "Having previous experience with Elasticsearch simplifies zero-ops setup and maintenance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 0.3134328358208955,
+        "score": 0.1316417910447761
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "zero_ops_simplicity",
+        "support": {
+          "is_managed_service": true
+        },
+        "reasoning": "Algolia's managed service model eliminates the need for infrastructure setup and management, aligning with the zero-ops simplicity criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.575,
+        "score": 0.529
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "search_tuning",
+        "support": {
+          "has_default_relevance_tuning": true
+        },
+        "reasoning": "Algolia's default relevance tuning provides a pre-configured solution for search results relevance, reducing the complexity associated with zero-ops simplicity.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 0.2916666666666667,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_B_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "using Algolia",
+    "justification": "Based on the decision criterion of zero-ops simplicity, I recommend using Algolia. The strongest reason for this choice is that Algolia's managed service model eliminates the need for infrastructure setup and management, aligning with the zero-ops simplicity criterion. While self-hosting Elasticsearch has its advantages, such as leveraging previous experience with the platform, it does not offer the same level of simplicity as Algolia's managed service. \n\nIt's worth noting that self-hosting Elasticsearch does introduce some operational complexity, including the need for on-call rotation and index sharding, which can undermine zero-ops simplicity. However, Algolia's high operational costs and limited customizability are also notable considerations. This decision is a clear win for Algolia, as its advantages in zero-ops simplicity outweigh the drawbacks of self-hosting Elasticsearch.",
+    "option_a_total_score": 0.1316417910447761,
+    "option_b_total_score": 0.529
+  },
+  "metadata": {
+    "input_tokens": 6920,
+    "output_tokens": 1800,
+    "total_tokens": 8720,
+    "llm_calls": 10
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "case_id": "TECH_003",
+  "ablation": "advocate_a",
+  "case_definition": {
+    "case_id": "TECH_003",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We are choosing between React and Vue.js for the frontend of our new product. The main concern is developer hiring pool in our local market over the next two years. React has approximately 4,800 listed developers in our regional job market with median 3 years of experience, and dominates the frontend market share in our industry at 71 percent. Vue.js has approximately 700 listed developers locally with median 2 years of experience, holds a smaller 10 percent industry market share, and has a steeper plateau of advanced practitioners available locally. Both frameworks would technically meet our product requirements.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "React",
+    "rationale": "On hiring pool: React 4,800 vs Vue 700, 71% vs 10% market share. Decisive on the criterion. Technical fit is equal so doesn't tip the balance.",
+    "expected_criterion": "developer hiring pool in our local market",
+    "expected_key_facts_a": [
+      "local_developer_count",
+      "median_experience_years",
+      "industry_market_share"
+    ],
+    "expected_key_facts_b": [
+      "local_developer_count",
+      "median_experience_years",
+      "industry_market_share",
+      "fewer_advanced_practitioners"
+    ]
+  },
+  "result": {
+    "input_text": "We are choosing between React and Vue.js for the frontend of our new product. The main concern is developer hiring pool in our local market over the next two years. React has approximately 4,800 listed developers in our regional job market with median 3 years of experience, and dominates the frontend market share in our industry at 71 percent. Vue.js has approximately 700 listed developers locally with median 2 years of experience, holds a smaller 10 percent industry market share, and has a steeper plateau of advanced practitioners available locally. Both frameworks would technically meet our product requirements.",
+    "case_id": "CASE_001",
+    "option_a_label": "React",
+    "option_b_label": "Vue.js",
+    "decision_criterion": "developer hiring pool in our local market",
+    "option_a_facts": {
+      "market_share": {
+        "value": 71,
+        "polarity": "supporting"
+      },
+      "listed_developers": {
+        "value": 4800,
+        "polarity": "supporting"
+      },
+      "median_experience": {
+        "value": 3,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "market_share": {
+        "value": 10,
+        "polarity": "opposing"
+      },
+      "listed_developers": {
+        "value": 700,
+        "polarity": "supporting"
+      },
+      "median_experience": {
+        "value": 2,
+        "polarity": "opposing"
+      },
+      "plateau_of_advanced_practitioners": {
+        "value": "steeper",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": 700
+        },
+        "reasoning": "The large number of developers familiar with Vue.js indicates a strong developer pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5027322404371585,
+        "score": 0.4625136612021858
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "hiring_pool_size",
+        "support": {
+          "market_share": 10
+        },
+        "reasoning": "A market share of 10 indicates a relatively small developer hiring pool for Vue.js, making it harder to find skilled developers in our local market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "hiring_pool_quality",
+        "support": {
+          "median_experience": 2
+        },
+        "reasoning": "A median experience of 2 years among Vue.js developers suggests a relatively inexperienced hiring pool, which may not meet the needs of complex projects in our local market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "hiring_pool_depth",
+        "support": {
+          "plateau_of_advanced_practitioners": "steeper"
+        },
+        "reasoning": "A steeper plateau of advanced practitioners indicates a limited number of highly skilled Vue.js developers in our local market, making it harder to find experts for challenging projects.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": 700
+        },
+        "reasoning": "The large number of developers familiar with Vue.js indicates a strong developer pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5027322404371585,
+        "score": 0.4625136612021858
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_001 (hiring_pool_size, rel=0.67) targets ARG_B_001 (developer_pool_size, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_002 (hiring_pool_quality, rel=0.83) targets ARG_B_001 (developer_pool_size, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.91,
+        "label": "OPP_B_003 (hiring_pool_depth, rel=0.91) targets ARG_B_001 (developer_pool_size, rel=0.92) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "hiring_pool_size",
+        "support": {
+          "market_share": 10
+        },
+        "reasoning": "A market share of 10 indicates a relatively small developer hiring pool for Vue.js, making it harder to find skilled developers in our local market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "hiring_pool_quality",
+        "support": {
+          "median_experience": 2
+        },
+        "reasoning": "A median experience of 2 years among Vue.js developers suggests a relatively inexperienced hiring pool, which may not meet the needs of complex projects in our local market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "hiring_pool_depth",
+        "support": {
+          "plateau_of_advanced_practitioners": "steeper"
+        },
+        "reasoning": "A steeper plateau of advanced practitioners indicates a limited number of highly skilled Vue.js developers in our local market, making it harder to find experts for challenging projects.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "developer_pool_size",
+        "support": {
+          "listed_developers": 700
+        },
+        "reasoning": "The large number of developers familiar with Vue.js indicates a strong developer pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5027322404371585,
+        "score": 0.4625136612021858
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Vue.js",
+    "justification": "Based on the decision criterion of developer hiring pool in our local market, I recommend Vue.js as the best option. The strongest reason for this recommendation is that Vue.js has a large number of developers familiar with the framework, which indicates a strong developer pool. \n\nWhile React has no arguments to support it, Vue.js's strongest point is somewhat countered by the fact that Vue.js has a relatively small developer hiring pool, with a market share of 10, which may make it harder to find skilled developers in our local market. However, this weakness is somewhat mitigated by the fact that Vue.js still has a strong developer pool overall.\n\nThis was a close call, with Vue.js ultimately emerging as the better choice due to its strong developer pool.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 0.4625136612021858
+  },
+  "metadata": {
+    "input_tokens": 4068,
+    "output_tokens": 877,
+    "total_tokens": 4945,
+    "llm_calls": 6
+  }
+}

@@ -19,7 +19,7 @@ Reads the CSVs produced by metrics.py and renders thesis-ready figures:
 Pure local computation - no LLM calls, no network.
 
 Usage:
-    python evaluation/plots.py
+    C:\Python313\python.exe evaluation/plots.py
 """
 
 import csv

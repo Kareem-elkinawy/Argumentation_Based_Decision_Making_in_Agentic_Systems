@@ -14,18 +14,18 @@ entry and return an identity output if matched.
     advocate_b     -> returns {"option_b_arguments": []}
     critic_a       -> returns {"opposing_claims": []}
     critic_b       -> returns {"opposing_claims": []}
-    judge          -> replaced with "side with more arguments wins" rule
+    judge          -> bypasses all computation, returns decision = "UNDECIDED" (0% accuracy)
 
 Results are saved to evaluation/results/test4/<ablation>/<case_id>.json so each
 ablation's outputs sit in its own folder. The baseline ('none') is NOT re-run by
 this script — use Test 1+5's results from evaluation/results/test1_5/.
 
 Usage:
-    python evaluation/runner_ablation.py                          # all 6 ablations, all 40 cases
-    python evaluation/runner_ablation.py --ablate critic_a        # just one ablation
-    python evaluation/runner_ablation.py --ablate judge --limit 3 # one ablation, first 3 cases
-    python evaluation/runner_ablation.py --sleep 120              # custom inter-case sleep
-    python evaluation/runner_ablation.py --force                  # ignore cache
+    C:\Python313\python.exe evaluation/runner_ablation.py                          # all 6 ablations, all 40 cases
+    C:\Python313\python.exe evaluation/runner_ablation.py --ablate critic_a        # just one ablation
+    C:\Python313\python.exe evaluation/runner_ablation.py --ablate judge --limit 3 # one ablation, first 3 cases
+    C:\Python313\python.exe evaluation/runner_ablation.py --sleep 120              # custom inter-case sleep
+    C:\Python313\python.exe evaluation/runner_ablation.py --force                  # ignore cache
 """
 
 import argparse

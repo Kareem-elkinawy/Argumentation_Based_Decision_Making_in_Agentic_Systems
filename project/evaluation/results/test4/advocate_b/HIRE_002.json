@@ -1,0 +1,321 @@
+{
+  "case_id": "HIRE_002",
+  "ablation": "advocate_b",
+  "case_definition": {
+    "case_id": "HIRE_002",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a junior developer for our product team. The primary concern is ability to ship working features in the first 90 days. Candidate Alpha is a bootcamp graduate with a public portfolio of six shipped side projects on GitHub, two with real users, and contributes weekly to an open-source project. Candidate Beta holds a strong CS degree from a respected university with high marks in algorithms and theory but has no shipped projects, no public code, and self-describes as more interested in research than product work. Both candidates have similar communication scores from screening.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Bootcamp graduate",
+    "rationale": "Shipping in 90 days favors the candidate who has demonstrably shipped (Alpha) over the one with theory but no ship record (Beta). Clear.",
+    "expected_criterion": "ability to ship working features in the first 90 days",
+    "expected_key_facts_a": [
+      "bootcamp_background",
+      "public_portfolio",
+      "projects_with_users",
+      "open_source_contributions"
+    ],
+    "expected_key_facts_b": [
+      "cs_degree",
+      "algorithm_strength",
+      "no_shipped_projects",
+      "research_orientation"
+    ]
+  },
+  "result": {
+    "input_text": "We are hiring a junior developer for our product team. The primary concern is ability to ship working features in the first 90 days. Candidate Alpha is a bootcamp graduate with a public portfolio of six shipped side projects on GitHub, two with real users, and contributes weekly to an open-source project. Candidate Beta holds a strong CS degree from a respected university with high marks in algorithms and theory but has no shipped projects, no public code, and self-describes as more interested in research than product work. Both candidates have similar communication scores from screening.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "ability to ship working features in the first 90 days",
+    "option_a_facts": {
+      "public_portfolio": {
+        "value": 6,
+        "polarity": "supporting"
+      },
+      "side_projects_with_users": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "open_source_contributions": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "education": {
+        "value": "bootcamp",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "education": {
+        "value": "CS degree",
+        "polarity": "supporting"
+      },
+      "algorithm_marks": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "theory_marks": {
+        "value": "high",
+        "polarity": "supporting"
+      },
+      "public_code": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "shipped_projects": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "research_interest": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_history",
+        "support": {
+          "public_portfolio": 6,
+          "side_projects_with_users": 2
+        },
+        "reasoning": "Candidate Alpha's public portfolio and side projects demonstrate a history of shipping working features, with 6 and 2 projects respectively.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.6836734693877552,
+        "score": 0.458061224489796
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "technical_skills",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open source contributions show their ability to work on complex projects and collaborate with others, indicating strong technical skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 0.47457627118644063,
+        "score": 0.13288135593220338
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "code_availability",
+        "support": {
+          "public_code": false
+        },
+        "reasoning": "The fact public_code=false indicates that Candidate Beta's code is not publicly available, which may hinder collaboration and review, ultimately affecting its ability to ship working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "shipping_history",
+        "support": {
+          "shipped_projects": false
+        },
+        "reasoning": "The fact shipped_projects=false suggests that Candidate Beta has no prior experience in shipping projects, which is a critical factor in meeting the 90-day deadline for shipping working features.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_speed",
+        "support": {
+          "education": "bootcamp"
+        },
+        "reasoning": "A bootcamp education may not provide the same level of depth and breadth as a traditional degree, potentially hindering Candidate Alpha's ability to quickly grasp and implement complex features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_history",
+        "support": {
+          "public_portfolio": 6,
+          "side_projects_with_users": 2
+        },
+        "reasoning": "Candidate Alpha's public portfolio and side projects demonstrate a history of shipping working features, with 6 and 2 projects respectively.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.6836734693877552,
+        "score": 0.458061224489796
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "technical_skills",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open source contributions show their ability to work on complex projects and collaborate with others, indicating strong technical skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 0.47457627118644063,
+        "score": 0.13288135593220338
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.31,
+        "label": "OPP_A_001 (shipping_speed, rel=0.31) targets ARG_A_001 (shipping_history, rel=0.67) of OPTION_A"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.31,
+        "label": "OPP_A_001 (shipping_speed, rel=0.31) targets ARG_A_002 (technical_skills, rel=0.28) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "code_availability",
+        "support": {
+          "public_code": false
+        },
+        "reasoning": "The fact public_code=false indicates that Candidate Beta's code is not publicly available, which may hinder collaboration and review, ultimately affecting its ability to ship working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.22,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "shipping_history",
+        "support": {
+          "shipped_projects": false
+        },
+        "reasoning": "The fact shipped_projects=false suggests that Candidate Beta has no prior experience in shipping projects, which is a critical factor in meeting the 90-day deadline for shipping working features.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_speed",
+        "support": {
+          "education": "bootcamp"
+        },
+        "reasoning": "A bootcamp education may not provide the same level of depth and breadth as a traditional degree, potentially hindering Candidate Alpha's ability to quickly grasp and implement complex features within the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.31,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "shipping_history",
+        "support": {
+          "public_portfolio": 6,
+          "side_projects_with_users": 2
+        },
+        "reasoning": "Candidate Alpha's public portfolio and side projects demonstrate a history of shipping working features, with 6 and 2 projects respectively.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.6836734693877552,
+        "score": 0.458061224489796
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "technical_skills",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open source contributions show their ability to work on complex projects and collaborate with others, indicating strong technical skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 0.47457627118644063,
+        "score": 0.13288135593220338
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Candidate Alpha",
+    "justification": "Based on the decision criterion of shipping working features in the first 90 days, I recommend Candidate Alpha. The strongest reason for this recommendation is Candidate Alpha's demonstrated history of shipping working features, as shown by their public portfolio and side projects. While it's true that Candidate Alpha's bootcamp education may not provide the same level of depth and breadth as a traditional degree, potentially hindering their ability to quickly grasp and implement complex features, this weakness is somewhat mitigated by their proven track record of shipping projects. This was a clear win for Candidate Alpha.",
+    "option_a_total_score": 0.5909425804219994,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 4538,
+    "output_tokens": 1104,
+    "total_tokens": 5642,
+    "llm_calls": 7
+  }
+}

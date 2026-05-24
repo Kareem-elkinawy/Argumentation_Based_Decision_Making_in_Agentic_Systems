@@ -1,0 +1,370 @@
+{
+  "case_id": "HIRE_005",
+  "ablation": "advocate_a",
+  "case_definition": {
+    "case_id": "HIRE_005",
+    "domain": "hiring",
+    "difficulty": "borderline",
+    "input_text": "We must fill our engineering tech lead role and have narrowed to two candidates. The primary concern is team continuity and morale during a critical product transition. Candidate Alpha is an internal promotion of a senior engineer with four years on the team, strong existing relationships, deep familiarity with our codebase and culture, but has never formally led a team and her last performance review noted concerns about handling conflict. Candidate Beta is an external hire from a direct competitor, has six years of team-lead experience including leading two successful product transitions, brings fresh outside perspective, but our team has expressed worry about an outsider in this role during a stressful period.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Internal promotion",
+    "rationale": "Team continuity criterion favors the internal candidate with relationships + culture fit during a stressful transition, despite leadership gap. Borderline because Beta's proven transition experience could plausibly outweigh team morale concerns.",
+    "expected_criterion": "team continuity and morale during product transition",
+    "expected_key_facts_a": [
+      "years_on_team",
+      "existing_relationships",
+      "codebase_familiarity",
+      "culture_fit",
+      "no_lead_experience",
+      "conflict_handling_concern"
+    ],
+    "expected_key_facts_b": [
+      "lead_experience_years",
+      "product_transition_track_record",
+      "outside_perspective",
+      "team_concerned_about_outsider"
+    ]
+  },
+  "result": {
+    "input_text": "We must fill our engineering tech lead role and have narrowed to two candidates. The primary concern is team continuity and morale during a critical product transition. Candidate Alpha is an internal promotion of a senior engineer with four years on the team, strong existing relationships, deep familiarity with our codebase and culture, but has never formally led a team and her last performance review noted concerns about handling conflict. Candidate Beta is an external hire from a direct competitor, has six years of team-lead experience including leading two successful product transitions, brings fresh outside perspective, but our team has expressed worry about an outsider in this role during a stressful period.",
+    "case_id": "CASE_001",
+    "option_a_label": "Internal Promotion",
+    "option_b_label": "External Hire",
+    "decision_criterion": "Team Continuity and Morale",
+    "option_a_facts": {
+      "existing_relationships": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "familiarity_with_codebase": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "experience_leading_teams": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "handling_conflict": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "experience_leading_teams": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "fresh_outside_perspective": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "handling_conflict": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "team_continuity": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "team_leadership",
+        "support": {
+          "experience_leading_teams": true
+        },
+        "reasoning": "The fact experience_leading_teams=true demonstrates the ability to lead teams and maintain continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.8333333333333333,
+        "score": 0.7083333333333333
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "fresh_perspective",
+        "support": {
+          "fresh_outside_perspective": true
+        },
+        "reasoning": "The fact fresh_outside_perspective=true brings a new perspective and can boost team morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.7976190476190476,
+        "score": 0.5344047619047619
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "conflict_resolution",
+        "support": {
+          "handling_conflict": true
+        },
+        "reasoning": "The fact handling_conflict=true shows the ability to handle conflicts and maintain team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.91,
+        "survival_factor": 0.8425925925925926,
+        "score": 0.7667592592592593
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "team_continuity",
+        "support": {
+          "team_continuity": false
+        },
+        "reasoning": "The fact team_continuity=false indicates a lack of stability in External Hire's team, which negatively impacts Team Continuity and Morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "team_leadership",
+        "support": {
+          "experience_leading_teams": false
+        },
+        "reasoning": "The fact experience_leading_teams=false indicates a lack of experience in leading teams, which is crucial for maintaining Team Continuity and Morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "conflict_resolution",
+        "support": {
+          "handling_conflict": false
+        },
+        "reasoning": "The fact handling_conflict=false suggests that Internal Promotion may struggle with conflict resolution, potentially disrupting Team Continuity and Morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "team_leadership",
+        "support": {
+          "experience_leading_teams": true
+        },
+        "reasoning": "The fact experience_leading_teams=true demonstrates the ability to lead teams and maintain continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.8333333333333333,
+        "score": 0.7083333333333333
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "fresh_perspective",
+        "support": {
+          "fresh_outside_perspective": true
+        },
+        "reasoning": "The fact fresh_outside_perspective=true brings a new perspective and can boost team morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.7976190476190476,
+        "score": 0.5344047619047619
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "conflict_resolution",
+        "support": {
+          "handling_conflict": true
+        },
+        "reasoning": "The fact handling_conflict=true shows the ability to handle conflicts and maintain team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.91,
+        "survival_factor": 0.8425925925925926,
+        "score": 0.7667592592592593
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.17,
+        "label": "OPP_B_001 (team_continuity, rel=0.17) targets ARG_B_001 (team_leadership, rel=0.85) of OPTION_B"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.17,
+        "label": "OPP_B_001 (team_continuity, rel=0.17) targets ARG_B_002 (fresh_perspective, rel=0.67) of OPTION_B"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.17,
+        "label": "OPP_B_001 (team_continuity, rel=0.17) targets ARG_B_003 (conflict_resolution, rel=0.91) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "team_continuity",
+        "support": {
+          "team_continuity": false
+        },
+        "reasoning": "The fact team_continuity=false indicates a lack of stability in External Hire's team, which negatively impacts Team Continuity and Morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.17,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "team_leadership",
+        "support": {
+          "experience_leading_teams": false
+        },
+        "reasoning": "The fact experience_leading_teams=false indicates a lack of experience in leading teams, which is crucial for maintaining Team Continuity and Morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "conflict_resolution",
+        "support": {
+          "handling_conflict": false
+        },
+        "reasoning": "The fact handling_conflict=false suggests that Internal Promotion may struggle with conflict resolution, potentially disrupting Team Continuity and Morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "team_leadership",
+        "support": {
+          "experience_leading_teams": true
+        },
+        "reasoning": "The fact experience_leading_teams=true demonstrates the ability to lead teams and maintain continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.8333333333333333,
+        "score": 0.7083333333333333
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "fresh_perspective",
+        "support": {
+          "fresh_outside_perspective": true
+        },
+        "reasoning": "The fact fresh_outside_perspective=true brings a new perspective and can boost team morale.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.67,
+        "survival_factor": 0.7976190476190476,
+        "score": 0.5344047619047619
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "conflict_resolution",
+        "support": {
+          "handling_conflict": true
+        },
+        "reasoning": "The fact handling_conflict=true shows the ability to handle conflicts and maintain team continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.91,
+        "survival_factor": 0.8425925925925926,
+        "score": 0.7667592592592593
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "External Hire",
+    "justification": "Based on the decision criterion of Team Continuity and Morale, I recommend choosing External Hire. The strongest reason for this choice is that an External Hire brings a fresh perspective, which can boost team morale. This is supported by the fact that they have a fresh outside perspective, which is a valuable asset for the team.\n\nWhile Internal Promotion has some acknowledged weaknesses, such as a lack of experience in leading teams and potential struggles with conflict resolution, External Hire's strongest surviving point is its ability to lead teams and maintain continuity, as demonstrated by their experience leading teams. This suggests that External Hire is a more suitable choice for maintaining Team Continuity and Morale.\n\nThis is a clear win for External Hire, with a strong advantage in terms of team continuity and morale.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 2.0094973544973547
+  },
+  "metadata": {
+    "input_tokens": 4597,
+    "output_tokens": 1053,
+    "total_tokens": 5650,
+    "llm_calls": 7
+  }
+}

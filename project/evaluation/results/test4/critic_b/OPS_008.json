@@ -1,0 +1,557 @@
+{
+  "case_id": "OPS_008",
+  "ablation": "critic_b",
+  "case_definition": {
+    "case_id": "OPS_008",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "Our 200-person hybrid office must decide between managing conference room and desk bookings via shared Excel spreadsheets or adopting Robin, a dedicated workspace booking SaaS. The primary concern is handling daily hybrid scheduling without double-bookings or wasted space. Excel is free, familiar to our office manager, and is what we currently use, but in the past quarter we recorded 47 double-booking incidents, 23 percent average unused desk time on busy days, and three escalations to leadership about conference room conflicts. Robin costs 5 USD per employee per month totaling 1,000 USD monthly, automatically prevents double-bookings, integrates with our calendar and door access systems, and similar peer offices have eliminated double-booking incidents within the first month.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Robin SaaS",
+    "rationale": "Handling 200-person hybrid scheduling: Excel produced 47 double-bookings + 23% waste; Robin eliminates these in peer offices. Cost is justified by the problem scale.",
+    "expected_criterion": "handling daily hybrid scheduling without double-bookings",
+    "expected_key_facts_a": [
+      "zero_software_cost",
+      "team_familiarity",
+      "double_booking_incidents",
+      "unused_desk_time",
+      "leadership_escalations"
+    ],
+    "expected_key_facts_b": [
+      "monthly_cost",
+      "automatic_conflict_prevention",
+      "calendar_integration",
+      "peer_office_results"
+    ]
+  },
+  "result": {
+    "input_text": "Our 200-person hybrid office must decide between managing conference room and desk bookings via shared Excel spreadsheets or adopting Robin, a dedicated workspace booking SaaS. The primary concern is handling daily hybrid scheduling without double-bookings or wasted space. Excel is free, familiar to our office manager, and is what we currently use, but in the past quarter we recorded 47 double-booking incidents, 23 percent average unused desk time on busy days, and three escalations to leadership about conference room conflicts. Robin costs 5 USD per employee per month totaling 1,000 USD monthly, automatically prevents double-bookings, integrates with our calendar and door access systems, and similar peer offices have eliminated double-booking incidents within the first month.",
+    "case_id": "CASE_001",
+    "option_a_label": "Shared Excel Spreadsheets",
+    "option_b_label": "Robin SaaS",
+    "decision_criterion": "handling daily hybrid scheduling without double-bookings or wasted space",
+    "option_a_facts": {
+      "is_free": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "is_familiar_to_office_manager": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "double_booking_incidents": {
+        "value": 47,
+        "polarity": "opposing"
+      },
+      "average_unused_desk_time": {
+        "value": 23,
+        "polarity": "opposing"
+      },
+      "escalations_to_leadership": {
+        "value": 3,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "cost_per_employee_per_month": {
+        "value": 5,
+        "polarity": "opposing"
+      },
+      "total_monthly_cost": {
+        "value": 1000,
+        "polarity": "opposing"
+      },
+      "prevents_double_bookings": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "integrates_with_calendar": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "integrates_with_door_access": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "eliminates_double_bookings": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "familiarity",
+        "support": {
+          "is_familiar_to_office_manager": true
+        },
+        "reasoning": "The fact that the office manager is familiar with Shared Excel Spreadsheets ensures they can effectively manage daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.18803418803418806,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost",
+        "support": {
+          "is_free": true
+        },
+        "reasoning": "Shared Excel Spreadsheets are free, which is beneficial for handling daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.38,
+        "survival_factor": 0.2857142857142857,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "double_booking_prevention",
+        "support": {
+          "prevents_double_bookings": true
+        },
+        "reasoning": "Robin SaaS effectively prevents double bookings, ensuring employees can be scheduled without conflicts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "hybrid_scheduling_integration",
+        "support": {
+          "integrates_with_calendar": true,
+          "integrates_with_door_access": true
+        },
+        "reasoning": "Robin SaaS integrates with calendars and door access systems, enabling seamless hybrid scheduling.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 0.567741935483871,
+        "score": 0.4996129032258065
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "double_booking_elimination",
+        "support": {
+          "eliminates_double_bookings": true
+        },
+        "reasoning": "Robin SaaS eliminates double bookings, guaranteeing efficient use of space and resources.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5864197530864197,
+        "score": 0.5570987654320987
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "cost_per_employee_per_month": 5
+        },
+        "reasoning": "A high cost per employee per month indicates that Robin SaaS may not be cost-effective, which could impact its ability to handle daily hybrid scheduling without double-bookings or wasted space, as it may require significant resources to implement and maintain.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "affordability",
+        "support": {
+          "total_monthly_cost": 1000
+        },
+        "reasoning": "A high total monthly cost for Robin SaaS may limit its adoption and implementation, potentially leading to reduced investment in features that support daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "familiarity",
+        "support": {
+          "is_familiar_to_office_manager": true
+        },
+        "reasoning": "The fact that the office manager is familiar with Shared Excel Spreadsheets ensures they can effectively manage daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.18803418803418806,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost",
+        "support": {
+          "is_free": true
+        },
+        "reasoning": "Shared Excel Spreadsheets are free, which is beneficial for handling daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.38,
+        "survival_factor": 0.2857142857142857,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "double_booking_prevention",
+        "support": {
+          "prevents_double_bookings": true
+        },
+        "reasoning": "Robin SaaS effectively prevents double bookings, ensuring employees can be scheduled without conflicts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "hybrid_scheduling_integration",
+        "support": {
+          "integrates_with_calendar": true,
+          "integrates_with_door_access": true
+        },
+        "reasoning": "Robin SaaS integrates with calendars and door access systems, enabling seamless hybrid scheduling.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 0.567741935483871,
+        "score": 0.4996129032258065
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "double_booking_elimination",
+        "support": {
+          "eliminates_double_bookings": true
+        },
+        "reasoning": "Robin SaaS eliminates double bookings, guaranteeing efficient use of space and resources.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5864197530864197,
+        "score": 0.5570987654320987
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (double_booking_prevention, rel=0.92) preferred over ARG_A_001 (familiarity, rel=0.22) on criterion 'handling daily hybrid scheduling without double-bookings or wasted space'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_B_001 (double_booking_prevention, rel=0.92) preferred over ARG_A_002 (cost, rel=0.38) on criterion 'handling daily hybrid scheduling without double-bookings or wasted space'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.88,
+        "label": "ARG_B_002 (hybrid_scheduling_integration, rel=0.88) preferred over ARG_A_001 (familiarity, rel=0.22) on criterion 'handling daily hybrid scheduling without double-bookings or wasted space'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.88,
+        "label": "ARG_B_002 (hybrid_scheduling_integration, rel=0.88) preferred over ARG_A_002 (cost, rel=0.38) on criterion 'handling daily hybrid scheduling without double-bookings or wasted space'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_003",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_003 (double_booking_elimination, rel=0.95) preferred over ARG_A_001 (familiarity, rel=0.22) on criterion 'handling daily hybrid scheduling without double-bookings or wasted space'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "ARG_B_003",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_003 (double_booking_elimination, rel=0.95) preferred over ARG_A_002 (cost, rel=0.38) on criterion 'handling daily hybrid scheduling without double-bookings or wasted space'"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.28,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.28) targets ARG_B_001 (double_booking_prevention, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.28,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.28) targets ARG_B_002 (hybrid_scheduling_integration, rel=0.88) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.28,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.28) targets ARG_B_003 (double_booking_elimination, rel=0.95) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_002 (affordability, rel=0.67) targets ARG_B_001 (double_booking_prevention, rel=0.92) of OPTION_B"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_002 (affordability, rel=0.67) targets ARG_B_002 (hybrid_scheduling_integration, rel=0.88) of OPTION_B"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_002 (affordability, rel=0.67) targets ARG_B_003 (double_booking_elimination, rel=0.95) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "cost_per_employee_per_month": 5
+        },
+        "reasoning": "A high cost per employee per month indicates that Robin SaaS may not be cost-effective, which could impact its ability to handle daily hybrid scheduling without double-bookings or wasted space, as it may require significant resources to implement and maintain.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "affordability",
+        "support": {
+          "total_monthly_cost": 1000
+        },
+        "reasoning": "A high total monthly cost for Robin SaaS may limit its adoption and implementation, potentially leading to reduced investment in features that support daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_002",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_003",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_003",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_003"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "double_booking_prevention",
+        "support": {
+          "prevents_double_bookings": true
+        },
+        "reasoning": "Robin SaaS effectively prevents double bookings, ensuring employees can be scheduled without conflicts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5786163522012578,
+        "score": 0.5323270440251573
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "hybrid_scheduling_integration",
+        "support": {
+          "integrates_with_calendar": true,
+          "integrates_with_door_access": true
+        },
+        "reasoning": "Robin SaaS integrates with calendars and door access systems, enabling seamless hybrid scheduling.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 0.567741935483871,
+        "score": 0.4996129032258065
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "double_booking_elimination",
+        "support": {
+          "eliminates_double_bookings": true
+        },
+        "reasoning": "Robin SaaS eliminates double bookings, guaranteeing efficient use of space and resources.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5864197530864197,
+        "score": 0.5570987654320987
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "familiarity",
+        "support": {
+          "is_familiar_to_office_manager": true
+        },
+        "reasoning": "The fact that the office manager is familiar with Shared Excel Spreadsheets ensures they can effectively manage daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.22,
+        "survival_factor": 0.18803418803418806,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "cost",
+        "support": {
+          "is_free": true
+        },
+        "reasoning": "Shared Excel Spreadsheets are free, which is beneficial for handling daily hybrid scheduling without double-bookings or wasted space.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.38,
+        "survival_factor": 0.2857142857142857,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Robin SaaS",
+    "justification": "Based on the decision criterion of handling daily hybrid scheduling without double-bookings or wasted space, I recommend Robin SaaS as the best option. The strongest reason for this recommendation is that Robin SaaS effectively prevents double bookings, ensuring employees can be scheduled without conflicts, and integrates with calendars and door access systems, enabling seamless hybrid scheduling.\n\nWhile Shared Excel Spreadsheets are free, which is beneficial, Robin SaaS's ability to eliminate double bookings and integrate with calendars and door access systems provides a more comprehensive solution to the problem. It's worth noting that Robin SaaS may have a higher cost per employee per month, which could impact its cost-effectiveness, but its benefits in preventing double bookings and integrating with calendars and door access systems make it the better choice. This is a clear win for Robin SaaS.",
+    "option_a_total_score": 0.0,
+    "option_b_total_score": 1.5890387126830625
+  },
+  "metadata": {
+    "input_tokens": 5875,
+    "output_tokens": 1293,
+    "total_tokens": 7168,
+    "llm_calls": 7
+  }
+}

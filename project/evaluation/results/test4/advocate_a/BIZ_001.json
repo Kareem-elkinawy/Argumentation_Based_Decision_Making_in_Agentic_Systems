@@ -1,0 +1,119 @@
+{
+  "case_id": "BIZ_001",
+  "ablation": "advocate_a",
+  "case_definition": {
+    "case_id": "BIZ_001",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "FleetCo",
+    "rationale": "FleetCo ~4.8M over 5y with maintenance included; RentMax ~5.8M net plus a 6M capital shock the company cannot absorb. FleetCo wins decisively on the stated cost criterion.",
+    "expected_criterion": "total cost over the next five years",
+    "expected_key_facts_a": [
+      "monthly_lease_cost",
+      "maintenance_included",
+      "replacement_on_demand"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_maintenance",
+      "depreciation",
+      "capital_constraint"
+    ]
+  },
+  "result": {
+    "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
+    "case_id": "CASE_001",
+    "option_a_label": "Lease from FleetCo",
+    "option_b_label": "Buy from RentMax",
+    "decision_criterion": "Total cost over the next five years",
+    "option_a_facts": {
+      "monthly_lease": {
+        "value": 80000,
+        "polarity": "supporting"
+      },
+      "maintenance_included": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "replacement_vehicles_on_demand": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_purchase": {
+        "value": 6000000,
+        "polarity": "opposing"
+      },
+      "maintenance_costs": {
+        "value": 200000,
+        "polarity": "opposing"
+      },
+      "vehicle_depreciation": {
+        "value": 0.2,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost",
+        "support": {
+          "upfront_purchase": 6000000
+        },
+        "reasoning": "The high upfront purchase cost of 6 million dollars directly contributes to the total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost",
+        "support": {
+          "upfront_purchase": 6000000
+        },
+        "reasoning": "The high upfront purchase cost of 6 million dollars directly contributes to the total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Lease from FleetCo",
+    "justification": "Based on the decision criterion of total cost over the next five years, I recommend leasing from FleetCo. The strongest reason for this recommendation is that the upfront purchase cost of buying from RentMax is a significant burden that directly contributes to the total cost over the next five years. While the high upfront purchase cost is a notable weakness of buying from RentMax, it's worth noting that leasing from FleetCo doesn't entirely avoid costs, but it may provide more flexibility in managing expenses. This was a clear win for leasing from FleetCo.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 2995,
+    "output_tokens": 553,
+    "total_tokens": 3548,
+    "llm_calls": 5
+  }
+}

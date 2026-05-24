@@ -1,0 +1,345 @@
+{
+  "case_id": "OPS_009",
+  "ablation": "advocate_b",
+  "case_definition": {
+    "case_id": "OPS_009",
+    "domain": "operations",
+    "difficulty": "borderline",
+    "input_text": "Our manufacturing operation must choose between continuing our just-in-time inventory model or adopting a safety-stock buffer model for critical components. The primary concern is supply chain disruption resilience following the volatility of the past two years. Just-in-time minimizes working capital tied up in inventory, has worked smoothly for our company for the past decade under stable conditions, and our finance team prefers the cash-flow profile. Safety-stock would add an estimated 1.2 million USD in working capital but would protect against the kinds of multi-week supplier disruptions we experienced in three of the past 24 months, each of which cost us roughly 800,000 USD in delayed shipments. Industry trend reports indicate continued supply disruption risk for the next 18 to 24 months.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Safety-stock buffer",
+    "rationale": "Resilience criterion: three disruptions costing 800k each in 24 months totals 2.4M of losses, against 1.2M of buffer capital. Trend indicates continued risk. Borderline because finance team's working-capital concern is a real cost and JIT has worked historically.",
+    "expected_criterion": "supply chain disruption resilience",
+    "expected_key_facts_a": [
+      "minimal_working_capital",
+      "historical_smooth_operation",
+      "cash_flow_preference"
+    ],
+    "expected_key_facts_b": [
+      "additional_working_capital",
+      "disruption_count_recent",
+      "disruption_cost_per_event",
+      "continued_industry_risk"
+    ]
+  },
+  "result": {
+    "input_text": "Our manufacturing operation must choose between continuing our just-in-time inventory model or adopting a safety-stock buffer model for critical components. The primary concern is supply chain disruption resilience following the volatility of the past two years. Just-in-time minimizes working capital tied up in inventory, has worked smoothly for our company for the past decade under stable conditions, and our finance team prefers the cash-flow profile. Safety-stock would add an estimated 1.2 million USD in working capital but would protect against the kinds of multi-week supplier disruptions we experienced in three of the past 24 months, each of which cost us roughly 800,000 USD in delayed shipments. Industry trend reports indicate continued supply disruption risk for the next 18 to 24 months.",
+    "case_id": "CASE_001",
+    "option_a_label": "just-in-time inventory model",
+    "option_b_label": "safety-stock buffer model",
+    "decision_criterion": "supply chain disruption resilience",
+    "option_a_facts": {
+      "minimizes_working_capital": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "worked_smoothly": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "finance_team_preference": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "cash_flow_profile": {
+        "value": "stable",
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "adds_working_capital": {
+        "value": 1200000,
+        "polarity": "opposing"
+      },
+      "protects_against_disruptions": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "cost_of_disruptions": {
+        "value": 800000,
+        "polarity": "opposing"
+      },
+      "industry_trend_risk": {
+        "value": "continued",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "resilience_to_financial_shocks",
+        "support": {
+          "cash_flow_profile": "stable"
+        },
+        "reasoning": "A stable cash flow profile minimizes the risk of financial shocks, making the just-in-time inventory model more resilient.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "operational_resilience",
+        "support": {
+          "worked_smoothly": true
+        },
+        "reasoning": "The fact that the model worked smoothly suggests it can adapt to disruptions and maintain operations.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.68
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "financial_responsibility",
+        "support": {
+          "minimizes_working_capital": true
+        },
+        "reasoning": "Minimizing working capital requirements reduces financial risk and makes the model more responsible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.28
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "organizational_support",
+        "support": {
+          "finance_team_preference": true
+        },
+        "reasoning": "The finance team's preference for the just-in-time inventory model suggests strong organizational support.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 1.0,
+        "score": 0.18
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "financial_impact",
+        "support": {
+          "adds_working_capital": 1200000
+        },
+        "reasoning": "The fact that safety-stock buffer model adds working capital reveals a financial burden that undermines its resilience in supply chain disruptions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "disruption_cost",
+        "support": {
+          "cost_of_disruptions": 800000
+        },
+        "reasoning": "The fact that safety-stock buffer model incurs significant costs due to disruptions highlights a structural weakness that compromises its ability to withstand supply chain disruptions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "resilience_to_financial_shocks",
+        "support": {
+          "cash_flow_profile": "stable"
+        },
+        "reasoning": "A stable cash flow profile minimizes the risk of financial shocks, making the just-in-time inventory model more resilient.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "operational_resilience",
+        "support": {
+          "worked_smoothly": true
+        },
+        "reasoning": "The fact that the model worked smoothly suggests it can adapt to disruptions and maintain operations.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.68
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "financial_responsibility",
+        "support": {
+          "minimizes_working_capital": true
+        },
+        "reasoning": "Minimizing working capital requirements reduces financial risk and makes the model more responsible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.28
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "organizational_support",
+        "support": {
+          "finance_team_preference": true
+        },
+        "reasoning": "The finance team's preference for the just-in-time inventory model suggests strong organizational support.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 1.0,
+        "score": 0.18
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "financial_impact",
+        "support": {
+          "adds_working_capital": 1200000
+        },
+        "reasoning": "The fact that safety-stock buffer model adds working capital reveals a financial burden that undermines its resilience in supply chain disruptions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "disruption_cost",
+        "support": {
+          "cost_of_disruptions": 800000
+        },
+        "reasoning": "The fact that safety-stock buffer model incurs significant costs due to disruptions highlights a structural weakness that compromises its ability to withstand supply chain disruptions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "resilience_to_financial_shocks",
+        "support": {
+          "cash_flow_profile": "stable"
+        },
+        "reasoning": "A stable cash flow profile minimizes the risk of financial shocks, making the just-in-time inventory model more resilient.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.42,
+        "survival_factor": 1.0,
+        "score": 0.42
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "operational_resilience",
+        "support": {
+          "worked_smoothly": true
+        },
+        "reasoning": "The fact that the model worked smoothly suggests it can adapt to disruptions and maintain operations.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.68
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "financial_responsibility",
+        "support": {
+          "minimizes_working_capital": true
+        },
+        "reasoning": "Minimizing working capital requirements reduces financial risk and makes the model more responsible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.28,
+        "survival_factor": 1.0,
+        "score": 0.28
+      },
+      {
+        "id": "ARG_A_004",
+        "claim": "OPTION_A",
+        "dimension": "organizational_support",
+        "support": {
+          "finance_team_preference": true
+        },
+        "reasoning": "The finance team's preference for the just-in-time inventory model suggests strong organizational support.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.18,
+        "survival_factor": 1.0,
+        "score": 0.18
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_A_004"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "just-in-time inventory model",
+    "justification": "Based on the decision criterion of supply chain disruption resilience, I recommend adopting the just-in-time inventory model. The strongest reason for this recommendation is that this model can adapt to disruptions and maintain operations, as evidenced by its smooth performance in the past. \n\nWhile the safety-stock buffer model has some notable weaknesses, including the added financial burden and significant costs due to disruptions, the just-in-time inventory model's ability to adapt to disruptions gives it a clear advantage. This was a close call, but the just-in-time inventory model's resilience ultimately won out.",
+    "option_a_total_score": 1.56,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 4554,
+    "output_tokens": 1146,
+    "total_tokens": 5700,
+    "llm_calls": 7
+  }
+}

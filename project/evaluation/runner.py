@@ -16,10 +16,10 @@ Resumable: each case writes results/test1_5/{case_id}.json. On restart, cases
 with an existing JSON are skipped. Use --force to override.
 
 Usage:
-    python evaluation/runner.py                  # run all 40 cases
-    python evaluation/runner.py --limit 3        # run only the first 3
-    python evaluation/runner.py --sleep 120      # custom inter-case gap
-    python evaluation/runner.py --force          # ignore cache, re-run all
+    C:\Python313\python.exe evaluation/runner.py                  # run all 40 cases
+    C:\Python313\python.exe evaluation/runner.py --limit 3        # run only the first 3
+    C:\Python313\python.exe evaluation/runner.py --sleep 120      # custom inter-case gap
+    C:\Python313\python.exe evaluation/runner.py --force          # ignore cache, re-run all
 """
 
 import argparse

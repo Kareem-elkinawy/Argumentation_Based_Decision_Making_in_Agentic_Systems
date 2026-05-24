@@ -31,12 +31,20 @@
     "option_b_label": "Tier-3 colocation facility",
     "decision_criterion": "meeting physical security certification requirements",
     "option_a_facts": {
-      "security_team_experience": {
-        "value": "12 to 18 months",
+      "security_team_estimated_time": {
+        "value": 12,
         "polarity": "opposing"
       },
-      "capex_required": {
+      "security_team_estimated_capex": {
         "value": "significant",
+        "polarity": "opposing"
+      },
+      "security_level": {
+        "value": "standard commercial",
+        "polarity": "opposing"
+      },
+      "access_control": {
+        "value": "badge access",
         "polarity": "opposing"
       },
       "security_guard_schedule": {
@@ -45,24 +53,24 @@
       }
     },
     "option_b_facts": {
-      "third_party_certifications": {
+      "security_certifications": {
         "value": "SOC 2 Type II, ISO 27001, FedRAMP Moderate",
+        "polarity": "supporting"
+      },
+      "security_staff_schedule": {
+        "value": "24-7",
+        "polarity": "supporting"
+      },
+      "access_control": {
+        "value": "multi-factor biometric",
         "polarity": "supporting"
       },
       "security_guard_schedule": {
         "value": "24-7",
         "polarity": "supporting"
       },
-      "security_staff": {
-        "value": "armed",
-        "polarity": "supporting"
-      },
-      "biometric_access_controls": {
-        "value": "multi-factor",
-        "polarity": "supporting"
-      },
       "penetration_test_reports": {
-        "value": "quarterly",
+        "value": "quarterly third-party",
         "polarity": "supporting"
       }
     },
@@ -71,11 +79,11 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "compliance",
+        "dimension": "physical_security_certifications",
         "support": {
-          "third_party_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+          "security_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
         },
-        "reasoning": "The facility holds multiple third-party certifications, ensuring it meets physical security certification requirements.",
+        "reasoning": "The facility holds multiple prominent security certifications, including SOC 2 Type II, ISO 27001, and FedRAMP Moderate, demonstrating its adherence to rigorous security standards.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -86,11 +94,12 @@
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "physical_security_presence",
+        "dimension": "continuous_security_presence",
         "support": {
+          "security_staff_schedule": "24-7",
           "security_guard_schedule": "24-7"
         },
-        "reasoning": "The facility has a 24-7 security guard schedule, demonstrating a strong physical security presence.",
+        "reasoning": "The facility has 24-7 security staff and security guards, ensuring a constant presence to deter and respond to potential security threats.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -101,11 +110,11 @@
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
-        "dimension": "armed_security",
+        "dimension": "robust_access_control",
         "support": {
-          "security_staff": "armed"
+          "access_control": "multi-factor biometric"
         },
-        "reasoning": "The facility is staffed by armed security personnel, providing an additional layer of physical security.",
+        "reasoning": "The facility employs multi-factor biometric access control, providing a robust layer of security to prevent unauthorized access.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -116,26 +125,11 @@
       {
         "id": "ARG_B_004",
         "claim": "OPTION_B",
-        "dimension": "access_control",
+        "dimension": "regular_security_testing",
         "support": {
-          "biometric_access_controls": "multi-factor"
+          "penetration_test_reports": "quarterly third-party"
         },
-        "reasoning": "The facility uses multi-factor biometric access controls, ensuring secure access to the facility.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_005",
-        "claim": "OPTION_B",
-        "dimension": "vulnerability_testing",
-        "support": {
-          "penetration_test_reports": "quarterly"
-        },
-        "reasoning": "The facility conducts quarterly penetration test reports, identifying and addressing potential security vulnerabilities.",
+        "reasoning": "The facility conducts quarterly third-party penetration tests, identifying and addressing potential vulnerabilities to maintain a secure environment.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -148,26 +142,11 @@
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "physical_security_cost",
+        "dimension": "physical_security",
         "support": {
-          "capex_required": "significant"
+          "security_team_estimated_time": 12
         },
-        "reasoning": "The significant capex required for on-premises data center indicates a substantial upfront cost, which may be a barrier to meeting physical security certification requirements.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_A_002",
-        "claim": "OPTION_A",
-        "dimension": "physical_security_coverage",
-        "support": {
-          "security_guard_schedule": "night-only"
-        },
-        "reasoning": "The limited security guard schedule of night-only may not provide adequate coverage to meet physical security certification requirements, which often require around-the-clock monitoring.",
+        "reasoning": "A security team requiring 12 hours to implement security measures indicates inadequate resources for timely compliance with physical security certification requirements.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -180,11 +159,11 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "compliance",
+        "dimension": "physical_security_certifications",
         "support": {
-          "third_party_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
+          "security_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
         },
-        "reasoning": "The facility holds multiple third-party certifications, ensuring it meets physical security certification requirements.",
+        "reasoning": "The facility holds multiple prominent security certifications, including SOC 2 Type II, ISO 27001, and FedRAMP Moderate, demonstrating its adherence to rigorous security standards.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -195,11 +174,12 @@
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "physical_security_presence",
+        "dimension": "continuous_security_presence",
         "support": {
+          "security_staff_schedule": "24-7",
           "security_guard_schedule": "24-7"
         },
-        "reasoning": "The facility has a 24-7 security guard schedule, demonstrating a strong physical security presence.",
+        "reasoning": "The facility has 24-7 security staff and security guards, ensuring a constant presence to deter and respond to potential security threats.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -210,11 +190,11 @@
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
-        "dimension": "armed_security",
+        "dimension": "robust_access_control",
         "support": {
-          "security_staff": "armed"
+          "access_control": "multi-factor biometric"
         },
-        "reasoning": "The facility is staffed by armed security personnel, providing an additional layer of physical security.",
+        "reasoning": "The facility employs multi-factor biometric access control, providing a robust layer of security to prevent unauthorized access.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -225,26 +205,11 @@
       {
         "id": "ARG_B_004",
         "claim": "OPTION_B",
-        "dimension": "access_control",
+        "dimension": "regular_security_testing",
         "support": {
-          "biometric_access_controls": "multi-factor"
+          "penetration_test_reports": "quarterly third-party"
         },
-        "reasoning": "The facility uses multi-factor biometric access controls, ensuring secure access to the facility.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_005",
-        "claim": "OPTION_B",
-        "dimension": "vulnerability_testing",
-        "support": {
-          "penetration_test_reports": "quarterly"
-        },
-        "reasoning": "The facility conducts quarterly penetration test reports, identifying and addressing potential security vulnerabilities.",
+        "reasoning": "The facility conducts quarterly third-party penetration tests, identifying and addressing potential vulnerabilities to maintain a secure environment.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -258,26 +223,11 @@
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "physical_security_cost",
+        "dimension": "physical_security",
         "support": {
-          "capex_required": "significant"
+          "security_team_estimated_time": 12
         },
-        "reasoning": "The significant capex required for on-premises data center indicates a substantial upfront cost, which may be a barrier to meeting physical security certification requirements.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_A_002",
-        "claim": "OPTION_A",
-        "dimension": "physical_security_coverage",
-        "support": {
-          "security_guard_schedule": "night-only"
-        },
-        "reasoning": "The limited security guard schedule of night-only may not provide adequate coverage to meet physical security certification requirements, which often require around-the-clock monitoring.",
+        "reasoning": "A security team requiring 12 hours to implement security measures indicates inadequate resources for timely compliance with physical security certification requirements.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -287,105 +237,23 @@
       }
     ],
     "attack_relations": [],
-    "accepted_arguments": [
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "compliance",
-        "support": {
-          "third_party_certifications": "SOC 2 Type II, ISO 27001, FedRAMP Moderate"
-        },
-        "reasoning": "The facility holds multiple third-party certifications, ensuring it meets physical security certification requirements.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "physical_security_presence",
-        "support": {
-          "security_guard_schedule": "24-7"
-        },
-        "reasoning": "The facility has a 24-7 security guard schedule, demonstrating a strong physical security presence.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "armed_security",
-        "support": {
-          "security_staff": "armed"
-        },
-        "reasoning": "The facility is staffed by armed security personnel, providing an additional layer of physical security.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_004",
-        "claim": "OPTION_B",
-        "dimension": "access_control",
-        "support": {
-          "biometric_access_controls": "multi-factor"
-        },
-        "reasoning": "The facility uses multi-factor biometric access controls, ensuring secure access to the facility.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_005",
-        "claim": "OPTION_B",
-        "dimension": "vulnerability_testing",
-        "support": {
-          "penetration_test_reports": "quarterly"
-        },
-        "reasoning": "The facility conducts quarterly penetration test reports, identifying and addressing potential security vulnerabilities.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      }
-    ],
+    "accepted_arguments": [],
     "defeated_arguments": [],
     "defeat_trace": [
       {
-        "step": "ablated_judge_net_count",
-        "a_args": 0,
-        "b_args": 5,
-        "opp_against_a": 2,
-        "opp_against_b": 0,
-        "score_a": -2,
-        "score_b": 5
+        "step": "ablated_judge_no_computation"
       }
     ],
-    "decision": "OPTION_B",
-    "decision_label": "Tier-3 colocation facility",
-    "justification": "[ablation:judge] Tier-3 colocation facility selected by net-count rule: A score = -2 (0 args - 2 opposing), B score = 5 (5 args - 0 opposing).",
-    "option_a_total_score": -2.0,
-    "option_b_total_score": 5.0
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "[ablation:judge] No argumentation framework — decision suppressed.",
+    "option_a_total_score": 0.0,
+    "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 2631,
-    "output_tokens": 722,
-    "total_tokens": 3353,
-    "llm_calls": 4
+    "input_tokens": 3247,
+    "output_tokens": 1144,
+    "total_tokens": 4391,
+    "llm_calls": 5
   }
 }

@@ -1,18 +1,16 @@
 """
 Test 2 — Consistency runner.
 
-Picks a subset of cases (default 10 — 5 clear + 5 borderline) and runs each one
-N times (default 5) to measure how often verdicts agree across reruns.
-
-Establishes the LLM noise floor — every subsequent noise test result is
-interpreted against this baseline.
+Runs all 40 cases N times (default 3) to measure how often verdicts agree
+across reruns. Establishes the LLM noise floor — every subsequent noise test
+result is interpreted against this baseline.
 
 Results saved to evaluation/results/test2/<case_id>/run_<NN>.json so each
 case's runs sit together. Cache resume works at the (case_id, run_id) level.
 
 Usage:
-    C:\Python313\python.exe evaluation/runner_consistency.py                 # 10 cases x 5 reruns
-    C:\Python313\python.exe evaluation/runner_consistency.py --cases 6 --runs 3   # smaller pilot
+    C:\Python313\python.exe evaluation/runner_consistency.py                 # 40 cases x 3 reruns
+    C:\Python313\python.exe evaluation/runner_consistency.py --runs 5        # 40 cases x 5 reruns
     C:\Python313\python.exe evaluation/runner_consistency.py --sleep 120
     C:\Python313\python.exe evaluation/runner_consistency.py --force
 """
@@ -41,8 +39,8 @@ DEFAULT_SLEEP = 150
 TPD_LIMIT = 500_000
 BACKOFF_SCHEDULE = [30, 60, 120, 240]
 
-DEFAULT_CASES = 10           # 5 clear + 5 borderline
-DEFAULT_RUNS_PER_CASE = 5
+DEFAULT_CASES = 40
+DEFAULT_RUNS_PER_CASE = 3
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -86,36 +84,9 @@ def serialize(obj: Any) -> Any:
     return obj
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Case subset selection — first N clear + first M borderline by case_id
-# ─────────────────────────────────────────────────────────────────────────────
-
-# Stratified subset locked for Test 2 — 5 clear + 5 borderline,
-# one per domain across both difficulty levels, includes baseline-failure cases.
-CONSISTENCY_SUBSET_IDS = [
-    # Clear (5)
-    "BIZ_001",   # business, failed in baseline
-    "BIZ_003",   # business, easy case
-    "TECH_002",  # tech
-    "HIRE_003",  # hiring
-    "OPS_002",   # operations
-    # Borderline (5)
-    "BIZ_005",   # business, failed in baseline
-    "TECH_005",  # tech, failed in baseline
-    "HIRE_005",  # hiring, failed in baseline
-    "OPS_005",   # operations, passed in baseline
-    "HIRE_009",  # extra borderline for sample size
-]
-
-
 def pick_subset(all_cases: list, total: int = None) -> list:
-    """Return the locked stratified subset for Test 2.
-    `total` is ignored — we use the fixed CONSISTENCY_SUBSET_IDS list."""
-    by_id = {c["case_id"]: c for c in all_cases}
-    missing = [cid for cid in CONSISTENCY_SUBSET_IDS if cid not in by_id]
-    if missing:
-        raise ValueError(f"Consistency subset references unknown case_ids: {missing}")
-    return [by_id[cid] for cid in CONSISTENCY_SUBSET_IDS]
+    """Return all cases for Test 2. `total` is unused but kept for CLI compat."""
+    return list(all_cases)
 
 def case_run_cached(case_id: str, run_id: int) -> bool:
     return (RESULTS_ROOT / case_id / f"run_{run_id:02d}.json").exists()
@@ -180,7 +151,7 @@ def run_one(case_def: dict) -> tuple:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Test 2 - consistency runner.")
     parser.add_argument("--cases", type=int, default=DEFAULT_CASES,
-                        help=f"How many cases to use (default {DEFAULT_CASES}).")
+                        help=f"Unused — all 40 cases are always run (kept for compatibility).")
     parser.add_argument("--runs", type=int, default=DEFAULT_RUNS_PER_CASE,
                         help=f"How many reruns per case (default {DEFAULT_RUNS_PER_CASE}).")
     parser.add_argument("--sleep", type=int, default=DEFAULT_SLEEP,
@@ -196,7 +167,7 @@ def main() -> int:
     bar = "-" * 64
     print(bar)
     print(f" Test 2 - Consistency runner")
-    print(f" Cases (subset)    : {len(subset)}")
+    print(f" Cases             : {len(subset)} (full dataset)")
     print(f" Runs per case     : {args.runs}")
     print(f" Total runs        : {len(subset) * args.runs}")
     print(f" Inter-run sleep   : {args.sleep}s")
