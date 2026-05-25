@@ -30,13 +30,13 @@
     "case_id": "CASE_001",
     "option_a_label": "Corporate Travel Agent",
     "option_b_label": "Self-Booking Platform",
-    "decision_criterion": "Balancing traveler autonomy and booking speed with policy compliance",
+    "decision_criterion": "balancing traveler autonomy and booking speed with policy compliance",
     "option_a_facts": {
       "enforces_policy_compliance": {
-        "value": true,
+        "value": 0.99,
         "polarity": "supporting"
       },
-      "booking_time": {
+      "average_booking_time": {
         "value": 2.5,
         "polarity": "opposing"
       },
@@ -46,13 +46,13 @@
       }
     },
     "option_b_facts": {
+      "average_booking_time": {
+        "value": 5,
+        "polarity": "supporting"
+      },
       "policy_compliance": {
         "value": 0.84,
         "polarity": "opposing"
-      },
-      "booking_time": {
-        "value": 5,
-        "polarity": "supporting"
       },
       "employee_satisfaction": {
         "value": 4.6,
@@ -65,15 +65,15 @@
         "claim": "OPTION_A",
         "dimension": "policy_compliance",
         "support": {
-          "enforces_policy_compliance": true
+          "enforces_policy_compliance": 0.99
         },
-        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring travelers adhere to company guidelines.",
+        "reasoning": "Corporate Travel Agent enforces policy compliance effectively.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.5592105263157895,
-        "score": 0.4753289473684211
+        "base_strength": 0.95,
+        "survival_factor": 0.5864197530864197,
+        "score": 0.5570987654320987
       }
     ],
     "option_b_arguments": [],
@@ -85,11 +85,11 @@
         "support": {
           "policy_compliance": 0.84
         },
-        "reasoning": "The fact that policy compliance is only 84% suggests that Self-Booking Platform may not be effectively balancing traveler autonomy and booking speed with policy requirements, potentially leading to non-compliance issues.",
+        "reasoning": "A policy compliance rate of 0.84 indicates a significant gap in adherence to regulations, undermining the platform's ability to balance policy compliance with traveler autonomy and booking speed.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -98,9 +98,9 @@
         "claim": "OPTION_A",
         "dimension": "booking_speed",
         "support": {
-          "booking_time": 2.5
+          "average_booking_time": 2.5
         },
-        "reasoning": "The fact that booking time is 2.5 indicates a slower booking process, which may compromise traveler autonomy and speed, potentially leading to non-compliance with policies due to rushed decisions.",
+        "reasoning": "The fact that average_booking_time=2.5 indicates a relatively slow booking process, which may compromise traveler autonomy and speed.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -115,11 +115,11 @@
         "support": {
           "employee_satisfaction": 2.9
         },
-        "reasoning": "Low employee satisfaction (2.9) may lead to a lack of engagement and motivation among employees, potentially resulting in non-compliance with policies due to inadequate adherence or oversight.",
+        "reasoning": "Employee satisfaction at 2.9 suggests that Corporate Travel Agent may not be effectively enforcing policy compliance, potentially leading to non-compliant bookings.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.41,
+        "base_strength": 0.58,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -130,15 +130,15 @@
         "claim": "OPTION_A",
         "dimension": "policy_compliance",
         "support": {
-          "enforces_policy_compliance": true
+          "enforces_policy_compliance": 0.99
         },
-        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring travelers adhere to company guidelines.",
+        "reasoning": "Corporate Travel Agent enforces policy compliance effectively.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.5592105263157895,
-        "score": 0.4753289473684211
+        "base_strength": 0.95,
+        "survival_factor": 0.5864197530864197,
+        "score": 0.5570987654320987
       }
     ],
     "all_attacks": [
@@ -148,15 +148,15 @@
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
         "strength": 0.67,
-        "label": "OPP_A_001 (booking_speed, rel=0.67) targets ARG_A_001 (policy_compliance, rel=0.85) of OPTION_A"
+        "label": "OPP_A_001 (booking_speed, rel=0.67) targets ARG_A_001 (policy_compliance, rel=0.95) of OPTION_A"
       },
       {
         "id": "ATK_002",
         "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.41,
-        "label": "OPP_A_002 (policy_compliance, rel=0.41) targets ARG_A_001 (policy_compliance, rel=0.85) of OPTION_A"
+        "strength": 0.58,
+        "label": "OPP_A_002 (policy_compliance, rel=0.58) targets ARG_A_001 (policy_compliance, rel=0.95) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
@@ -167,11 +167,11 @@
         "support": {
           "policy_compliance": 0.84
         },
-        "reasoning": "The fact that policy compliance is only 84% suggests that Self-Booking Platform may not be effectively balancing traveler autonomy and booking speed with policy requirements, potentially leading to non-compliance issues.",
+        "reasoning": "A policy compliance rate of 0.84 indicates a significant gap in adherence to regulations, undermining the platform's ability to balance policy compliance with traveler autonomy and booking speed.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -180,9 +180,9 @@
         "claim": "OPTION_A",
         "dimension": "booking_speed",
         "support": {
-          "booking_time": 2.5
+          "average_booking_time": 2.5
         },
-        "reasoning": "The fact that booking time is 2.5 indicates a slower booking process, which may compromise traveler autonomy and speed, potentially leading to non-compliance with policies due to rushed decisions.",
+        "reasoning": "The fact that average_booking_time=2.5 indicates a relatively slow booking process, which may compromise traveler autonomy and speed.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -197,11 +197,11 @@
         "support": {
           "employee_satisfaction": 2.9
         },
-        "reasoning": "Low employee satisfaction (2.9) may lead to a lack of engagement and motivation among employees, potentially resulting in non-compliance with policies due to inadequate adherence or oversight.",
+        "reasoning": "Employee satisfaction at 2.9 suggests that Corporate Travel Agent may not be effectively enforcing policy compliance, potentially leading to non-compliant bookings.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.41,
+        "base_strength": 0.58,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -222,15 +222,15 @@
         "claim": "OPTION_A",
         "dimension": "policy_compliance",
         "support": {
-          "enforces_policy_compliance": true
+          "enforces_policy_compliance": 0.99
         },
-        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring travelers adhere to company guidelines.",
+        "reasoning": "Corporate Travel Agent enforces policy compliance effectively.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.5592105263157895,
-        "score": 0.4753289473684211
+        "base_strength": 0.95,
+        "survival_factor": 0.5864197530864197,
+        "score": 0.5570987654320987
       }
     ],
     "defeated_arguments": [],
@@ -245,14 +245,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "Corporate Travel Agent",
-    "justification": "Based on the decision criterion of balancing traveler autonomy and booking speed with policy compliance, I recommend choosing the Corporate Travel Agent. The strongest reason for this choice is that it enforces policy compliance, ensuring travelers adhere to company guidelines. While the Self-Booking Platform had a notable weakness in its potential for non-compliance issues, the Corporate Travel Agent's ability to ensure policy compliance is a significant advantage. This was a clear win, with the Corporate Travel Agent's strengths outweighing the potential drawbacks of its slower booking process.",
-    "option_a_total_score": 0.4753289473684211,
+    "justification": "Based on the decision criterion of balancing traveler autonomy and booking speed with policy compliance, I recommend choosing the Corporate Travel Agent. The strongest reason for this choice is that it enforces policy compliance effectively, ensuring that bookings adhere to necessary regulations. \n\nWhile the Self-Booking Platform had no arguments in its favor, the Corporate Travel Agent's strongest counter-point is the relatively slow booking process, which may compromise traveler autonomy and speed. However, it's worth noting that the Corporate Travel Agent's effectiveness in enforcing policy compliance is a clear win, outweighing this potential drawback.",
+    "option_a_total_score": 0.5570987654320987,
     "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 4468,
-    "output_tokens": 802,
-    "total_tokens": 5270,
-    "llm_calls": 7
+    "input_tokens": 5779,
+    "output_tokens": 1022,
+    "total_tokens": 6801,
+    "llm_calls": 9
   }
 }

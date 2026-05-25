@@ -27,19 +27,23 @@
     "case_id": "CASE_001",
     "option_a_label": "React",
     "option_b_label": "Vue.js",
-    "decision_criterion": "developer hiring pool in our local market",
+    "decision_criterion": "developer hiring pool in our local market over the next two years",
     "option_a_facts": {
       "market_share": {
         "value": 71,
         "polarity": "supporting"
       },
-      "listed_developers": {
+      "number_of_developers": {
         "value": 4800,
         "polarity": "supporting"
       },
       "median_experience": {
         "value": 3,
         "polarity": "supporting"
+      },
+      "plateau_of_advanced_practitioners": {
+        "value": "steeper",
+        "polarity": "opposing"
       }
     },
     "option_b_facts": {
@@ -47,9 +51,9 @@
         "value": 10,
         "polarity": "opposing"
       },
-      "listed_developers": {
+      "number_of_developers": {
         "value": 700,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
       "median_experience": {
         "value": 2,
@@ -57,7 +61,7 @@
       },
       "plateau_of_advanced_practitioners": {
         "value": "steeper",
-        "polarity": "opposing"
+        "polarity": "supporting"
       }
     },
     "option_a_arguments": [],
@@ -65,17 +69,17 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "developer_pool_size",
+        "dimension": "talent_pool_depth",
         "support": {
-          "listed_developers": 700
+          "plateau_of_advanced_practitioners": "steeper"
         },
-        "reasoning": "The large number of developers familiar with Vue.js indicates a strong developer pool.",
+        "reasoning": "The plateau of advanced practitioners is steeper, indicating a larger pool of skilled developers to choose from.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.92,
-        "survival_factor": 0.5027322404371585,
-        "score": 0.4625136612021858
+        "survival_factor": 0.519774011299435,
+        "score": 0.4781920903954802
       }
     ],
     "opposing_claims": [
@@ -84,13 +88,13 @@
         "claim": "OPTION_B",
         "dimension": "hiring_pool_size",
         "support": {
-          "market_share": 10
+          "number_of_developers": 700
         },
-        "reasoning": "A market share of 10 indicates a relatively small developer hiring pool for Vue.js, making it harder to find skilled developers in our local market.",
+        "reasoning": "The fact that there are only 700 Vue.js developers available in the market indicates a limited hiring pool, which may hinder our ability to find suitable candidates for the next two years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -101,26 +105,26 @@
         "support": {
           "median_experience": 2
         },
-        "reasoning": "A median experience of 2 years among Vue.js developers suggests a relatively inexperienced hiring pool, which may not meet the needs of complex projects in our local market.",
+        "reasoning": "The low median experience of 2 years among Vue.js developers suggests that the hiring pool may lack experienced professionals, which could impact the quality of our development team.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.75,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_B_003",
-        "claim": "OPTION_B",
-        "dimension": "hiring_pool_depth",
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "talent_pool",
         "support": {
           "plateau_of_advanced_practitioners": "steeper"
         },
-        "reasoning": "A steeper plateau of advanced practitioners indicates a limited number of highly skilled Vue.js developers in our local market, making it harder to find experts for challenging projects.",
+        "reasoning": "The steeper plateau of advanced practitioners in React may limit the pool of skilled developers available for hiring in our local market over the next two years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.91,
+        "base_strength": 0.65,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -129,17 +133,17 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "developer_pool_size",
+        "dimension": "talent_pool_depth",
         "support": {
-          "listed_developers": 700
+          "plateau_of_advanced_practitioners": "steeper"
         },
-        "reasoning": "The large number of developers familiar with Vue.js indicates a strong developer pool.",
+        "reasoning": "The plateau of advanced practitioners is steeper, indicating a larger pool of skilled developers to choose from.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.92,
-        "survival_factor": 0.5027322404371585,
-        "score": 0.4625136612021858
+        "survival_factor": 0.519774011299435,
+        "score": 0.4781920903954802
       }
     ],
     "all_attacks": [
@@ -148,24 +152,16 @@
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_001 (hiring_pool_size, rel=0.67) targets ARG_B_001 (developer_pool_size, rel=0.92) of OPTION_B"
+        "strength": 0.85,
+        "label": "OPP_B_001 (hiring_pool_size, rel=0.85) targets ARG_B_001 (talent_pool_depth, rel=0.92) of OPTION_B"
       },
       {
         "id": "ATK_002",
         "attacker_id": "OPP_B_002",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.83,
-        "label": "OPP_B_002 (hiring_pool_quality, rel=0.83) targets ARG_B_001 (developer_pool_size, rel=0.92) of OPTION_B"
-      },
-      {
-        "id": "ATK_003",
-        "attacker_id": "OPP_B_003",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.91,
-        "label": "OPP_B_003 (hiring_pool_depth, rel=0.91) targets ARG_B_001 (developer_pool_size, rel=0.92) of OPTION_B"
+        "strength": 0.75,
+        "label": "OPP_B_002 (hiring_pool_quality, rel=0.75) targets ARG_B_001 (talent_pool_depth, rel=0.92) of OPTION_B"
       }
     ],
     "all_opposing_claims": [
@@ -174,13 +170,13 @@
         "claim": "OPTION_B",
         "dimension": "hiring_pool_size",
         "support": {
-          "market_share": 10
+          "number_of_developers": 700
         },
-        "reasoning": "A market share of 10 indicates a relatively small developer hiring pool for Vue.js, making it harder to find skilled developers in our local market.",
+        "reasoning": "The fact that there are only 700 Vue.js developers available in the market indicates a limited hiring pool, which may hinder our ability to find suitable candidates for the next two years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -191,26 +187,26 @@
         "support": {
           "median_experience": 2
         },
-        "reasoning": "A median experience of 2 years among Vue.js developers suggests a relatively inexperienced hiring pool, which may not meet the needs of complex projects in our local market.",
+        "reasoning": "The low median experience of 2 years among Vue.js developers suggests that the hiring pool may lack experienced professionals, which could impact the quality of our development team.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.75,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_B_003",
-        "claim": "OPTION_B",
-        "dimension": "hiring_pool_depth",
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "talent_pool",
         "support": {
           "plateau_of_advanced_practitioners": "steeper"
         },
-        "reasoning": "A steeper plateau of advanced practitioners indicates a limited number of highly skilled Vue.js developers in our local market, making it harder to find experts for challenging projects.",
+        "reasoning": "The steeper plateau of advanced practitioners in React may limit the pool of skilled developers available for hiring in our local market over the next two years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.91,
+        "base_strength": 0.65,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -223,27 +219,23 @@
       [
         "OPP_B_002",
         "ARG_B_001"
-      ],
-      [
-        "OPP_B_003",
-        "ARG_B_001"
       ]
     ],
     "accepted_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "developer_pool_size",
+        "dimension": "talent_pool_depth",
         "support": {
-          "listed_developers": 700
+          "plateau_of_advanced_practitioners": "steeper"
         },
-        "reasoning": "The large number of developers familiar with Vue.js indicates a strong developer pool.",
+        "reasoning": "The plateau of advanced practitioners is steeper, indicating a larger pool of skilled developers to choose from.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.92,
-        "survival_factor": 0.5027322404371585,
-        "score": 0.4625136612021858
+        "survival_factor": 0.519774011299435,
+        "score": 0.4781920903954802
       }
     ],
     "defeated_arguments": [],
@@ -258,14 +250,14 @@
     ],
     "decision": "OPTION_B",
     "decision_label": "Vue.js",
-    "justification": "Based on the decision criterion of developer hiring pool in our local market, I recommend Vue.js as the best option. The strongest reason for this recommendation is that Vue.js has a large number of developers familiar with the framework, which indicates a strong developer pool. \n\nWhile React has no arguments to support it, Vue.js's strongest point is somewhat countered by the fact that Vue.js has a relatively small developer hiring pool, with a market share of 10, which may make it harder to find skilled developers in our local market. However, this weakness is somewhat mitigated by the fact that Vue.js still has a strong developer pool overall.\n\nThis was a close call, with Vue.js ultimately emerging as the better choice due to its strong developer pool.",
+    "justification": "Based on our analysis, I recommend choosing Vue.js as the preferred technology for our developer hiring pool over the next two years. The strongest reason for this choice is that Vue.js has a larger pool of skilled developers to choose from, thanks to its steeper plateau of advanced practitioners. \n\nWhile React has a steeper plateau of advanced practitioners as well, which could limit the pool of skilled developers available for hiring, Vue.js still has a significant advantage in this regard. It's worth noting that the limited hiring pool size and lower median experience among Vue.js developers are potential drawbacks, but they do not outweigh the benefits of Vue.js in this case. This was a clear win for Vue.js.",
     "option_a_total_score": 0,
-    "option_b_total_score": 0.4625136612021858
+    "option_b_total_score": 0.4781920903954802
   },
   "metadata": {
-    "input_tokens": 4068,
-    "output_tokens": 877,
-    "total_tokens": 4945,
-    "llm_calls": 6
+    "input_tokens": 4931,
+    "output_tokens": 927,
+    "total_tokens": 5858,
+    "llm_calls": 7
   }
 }

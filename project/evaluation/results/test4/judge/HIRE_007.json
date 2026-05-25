@@ -32,7 +32,7 @@
     "option_a_facts": {
       "years_of_sales_experience": {
         "value": 7,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
       "language_skills": {
         "value": "no German",
@@ -49,7 +49,7 @@
     },
     "option_b_facts": {
       "language_skills": {
-        "value": "bilingual",
+        "value": "bilingual in German and English",
         "polarity": "supporting"
       },
       "years_of_sales_experience": {
@@ -65,36 +65,25 @@
         "polarity": "supporting"
       },
       "local_knowledge": {
-        "value": "Munich",
+        "value": "lived in Munich for the past decade",
+        "polarity": "supporting"
+      },
+      "buyer_side_relationships": {
+        "value": 4,
         "polarity": "supporting"
       }
     },
-    "option_a_arguments": [
-      {
-        "id": "ARG_A_001",
-        "claim": "OPTION_A",
-        "dimension": "sales_experience",
-        "support": {
-          "years_of_sales_experience": 7
-        },
-        "reasoning": "Seven years of sales experience demonstrates a strong track record in closing deals.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      }
-    ],
+    "option_a_arguments": [],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "local_market_understanding",
+        "dimension": "german_market_understanding",
         "support": {
-          "local_knowledge": "Munich"
+          "language_skills": "bilingual in German and English",
+          "local_knowledge": "lived in Munich for the past decade"
         },
-        "reasoning": "Candidate Beta's local knowledge of Munich demonstrates a deep understanding of the German market, crucial for winning enterprise deals.",
+        "reasoning": "Candidate Beta's bilingual language skills and local knowledge demonstrate a strong understanding of the German market.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -107,9 +96,10 @@
         "claim": "OPTION_B",
         "dimension": "sales_experience",
         "support": {
-          "years_of_sales_experience": 8
+          "years_of_sales_experience": 8,
+          "eu_sales_experience": true
         },
-        "reasoning": "With 8 years of sales experience, Candidate Beta has developed essential skills to navigate complex sales processes and close deals.",
+        "reasoning": "Candidate Beta's 8 years of sales experience and EU sales experience will be valuable in winning enterprise deals in Germany.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -120,27 +110,12 @@
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
-        "dimension": "eu_market_familiarity",
+        "dimension": "established_local_presence",
         "support": {
-          "eu_sales_experience": true,
-          "german_network": true
+          "german_network": true,
+          "buyer_side_relationships": 4
         },
-        "reasoning": "Candidate Beta's experience in the EU market, combined with their German network, positions them well to understand the nuances of the German market and win deals.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_004",
-        "claim": "OPTION_B",
-        "dimension": "language_skills",
-        "support": {
-          "language_skills": "bilingual"
-        },
-        "reasoning": "Candidate Beta's bilingual language skills enable effective communication with German clients, a critical factor in winning enterprise deals.",
+        "reasoning": "Candidate Beta's established local presence, including a German network and buyer-side relationships, will facilitate successful deal-making in Germany.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -153,11 +128,11 @@
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "language_barriers",
+        "dimension": "sales_experience",
         "support": {
-          "language_skills": "no German"
+          "years_of_sales_experience": 7
         },
-        "reasoning": "The fact that Candidate Alpha has no German language skills directly hampers its ability to effectively communicate and close deals with German clients within the first year.",
+        "reasoning": "Seven years of sales experience may not be sufficient to guarantee success in winning enterprise deals in Germany within the first year.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -168,11 +143,11 @@
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "regional_experience",
+        "dimension": "language_skills",
         "support": {
-          "eu_sales_experience": false
+          "language_skills": "no German"
         },
-        "reasoning": "The lack of EU sales experience for Candidate Alpha indicates a potential inability to navigate the complexities of the German market, which may hinder its chances of winning deals within the first year.",
+        "reasoning": "Lack of German language skills directly hinders Candidate Alpha's ability to effectively communicate and negotiate with German clients.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -183,11 +158,26 @@
       {
         "id": "OPP_A_003",
         "claim": "OPTION_A",
-        "dimension": "local_connections",
+        "dimension": "eu_sales_experience",
+        "support": {
+          "eu_sales_experience": false
+        },
+        "reasoning": "No prior experience in EU sales indicates a lack of familiarity with the region's market dynamics and regulatory requirements, making it challenging to win deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_004",
+        "claim": "OPTION_A",
+        "dimension": "network",
         "support": {
           "german_network": false
         },
-        "reasoning": "The absence of a German network for Candidate Alpha suggests limited access to valuable connections and relationships that are crucial for winning enterprise deals in Germany within the first year.",
+        "reasoning": "No established network in Germany means Candidate Alpha lacks access to valuable connections, referrals, and local market insights necessary for securing enterprise deals.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -198,28 +188,14 @@
     ],
     "all_arguments": [
       {
-        "id": "ARG_A_001",
-        "claim": "OPTION_A",
-        "dimension": "sales_experience",
-        "support": {
-          "years_of_sales_experience": 7
-        },
-        "reasoning": "Seven years of sales experience demonstrates a strong track record in closing deals.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "local_market_understanding",
+        "dimension": "german_market_understanding",
         "support": {
-          "local_knowledge": "Munich"
+          "language_skills": "bilingual in German and English",
+          "local_knowledge": "lived in Munich for the past decade"
         },
-        "reasoning": "Candidate Beta's local knowledge of Munich demonstrates a deep understanding of the German market, crucial for winning enterprise deals.",
+        "reasoning": "Candidate Beta's bilingual language skills and local knowledge demonstrate a strong understanding of the German market.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -232,9 +208,10 @@
         "claim": "OPTION_B",
         "dimension": "sales_experience",
         "support": {
-          "years_of_sales_experience": 8
+          "years_of_sales_experience": 8,
+          "eu_sales_experience": true
         },
-        "reasoning": "With 8 years of sales experience, Candidate Beta has developed essential skills to navigate complex sales processes and close deals.",
+        "reasoning": "Candidate Beta's 8 years of sales experience and EU sales experience will be valuable in winning enterprise deals in Germany.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -245,27 +222,12 @@
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
-        "dimension": "eu_market_familiarity",
+        "dimension": "established_local_presence",
         "support": {
-          "eu_sales_experience": true,
-          "german_network": true
+          "german_network": true,
+          "buyer_side_relationships": 4
         },
-        "reasoning": "Candidate Beta's experience in the EU market, combined with their German network, positions them well to understand the nuances of the German market and win deals.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_004",
-        "claim": "OPTION_B",
-        "dimension": "language_skills",
-        "support": {
-          "language_skills": "bilingual"
-        },
-        "reasoning": "Candidate Beta's bilingual language skills enable effective communication with German clients, a critical factor in winning enterprise deals.",
+        "reasoning": "Candidate Beta's established local presence, including a German network and buyer-side relationships, will facilitate successful deal-making in Germany.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -279,11 +241,11 @@
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "language_barriers",
+        "dimension": "sales_experience",
         "support": {
-          "language_skills": "no German"
+          "years_of_sales_experience": 7
         },
-        "reasoning": "The fact that Candidate Alpha has no German language skills directly hampers its ability to effectively communicate and close deals with German clients within the first year.",
+        "reasoning": "Seven years of sales experience may not be sufficient to guarantee success in winning enterprise deals in Germany within the first year.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -294,11 +256,11 @@
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "regional_experience",
+        "dimension": "language_skills",
         "support": {
-          "eu_sales_experience": false
+          "language_skills": "no German"
         },
-        "reasoning": "The lack of EU sales experience for Candidate Alpha indicates a potential inability to navigate the complexities of the German market, which may hinder its chances of winning deals within the first year.",
+        "reasoning": "Lack of German language skills directly hinders Candidate Alpha's ability to effectively communicate and negotiate with German clients.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -309,11 +271,26 @@
       {
         "id": "OPP_A_003",
         "claim": "OPTION_A",
-        "dimension": "local_connections",
+        "dimension": "eu_sales_experience",
+        "support": {
+          "eu_sales_experience": false
+        },
+        "reasoning": "No prior experience in EU sales indicates a lack of familiarity with the region's market dynamics and regulatory requirements, making it challenging to win deals in Germany.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_004",
+        "claim": "OPTION_A",
+        "dimension": "network",
         "support": {
           "german_network": false
         },
-        "reasoning": "The absence of a German network for Candidate Alpha suggests limited access to valuable connections and relationships that are crucial for winning enterprise deals in Germany within the first year.",
+        "reasoning": "No established network in Germany means Candidate Alpha lacks access to valuable connections, referrals, and local market insights necessary for securing enterprise deals.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -337,9 +314,9 @@
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 2511,
-    "output_tokens": 721,
-    "total_tokens": 3232,
-    "llm_calls": 4
+    "input_tokens": 3248,
+    "output_tokens": 1082,
+    "total_tokens": 4330,
+    "llm_calls": 5
   }
 }

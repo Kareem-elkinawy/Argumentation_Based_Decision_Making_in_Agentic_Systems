@@ -22,15 +22,34 @@ STEP 4 — Extract facts ABOUT Option B: same rule, applied to Option B.
 
 For EACH fact you extract, you must also tag its POLARITY relative to the option it describes:
 
-  - "supporting": the fact favors / is a strength of this option (e.g. low cost, high quality)
-  - "opposing":   the fact disfavors / is a weakness of this option (e.g. high cost, lacks experience)
+  - "supporting": the fact is a strength of this option with respect to the decision criterion
+  - "opposing":   the fact is a weakness of this option with respect to the decision criterion
 
-Polarity should be judged in the context of the decision criterion when relevant. If a fact is
-genuinely ambiguous, default to "supporting".
+CROSS-OPTION COMPARISON RULE (REQUIRED):
+When both options have a fact on the SAME dimension, determine polarity by comparing the
+two values against the decision criterion:
 
-IMPORTANT: Include weaknesses. A fact like "upfront_cost: 2000000" for an expensive option is
-a real fact about that option — tag it "opposing" but DO include it. Do NOT cherry-pick only
-favorable facts.
+  - The side whose value performs BETTER on the criterion is "supporting" on that dimension
+  - The side whose value performs WORSE on the criterion is "opposing" on that dimension
+  - Two facts on the same dimension on opposite sides CANNOT both be "supporting" — one must
+    be a strength and the other a weakness, unless the values are genuinely equal
+
+The DIRECTION of "better" depends on the dimension being compared and must be inferred
+from the criterion. For each shared dimension, decide whether moving the value up or
+moving the value down brings an option closer to satisfying the criterion, then label
+accordingly. Do not assume a fixed direction across dimensions — always infer it from
+how the criterion is phrased.
+
+For facts that exist on only ONE side (no comparable fact on the other option), judge
+polarity by whether the fact moves that option closer to (supporting) or further from
+(opposing) satisfying the criterion.
+
+You MUST commit to either "supporting" or "opposing" for every extracted fact. Do not
+default. If a fact is so genuinely ambiguous that neither rule above resolves it, OMIT
+the fact entirely rather than guess a polarity.
+
+IMPORTANT: Include weaknesses. Every weakness mentioned in the input must be tagged
+"opposing" and INCLUDED — do not cherry-pick only favorable facts for an option.
 
 Each fact set must:
 - Contain attributes relevant to the option (strengths AND weaknesses)
@@ -41,8 +60,8 @@ Each fact set must:
 - NEVER use null, None, or empty strings as a value. If a fact is mentioned but you cannot
   determine a concrete value, OMIT it entirely — do not include the attribute at all.
 
-The same attribute key CAN appear in both fact sets (e.g. "upfront_cost" with polarity
-"opposing" for one option and "supporting" for the other).
+The same attribute key CAN appear in both fact sets, typically with opposite polarities
+when the two options have comparable values on that dimension.
 
 OUTPUT — ONLY this JSON, no markdown, no explanation:
 {
@@ -62,7 +81,7 @@ RULES:
 - option_a_label and option_b_label must be concise noun phrases
 - decision_criterion must be a short phrase stating what matters most
 - boolean values: true or false (JSON booleans, not strings)
-- string values: short descriptive strings (e.g. "low", "high", "stable")
+- string values: short descriptive strings
 - numeric values: plain numbers
 - polarity: must be exactly "supporting" or "opposing" """
 

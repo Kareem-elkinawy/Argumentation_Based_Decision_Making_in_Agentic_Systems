@@ -60,7 +60,7 @@
         "polarity": "opposing"
       },
       "feature_parity_time": {
-        "value": 10,
+        "value": 8,
         "polarity": "opposing"
       }
     },
@@ -68,14 +68,14 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "rapid_deployment",
+        "dimension": "infrastructure_speed",
         "support": {
           "managed_databases": true,
           "load_balancers": true,
           "queues": true,
           "authentication": true
         },
-        "reasoning": "Managed databases, load balancers, queues, and authentication can be quickly provisioned and configured, allowing for rapid deployment of a production stack.",
+        "reasoning": "Managed databases, load balancers, queues, and authentication services can be quickly provisioned and configured, reducing the time-to-deploy a working production stack.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -86,11 +86,11 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "infrastructure_efficiency",
+        "dimension": "configuration_efficiency",
         "support": {
           "infrastructure_as_code": true
         },
-        "reasoning": "Infrastructure as code enables efficient and automated deployment of infrastructure, reducing the time and effort required to deploy a production stack.",
+        "reasoning": "Infrastructure as code enables efficient and automated configuration of the production stack, further reducing the time-to-deploy.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -115,20 +115,35 @@
         "base_strength": 0.0,
         "survival_factor": 0.0,
         "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "deployment_speed",
+        "support": {
+          "feature_parity_time": 8
+        },
+        "reasoning": "A feature parity time of 8 implies that self-hosted Kubernetes cluster may not be able to keep pace with the latest features and updates, leading to slower deployment and potentially outdated technology.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
       }
     ],
     "all_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "rapid_deployment",
+        "dimension": "infrastructure_speed",
         "support": {
           "managed_databases": true,
           "load_balancers": true,
           "queues": true,
           "authentication": true
         },
-        "reasoning": "Managed databases, load balancers, queues, and authentication can be quickly provisioned and configured, allowing for rapid deployment of a production stack.",
+        "reasoning": "Managed databases, load balancers, queues, and authentication services can be quickly provisioned and configured, reducing the time-to-deploy a working production stack.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -139,11 +154,11 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "infrastructure_efficiency",
+        "dimension": "configuration_efficiency",
         "support": {
           "infrastructure_as_code": true
         },
-        "reasoning": "Infrastructure as code enables efficient and automated deployment of infrastructure, reducing the time and effort required to deploy a production stack.",
+        "reasoning": "Infrastructure as code enables efficient and automated configuration of the production stack, further reducing the time-to-deploy.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -168,6 +183,21 @@
         "base_strength": 0.0,
         "survival_factor": 0.0,
         "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "deployment_speed",
+        "support": {
+          "feature_parity_time": 8
+        },
+        "reasoning": "A feature parity time of 8 implies that self-hosted Kubernetes cluster may not be able to keep pace with the latest features and updates, leading to slower deployment and potentially outdated technology.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
       }
     ],
     "attack_relations": [],
@@ -185,9 +215,9 @@
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 2541,
-    "output_tokens": 607,
-    "total_tokens": 3148,
+    "input_tokens": 2745,
+    "output_tokens": 562,
+    "total_tokens": 3307,
     "llm_calls": 4
   }
 }

@@ -27,40 +27,40 @@
     "case_id": "CASE_001",
     "option_a_label": "Downtown office space",
     "option_b_label": "Suburban business park",
-    "decision_criterion": "employee commute times under 45 minutes",
+    "decision_criterion": "keeping employee commute times under 45 minutes one way",
     "option_a_facts": {
       "public_transit_access": {
-        "value": true,
+        "value": "78 percent",
         "polarity": "supporting"
       },
       "transit_lines": {
-        "value": 3,
+        "value": "three major",
         "polarity": "supporting"
       },
       "bike_share_infrastructure": {
-        "value": true,
+        "value": "on site",
         "polarity": "supporting"
       },
       "commute_time": {
-        "value": 30,
+        "value": "30 minutes",
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
       "public_transit_access": {
-        "value": false,
+        "value": "none within walking distance",
         "polarity": "opposing"
       },
       "car_access": {
-        "value": true,
+        "value": "car-only",
         "polarity": "supporting"
       },
       "commute_time": {
-        "value": 62.5,
+        "value": "55 to 70 minutes",
         "polarity": "opposing"
       },
       "employee_retention_risk": {
-        "value": "high",
+        "value": "40 percent of employees would consider leaving",
         "polarity": "opposing"
       }
     },
@@ -71,30 +71,30 @@
         "claim": "OPTION_B",
         "dimension": "transportation_options",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The presence of car-accessible roads allows employees to commute to the business park",
+        "reasoning": "The presence of car-only access facilitates employee transportation to the business park.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.4919786096256684,
-        "score": 0.452620320855615
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "public_transport_availability",
+        "dimension": "public_transportation_availability",
         "support": {
-          "public_transit_access": false
+          "public_transit_access": "none within walking distance"
         },
-        "reasoning": "The lack of public transit access at Suburban business park directly contributes to longer commute times, making it difficult for employees to meet the criterion of under 45 minutes.",
+        "reasoning": "The lack of public transportation within walking distance makes it difficult for employees to commute to Suburban business park, increasing the likelihood of long commute times.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -103,9 +103,9 @@
         "claim": "OPTION_B",
         "dimension": "commute_time",
         "support": {
-          "commute_time": 62.5
+          "commute_time": "55 to 70 minutes"
         },
-        "reasoning": "The average commute time of 62.5 minutes at Suburban business park is significantly above the criterion of under 45 minutes, indicating a substantial weakness in meeting this requirement.",
+        "reasoning": "The existing commute time of 55 to 70 minutes is already above the target of 45 minutes, indicating a need for improvement to meet the criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -118,13 +118,13 @@
         "claim": "OPTION_B",
         "dimension": "employee_retention",
         "support": {
-          "employee_retention_risk": "high"
+          "employee_retention_risk": "40 percent of employees would consider leaving"
         },
-        "reasoning": "A high employee retention risk at Suburban business park suggests that employees may be dissatisfied with their commute times, which could lead to turnover and further exacerbate the issue of long commute times, undermining the criterion.",
+        "reasoning": "The high employee retention risk suggests that long commute times may be a significant factor in employee dissatisfaction, making it harder to keep commute times under 45 minutes.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.31,
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -135,15 +135,15 @@
         "claim": "OPTION_B",
         "dimension": "transportation_options",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The presence of car-accessible roads allows employees to commute to the business park",
+        "reasoning": "The presence of car-only access facilitates employee transportation to the business park.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.4919786096256684,
-        "score": 0.452620320855615
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
     "all_attacks": [
@@ -152,8 +152,8 @@
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_001 (public_transport_availability, rel=0.67) targets ARG_B_001 (transportation_options, rel=0.92) of OPTION_B"
+        "strength": 0.85,
+        "label": "OPP_B_001 (public_transportation_availability, rel=0.85) targets ARG_B_001 (transportation_options, rel=0.60) of OPTION_B"
       },
       {
         "id": "ATK_002",
@@ -161,30 +161,30 @@
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
         "strength": 0.95,
-        "label": "OPP_B_002 (commute_time, rel=0.95) targets ARG_B_001 (transportation_options, rel=0.92) of OPTION_B"
+        "label": "OPP_B_002 (commute_time, rel=0.95) targets ARG_B_001 (transportation_options, rel=0.60) of OPTION_B"
       },
       {
         "id": "ATK_003",
         "attacker_id": "OPP_B_003",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.31,
-        "label": "OPP_B_003 (employee_retention, rel=0.31) targets ARG_B_001 (transportation_options, rel=0.92) of OPTION_B"
+        "strength": 0.6,
+        "label": "OPP_B_003 (employee_retention, rel=0.60) targets ARG_B_001 (transportation_options, rel=0.60) of OPTION_B"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "public_transport_availability",
+        "dimension": "public_transportation_availability",
         "support": {
-          "public_transit_access": false
+          "public_transit_access": "none within walking distance"
         },
-        "reasoning": "The lack of public transit access at Suburban business park directly contributes to longer commute times, making it difficult for employees to meet the criterion of under 45 minutes.",
+        "reasoning": "The lack of public transportation within walking distance makes it difficult for employees to commute to Suburban business park, increasing the likelihood of long commute times.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -193,9 +193,9 @@
         "claim": "OPTION_B",
         "dimension": "commute_time",
         "support": {
-          "commute_time": 62.5
+          "commute_time": "55 to 70 minutes"
         },
-        "reasoning": "The average commute time of 62.5 minutes at Suburban business park is significantly above the criterion of under 45 minutes, indicating a substantial weakness in meeting this requirement.",
+        "reasoning": "The existing commute time of 55 to 70 minutes is already above the target of 45 minutes, indicating a need for improvement to meet the criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -208,13 +208,13 @@
         "claim": "OPTION_B",
         "dimension": "employee_retention",
         "support": {
-          "employee_retention_risk": "high"
+          "employee_retention_risk": "40 percent of employees would consider leaving"
         },
-        "reasoning": "A high employee retention risk at Suburban business park suggests that employees may be dissatisfied with their commute times, which could lead to turnover and further exacerbate the issue of long commute times, undermining the criterion.",
+        "reasoning": "The high employee retention risk suggests that long commute times may be a significant factor in employee dissatisfaction, making it harder to keep commute times under 45 minutes.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.31,
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -239,15 +239,15 @@
         "claim": "OPTION_B",
         "dimension": "transportation_options",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The presence of car-accessible roads allows employees to commute to the business park",
+        "reasoning": "The presence of car-only access facilitates employee transportation to the business park.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.4919786096256684,
-        "score": 0.452620320855615
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
     "defeated_arguments": [],
@@ -262,14 +262,14 @@
     ],
     "decision": "OPTION_B",
     "decision_label": "Suburban business park",
-    "justification": "Based on the decision criterion of keeping employee commute times under 45 minutes, I recommend choosing the Suburban business park. The strongest reason for this choice is that the business park has car-accessible roads, allowing employees to commute easily. \n\nWhile the Downtown office space has no arguments in its favor, the Suburban business park's strongest counter-point is the lack of public transit access, which could contribute to longer commute times. However, the Suburban business park's accessible roads and car-friendly commute times ultimately outweigh this concern.\n\nThis was a clear win for the Suburban business park, with a strong argument in its favor and no significant weaknesses in the Downtown office space.",
+    "justification": "Based on the decision criterion of keeping employee commute times under 45 minutes one way, I recommend choosing the Suburban business park. The strongest reason for this choice is that the business park has transportation options available, making it easier for employees to get there. \n\nWhile the Downtown office space does not have any arguments in its favor, the Suburban business park's strongest point is somewhat countered by the fact that it lacks public transportation within walking distance, which could lead to long commute times. However, the Suburban business park's transportation options still provide a clear advantage. This was a clear win for the Suburban business park.",
     "option_a_total_score": 0,
-    "option_b_total_score": 0.452620320855615
+    "option_b_total_score": 0.23225806451612904
   },
   "metadata": {
-    "input_tokens": 4152,
-    "output_tokens": 957,
-    "total_tokens": 5109,
+    "input_tokens": 4652,
+    "output_tokens": 915,
+    "total_tokens": 5567,
     "llm_calls": 6
   }
 }

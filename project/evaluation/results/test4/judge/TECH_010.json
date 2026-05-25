@@ -33,31 +33,31 @@
     "option_b_label": "using Algolia",
     "decision_criterion": "zero-ops simplicity",
     "option_a_facts": {
-      "is_free": {
+      "is_open_source": {
         "value": true,
         "polarity": "supporting"
       },
-      "has_configurability": {
+      "license_costs": {
+        "value": 0,
+        "polarity": "supporting"
+      },
+      "configurability": {
+        "value": "extensive",
+        "polarity": "supporting"
+      },
+      "previous_experience": {
         "value": true,
         "polarity": "supporting"
       },
-      "has_previous_experience": {
-        "value": true,
-        "polarity": "supporting"
-      },
-      "requires_operational_work": {
+      "operational_work": {
         "value": true,
         "polarity": "opposing"
       },
-      "requires_cluster_management": {
+      "index_sharding": {
         "value": true,
         "polarity": "opposing"
       },
-      "requires_index_sharding": {
-        "value": true,
-        "polarity": "opposing"
-      },
-      "requires_on_call_rotation": {
+      "on_call_rotation": {
         "value": true,
         "polarity": "opposing"
       }
@@ -67,20 +67,20 @@
         "value": true,
         "polarity": "supporting"
       },
-      "has_default_relevance_tuning": {
-        "value": true,
+      "default_relevance_tuning": {
+        "value": "sensible",
         "polarity": "supporting"
       },
-      "has_operational_cost": {
+      "cost": {
         "value": 600,
         "polarity": "opposing"
       },
-      "requires_zero_infrastructure_time": {
-        "value": true,
+      "operational_work": {
+        "value": false,
         "polarity": "supporting"
       },
-      "has_constrained_relevance_customization": {
-        "value": true,
+      "relevance_customization": {
+        "value": "constrained",
         "polarity": "opposing"
       }
     },
@@ -90,39 +90,9 @@
         "claim": "OPTION_A",
         "dimension": "zero_ops_simplicity",
         "support": {
-          "is_free": true
+          "is_open_source": true
         },
-        "reasoning": "Since Elasticsearch is free, it simplifies operations by eliminating costs.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "customizability",
-        "support": {
-          "has_configurability": true
-        },
-        "reasoning": "Elasticsearch's configurability allows for customization of its setup, which is beneficial for zero-ops simplicity.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "familiarity",
-        "support": {
-          "has_previous_experience": true
-        },
-        "reasoning": "Having previous experience with Elasticsearch simplifies operations, as it reduces the learning curve.",
+        "reasoning": "Self-hosting Elasticsearch is open source, which simplifies operations and reduces the need for external support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -135,27 +105,12 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "zero_ops_infrastructure",
+        "dimension": "zero_ops_simplicity",
         "support": {
           "is_managed_service": true,
-          "requires_zero_infrastructure_time": true
+          "operational_work": false
         },
-        "reasoning": "Algolia is a managed service that requires zero infrastructure time, making it easy to set up and use.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "relevance_tuning",
-        "support": {
-          "has_default_relevance_tuning": true
-        },
-        "reasoning": "Algolia has default relevance tuning, which simplifies the process of fine-tuning search results.",
+        "reasoning": "Algolia's managed service allows for effortless setup and management, reducing operational work.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -170,9 +125,9 @@
         "claim": "OPTION_B",
         "dimension": "cost_simplicity",
         "support": {
-          "has_operational_cost": 600
+          "cost": 600
         },
-        "reasoning": "The operational cost associated with Algolia directly complicates zero-ops simplicity, as it introduces a financial burden that must be managed.",
+        "reasoning": "A high cost of 600 directly contradicts the simplicity expected by the zero-ops criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -185,9 +140,9 @@
         "claim": "OPTION_B",
         "dimension": "customization_simplicity",
         "support": {
-          "has_constrained_relevance_customization": true
+          "relevance_customization": "constrained"
         },
-        "reasoning": "Algolia's constrained relevance customization capabilities undermine zero-ops simplicity by forcing users to navigate complex settings to achieve desired results.",
+        "reasoning": "Constrained relevance customization complicates the zero-ops simplicity expected by the criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -198,11 +153,11 @@
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "ops_overhead",
+        "dimension": "ops_complexity",
         "support": {
-          "requires_operational_work": true
+          "operational_work": true
         },
-        "reasoning": "Self-hosting Elasticsearch requires operational work, which directly increases the complexity and overhead of zero-ops simplicity.",
+        "reasoning": "The fact operational_work=true indicates that self-hosting Elasticsearch requires ongoing maintenance, which complicates zero-ops simplicity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -213,11 +168,11 @@
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "cluster_administration",
+        "dimension": "index_management",
         "support": {
-          "requires_cluster_management": true
+          "index_sharding": true
         },
-        "reasoning": "Self-hosting Elasticsearch necessitates cluster management, which is a significant administrative burden that contradicts the goal of zero-ops simplicity.",
+        "reasoning": "The fact index_sharding=true suggests that self-hosting Elasticsearch necessitates manual index management, undermining zero-ops simplicity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -228,26 +183,11 @@
       {
         "id": "OPP_A_003",
         "claim": "OPTION_A",
-        "dimension": "index_scaling",
+        "dimension": "availability_planning",
         "support": {
-          "requires_index_sharding": true
+          "on_call_rotation": true
         },
-        "reasoning": "Self-hosting Elasticsearch demands index sharding, which adds complexity and requires manual scaling, undermining the simplicity of zero-ops.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_A_004",
-        "claim": "OPTION_A",
-        "dimension": "availability_coverage",
-        "support": {
-          "requires_on_call_rotation": true
-        },
-        "reasoning": "Self-hosting Elasticsearch requires on-call rotation, which indicates a lack of automated availability coverage, contradicting the zero-ops simplicity criterion.",
+        "reasoning": "The fact on_call_rotation=true implies that self-hosting Elasticsearch demands careful availability planning, which contradicts the zero-ops simplicity goal.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -262,39 +202,9 @@
         "claim": "OPTION_A",
         "dimension": "zero_ops_simplicity",
         "support": {
-          "is_free": true
+          "is_open_source": true
         },
-        "reasoning": "Since Elasticsearch is free, it simplifies operations by eliminating costs.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "customizability",
-        "support": {
-          "has_configurability": true
-        },
-        "reasoning": "Elasticsearch's configurability allows for customization of its setup, which is beneficial for zero-ops simplicity.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "familiarity",
-        "support": {
-          "has_previous_experience": true
-        },
-        "reasoning": "Having previous experience with Elasticsearch simplifies operations, as it reduces the learning curve.",
+        "reasoning": "Self-hosting Elasticsearch is open source, which simplifies operations and reduces the need for external support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -305,27 +215,12 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "zero_ops_infrastructure",
+        "dimension": "zero_ops_simplicity",
         "support": {
           "is_managed_service": true,
-          "requires_zero_infrastructure_time": true
+          "operational_work": false
         },
-        "reasoning": "Algolia is a managed service that requires zero infrastructure time, making it easy to set up and use.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "relevance_tuning",
-        "support": {
-          "has_default_relevance_tuning": true
-        },
-        "reasoning": "Algolia has default relevance tuning, which simplifies the process of fine-tuning search results.",
+        "reasoning": "Algolia's managed service allows for effortless setup and management, reducing operational work.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -341,9 +236,9 @@
         "claim": "OPTION_B",
         "dimension": "cost_simplicity",
         "support": {
-          "has_operational_cost": 600
+          "cost": 600
         },
-        "reasoning": "The operational cost associated with Algolia directly complicates zero-ops simplicity, as it introduces a financial burden that must be managed.",
+        "reasoning": "A high cost of 600 directly contradicts the simplicity expected by the zero-ops criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -356,9 +251,9 @@
         "claim": "OPTION_B",
         "dimension": "customization_simplicity",
         "support": {
-          "has_constrained_relevance_customization": true
+          "relevance_customization": "constrained"
         },
-        "reasoning": "Algolia's constrained relevance customization capabilities undermine zero-ops simplicity by forcing users to navigate complex settings to achieve desired results.",
+        "reasoning": "Constrained relevance customization complicates the zero-ops simplicity expected by the criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -369,11 +264,11 @@
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "ops_overhead",
+        "dimension": "ops_complexity",
         "support": {
-          "requires_operational_work": true
+          "operational_work": true
         },
-        "reasoning": "Self-hosting Elasticsearch requires operational work, which directly increases the complexity and overhead of zero-ops simplicity.",
+        "reasoning": "The fact operational_work=true indicates that self-hosting Elasticsearch requires ongoing maintenance, which complicates zero-ops simplicity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -384,11 +279,11 @@
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "cluster_administration",
+        "dimension": "index_management",
         "support": {
-          "requires_cluster_management": true
+          "index_sharding": true
         },
-        "reasoning": "Self-hosting Elasticsearch necessitates cluster management, which is a significant administrative burden that contradicts the goal of zero-ops simplicity.",
+        "reasoning": "The fact index_sharding=true suggests that self-hosting Elasticsearch necessitates manual index management, undermining zero-ops simplicity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -399,26 +294,11 @@
       {
         "id": "OPP_A_003",
         "claim": "OPTION_A",
-        "dimension": "index_scaling",
+        "dimension": "availability_planning",
         "support": {
-          "requires_index_sharding": true
+          "on_call_rotation": true
         },
-        "reasoning": "Self-hosting Elasticsearch demands index sharding, which adds complexity and requires manual scaling, undermining the simplicity of zero-ops.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_A_004",
-        "claim": "OPTION_A",
-        "dimension": "availability_coverage",
-        "support": {
-          "requires_on_call_rotation": true
-        },
-        "reasoning": "Self-hosting Elasticsearch requires on-call rotation, which indicates a lack of automated availability coverage, contradicting the zero-ops simplicity criterion.",
+        "reasoning": "The fact on_call_rotation=true implies that self-hosting Elasticsearch demands careful availability planning, which contradicts the zero-ops simplicity goal.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -442,9 +322,9 @@
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 3552,
-    "output_tokens": 1155,
-    "total_tokens": 4707,
-    "llm_calls": 6
+    "input_tokens": 4115,
+    "output_tokens": 1203,
+    "total_tokens": 5318,
+    "llm_calls": 7
   }
 }

@@ -26,8 +26,8 @@
   "result": {
     "input_text": "We are deciding between building authentication in-house or integrating Auth0 for our new SaaS product. The primary concern is achieving SOC 2 and GDPR compliance before our enterprise launch in three months. Auth0 ships with documented SOC 2 Type II certification, GDPR compliance documentation, and pre-built compliance reports our auditors accept directly. Building in-house would require us to implement password hashing, multi-factor authentication, session management, audit logging, and pass an independent SOC 2 audit which typically takes 6 to 9 months from start to certification. Auth0 pricing at our projected scale is 18,000 USD annually.",
     "case_id": "CASE_001",
-    "option_a_label": "building in-house",
-    "option_b_label": "integrating Auth0",
+    "option_a_label": "in-house authentication",
+    "option_b_label": "Auth0 integration",
     "decision_criterion": "achieving SOC 2 and GDPR compliance",
     "option_a_facts": {
       "password_hashing": {
@@ -46,6 +46,10 @@
         "value": true,
         "polarity": "supporting"
       },
+      "independent_soc_2_audit": {
+        "value": true,
+        "polarity": "opposing"
+      },
       "soc_2_audit_time": {
         "value": 6,
         "polarity": "opposing"
@@ -56,15 +60,15 @@
       }
     },
     "option_b_facts": {
-      "soc_2_certification": {
+      "soc_2_type_ii_certification": {
         "value": true,
         "polarity": "supporting"
       },
-      "gdpr_compliance": {
+      "gdpr_compliance_documentation": {
         "value": true,
         "polarity": "supporting"
       },
-      "compliance_reports": {
+      "prebuilt_compliance_reports": {
         "value": true,
         "polarity": "supporting"
       },
@@ -88,13 +92,13 @@
           "session_management": true,
           "audit_logging": true
         },
-        "reasoning": "Implementing password hashing, multi-factor authentication, session management, and audit logging demonstrates a strong commitment to compliance controls.",
+        "reasoning": "The implementation of password_hashing=true, multi_factor_authentication=true, session_management=true, and audit_logging=true demonstrates a comprehensive approach to compliance controls, essential for achieving SOC 2 and GDPR compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 0.5621301775147929,
+        "score": 0.5340236686390533
       }
     ],
     "option_b_arguments": [
@@ -103,60 +107,60 @@
         "claim": "OPTION_B",
         "dimension": "soc_2_compliance",
         "support": {
-          "soc_2_certification": true
+          "soc_2_type_ii_certification": true
         },
-        "reasoning": "Auth0 has obtained SOC 2 certification, ensuring it meets the necessary standards for security and reliability.",
+        "reasoning": "Auth0's SOC 2 Type II certification demonstrates their ability to meet the stringent security standards required for SOC 2 compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
+        "base_strength": 0.9,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.9
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "gdpr_compliance",
         "support": {
-          "gdpr_compliance": true
+          "gdpr_compliance_documentation": true
         },
-        "reasoning": "Auth0 has demonstrated GDPR compliance, aligning with the necessary regulations for data protection.",
+        "reasoning": "Auth0's GDPR compliance documentation ensures that they have the necessary processes in place to protect user data and meet GDPR requirements.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.85
       },
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
         "dimension": "compliance_reporting",
         "support": {
-          "compliance_reports": true
+          "prebuilt_compliance_reports": true
         },
-        "reasoning": "Auth0 provides compliance reports, facilitating transparency and accountability in its operations.",
+        "reasoning": "Auth0's prebuilt compliance reports simplify the process of demonstrating compliance to auditors and regulators.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.43,
-        "survival_factor": 0.3909090909090909,
-        "score": 0.16809090909090907
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       },
       {
         "id": "ARG_B_004",
         "claim": "OPTION_B",
-        "dimension": "auditor_acceptance",
+        "dimension": "auditor_trust",
         "support": {
           "auditor_acceptance": true
         },
-        "reasoning": "Auth0 has received acceptance from auditors, indicating its adherence to industry standards and best practices.",
-        "status": "accepted",
+        "reasoning": "Auth0's auditor acceptance indicates that they have undergone a thorough audit process and have been deemed compliant by an independent auditor.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.61,
-        "survival_factor": 1.0,
-        "score": 0.61
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       }
     ],
     "opposing_claims": [
@@ -167,11 +171,11 @@
         "support": {
           "soc_2_audit_time": 6
         },
-        "reasoning": "The fact soc_2_audit_time=6 indicates that building in-house requires significant effort to achieve SOC 2 compliance.",
+        "reasoning": "The fact that the SOC 2 audit takes only 6 days to complete indicates a relatively low effort required for compliance, which may not be sufficient to ensure thoroughness and accuracy in achieving SOC 2 compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.74,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -187,73 +191,73 @@
           "session_management": true,
           "audit_logging": true
         },
-        "reasoning": "Implementing password hashing, multi-factor authentication, session management, and audit logging demonstrates a strong commitment to compliance controls.",
+        "reasoning": "The implementation of password_hashing=true, multi_factor_authentication=true, session_management=true, and audit_logging=true demonstrates a comprehensive approach to compliance controls, essential for achieving SOC 2 and GDPR compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 0.5621301775147929,
+        "score": 0.5340236686390533
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
         "dimension": "soc_2_compliance",
         "support": {
-          "soc_2_certification": true
+          "soc_2_type_ii_certification": true
         },
-        "reasoning": "Auth0 has obtained SOC 2 certification, ensuring it meets the necessary standards for security and reliability.",
+        "reasoning": "Auth0's SOC 2 Type II certification demonstrates their ability to meet the stringent security standards required for SOC 2 compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
+        "base_strength": 0.9,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.9
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "gdpr_compliance",
         "support": {
-          "gdpr_compliance": true
+          "gdpr_compliance_documentation": true
         },
-        "reasoning": "Auth0 has demonstrated GDPR compliance, aligning with the necessary regulations for data protection.",
+        "reasoning": "Auth0's GDPR compliance documentation ensures that they have the necessary processes in place to protect user data and meet GDPR requirements.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.85
       },
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
         "dimension": "compliance_reporting",
         "support": {
-          "compliance_reports": true
+          "prebuilt_compliance_reports": true
         },
-        "reasoning": "Auth0 provides compliance reports, facilitating transparency and accountability in its operations.",
+        "reasoning": "Auth0's prebuilt compliance reports simplify the process of demonstrating compliance to auditors and regulators.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.43,
-        "survival_factor": 0.3909090909090909,
-        "score": 0.16809090909090907
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       },
       {
         "id": "ARG_B_004",
         "claim": "OPTION_B",
-        "dimension": "auditor_acceptance",
+        "dimension": "auditor_trust",
         "support": {
           "auditor_acceptance": true
         },
-        "reasoning": "Auth0 has received acceptance from auditors, indicating its adherence to industry standards and best practices.",
-        "status": "accepted",
+        "reasoning": "Auth0's auditor acceptance indicates that they have undergone a thorough audit process and have been deemed compliant by an independent auditor.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.61,
-        "survival_factor": 1.0,
-        "score": 0.61
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       }
     ],
     "all_attacks": [
@@ -262,32 +266,24 @@
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (compliance_controls, rel=0.67) preferred over ARG_B_003 (compliance_reporting, rel=0.43) on criterion 'achieving SOC 2 and GDPR compliance'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (compliance_controls, rel=0.95) preferred over ARG_B_003 (compliance_reporting, rel=0.60) on criterion 'achieving SOC 2 and GDPR compliance'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_004",
         "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (soc_2_compliance, rel=0.92) preferred over ARG_A_001 (compliance_controls, rel=0.67) on criterion 'achieving SOC 2 and GDPR compliance'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (compliance_controls, rel=0.95) preferred over ARG_B_004 (auditor_trust, rel=0.40) on criterion 'achieving SOC 2 and GDPR compliance'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_002 (gdpr_compliance, rel=0.92) preferred over ARG_A_001 (compliance_controls, rel=0.67) on criterion 'achieving SOC 2 and GDPR compliance'"
-      },
-      {
-        "id": "ATK_004",
         "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_A_001 (compliance_effort, rel=0.67) targets ARG_A_001 (compliance_controls, rel=0.67) of OPTION_A"
+        "strength": 0.74,
+        "label": "OPP_A_001 (compliance_effort, rel=0.74) targets ARG_A_001 (compliance_controls, rel=0.95) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
@@ -298,11 +294,11 @@
         "support": {
           "soc_2_audit_time": 6
         },
-        "reasoning": "The fact soc_2_audit_time=6 indicates that building in-house requires significant effort to achieve SOC 2 compliance.",
+        "reasoning": "The fact that the SOC 2 audit takes only 6 days to complete indicates a relatively low effort required for compliance, which may not be sufficient to ensure thoroughness and accuracy in achieving SOC 2 compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.74,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -313,12 +309,8 @@
         "ARG_B_003"
       ],
       [
-        "ARG_B_001",
-        "ARG_A_001"
-      ],
-      [
-        "ARG_B_002",
-        "ARG_A_001"
+        "ARG_A_001",
+        "ARG_B_004"
       ],
       [
         "OPP_A_001",
@@ -336,76 +328,77 @@
           "session_management": true,
           "audit_logging": true
         },
-        "reasoning": "Implementing password hashing, multi-factor authentication, session management, and audit logging demonstrates a strong commitment to compliance controls.",
+        "reasoning": "The implementation of password_hashing=true, multi_factor_authentication=true, session_management=true, and audit_logging=true demonstrates a comprehensive approach to compliance controls, essential for achieving SOC 2 and GDPR compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 0.5621301775147929,
+        "score": 0.5340236686390533
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
         "dimension": "soc_2_compliance",
         "support": {
-          "soc_2_certification": true
+          "soc_2_type_ii_certification": true
         },
-        "reasoning": "Auth0 has obtained SOC 2 certification, ensuring it meets the necessary standards for security and reliability.",
+        "reasoning": "Auth0's SOC 2 Type II certification demonstrates their ability to meet the stringent security standards required for SOC 2 compliance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
+        "base_strength": 0.9,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.9
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "gdpr_compliance",
         "support": {
-          "gdpr_compliance": true
+          "gdpr_compliance_documentation": true
         },
-        "reasoning": "Auth0 has demonstrated GDPR compliance, aligning with the necessary regulations for data protection.",
+        "reasoning": "Auth0's GDPR compliance documentation ensures that they have the necessary processes in place to protect user data and meet GDPR requirements.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.85
       },
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
         "dimension": "compliance_reporting",
         "support": {
-          "compliance_reports": true
+          "prebuilt_compliance_reports": true
         },
-        "reasoning": "Auth0 provides compliance reports, facilitating transparency and accountability in its operations.",
+        "reasoning": "Auth0's prebuilt compliance reports simplify the process of demonstrating compliance to auditors and regulators.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.43,
-        "survival_factor": 0.3909090909090909,
-        "score": 0.16809090909090907
-      },
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      }
+    ],
+    "defeated_arguments": [
       {
         "id": "ARG_B_004",
         "claim": "OPTION_B",
-        "dimension": "auditor_acceptance",
+        "dimension": "auditor_trust",
         "support": {
           "auditor_acceptance": true
         },
-        "reasoning": "Auth0 has received acceptance from auditors, indicating its adherence to industry standards and best practices.",
-        "status": "accepted",
+        "reasoning": "Auth0's auditor acceptance indicates that they have undergone a thorough audit process and have been deemed compliant by an independent auditor.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.61,
-        "survival_factor": 1.0,
-        "score": 0.61
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       }
     ],
-    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
@@ -413,22 +406,23 @@
           "ARG_A_001",
           "ARG_B_001",
           "ARG_B_002",
-          "ARG_B_003",
-          "ARG_B_004"
+          "ARG_B_003"
         ],
-        "defeated": []
+        "defeated": [
+          "ARG_B_004"
+        ]
       }
     ],
     "decision": "OPTION_B",
-    "decision_label": "integrating Auth0",
-    "justification": "Based on the decision criterion of achieving SOC 2 and GDPR compliance, I recommend integrating Auth0. The strongest reason for this recommendation is that Auth0 has already obtained SOC 2 certification, ensuring it meets the necessary standards for security and reliability. This is a significant advantage, as it eliminates the need for us to invest time and resources into achieving SOC 2 compliance in-house.\n\nWhile building in-house has some benefits, such as demonstrating a strong commitment to compliance controls, it also has a notable weakness. The fact that building in-house requires significant effort to achieve SOC 2 compliance, as indicated by the six-month audit time, is a concern. This suggests that integrating Auth0 may be a more efficient and effective way to achieve compliance.\n\nThis was a clear win for integrating Auth0, as the benefits of using a certified and compliant solution outweigh the advantages of building in-house.",
-    "option_a_total_score": 0.28232704402515724,
-    "option_b_total_score": 2.6180909090909092
+    "decision_label": "Auth0 integration",
+    "justification": "Based on the decision criterion of achieving SOC 2 and GDPR compliance, I recommend choosing Auth0 integration as the best option. The strongest reason for this recommendation is that Auth0 has demonstrated its ability to meet the stringent security standards required for SOC 2 compliance through its SOC 2 Type II certification. This provides a high level of assurance that Auth0 can help us achieve SOC 2 compliance.\n\nWhile in-house authentication has a comprehensive approach to compliance controls, Auth0's prebuilt compliance reports simplify the process of demonstrating compliance to auditors and regulators, which is a notable advantage. However, it's worth noting that Auth0's auditor acceptance, which indicates that they have undergone a thorough audit process, was not a decisive factor in this decision.\n\nThis was a clear win for Auth0 integration, as it demonstrated a more comprehensive approach to compliance and reporting.",
+    "option_a_total_score": 0.5340236686390533,
+    "option_b_total_score": 1.982258064516129
   },
   "metadata": {
-    "input_tokens": 5491,
-    "output_tokens": 1383,
-    "total_tokens": 6874,
-    "llm_calls": 8
+    "input_tokens": 5628,
+    "output_tokens": 1327,
+    "total_tokens": 6955,
+    "llm_calls": 7
   }
 }

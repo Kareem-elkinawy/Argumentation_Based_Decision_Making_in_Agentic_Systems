@@ -30,31 +30,31 @@
     "case_id": "CASE_001",
     "option_a_label": "Corporate Travel Agent",
     "option_b_label": "Self-Booking Platform",
-    "decision_criterion": "Balancing traveler autonomy and booking speed with policy compliance",
+    "decision_criterion": "balancing traveler autonomy and booking speed with policy compliance",
     "option_a_facts": {
       "enforces_policy_compliance": {
         "value": true,
         "polarity": "supporting"
       },
-      "booking_time": {
+      "average_booking_time": {
         "value": 2.5,
         "polarity": "opposing"
       },
-      "pilot_policy_compliance": {
-        "value": 0.99,
-        "polarity": "supporting"
+      "employee_satisfaction": {
+        "value": 2.9,
+        "polarity": "opposing"
       }
     },
     "option_b_facts": {
+      "average_booking_time": {
+        "value": 5,
+        "polarity": "supporting"
+      },
       "policy_compliance": {
         "value": 0.84,
         "polarity": "opposing"
       },
-      "booking_time": {
-        "value": 5,
-        "polarity": "supporting"
-      },
-      "traveler_satisfaction": {
+      "employee_satisfaction": {
         "value": 4.6,
         "polarity": "supporting"
       }
@@ -67,13 +67,13 @@
         "support": {
           "enforces_policy_compliance": true
         },
-        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring travelers adhere to company guidelines.",
+        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring that bookings adhere to company guidelines.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 0.5337078651685394,
+        "score": 0.5070224719101124
       }
     ],
     "option_b_arguments": [
@@ -82,29 +82,29 @@
         "claim": "OPTION_B",
         "dimension": "booking_speed",
         "support": {
-          "booking_time": 5
+          "average_booking_time": 5
         },
-        "reasoning": "The Self-Booking Platform allows for quick bookings, with an average time of 5 minutes, supporting traveler autonomy and booking speed.",
+        "reasoning": "The Self-Booking Platform's average booking time of 5 minutes demonstrates its ability to efficiently facilitate bookings, supporting traveler autonomy.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "traveler_experience",
+        "dimension": "employee_experience",
         "support": {
-          "traveler_satisfaction": 4.6
+          "employee_satisfaction": 4.6
         },
-        "reasoning": "Travelers are highly satisfied with the Self-Booking Platform, with an average rating of 4.6 out of 5, indicating a positive impact on traveler autonomy.",
+        "reasoning": "The high employee satisfaction rating of 4.6 out of 5 indicates that the Self-Booking Platform is well-received by employees, supporting a positive experience for them.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.23863636363636362,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -114,13 +114,28 @@
         "claim": "OPTION_A",
         "dimension": "booking_speed",
         "support": {
-          "booking_time": 2.5
+          "average_booking_time": 2.5
         },
-        "reasoning": "A booking time of 2.5 indicates that Corporate Travel Agent may compromise on booking speed, potentially hindering the balance between speed and policy compliance.",
+        "reasoning": "The fact that average_booking_time=2.5 indicates a relatively slow booking process, which may compromise traveler autonomy and speed.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.42,
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "policy_compliance",
+        "support": {
+          "employee_satisfaction": 2.9
+        },
+        "reasoning": "Employee satisfaction at 2.9 suggests that Corporate Travel Agent may not be effectively enforcing policy compliance, potentially leading to non-compliant bookings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -133,42 +148,42 @@
         "support": {
           "enforces_policy_compliance": true
         },
-        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring travelers adhere to company guidelines.",
+        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring that bookings adhere to company guidelines.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 0.5337078651685394,
+        "score": 0.5070224719101124
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
         "dimension": "booking_speed",
         "support": {
-          "booking_time": 5
+          "average_booking_time": 5
         },
-        "reasoning": "The Self-Booking Platform allows for quick bookings, with an average time of 5 minutes, supporting traveler autonomy and booking speed.",
+        "reasoning": "The Self-Booking Platform's average booking time of 5 minutes demonstrates its ability to efficiently facilitate bookings, supporting traveler autonomy.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "traveler_experience",
+        "dimension": "employee_experience",
         "support": {
-          "traveler_satisfaction": 4.6
+          "employee_satisfaction": 4.6
         },
-        "reasoning": "Travelers are highly satisfied with the Self-Booking Platform, with an average rating of 4.6 out of 5, indicating a positive impact on traveler autonomy.",
+        "reasoning": "The high employee satisfaction rating of 4.6 out of 5 indicates that the Self-Booking Platform is well-received by employees, supporting a positive experience for them.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.23863636363636362,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -176,26 +191,34 @@
       {
         "id": "ATK_001",
         "attacker_id": "ARG_A_001",
-        "target_argument_id": "ARG_B_002",
+        "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (policy_compliance, rel=0.67) preferred over ARG_B_002 (traveler_experience, rel=0.21) on criterion 'Balancing traveler autonomy and booking speed with policy compliance'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (policy_compliance, rel=0.95) preferred over ARG_B_001 (booking_speed, rel=0.80) on criterion 'balancing traveler autonomy and booking speed with policy compliance'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (booking_speed, rel=0.92) preferred over ARG_A_001 (policy_compliance, rel=0.67) on criterion 'Balancing traveler autonomy and booking speed with policy compliance'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (policy_compliance, rel=0.95) preferred over ARG_B_002 (employee_experience, rel=0.20) on criterion 'balancing traveler autonomy and booking speed with policy compliance'"
       },
       {
         "id": "ATK_003",
         "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.42,
-        "label": "OPP_A_001 (booking_speed, rel=0.42) targets ARG_A_001 (policy_compliance, rel=0.67) of OPTION_A"
+        "strength": 0.83,
+        "label": "OPP_A_001 (booking_speed, rel=0.83) targets ARG_A_001 (policy_compliance, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_002 (policy_compliance, rel=0.67) targets ARG_A_001 (policy_compliance, rel=0.95) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
@@ -204,13 +227,28 @@
         "claim": "OPTION_A",
         "dimension": "booking_speed",
         "support": {
-          "booking_time": 2.5
+          "average_booking_time": 2.5
         },
-        "reasoning": "A booking time of 2.5 indicates that Corporate Travel Agent may compromise on booking speed, potentially hindering the balance between speed and policy compliance.",
+        "reasoning": "The fact that average_booking_time=2.5 indicates a relatively slow booking process, which may compromise traveler autonomy and speed.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.42,
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "policy_compliance",
+        "support": {
+          "employee_satisfaction": 2.9
+        },
+        "reasoning": "Employee satisfaction at 2.9 suggests that Corporate Travel Agent may not be effectively enforcing policy compliance, potentially leading to non-compliant bookings.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -218,14 +256,18 @@
     "attack_relations": [
       [
         "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_001",
         "ARG_B_002"
       ],
       [
-        "ARG_B_001",
+        "OPP_A_001",
         "ARG_A_001"
       ],
       [
-        "OPP_A_001",
+        "OPP_A_002",
         "ARG_A_001"
       ]
     ],
@@ -237,44 +279,44 @@
         "support": {
           "enforces_policy_compliance": true
         },
-        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring travelers adhere to company guidelines.",
+        "reasoning": "Corporate Travel Agent enforces policy compliance, ensuring that bookings adhere to company guidelines.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 0.5337078651685394,
+        "score": 0.5070224719101124
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
         "dimension": "booking_speed",
         "support": {
-          "booking_time": 5
+          "average_booking_time": 5
         },
-        "reasoning": "The Self-Booking Platform allows for quick bookings, with an average time of 5 minutes, supporting traveler autonomy and booking speed.",
+        "reasoning": "The Self-Booking Platform's average booking time of 5 minutes demonstrates its ability to efficiently facilitate bookings, supporting traveler autonomy.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       }
     ],
     "defeated_arguments": [
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "traveler_experience",
+        "dimension": "employee_experience",
         "support": {
-          "traveler_satisfaction": 4.6
+          "employee_satisfaction": 4.6
         },
-        "reasoning": "Travelers are highly satisfied with the Self-Booking Platform, with an average rating of 4.6 out of 5, indicating a positive impact on traveler autonomy.",
+        "reasoning": "The high employee satisfaction rating of 4.6 out of 5 indicates that the Self-Booking Platform is well-received by employees, supporting a positive experience for them.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.23863636363636362,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -290,16 +332,16 @@
         ]
       }
     ],
-    "decision": "OPTION_B",
-    "decision_label": "Self-Booking Platform",
-    "justification": "Based on the decision criterion of balancing traveler autonomy and booking speed with policy compliance, I recommend the Self-Booking Platform. The strongest reason for this recommendation is that the Self-Booking Platform allows for quick bookings, with an average time of 5 minutes, which supports traveler autonomy and booking speed. While the Corporate Travel Agent enforces policy compliance, it may compromise on booking speed, potentially hindering the balance between speed and compliance. This is a clear win for the Self-Booking Platform, as its ability to balance speed and compliance is more effective.",
-    "option_a_total_score": 0.28232704402515724,
-    "option_b_total_score": 0.92
+    "decision": "OPTION_A",
+    "decision_label": "Corporate Travel Agent",
+    "justification": "Based on the decision criterion of balancing traveler autonomy and booking speed with policy compliance, I recommend choosing the Corporate Travel Agent. The strongest reason for this choice is that it enforces policy compliance, ensuring that bookings adhere to company guidelines. While the Self-Booking Platform excels in terms of booking speed, with an average booking time of 5 minutes, it falls short in policy compliance, which is a critical aspect of our decision criterion. \n\nIt's worth noting that the Self-Booking Platform does offer a positive experience for employees, but this is not enough to outweigh the importance of policy compliance. The choice between these two options is a clear win for the Corporate Travel Agent.",
+    "option_a_total_score": 0.5070224719101124,
+    "option_b_total_score": 0.36571428571428577
   },
   "metadata": {
-    "input_tokens": 4730,
-    "output_tokens": 878,
-    "total_tokens": 5608,
-    "llm_calls": 7
+    "input_tokens": 5849,
+    "output_tokens": 1107,
+    "total_tokens": 6956,
+    "llm_calls": 8
   }
 }

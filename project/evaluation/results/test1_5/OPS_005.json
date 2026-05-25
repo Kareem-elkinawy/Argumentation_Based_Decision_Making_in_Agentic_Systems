@@ -31,17 +31,17 @@
     "option_b_label": "Buying",
     "decision_criterion": "total cost of ownership over three years",
     "option_a_facts": {
-      "monthly_service_cost": {
-        "value": 1000,
-        "polarity": "supporting"
-      },
-      "total_service_cost": {
+      "total_cost": {
         "value": 36000,
         "polarity": "supporting"
       },
-      "exposure_to_repair_surprises": {
+      "service_included": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "repair_surprises": {
         "value": false,
-        "polarity": "opposing"
+        "polarity": "supporting"
       }
     },
     "option_b_facts": {
@@ -49,23 +49,19 @@
         "value": 12000,
         "polarity": "opposing"
       },
-      "annual_toner_and_parts": {
+      "annual_toner_parts": {
         "value": 5000,
-        "polarity": "supporting"
-      },
-      "total_toner_and_parts": {
-        "value": 45000,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
       "annual_service_calls": {
         "value": 4000,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
-      "total_service_calls": {
-        "value": 12000,
-        "polarity": "supporting"
+      "total_cost": {
+        "value": 39000,
+        "polarity": "opposing"
       },
-      "exposure_to_repair_surprises": {
+      "cash_flow_impact": {
         "value": true,
         "polarity": "opposing"
       }
@@ -74,111 +70,108 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost_control",
         "support": {
-          "monthly_service_cost": 1000
+          "repair_surprises": false
         },
-        "reasoning": "The monthly service cost is predictable and fixed at $1000, allowing for easier budgeting and planning.",
+        "reasoning": "The fact that repair surprises are not a concern (repair_surprises=false) suggests that leasing provides predictable costs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.42,
-        "survival_factor": 0.3818181818181818,
-        "score": 0.16036363636363635
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "total_cost",
+        "dimension": "maintenance_coverage",
         "support": {
-          "total_service_cost": 36000
+          "service_included": true
         },
-        "reasoning": "The total service cost over three years is $36000, providing a clear understanding of the total cost of ownership.",
+        "reasoning": "The inclusion of service in leasing agreements (service_included=true) ensures that maintenance needs are covered.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.98,
-        "survival_factor": 0.7596899224806202,
-        "score": 0.7444961240310077
-      }
-    ],
-    "option_b_arguments": [
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "long_term_maintenance_cost",
-        "support": {
-          "total_toner_and_parts": 45000,
-          "total_service_calls": 12000
-        },
-        "reasoning": "The fact total_toner_and_parts=45000 and total_service_calls=12000 demonstrate the long-term maintenance cost of Buying.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.22222222222222224,
-        "score": 0.0
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
       },
       {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "annual_maintenance_cost",
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
         "support": {
-          "annual_toner_and_parts": 5000,
-          "annual_service_calls": 4000
+          "total_cost": 36000
         },
-        "reasoning": "The facts annual_toner_and_parts=5000 and annual_service_calls=4000 show the annual maintenance cost of Buying.",
+        "reasoning": "The total cost of leasing over three years is $36000, indicating a cost-effective option.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.68,
-        "survival_factor": 0.40963855421686746,
-        "score": 0.2785542168674699
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       }
     ],
+    "option_b_arguments": [],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "long_term_expenses",
+        "dimension": "upfront_expenses",
         "support": {
           "upfront_cost": 12000
         },
-        "reasoning": "A high upfront cost indicates a potential for increased long-term expenses, negatively impacting total cost of ownership.",
+        "reasoning": "The high upfront cost of Buying contributes to its overall total cost of ownership over three years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.42,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "reliability_risk",
+        "dimension": "operating_expenses",
         "support": {
-          "exposure_to_repair_surprises": true
+          "annual_toner_parts": 5000
         },
-        "reasoning": "Exposure to repair surprises suggests a higher likelihood of unexpected maintenance costs, increasing the total cost of ownership.",
+        "reasoning": "The significant annual expenditure on toner and parts for Buying increases its total cost of ownership.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.68,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_A_001",
-        "claim": "OPTION_A",
-        "dimension": "repair_costs",
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "total_cost",
         "support": {
-          "exposure_to_repair_surprises": false
+          "total_cost": 39000
         },
-        "reasoning": "The fact exposure_to_repair_surprises=false suggests that Leasing may not account for unexpected repair expenses, which can increase total cost of ownership.",
+        "reasoning": "The total cost of Buying over three years is already high, indicating a significant total cost of ownership.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.31,
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "cash_flow_impact",
+        "support": {
+          "cash_flow_impact": true
+        },
+        "reasoning": "The fact that Buying has a positive cash flow impact suggests that it may increase the total cost of ownership due to its potential to generate revenue.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.2,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -187,326 +180,182 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost_control",
         "support": {
-          "monthly_service_cost": 1000
+          "repair_surprises": false
         },
-        "reasoning": "The monthly service cost is predictable and fixed at $1000, allowing for easier budgeting and planning.",
+        "reasoning": "The fact that repair surprises are not a concern (repair_surprises=false) suggests that leasing provides predictable costs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.42,
-        "survival_factor": 0.3818181818181818,
-        "score": 0.16036363636363635
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "total_cost",
+        "dimension": "maintenance_coverage",
         "support": {
-          "total_service_cost": 36000
+          "service_included": true
         },
-        "reasoning": "The total service cost over three years is $36000, providing a clear understanding of the total cost of ownership.",
+        "reasoning": "The inclusion of service in leasing agreements (service_included=true) ensures that maintenance needs are covered.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.98,
-        "survival_factor": 0.7596899224806202,
-        "score": 0.7444961240310077
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
       },
       {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "long_term_maintenance_cost",
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
         "support": {
-          "total_toner_and_parts": 45000,
-          "total_service_calls": 12000
+          "total_cost": 36000
         },
-        "reasoning": "The fact total_toner_and_parts=45000 and total_service_calls=12000 demonstrate the long-term maintenance cost of Buying.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.22222222222222224,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "annual_maintenance_cost",
-        "support": {
-          "annual_toner_and_parts": 5000,
-          "annual_service_calls": 4000
-        },
-        "reasoning": "The facts annual_toner_and_parts=5000 and annual_service_calls=4000 show the annual maintenance cost of Buying.",
+        "reasoning": "The total cost of leasing over three years is $36000, indicating a cost-effective option.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.68,
-        "survival_factor": 0.40963855421686746,
-        "score": 0.2785542168674699
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       }
     ],
-    "all_attacks": [
-      {
-        "id": "ATK_001",
-        "attacker_id": "ARG_A_001",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "preference",
-        "strength": 0.42,
-        "label": "ARG_A_001 (predictable_expenses, rel=0.42) preferred over ARG_B_001 (long_term_maintenance_cost, rel=0.28) on criterion 'total cost of ownership over three years'"
-      },
-      {
-        "id": "ATK_002",
-        "attacker_id": "ARG_A_002",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "preference",
-        "strength": 0.98,
-        "label": "ARG_A_002 (total_cost, rel=0.98) preferred over ARG_B_001 (long_term_maintenance_cost, rel=0.28) on criterion 'total cost of ownership over three years'"
-      },
-      {
-        "id": "ATK_003",
-        "attacker_id": "ARG_A_002",
-        "target_argument_id": "ARG_B_002",
-        "attack_type": "preference",
-        "strength": 0.98,
-        "label": "ARG_A_002 (total_cost, rel=0.98) preferred over ARG_B_002 (annual_maintenance_cost, rel=0.68) on criterion 'total cost of ownership over three years'"
-      },
-      {
-        "id": "ATK_004",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "preference",
-        "strength": 0.68,
-        "label": "ARG_B_002 (annual_maintenance_cost, rel=0.68) preferred over ARG_A_001 (predictable_expenses, rel=0.42) on criterion 'total cost of ownership over three years'"
-      },
-      {
-        "id": "ATK_005",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.42,
-        "label": "OPP_B_001 (long_term_expenses, rel=0.42) targets ARG_B_001 (long_term_maintenance_cost, rel=0.28) of OPTION_B"
-      },
-      {
-        "id": "ATK_006",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_002",
-        "attack_type": "self_weakness",
-        "strength": 0.42,
-        "label": "OPP_B_001 (long_term_expenses, rel=0.42) targets ARG_B_002 (annual_maintenance_cost, rel=0.68) of OPTION_B"
-      },
-      {
-        "id": "ATK_007",
-        "attacker_id": "OPP_B_002",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.68,
-        "label": "OPP_B_002 (reliability_risk, rel=0.68) targets ARG_B_001 (long_term_maintenance_cost, rel=0.28) of OPTION_B"
-      },
-      {
-        "id": "ATK_008",
-        "attacker_id": "OPP_B_002",
-        "target_argument_id": "ARG_B_002",
-        "attack_type": "self_weakness",
-        "strength": 0.68,
-        "label": "OPP_B_002 (reliability_risk, rel=0.68) targets ARG_B_002 (annual_maintenance_cost, rel=0.68) of OPTION_B"
-      },
-      {
-        "id": "ATK_009",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "self_weakness",
-        "strength": 0.31,
-        "label": "OPP_A_001 (repair_costs, rel=0.31) targets ARG_A_001 (predictable_expenses, rel=0.42) of OPTION_A"
-      },
-      {
-        "id": "ATK_010",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "self_weakness",
-        "strength": 0.31,
-        "label": "OPP_A_001 (repair_costs, rel=0.31) targets ARG_A_002 (total_cost, rel=0.98) of OPTION_A"
-      }
-    ],
+    "all_attacks": [],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "long_term_expenses",
+        "dimension": "upfront_expenses",
         "support": {
           "upfront_cost": 12000
         },
-        "reasoning": "A high upfront cost indicates a potential for increased long-term expenses, negatively impacting total cost of ownership.",
+        "reasoning": "The high upfront cost of Buying contributes to its overall total cost of ownership over three years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.42,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "reliability_risk",
+        "dimension": "operating_expenses",
         "support": {
-          "exposure_to_repair_surprises": true
+          "annual_toner_parts": 5000
         },
-        "reasoning": "Exposure to repair surprises suggests a higher likelihood of unexpected maintenance costs, increasing the total cost of ownership.",
+        "reasoning": "The significant annual expenditure on toner and parts for Buying increases its total cost of ownership.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.68,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_A_001",
-        "claim": "OPTION_A",
-        "dimension": "repair_costs",
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "total_cost",
         "support": {
-          "exposure_to_repair_surprises": false
+          "total_cost": 39000
         },
-        "reasoning": "The fact exposure_to_repair_surprises=false suggests that Leasing may not account for unexpected repair expenses, which can increase total cost of ownership.",
+        "reasoning": "The total cost of Buying over three years is already high, indicating a significant total cost of ownership.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.31,
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "cash_flow_impact",
+        "support": {
+          "cash_flow_impact": true
+        },
+        "reasoning": "The fact that Buying has a positive cash flow impact suggests that it may increase the total cost of ownership due to its potential to generate revenue.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.2,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
-    "attack_relations": [
-      [
-        "ARG_A_001",
-        "ARG_B_001"
-      ],
-      [
-        "ARG_A_002",
-        "ARG_B_001"
-      ],
-      [
-        "ARG_A_002",
-        "ARG_B_002"
-      ],
-      [
-        "ARG_B_002",
-        "ARG_A_001"
-      ],
-      [
-        "OPP_B_001",
-        "ARG_B_001"
-      ],
-      [
-        "OPP_B_001",
-        "ARG_B_002"
-      ],
-      [
-        "OPP_B_002",
-        "ARG_B_001"
-      ],
-      [
-        "OPP_B_002",
-        "ARG_B_002"
-      ],
-      [
-        "OPP_A_001",
-        "ARG_A_001"
-      ],
-      [
-        "OPP_A_001",
-        "ARG_A_002"
-      ]
-    ],
+    "attack_relations": [],
     "accepted_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost_control",
         "support": {
-          "monthly_service_cost": 1000
+          "repair_surprises": false
         },
-        "reasoning": "The monthly service cost is predictable and fixed at $1000, allowing for easier budgeting and planning.",
+        "reasoning": "The fact that repair surprises are not a concern (repair_surprises=false) suggests that leasing provides predictable costs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.42,
-        "survival_factor": 0.3818181818181818,
-        "score": 0.16036363636363635
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "total_cost",
+        "dimension": "maintenance_coverage",
         "support": {
-          "total_service_cost": 36000
+          "service_included": true
         },
-        "reasoning": "The total service cost over three years is $36000, providing a clear understanding of the total cost of ownership.",
+        "reasoning": "The inclusion of service in leasing agreements (service_included=true) ensures that maintenance needs are covered.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.98,
-        "survival_factor": 0.7596899224806202,
-        "score": 0.7444961240310077
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
       },
       {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "annual_maintenance_cost",
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
         "support": {
-          "annual_toner_and_parts": 5000,
-          "annual_service_calls": 4000
+          "total_cost": 36000
         },
-        "reasoning": "The facts annual_toner_and_parts=5000 and annual_service_calls=4000 show the annual maintenance cost of Buying.",
+        "reasoning": "The total cost of leasing over three years is $36000, indicating a cost-effective option.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.68,
-        "survival_factor": 0.40963855421686746,
-        "score": 0.2785542168674699
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       }
     ],
-    "defeated_arguments": [
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "long_term_maintenance_cost",
-        "support": {
-          "total_toner_and_parts": 45000,
-          "total_service_calls": 12000
-        },
-        "reasoning": "The fact total_toner_and_parts=45000 and total_service_calls=12000 demonstrate the long-term maintenance cost of Buying.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.22222222222222224,
-        "score": 0.0
-      }
-    ],
+    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
           "ARG_A_002",
-          "ARG_B_002"
+          "ARG_A_003"
         ],
-        "defeated": [
-          "ARG_B_001"
-        ]
+        "defeated": []
       }
     ],
     "decision": "OPTION_A",
     "decision_label": "Leasing",
-    "justification": "Based on the total cost of ownership over three years, I recommend Leasing. The strongest reason for this recommendation is that Leasing provides a clear understanding of the total cost of ownership, with a predictable monthly service cost of $1000 and a total service cost of $36,000 over three years.\n\nWhile Buying has some advantages, such as lower annual maintenance costs, it also has a potential weakness in that a high upfront cost may indicate a potential for increased long-term expenses. This is a notable concern that should be taken into account.\n\nThis is a clear win for Leasing, with a strong advantage in terms of total cost of ownership.",
-    "option_a_total_score": 0.9048597603946441,
-    "option_b_total_score": 0.2785542168674699
+    "justification": "Based on the total cost of ownership over three years, I recommend leasing. The strongest reason for this is that leasing provides predictable costs, as repair surprises are not a concern, and maintenance needs are covered through service agreements. While buying does have some drawbacks, including a high upfront cost and significant annual expenditures, leasing's cost-effectiveness and predictable costs make it the better choice. This is a clear win for leasing, with a significant advantage in terms of total cost of ownership.",
+    "option_a_total_score": 2.55,
+    "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 6856,
-    "output_tokens": 1380,
-    "total_tokens": 8236,
-    "llm_calls": 10
+    "input_tokens": 5329,
+    "output_tokens": 1140,
+    "total_tokens": 6469,
+    "llm_calls": 7
   }
 }

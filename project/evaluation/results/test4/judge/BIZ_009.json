@@ -30,18 +30,18 @@
     "case_id": "CASE_001",
     "option_a_label": "India",
     "option_b_label": "Vietnam",
-    "decision_criterion": "exposure to potential US import tariffs",
+    "decision_criterion": "exposure to potential US import tariffs over the next three years",
     "option_a_facts": {
-      "industrial_base": {
-        "value": "larger",
+      "larger_industrial_base": {
+        "value": true,
         "polarity": "supporting"
       },
-      "english_language_ecosystem": {
-        "value": "stronger",
+      "stronger_english_language_ecosystem": {
+        "value": true,
         "polarity": "supporting"
       },
       "established_suppliers": {
-        "value": "true",
+        "value": true,
         "polarity": "supporting"
       },
       "existing_duties": {
@@ -49,29 +49,29 @@
         "polarity": "opposing"
       },
       "tariff_threats": {
-        "value": "named",
+        "value": true,
         "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "supplier_base": {
-        "value": "smaller",
+      "smaller_supplier_base": {
+        "value": true,
         "polarity": "opposing"
       },
-      "trade_agreements": {
-        "value": "favorable",
+      "favorable_trade_agreements": {
+        "value": true,
         "polarity": "supporting"
       },
-      "current_duties": {
+      "current_us_duties": {
         "value": 3,
         "polarity": "supporting"
       },
-      "tariff_threats": {
-        "value": "excluded",
+      "excluded_from_tariff_threats": {
+        "value": true,
         "polarity": "supporting"
       },
-      "infrastructure": {
-        "value": "less developed",
+      "less_developed_infrastructure": {
+        "value": true,
         "polarity": "opposing"
       }
     },
@@ -79,12 +79,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "export_potential",
+        "dimension": "industrial_base",
         "support": {
-          "industrial_base": "larger",
-          "english_language_ecosystem": "stronger"
+          "larger_industrial_base": true
         },
-        "reasoning": "India's larger industrial base and stronger English language ecosystem enhance its export potential, making it less vulnerable to US import tariffs.",
+        "reasoning": "A larger industrial base reduces reliance on imports and increases the ability to adapt to changing trade conditions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -95,11 +94,26 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "established_relationships",
+        "dimension": "english_language_ecosystem",
         "support": {
-          "established_suppliers": "true"
+          "stronger_english_language_ecosystem": true
         },
-        "reasoning": "India's established suppliers can help mitigate the impact of potential US import tariffs, as they have existing relationships and infrastructure in place.",
+        "reasoning": "A stronger English language ecosystem facilitates communication and collaboration with US businesses, potentially mitigating the impact of tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "established_suppliers",
+        "support": {
+          "established_suppliers": true
+        },
+        "reasoning": "Established suppliers can help India navigate the challenges of tariffs by providing a stable source of goods and services.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -112,11 +126,12 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "trade_agreements",
+        "dimension": "tariff_protection",
         "support": {
-          "trade_agreements": "favorable"
+          "favorable_trade_agreements": true,
+          "excluded_from_tariff_threats": true
         },
-        "reasoning": "The favorable trade agreements in place demonstrate Vietnam's readiness to navigate potential US import tariffs.",
+        "reasoning": "The favorable trade agreements and excluded from tariff threats demonstrate Vietnam's protection from potential US import tariffs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -127,12 +142,11 @@
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "tariff_protection",
+        "dimension": "tariff_levels",
         "support": {
-          "current_duties": 3,
-          "tariff_threats": "excluded"
+          "current_us_duties": 3
         },
-        "reasoning": "The current duties of 3 and the fact that Vietnam is excluded from tariff threats indicate a level of protection from potential US import tariffs.",
+        "reasoning": "The current US duties are low, indicating that Vietnam is not heavily burdened by existing tariffs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -145,11 +159,26 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "tariff_vulnerability",
+        "dimension": "supplier_base_vulnerability",
         "support": {
-          "supplier_base": "smaller"
+          "smaller_supplier_base": true
         },
-        "reasoning": "A smaller supplier base makes Vietnam more vulnerable to potential US import tariffs, as it has fewer options to mitigate the impact of tariffs.",
+        "reasoning": "Vietnam's smaller supplier base makes it more susceptible to disruptions in the global supply chain, increasing its exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "logistical_complexity",
+        "support": {
+          "less_developed_infrastructure": true
+        },
+        "reasoning": "Vietnam's less developed infrastructure would complicate its ability to adapt to and respond to changes in US import tariffs, exacerbating its exposure to potential disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -164,7 +193,22 @@
         "support": {
           "existing_duties": 7.5
         },
-        "reasoning": "India's existing high duties of 7.5% make it more susceptible to US import tariffs, increasing its exposure.",
+        "reasoning": "India's existing high duties of 7.5% make it more vulnerable to potential US import tariffs, increasing the likelihood of retaliation and trade disruptions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "tariff_risk",
+        "support": {
+          "tariff_threats": true
+        },
+        "reasoning": "The presence of tariff threats against India indicates a heightened risk of US import tariffs, which could negatively impact India's trade relationships and economic stability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -177,12 +221,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "export_potential",
+        "dimension": "industrial_base",
         "support": {
-          "industrial_base": "larger",
-          "english_language_ecosystem": "stronger"
+          "larger_industrial_base": true
         },
-        "reasoning": "India's larger industrial base and stronger English language ecosystem enhance its export potential, making it less vulnerable to US import tariffs.",
+        "reasoning": "A larger industrial base reduces reliance on imports and increases the ability to adapt to changing trade conditions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -193,11 +236,26 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "established_relationships",
+        "dimension": "english_language_ecosystem",
         "support": {
-          "established_suppliers": "true"
+          "stronger_english_language_ecosystem": true
         },
-        "reasoning": "India's established suppliers can help mitigate the impact of potential US import tariffs, as they have existing relationships and infrastructure in place.",
+        "reasoning": "A stronger English language ecosystem facilitates communication and collaboration with US businesses, potentially mitigating the impact of tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "established_suppliers",
+        "support": {
+          "established_suppliers": true
+        },
+        "reasoning": "Established suppliers can help India navigate the challenges of tariffs by providing a stable source of goods and services.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -208,11 +266,12 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "trade_agreements",
+        "dimension": "tariff_protection",
         "support": {
-          "trade_agreements": "favorable"
+          "favorable_trade_agreements": true,
+          "excluded_from_tariff_threats": true
         },
-        "reasoning": "The favorable trade agreements in place demonstrate Vietnam's readiness to navigate potential US import tariffs.",
+        "reasoning": "The favorable trade agreements and excluded from tariff threats demonstrate Vietnam's protection from potential US import tariffs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -223,12 +282,11 @@
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "tariff_protection",
+        "dimension": "tariff_levels",
         "support": {
-          "current_duties": 3,
-          "tariff_threats": "excluded"
+          "current_us_duties": 3
         },
-        "reasoning": "The current duties of 3 and the fact that Vietnam is excluded from tariff threats indicate a level of protection from potential US import tariffs.",
+        "reasoning": "The current US duties are low, indicating that Vietnam is not heavily burdened by existing tariffs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -242,11 +300,26 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "tariff_vulnerability",
+        "dimension": "supplier_base_vulnerability",
         "support": {
-          "supplier_base": "smaller"
+          "smaller_supplier_base": true
         },
-        "reasoning": "A smaller supplier base makes Vietnam more vulnerable to potential US import tariffs, as it has fewer options to mitigate the impact of tariffs.",
+        "reasoning": "Vietnam's smaller supplier base makes it more susceptible to disruptions in the global supply chain, increasing its exposure to potential US import tariffs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "logistical_complexity",
+        "support": {
+          "less_developed_infrastructure": true
+        },
+        "reasoning": "Vietnam's less developed infrastructure would complicate its ability to adapt to and respond to changes in US import tariffs, exacerbating its exposure to potential disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -261,7 +334,22 @@
         "support": {
           "existing_duties": 7.5
         },
-        "reasoning": "India's existing high duties of 7.5% make it more susceptible to US import tariffs, increasing its exposure.",
+        "reasoning": "India's existing high duties of 7.5% make it more vulnerable to potential US import tariffs, increasing the likelihood of retaliation and trade disruptions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "tariff_risk",
+        "support": {
+          "tariff_threats": true
+        },
+        "reasoning": "The presence of tariff threats against India indicates a heightened risk of US import tariffs, which could negatively impact India's trade relationships and economic stability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -285,9 +373,9 @@
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 2915,
-    "output_tokens": 772,
-    "total_tokens": 3687,
+    "input_tokens": 3166,
+    "output_tokens": 832,
+    "total_tokens": 3998,
     "llm_calls": 5
   }
 }

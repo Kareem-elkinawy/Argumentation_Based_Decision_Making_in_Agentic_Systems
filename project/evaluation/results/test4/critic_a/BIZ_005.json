@@ -29,34 +29,38 @@
     "option_b_label": "Amsterdam office",
     "decision_criterion": "access to a deep senior engineering talent pool",
     "option_a_facts": {
-      "senior_engineers_pool": {
+      "senior_engineer_pool_size": {
         "value": 60000,
         "polarity": "supporting"
+      },
+      "hiring_timelines": {
+        "value": 90,
+        "polarity": "opposing"
       },
       "competition": {
         "value": "high",
         "polarity": "opposing"
       },
-      "hiring_timeline": {
-        "value": 90,
+      "english_fluency": {
+        "value": "low",
         "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "senior_engineers_pool": {
+      "senior_engineer_pool_size": {
         "value": 25000,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
-      "english_fluency": {
-        "value": "stronger",
-        "polarity": "supporting"
-      },
-      "hiring_timeline": {
+      "hiring_timelines": {
         "value": 55,
         "polarity": "supporting"
       },
       "competition": {
-        "value": "less saturated",
+        "value": "low",
+        "polarity": "supporting"
+      },
+      "english_fluency": {
+        "value": "strong",
         "polarity": "supporting"
       }
     },
@@ -64,78 +68,49 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "talent_pool_size",
+        "dimension": "senior_engineer_pool_size",
         "support": {
-          "senior_engineers_pool": "60000"
+          "senior_engineer_pool_size": 60000
         },
-        "reasoning": "A large senior engineers pool of 60,000 is available in Berlin, indicating access to a deep senior engineering talent pool.",
+        "reasoning": "A large pool of senior engineers is crucial for access to deep talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.752212389380531,
-        "score": 0.6393805309734514
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "talent_pool_size",
+        "dimension": "hiring_speed",
         "support": {
-          "senior_engineers_pool": 25000
+          "hiring_timelines": 55
         },
-        "reasoning": "The large number of senior engineers available in Amsterdam provides a deep talent pool.",
-        "status": "accepted",
+        "reasoning": "The fact hiring_timelines=55 indicates that the Amsterdam office can hire senior engineers quickly.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.6,
-        "survival_factor": 0.41379310344827586,
-        "score": 0.2482758620689655
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "language_skills",
+        "dimension": "attractiveness",
         "support": {
-          "english_fluency": "stronger"
+          "english_fluency": "strong",
+          "competition": "low"
         },
-        "reasoning": "The strong English fluency in Amsterdam ensures effective communication with international talent.",
+        "reasoning": "The fact english_fluency=strong and competition=low suggests that the Amsterdam office is attractive to senior engineers.",
         "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.2,
-        "survival_factor": 0.19047619047619047,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "hiring_speed",
-        "support": {
-          "hiring_timeline": 55
-        },
-        "reasoning": "The relatively short hiring timeline in Amsterdam allows for faster talent acquisition.",
-        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.4,
-        "survival_factor": 0.32,
-        "score": 0.128
-      },
-      {
-        "id": "ARG_B_004",
-        "claim": "OPTION_B",
-        "dimension": "market_competition",
-        "support": {
-          "competition": "less saturated"
-        },
-        "reasoning": "The less saturated market in Amsterdam reduces competition for top engineering talent.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.3,
-        "survival_factor": 0.2608695652173913,
+        "survival_factor": 0.2962962962962963,
         "score": 0.0
       }
     ],
@@ -145,13 +120,43 @@
         "claim": "OPTION_A",
         "dimension": "talent_pool_depth",
         "support": {
-          "competition": "high"
+          "hiring_timelines": 90
         },
-        "reasoning": "High competition for talent indicates a challenging environment that may limit access to a deep senior engineering talent pool.",
+        "reasoning": "Long hiring timelines indicate a potential bottleneck in the talent acquisition process, limiting access to a deep senior engineering talent pool.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.28,
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "talent_pool_quality",
+        "support": {
+          "english_fluency": "low"
+        },
+        "reasoning": "Low english fluency among the talent pool may indicate a lack of relevant skills or experience, undermining the quality of the talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "talent_pool_size",
+        "support": {
+          "competition": "high"
+        },
+        "reasoning": "High competition for talent suggests a limited talent pool size, making it challenging for Berlin office to access a deep senior engineering talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -160,76 +165,47 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "talent_pool_size",
+        "dimension": "senior_engineer_pool_size",
         "support": {
-          "senior_engineers_pool": "60000"
+          "senior_engineer_pool_size": 60000
         },
-        "reasoning": "A large senior engineers pool of 60,000 is available in Berlin, indicating access to a deep senior engineering talent pool.",
+        "reasoning": "A large pool of senior engineers is crucial for access to deep talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.752212389380531,
-        "score": 0.6393805309734514
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "talent_pool_size",
+        "dimension": "hiring_speed",
         "support": {
-          "senior_engineers_pool": 25000
+          "hiring_timelines": 55
         },
-        "reasoning": "The large number of senior engineers available in Amsterdam provides a deep talent pool.",
-        "status": "accepted",
+        "reasoning": "The fact hiring_timelines=55 indicates that the Amsterdam office can hire senior engineers quickly.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.6,
-        "survival_factor": 0.41379310344827586,
-        "score": 0.2482758620689655
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "language_skills",
+        "dimension": "attractiveness",
         "support": {
-          "english_fluency": "stronger"
+          "english_fluency": "strong",
+          "competition": "low"
         },
-        "reasoning": "The strong English fluency in Amsterdam ensures effective communication with international talent.",
+        "reasoning": "The fact english_fluency=strong and competition=low suggests that the Amsterdam office is attractive to senior engineers.",
         "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.2,
-        "survival_factor": 0.19047619047619047,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "hiring_speed",
-        "support": {
-          "hiring_timeline": 55
-        },
-        "reasoning": "The relatively short hiring timeline in Amsterdam allows for faster talent acquisition.",
-        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.4,
-        "survival_factor": 0.32,
-        "score": 0.128
-      },
-      {
-        "id": "ARG_B_004",
-        "claim": "OPTION_B",
-        "dimension": "market_competition",
-        "support": {
-          "competition": "less saturated"
-        },
-        "reasoning": "The less saturated market in Amsterdam reduces competition for top engineering talent.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.3,
-        "survival_factor": 0.2608695652173913,
+        "survival_factor": 0.2962962962962963,
         "score": 0.0
       }
     ],
@@ -239,40 +215,40 @@
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_A_001 (talent_pool_size, rel=0.85) preferred over ARG_B_001 (talent_pool_size, rel=0.60) on criterion 'access to a deep senior engineering talent pool'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (senior_engineer_pool_size, rel=0.95) preferred over ARG_B_001 (hiring_speed, rel=0.40) on criterion 'access to a deep senior engineering talent pool'"
       },
       {
         "id": "ATK_002",
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_A_001 (talent_pool_size, rel=0.85) preferred over ARG_B_002 (language_skills, rel=0.20) on criterion 'access to a deep senior engineering talent pool'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (senior_engineer_pool_size, rel=0.95) preferred over ARG_B_002 (attractiveness, rel=0.40) on criterion 'access to a deep senior engineering talent pool'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_A_001",
-        "target_argument_id": "ARG_B_003",
-        "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_A_001 (talent_pool_size, rel=0.85) preferred over ARG_B_003 (hiring_speed, rel=0.40) on criterion 'access to a deep senior engineering talent pool'"
-      },
-      {
-        "id": "ATK_004",
-        "attacker_id": "ARG_A_001",
-        "target_argument_id": "ARG_B_004",
-        "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_A_001 (talent_pool_size, rel=0.85) preferred over ARG_B_004 (market_competition, rel=0.30) on criterion 'access to a deep senior engineering talent pool'"
-      },
-      {
-        "id": "ATK_005",
         "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.28,
-        "label": "OPP_A_001 (talent_pool_depth, rel=0.28) targets ARG_A_001 (talent_pool_size, rel=0.85) of OPTION_A"
+        "strength": 0.92,
+        "label": "OPP_A_001 (talent_pool_depth, rel=0.92) targets ARG_A_001 (senior_engineer_pool_size, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.68,
+        "label": "OPP_A_002 (talent_pool_quality, rel=0.68) targets ARG_A_001 (senior_engineer_pool_size, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_A_003",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.58,
+        "label": "OPP_A_003 (talent_pool_size, rel=0.58) targets ARG_A_001 (senior_engineer_pool_size, rel=0.95) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
@@ -281,13 +257,43 @@
         "claim": "OPTION_A",
         "dimension": "talent_pool_depth",
         "support": {
-          "competition": "high"
+          "hiring_timelines": 90
         },
-        "reasoning": "High competition for talent indicates a challenging environment that may limit access to a deep senior engineering talent pool.",
+        "reasoning": "Long hiring timelines indicate a potential bottleneck in the talent acquisition process, limiting access to a deep senior engineering talent pool.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.28,
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "talent_pool_quality",
+        "support": {
+          "english_fluency": "low"
+        },
+        "reasoning": "Low english fluency among the talent pool may indicate a lack of relevant skills or experience, undermining the quality of the talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "talent_pool_size",
+        "support": {
+          "competition": "high"
+        },
+        "reasoning": "High competition for talent suggests a limited talent pool size, making it challenging for Berlin office to access a deep senior engineering talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.58,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -302,15 +308,15 @@
         "ARG_B_002"
       ],
       [
-        "ARG_A_001",
-        "ARG_B_003"
-      ],
-      [
-        "ARG_A_001",
-        "ARG_B_004"
-      ],
-      [
         "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_003",
         "ARG_A_001"
       ]
     ],
@@ -318,78 +324,49 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "talent_pool_size",
+        "dimension": "senior_engineer_pool_size",
         "support": {
-          "senior_engineers_pool": "60000"
+          "senior_engineer_pool_size": 60000
         },
-        "reasoning": "A large senior engineers pool of 60,000 is available in Berlin, indicating access to a deep senior engineering talent pool.",
+        "reasoning": "A large pool of senior engineers is crucial for access to deep talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.752212389380531,
-        "score": 0.6393805309734514
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "talent_pool_size",
-        "support": {
-          "senior_engineers_pool": 25000
-        },
-        "reasoning": "The large number of senior engineers available in Amsterdam provides a deep talent pool.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.6,
-        "survival_factor": 0.41379310344827586,
-        "score": 0.2482758620689655
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "hiring_speed",
-        "support": {
-          "hiring_timeline": 55
-        },
-        "reasoning": "The relatively short hiring timeline in Amsterdam allows for faster talent acquisition.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.4,
-        "survival_factor": 0.32,
-        "score": 0.128
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
       }
     ],
     "defeated_arguments": [
       {
-        "id": "ARG_B_002",
+        "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "language_skills",
+        "dimension": "hiring_speed",
         "support": {
-          "english_fluency": "stronger"
+          "hiring_timelines": 55
         },
-        "reasoning": "The strong English fluency in Amsterdam ensures effective communication with international talent.",
+        "reasoning": "The fact hiring_timelines=55 indicates that the Amsterdam office can hire senior engineers quickly.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.2,
-        "survival_factor": 0.19047619047619047,
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
         "score": 0.0
       },
       {
-        "id": "ARG_B_004",
+        "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "market_competition",
+        "dimension": "attractiveness",
         "support": {
-          "competition": "less saturated"
+          "english_fluency": "strong",
+          "competition": "low"
         },
-        "reasoning": "The less saturated market in Amsterdam reduces competition for top engineering talent.",
+        "reasoning": "The fact english_fluency=strong and competition=low suggests that the Amsterdam office is attractive to senior engineers.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.3,
-        "survival_factor": 0.2608695652173913,
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
         "score": 0.0
       }
     ],
@@ -397,26 +374,24 @@
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
-          "ARG_A_001",
-          "ARG_B_001",
-          "ARG_B_003"
+          "ARG_A_001"
         ],
         "defeated": [
-          "ARG_B_002",
-          "ARG_B_004"
+          "ARG_B_001",
+          "ARG_B_002"
         ]
       }
     ],
     "decision": "OPTION_A",
     "decision_label": "Berlin office",
-    "justification": "Based on the decision criterion of access to a deep senior engineering talent pool, I recommend choosing the Berlin office. The strongest reason for this recommendation is that Berlin has a large senior engineers pool of 60,000, which provides a deep talent pool. \n\nWhile Amsterdam also has a large number of senior engineers available, the Berlin office's advantage in talent pool size is a significant factor in this decision. It's worth noting that Amsterdam's relatively short hiring timeline could be an advantage in terms of faster talent acquisition, but this was not enough to outweigh the Berlin office's stronger talent pool. \n\nThis was a clear win for the Berlin office, with its larger talent pool size being a decisive factor in the decision.",
-    "option_a_total_score": 0.6393805309734514,
-    "option_b_total_score": 0.3762758620689655
+    "justification": "Based on the decision criterion of access to a deep senior engineering talent pool, I recommend choosing the Berlin office. The strongest reason for this recommendation is that the Berlin office has a large pool of senior engineers, which is crucial for accessing deep talent. \n\nWhile the Amsterdam office has some advantages, such as the ability to hire senior engineers quickly and being attractive to them, these points are not as strong as the Berlin office's large pool of senior engineers. \n\nThis was a clear win for the Berlin office, with its strong pool of senior engineers making it the more attractive choice for accessing deep talent.",
+    "option_a_total_score": 0.48262032085561485,
+    "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 5373,
-    "output_tokens": 1130,
-    "total_tokens": 6503,
-    "llm_calls": 8
+    "input_tokens": 5523,
+    "output_tokens": 1076,
+    "total_tokens": 6599,
+    "llm_calls": 7
   }
 }

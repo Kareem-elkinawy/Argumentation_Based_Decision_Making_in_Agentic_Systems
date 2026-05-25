@@ -29,38 +29,38 @@
     "option_b_label": "Salesforce",
     "decision_criterion": "enterprise scalability",
     "option_a_facts": {
-      "per_seat_pricing": {
-        "value": "lower",
+      "intuitive_interface": {
+        "value": true,
         "polarity": "supporting"
       },
-      "interface": {
-        "value": "intuitive",
+      "lower_per_seat_pricing": {
+        "value": true,
         "polarity": "supporting"
       },
       "performance_issues": {
-        "value": "above 200 active users",
+        "value": true,
         "polarity": "opposing"
       },
-      "custom_object_support": {
-        "value": "limited",
+      "limited_custom_object_support": {
+        "value": true,
         "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "scalability": {
-        "value": "tens of thousands of users",
+      "enterprise_scalability": {
+        "value": true,
         "polarity": "supporting"
       },
-      "role_based_permissions": {
-        "value": "granular",
+      "granular_role_based_permissions": {
+        "value": true,
         "polarity": "supporting"
       },
-      "customization": {
-        "value": "extensive",
+      "extensive_customization": {
+        "value": true,
         "polarity": "supporting"
       },
-      "per_seat_licensing": {
-        "value": "roughly three times higher",
+      "high_per_seat_licensing": {
+        "value": 3,
         "polarity": "opposing"
       }
     },
@@ -70,76 +70,61 @@
         "claim": "OPTION_A",
         "dimension": "cost_effectiveness",
         "support": {
-          "per_seat_pricing": "lower"
+          "lower_per_seat_pricing": true
         },
-        "reasoning": "The per-seat pricing model is lower, indicating cost-effectiveness for large teams.",
-        "status": "defeated",
+        "reasoning": "The fact lower_per_seat_pricing=true demonstrates cost-effectiveness, making HubSpot a scalable choice for enterprises.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "ease_of_use",
-        "support": {
-          "interface": "intuitive"
-        },
-        "reasoning": "The interface is intuitive, making it easier for users to navigate and utilize the platform.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "scalability_capacity",
+        "dimension": "scalability",
         "support": {
-          "scalability": "tens of thousands of users"
+          "enterprise_scalability": true
         },
-        "reasoning": "Salesforce can handle tens of thousands of users, indicating its ability to scale for large enterprises.",
+        "reasoning": "Salesforce's enterprise scalability allows businesses to grow and adapt to changing needs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.5786163522012578,
-        "score": 0.5323270440251573
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "access_control",
+        "dimension": "customization",
         "support": {
-          "role_based_permissions": "granular"
+          "extensive_customization": true
         },
-        "reasoning": "Role-based permissions provide granular control, ensuring that users only have access to the features and data they need.",
-        "status": "defeated",
+        "reasoning": "With extensive customization capabilities, businesses can tailor Salesforce to meet their unique requirements.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.20238095238095238,
-        "score": 0.0
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
       },
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
-        "dimension": "customization_options",
+        "dimension": "permissions",
         "support": {
-          "customization": "extensive"
+          "granular_role_based_permissions": true
         },
-        "reasoning": "The extensive customization options available on Salesforce allow it to be tailored to meet the specific needs of an enterprise.",
+        "reasoning": "Granular role-based permissions ensure that users have access to only the features and data they need, improving security and productivity.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.20238095238095238,
+        "base_strength": 0.2,
+        "survival_factor": 0.17857142857142858,
         "score": 0.0
       }
     ],
@@ -149,13 +134,13 @@
         "claim": "OPTION_B",
         "dimension": "cost_effectiveness",
         "support": {
-          "per_seat_licensing": "roughly three times higher"
+          "high_per_seat_licensing": 3
         },
-        "reasoning": "The high per-seat licensing cost of Salesforce directly impacts its ability to scale cost-effectively, making it a less attractive option for large enterprises.",
+        "reasoning": "The high per-seat licensing cost of Salesforce directly impacts its ability to scale cost-effectively for large enterprises, making it a significant weakness in terms of enterprise scalability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -164,13 +149,13 @@
         "claim": "OPTION_A",
         "dimension": "scalability_limitations",
         "support": {
-          "performance_issues": "above 200 active users"
+          "performance_issues": true
         },
-        "reasoning": "The fact that performance issues arise at above 200 active users indicates a scalability limitation in HubSpot, making it less suitable for large enterprises.",
+        "reasoning": "The fact that performance issues exist (performance_issues=true) suggests that HubSpot may struggle to scale effectively, limiting its ability to meet the needs of large enterprises.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -179,13 +164,13 @@
         "claim": "OPTION_A",
         "dimension": "customization_restrictions",
         "support": {
-          "custom_object_support": "limited"
+          "limited_custom_object_support": true
         },
-        "reasoning": "The limited support for custom objects in HubSpot restricts its ability to adapt to the complex needs of large enterprises, hindering its scalability.",
+        "reasoning": "The fact that limited custom object support exists (limited_custom_object_support=true) implies that HubSpot may not be able to accommodate the complex needs of large enterprises, hindering its scalability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.58,
+        "base_strength": 0.75,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -196,149 +181,126 @@
         "claim": "OPTION_A",
         "dimension": "cost_effectiveness",
         "support": {
-          "per_seat_pricing": "lower"
+          "lower_per_seat_pricing": true
         },
-        "reasoning": "The per-seat pricing model is lower, indicating cost-effectiveness for large teams.",
-        "status": "defeated",
+        "reasoning": "The fact lower_per_seat_pricing=true demonstrates cost-effectiveness, making HubSpot a scalable choice for enterprises.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "ease_of_use",
-        "support": {
-          "interface": "intuitive"
-        },
-        "reasoning": "The interface is intuitive, making it easier for users to navigate and utilize the platform.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "scalability_capacity",
+        "dimension": "scalability",
         "support": {
-          "scalability": "tens of thousands of users"
+          "enterprise_scalability": true
         },
-        "reasoning": "Salesforce can handle tens of thousands of users, indicating its ability to scale for large enterprises.",
+        "reasoning": "Salesforce's enterprise scalability allows businesses to grow and adapt to changing needs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.5786163522012578,
-        "score": 0.5323270440251573
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "access_control",
+        "dimension": "customization",
         "support": {
-          "role_based_permissions": "granular"
+          "extensive_customization": true
         },
-        "reasoning": "Role-based permissions provide granular control, ensuring that users only have access to the features and data they need.",
-        "status": "defeated",
+        "reasoning": "With extensive customization capabilities, businesses can tailor Salesforce to meet their unique requirements.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.20238095238095238,
-        "score": 0.0
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
       },
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
-        "dimension": "customization_options",
+        "dimension": "permissions",
         "support": {
-          "customization": "extensive"
+          "granular_role_based_permissions": true
         },
-        "reasoning": "The extensive customization options available on Salesforce allow it to be tailored to meet the specific needs of an enterprise.",
+        "reasoning": "Granular role-based permissions ensure that users have access to only the features and data they need, improving security and productivity.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.20238095238095238,
+        "base_strength": 0.2,
+        "survival_factor": 0.17857142857142858,
         "score": 0.0
       }
     ],
     "all_attacks": [
       {
         "id": "ATK_001",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (scalability_capacity, rel=0.92) preferred over ARG_A_001 (cost_effectiveness, rel=0.17) on criterion 'enterprise scalability'"
+        "strength": 0.6,
+        "label": "ARG_A_001 (cost_effectiveness, rel=0.60) preferred over ARG_B_002 (customization, rel=0.40) on criterion 'enterprise scalability'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (scalability_capacity, rel=0.92) preferred over ARG_A_002 (ease_of_use, rel=0.17) on criterion 'enterprise scalability'"
+        "strength": 0.6,
+        "label": "ARG_A_001 (cost_effectiveness, rel=0.60) preferred over ARG_B_003 (permissions, rel=0.20) on criterion 'enterprise scalability'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_001 (cost_effectiveness, rel=0.67) targets ARG_B_001 (scalability_capacity, rel=0.92) of OPTION_B"
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_001 (scalability, rel=0.95) preferred over ARG_A_001 (cost_effectiveness, rel=0.60) on criterion 'enterprise scalability'"
       },
       {
         "id": "ATK_004",
         "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_002",
+        "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_001 (cost_effectiveness, rel=0.67) targets ARG_B_002 (access_control, rel=0.17) of OPTION_B"
+        "strength": 0.92,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.92) targets ARG_B_001 (scalability, rel=0.95) of OPTION_B"
       },
       {
         "id": "ATK_005",
         "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_003",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_001 (cost_effectiveness, rel=0.67) targets ARG_B_003 (customization_options, rel=0.17) of OPTION_B"
+        "strength": 0.92,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.92) targets ARG_B_002 (customization, rel=0.40) of OPTION_B"
       },
       {
         "id": "ATK_006",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "self_weakness",
-        "strength": 0.83,
-        "label": "OPP_A_001 (scalability_limitations, rel=0.83) targets ARG_A_001 (cost_effectiveness, rel=0.17) of OPTION_A"
+        "strength": 0.92,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.92) targets ARG_B_003 (permissions, rel=0.20) of OPTION_B"
       },
       {
         "id": "ATK_007",
         "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_002",
+        "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.83,
-        "label": "OPP_A_001 (scalability_limitations, rel=0.83) targets ARG_A_002 (ease_of_use, rel=0.17) of OPTION_A"
+        "strength": 0.88,
+        "label": "OPP_A_001 (scalability_limitations, rel=0.88) targets ARG_A_001 (cost_effectiveness, rel=0.60) of OPTION_A"
       },
       {
         "id": "ATK_008",
         "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.58,
-        "label": "OPP_A_002 (customization_restrictions, rel=0.58) targets ARG_A_001 (cost_effectiveness, rel=0.17) of OPTION_A"
-      },
-      {
-        "id": "ATK_009",
-        "attacker_id": "OPP_A_002",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "self_weakness",
-        "strength": 0.58,
-        "label": "OPP_A_002 (customization_restrictions, rel=0.58) targets ARG_A_002 (ease_of_use, rel=0.17) of OPTION_A"
+        "strength": 0.75,
+        "label": "OPP_A_002 (customization_restrictions, rel=0.75) targets ARG_A_001 (cost_effectiveness, rel=0.60) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
@@ -347,13 +309,13 @@
         "claim": "OPTION_B",
         "dimension": "cost_effectiveness",
         "support": {
-          "per_seat_licensing": "roughly three times higher"
+          "high_per_seat_licensing": 3
         },
-        "reasoning": "The high per-seat licensing cost of Salesforce directly impacts its ability to scale cost-effectively, making it a less attractive option for large enterprises.",
+        "reasoning": "The high per-seat licensing cost of Salesforce directly impacts its ability to scale cost-effectively for large enterprises, making it a significant weakness in terms of enterprise scalability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -362,13 +324,13 @@
         "claim": "OPTION_A",
         "dimension": "scalability_limitations",
         "support": {
-          "performance_issues": "above 200 active users"
+          "performance_issues": true
         },
-        "reasoning": "The fact that performance issues arise at above 200 active users indicates a scalability limitation in HubSpot, making it less suitable for large enterprises.",
+        "reasoning": "The fact that performance issues exist (performance_issues=true) suggests that HubSpot may struggle to scale effectively, limiting its ability to meet the needs of large enterprises.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -377,25 +339,29 @@
         "claim": "OPTION_A",
         "dimension": "customization_restrictions",
         "support": {
-          "custom_object_support": "limited"
+          "limited_custom_object_support": true
         },
-        "reasoning": "The limited support for custom objects in HubSpot restricts its ability to adapt to the complex needs of large enterprises, hindering its scalability.",
+        "reasoning": "The fact that limited custom object support exists (limited_custom_object_support=true) implies that HubSpot may not be able to accommodate the complex needs of large enterprises, hindering its scalability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.58,
+        "base_strength": 0.75,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
     "attack_relations": [
       [
-        "ARG_B_001",
-        "ARG_A_001"
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
       ],
       [
         "ARG_B_001",
-        "ARG_A_002"
+        "ARG_A_001"
       ],
       [
         "OPP_B_001",
@@ -414,94 +380,71 @@
         "ARG_A_001"
       ],
       [
-        "OPP_A_001",
-        "ARG_A_002"
-      ],
-      [
         "OPP_A_002",
         "ARG_A_001"
-      ],
-      [
-        "OPP_A_002",
-        "ARG_A_002"
       ]
     ],
     "accepted_arguments": [
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "scalability_capacity",
-        "support": {
-          "scalability": "tens of thousands of users"
-        },
-        "reasoning": "Salesforce can handle tens of thousands of users, indicating its ability to scale for large enterprises.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.5786163522012578,
-        "score": 0.5323270440251573
-      }
-    ],
-    "defeated_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
         "dimension": "cost_effectiveness",
         "support": {
-          "per_seat_pricing": "lower"
+          "lower_per_seat_pricing": true
         },
-        "reasoning": "The per-seat pricing model is lower, indicating cost-effectiveness for large teams.",
-        "status": "defeated",
+        "reasoning": "The fact lower_per_seat_pricing=true demonstrates cost-effectiveness, making HubSpot a scalable choice for enterprises.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       },
       {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "ease_of_use",
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "scalability",
         "support": {
-          "interface": "intuitive"
+          "enterprise_scalability": true
         },
-        "reasoning": "The interface is intuitive, making it easier for users to navigate and utilize the platform.",
-        "status": "defeated",
+        "reasoning": "Salesforce's enterprise scalability allows businesses to grow and adapt to changing needs.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "access_control",
+        "dimension": "customization",
         "support": {
-          "role_based_permissions": "granular"
+          "extensive_customization": true
         },
-        "reasoning": "Role-based permissions provide granular control, ensuring that users only have access to the features and data they need.",
-        "status": "defeated",
+        "reasoning": "With extensive customization capabilities, businesses can tailor Salesforce to meet their unique requirements.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.20238095238095238,
-        "score": 0.0
-      },
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
+      }
+    ],
+    "defeated_arguments": [
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
-        "dimension": "customization_options",
+        "dimension": "permissions",
         "support": {
-          "customization": "extensive"
+          "granular_role_based_permissions": true
         },
-        "reasoning": "The extensive customization options available on Salesforce allow it to be tailored to meet the specific needs of an enterprise.",
+        "reasoning": "Granular role-based permissions ensure that users have access to only the features and data they need, improving security and productivity.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.20238095238095238,
+        "base_strength": 0.2,
+        "survival_factor": 0.17857142857142858,
         "score": 0.0
       }
     ],
@@ -509,26 +452,25 @@
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
-          "ARG_B_001"
+          "ARG_A_001",
+          "ARG_B_001",
+          "ARG_B_002"
         ],
         "defeated": [
-          "ARG_A_001",
-          "ARG_A_002",
-          "ARG_B_002",
           "ARG_B_003"
         ]
       }
     ],
     "decision": "OPTION_B",
     "decision_label": "Salesforce",
-    "justification": "Based on the decision criterion of enterprise scalability, I recommend choosing Salesforce. The strongest reason for this recommendation is Salesforce's ability to handle tens of thousands of users, making it well-suited for large enterprises. While HubSpot's lower per-seat pricing model and intuitive interface are attractive features, they are not enough to outweigh Salesforce's scalability capacity.\n\nIt's worth noting that HubSpot does have some limitations, particularly in terms of its ability to scale and adapt to complex needs, which could hinder its suitability for large enterprises. However, Salesforce's high per-seat licensing cost does impact its cost-effectiveness, making it a less attractive option for large enterprises. Overall, this is a clear win for Salesforce.",
-    "option_a_total_score": 0.0,
-    "option_b_total_score": 0.5323270440251573
+    "justification": "Based on the decision criterion of enterprise scalability, I recommend choosing Salesforce. The strongest reason for this recommendation is that Salesforce offers enterprise scalability, allowing businesses to grow and adapt to changing needs. While HubSpot's lower per-seat pricing is a notable advantage, it is not enough to outweigh the benefits of Salesforce's scalability.\n\nIt's worth noting that HubSpot's cost-effectiveness is a significant strength, but Salesforce's high per-seat licensing cost is a notable weakness that could impact its ability to scale cost-effectively for large enterprises. This is a close call, but ultimately, Salesforce's scalability advantages give it the edge in this decision.",
+    "option_a_total_score": 0.23225806451612904,
+    "option_b_total_score": 0.6038324420677361
   },
   "metadata": {
-    "input_tokens": 5815,
-    "output_tokens": 1290,
-    "total_tokens": 7105,
+    "input_tokens": 6129,
+    "output_tokens": 1122,
+    "total_tokens": 7251,
     "llm_calls": 8
   }
 }

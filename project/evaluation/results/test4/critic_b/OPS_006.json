@@ -26,8 +26,8 @@
   "result": {
     "input_text": "We must decide between scaling our in-house customer support team or outsourcing to a specialized BPO partner. The primary concern is providing 24-hour multilingual coverage across English, Spanish, French, German, and Mandarin within 90 days. Hiring in-house would require recruiting 14 additional reps across multiple language skills, average recruiting timelines for our location suggest 4 to 6 months to fill, and we currently have no staff in two of the required languages. The BPO partner already operates a 24-7 multilingual center with native-speaker coverage in all five required languages, can ramp our account in 30 days, and has documented support SLAs we can include in our customer contracts.",
     "case_id": "CASE_001",
-    "option_a_label": "in-house customer support team",
-    "option_b_label": "outsourcing to a BPO partner",
+    "option_a_label": "In-house team",
+    "option_b_label": "BPO partner",
     "decision_criterion": "24-hour multilingual coverage within 90 days",
     "option_a_facts": {
       "recruiting_time": {
@@ -36,10 +36,6 @@
       },
       "language_coverage": {
         "value": "partial",
-        "polarity": "opposing"
-      },
-      "recruiting_difficulty": {
-        "value": "high",
         "polarity": "opposing"
       },
       "ramp_up_time": {
@@ -56,11 +52,7 @@
         "value": 30,
         "polarity": "supporting"
       },
-      "operational_hours": {
-        "value": "24-7",
-        "polarity": "supporting"
-      },
-      "SLAs": {
+      "support_slas": {
         "value": "documented",
         "polarity": "supporting"
       }
@@ -70,11 +62,26 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "multilingual_coverage",
+        "dimension": "language_coverage",
         "support": {
           "language_coverage": "full"
         },
         "reasoning": "The BPO partner offers full language coverage, ensuring that all languages are supported.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ramp_up_time",
+        "support": {
+          "ramp_up_time": 30
+        },
+        "reasoning": "The BPO partner can ramp up in 30 days, meeting the 90-day deadline.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -83,49 +90,19 @@
         "score": 0.85
       },
       {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "implementation_speed",
-        "support": {
-          "ramp_up_time": 30
-        },
-        "reasoning": "The BPO partner can be operational within 30 days, meeting the 90-day deadline.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.88,
-        "survival_factor": 1.0,
-        "score": 0.88
-      },
-      {
         "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "availability",
-        "support": {
-          "operational_hours": "24-7"
-        },
-        "reasoning": "The BPO partner operates 24/7, ensuring continuous coverage.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_004",
         "claim": "OPTION_B",
         "dimension": "service_level_agreement",
         "support": {
-          "SLAs": "documented"
+          "support_slas": "documented"
         },
-        "reasoning": "The BPO partner has documented SLAs, providing clear expectations and accountability.",
+        "reasoning": "The BPO partner has documented service level agreements, providing clear expectations and accountability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.45,
+        "base_strength": 0.4,
         "survival_factor": 1.0,
-        "score": 0.45
+        "score": 0.4
       }
     ],
     "opposing_claims": [],
@@ -133,11 +110,26 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "multilingual_coverage",
+        "dimension": "language_coverage",
         "support": {
           "language_coverage": "full"
         },
         "reasoning": "The BPO partner offers full language coverage, ensuring that all languages are supported.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ramp_up_time",
+        "support": {
+          "ramp_up_time": 30
+        },
+        "reasoning": "The BPO partner can ramp up in 30 days, meeting the 90-day deadline.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -146,49 +138,19 @@
         "score": 0.85
       },
       {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "implementation_speed",
-        "support": {
-          "ramp_up_time": 30
-        },
-        "reasoning": "The BPO partner can be operational within 30 days, meeting the 90-day deadline.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.88,
-        "survival_factor": 1.0,
-        "score": 0.88
-      },
-      {
         "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "availability",
-        "support": {
-          "operational_hours": "24-7"
-        },
-        "reasoning": "The BPO partner operates 24/7, ensuring continuous coverage.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_004",
         "claim": "OPTION_B",
         "dimension": "service_level_agreement",
         "support": {
-          "SLAs": "documented"
+          "support_slas": "documented"
         },
-        "reasoning": "The BPO partner has documented SLAs, providing clear expectations and accountability.",
+        "reasoning": "The BPO partner has documented service level agreements, providing clear expectations and accountability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.45,
+        "base_strength": 0.4,
         "survival_factor": 1.0,
-        "score": 0.45
+        "score": 0.4
       }
     ],
     "all_attacks": [],
@@ -198,11 +160,26 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "multilingual_coverage",
+        "dimension": "language_coverage",
         "support": {
           "language_coverage": "full"
         },
         "reasoning": "The BPO partner offers full language coverage, ensuring that all languages are supported.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ramp_up_time",
+        "support": {
+          "ramp_up_time": 30
+        },
+        "reasoning": "The BPO partner can ramp up in 30 days, meeting the 90-day deadline.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -211,49 +188,19 @@
         "score": 0.85
       },
       {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "implementation_speed",
-        "support": {
-          "ramp_up_time": 30
-        },
-        "reasoning": "The BPO partner can be operational within 30 days, meeting the 90-day deadline.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.88,
-        "survival_factor": 1.0,
-        "score": 0.88
-      },
-      {
         "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "availability",
-        "support": {
-          "operational_hours": "24-7"
-        },
-        "reasoning": "The BPO partner operates 24/7, ensuring continuous coverage.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_004",
         "claim": "OPTION_B",
         "dimension": "service_level_agreement",
         "support": {
-          "SLAs": "documented"
+          "support_slas": "documented"
         },
-        "reasoning": "The BPO partner has documented SLAs, providing clear expectations and accountability.",
+        "reasoning": "The BPO partner has documented service level agreements, providing clear expectations and accountability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.45,
+        "base_strength": 0.4,
         "survival_factor": 1.0,
-        "score": 0.45
+        "score": 0.4
       }
     ],
     "defeated_arguments": [],
@@ -263,22 +210,21 @@
         "accepted": [
           "ARG_B_001",
           "ARG_B_002",
-          "ARG_B_003",
-          "ARG_B_004"
+          "ARG_B_003"
         ],
         "defeated": []
       }
     ],
     "decision": "OPTION_B",
-    "decision_label": "outsourcing to a BPO partner",
-    "justification": "Based on the decision criterion of achieving 24-hour multilingual coverage within 90 days, I recommend outsourcing to a BPO partner. The strongest reason for this recommendation is that the BPO partner can offer full language coverage, ensuring that all languages are supported, which is a critical aspect of meeting the 24-hour multilingual coverage requirement.\n\nWhile the in-house customer support team option has no arguments to support it, the BPO partner option's strongest counter-point is that it may lack the level of accountability and clear expectations that come with having a documented service level agreement, which is a notable weakness of the winning option. This decision was a clear win for the BPO partner option.",
+    "decision_label": "BPO partner",
+    "justification": "Based on the decision criterion of achieving 24-hour multilingual coverage within 90 days, I recommend choosing the BPO partner. The strongest reason for this choice is that the BPO partner offers full language coverage, ensuring that all languages are supported. While the in-house team option had no arguments to support it, the BPO partner's ability to provide comprehensive language coverage is a significant advantage. The BPO partner's ability to ramp up in 30 days also meets the 90-day deadline, providing a clear path to achieving the desired coverage. This is a clear win for the BPO partner.",
     "option_a_total_score": 0,
-    "option_b_total_score": 3.1
+    "option_b_total_score": 2.2
   },
   "metadata": {
-    "input_tokens": 3577,
-    "output_tokens": 807,
-    "total_tokens": 4384,
+    "input_tokens": 3732,
+    "output_tokens": 753,
+    "total_tokens": 4485,
     "llm_calls": 5
   }
 }

@@ -30,7 +30,7 @@
     "case_id": "CASE_001",
     "option_a_label": "Internal Promotion",
     "option_b_label": "External Hire",
-    "decision_criterion": "Team Continuity and Morale",
+    "decision_criterion": "team continuity and morale during a critical product transition",
     "option_a_facts": {
       "existing_relationships": {
         "value": true,
@@ -40,7 +40,11 @@
         "value": true,
         "polarity": "supporting"
       },
-      "team_leadership_experience": {
+      "familiarity_with_culture": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "team_leading_experience": {
         "value": false,
         "polarity": "opposing"
       },
@@ -50,7 +54,7 @@
       }
     },
     "option_b_facts": {
-      "team_leadership_experience": {
+      "team_leading_experience": {
         "value": true,
         "polarity": "supporting"
       },
@@ -58,9 +62,13 @@
         "value": true,
         "polarity": "supporting"
       },
-      "outside_hire": {
+      "outside_perspective": {
         "value": true,
-        "polarity": "opposing"
+        "polarity": "supporting"
+      },
+      "conflict_handling": {
+        "value": true,
+        "polarity": "supporting"
       }
     },
     "option_a_arguments": [
@@ -69,32 +77,45 @@
         "claim": "OPTION_A",
         "dimension": "team_continuity",
         "support": {
-          "existing_relationships": true,
-          "familiarity_with_codebase": true
+          "existing_relationships": true
         },
-        "reasoning": "Existing relationships and familiarity with the codebase contribute to team continuity.",
+        "reasoning": "Internal promotion maintains existing relationships, ensuring a smooth transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4466666666666667,
-        "score": 0.29926666666666674
+        "base_strength": 0.85,
+        "survival_factor": 0.5,
+        "score": 0.425
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "morale",
+        "dimension": "cultural_alignment",
         "support": {
-          "existing_relationships": true,
-          "familiarity_with_codebase": true
+          "familiarity_with_culture": true
         },
-        "reasoning": "Existing relationships and familiarity with the codebase support morale.",
+        "reasoning": "Familiarity with the company culture promotes team morale during a critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4466666666666667,
-        "score": 0.29926666666666674
+        "base_strength": 0.7,
+        "survival_factor": 0.43749999999999994,
+        "score": 0.30624999999999997
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "technical_understanding",
+        "support": {
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Familiarity with the codebase supports team continuity and morale during a critical product transition.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39999999999999997,
+        "score": 0.23999999999999996
       }
     ],
     "option_b_arguments": [
@@ -103,15 +124,15 @@
         "claim": "OPTION_B",
         "dimension": "continuity",
         "support": {
-          "team_leadership_experience": true
+          "team_leading_experience": true
         },
-        "reasoning": "The fact team_leadership_experience=true suggests that the external hire has leadership experience, which can help maintain continuity within the team.",
+        "reasoning": "The team leading experience of the external hire ensures a smoother transition and maintains team continuity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
+        "base_strength": 0.9,
         "survival_factor": 1.0,
-        "score": 0.83
+        "score": 0.9
       },
       {
         "id": "ARG_B_002",
@@ -120,13 +141,43 @@
         "support": {
           "fresh_perspective": true
         },
-        "reasoning": "A fresh perspective, as indicated by fresh_perspective=true, can boost team morale and create a more positive work environment.",
+        "reasoning": "A fresh perspective from the external hire can boost team morale and engagement during the critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
+        "base_strength": 0.4,
+        "survival_factor": 0.32,
+        "score": 0.128
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "adaptability",
+        "support": {
+          "outside_perspective": true
+        },
+        "reasoning": "An outside perspective from the external hire can facilitate better adaptation to the changing product requirements and enhance team resilience.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.3,
+        "survival_factor": 0.2608695652173913,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "conflict_resolution",
+        "support": {
+          "conflict_handling": true
+        },
+        "reasoning": "The conflict handling skills of the external hire can help resolve potential team conflicts and maintain a positive team dynamic.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
       }
     ],
     "opposing_claims": [
@@ -135,13 +186,13 @@
         "claim": "OPTION_A",
         "dimension": "leadership_capability",
         "support": {
-          "team_leadership_experience": false
+          "team_leading_experience": false
         },
-        "reasoning": "Lack of team leadership experience undermines the ability to maintain team continuity.",
+        "reasoning": "The lack of team leading experience directly impacts the ability to maintain team continuity during a critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.22,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -152,11 +203,11 @@
         "support": {
           "conflict_handling": false
         },
-        "reasoning": "Inability to handle conflicts negatively impacts team morale.",
+        "reasoning": "Inadequate conflict handling skills can lead to decreased morale and increased turnover among team members during a critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.68,
+        "base_strength": 0.78,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -167,47 +218,60 @@
         "claim": "OPTION_A",
         "dimension": "team_continuity",
         "support": {
-          "existing_relationships": true,
-          "familiarity_with_codebase": true
+          "existing_relationships": true
         },
-        "reasoning": "Existing relationships and familiarity with the codebase contribute to team continuity.",
+        "reasoning": "Internal promotion maintains existing relationships, ensuring a smooth transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4466666666666667,
-        "score": 0.29926666666666674
+        "base_strength": 0.85,
+        "survival_factor": 0.5,
+        "score": 0.425
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "morale",
+        "dimension": "cultural_alignment",
         "support": {
-          "existing_relationships": true,
-          "familiarity_with_codebase": true
+          "familiarity_with_culture": true
         },
-        "reasoning": "Existing relationships and familiarity with the codebase support morale.",
+        "reasoning": "Familiarity with the company culture promotes team morale during a critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4466666666666667,
-        "score": 0.29926666666666674
+        "base_strength": 0.7,
+        "survival_factor": 0.43749999999999994,
+        "score": 0.30624999999999997
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "technical_understanding",
+        "support": {
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Familiarity with the codebase supports team continuity and morale during a critical product transition.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39999999999999997,
+        "score": 0.23999999999999996
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
         "dimension": "continuity",
         "support": {
-          "team_leadership_experience": true
+          "team_leading_experience": true
         },
-        "reasoning": "The fact team_leadership_experience=true suggests that the external hire has leadership experience, which can help maintain continuity within the team.",
+        "reasoning": "The team leading experience of the external hire ensures a smoother transition and maintains team continuity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
+        "base_strength": 0.9,
         "survival_factor": 1.0,
-        "score": 0.83
+        "score": 0.9
       },
       {
         "id": "ARG_B_002",
@@ -216,79 +280,181 @@
         "support": {
           "fresh_perspective": true
         },
-        "reasoning": "A fresh perspective, as indicated by fresh_perspective=true, can boost team morale and create a more positive work environment.",
+        "reasoning": "A fresh perspective from the external hire can boost team morale and engagement during the critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
+        "base_strength": 0.4,
+        "survival_factor": 0.32,
+        "score": 0.128
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "adaptability",
+        "support": {
+          "outside_perspective": true
+        },
+        "reasoning": "An outside perspective from the external hire can facilitate better adaptation to the changing product requirements and enhance team resilience.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.3,
+        "survival_factor": 0.2608695652173913,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "conflict_resolution",
+        "support": {
+          "conflict_handling": true
+        },
+        "reasoning": "The conflict handling skills of the external hire can help resolve potential team conflicts and maintain a positive team dynamic.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
       }
     ],
     "all_attacks": [
       {
         "id": "ATK_001",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_B_001 (continuity, rel=0.83) preferred over ARG_A_001 (team_continuity, rel=0.67) on criterion 'Team Continuity and Morale'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (team_continuity, rel=0.85) preferred over ARG_B_002 (morale, rel=0.40) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_B_001 (continuity, rel=0.83) preferred over ARG_A_002 (morale, rel=0.67) on criterion 'Team Continuity and Morale'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (team_continuity, rel=0.85) preferred over ARG_B_003 (adaptability, rel=0.30) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_004",
         "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_B_002 (morale, rel=0.83) preferred over ARG_A_001 (team_continuity, rel=0.67) on criterion 'Team Continuity and Morale'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (team_continuity, rel=0.85) preferred over ARG_B_004 (conflict_resolution, rel=0.20) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_004",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_B_002 (morale, rel=0.83) preferred over ARG_A_002 (morale, rel=0.67) on criterion 'Team Continuity and Morale'"
+        "strength": 0.7,
+        "label": "ARG_A_002 (cultural_alignment, rel=0.70) preferred over ARG_B_002 (morale, rel=0.40) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_005",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "self_weakness",
-        "strength": 0.22,
-        "label": "OPP_A_001 (leadership_capability, rel=0.22) targets ARG_A_001 (team_continuity, rel=0.67) of OPTION_A"
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.7,
+        "label": "ARG_A_002 (cultural_alignment, rel=0.70) preferred over ARG_B_003 (adaptability, rel=0.30) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_006",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "self_weakness",
-        "strength": 0.22,
-        "label": "OPP_A_001 (leadership_capability, rel=0.22) targets ARG_A_002 (morale, rel=0.67) of OPTION_A"
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_004",
+        "attack_type": "preference",
+        "strength": 0.7,
+        "label": "ARG_A_002 (cultural_alignment, rel=0.70) preferred over ARG_B_004 (conflict_resolution, rel=0.20) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_007",
-        "attacker_id": "OPP_A_002",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "self_weakness",
-        "strength": 0.68,
-        "label": "OPP_A_002 (conflict_resolution, rel=0.68) targets ARG_A_001 (team_continuity, rel=0.67) of OPTION_A"
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.6,
+        "label": "ARG_A_003 (technical_understanding, rel=0.60) preferred over ARG_B_002 (morale, rel=0.40) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_008",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.6,
+        "label": "ARG_A_003 (technical_understanding, rel=0.60) preferred over ARG_B_003 (adaptability, rel=0.30) on criterion 'team continuity and morale during a critical product transition'"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_004",
+        "attack_type": "preference",
+        "strength": 0.6,
+        "label": "ARG_A_003 (technical_understanding, rel=0.60) preferred over ARG_B_004 (conflict_resolution, rel=0.20) on criterion 'team continuity and morale during a critical product transition'"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.9,
+        "label": "ARG_B_001 (continuity, rel=0.90) preferred over ARG_A_002 (cultural_alignment, rel=0.70) on criterion 'team continuity and morale during a critical product transition'"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.9,
+        "label": "ARG_B_001 (continuity, rel=0.90) preferred over ARG_A_003 (technical_understanding, rel=0.60) on criterion 'team continuity and morale during a critical product transition'"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_A_001 (leadership_capability, rel=0.85) targets ARG_A_001 (team_continuity, rel=0.85) of OPTION_A"
+      },
+      {
+        "id": "ATK_013",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_A_001 (leadership_capability, rel=0.85) targets ARG_A_002 (cultural_alignment, rel=0.70) of OPTION_A"
+      },
+      {
+        "id": "ATK_014",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_A_001 (leadership_capability, rel=0.85) targets ARG_A_003 (technical_understanding, rel=0.60) of OPTION_A"
+      },
+      {
+        "id": "ATK_015",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.78,
+        "label": "OPP_A_002 (conflict_resolution, rel=0.78) targets ARG_A_001 (team_continuity, rel=0.85) of OPTION_A"
+      },
+      {
+        "id": "ATK_016",
         "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.68,
-        "label": "OPP_A_002 (conflict_resolution, rel=0.68) targets ARG_A_002 (morale, rel=0.67) of OPTION_A"
+        "strength": 0.78,
+        "label": "OPP_A_002 (conflict_resolution, rel=0.78) targets ARG_A_002 (cultural_alignment, rel=0.70) of OPTION_A"
+      },
+      {
+        "id": "ATK_017",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.78,
+        "label": "OPP_A_002 (conflict_resolution, rel=0.78) targets ARG_A_003 (technical_understanding, rel=0.60) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
@@ -297,13 +463,13 @@
         "claim": "OPTION_A",
         "dimension": "leadership_capability",
         "support": {
-          "team_leadership_experience": false
+          "team_leading_experience": false
         },
-        "reasoning": "Lack of team leadership experience undermines the ability to maintain team continuity.",
+        "reasoning": "The lack of team leading experience directly impacts the ability to maintain team continuity during a critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.22,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -314,31 +480,59 @@
         "support": {
           "conflict_handling": false
         },
-        "reasoning": "Inability to handle conflicts negatively impacts team morale.",
+        "reasoning": "Inadequate conflict handling skills can lead to decreased morale and increased turnover among team members during a critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.68,
+        "base_strength": 0.78,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
     "attack_relations": [
       [
-        "ARG_B_001",
-        "ARG_A_001"
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_004"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_004"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_004"
       ],
       [
         "ARG_B_001",
         "ARG_A_002"
       ],
       [
-        "ARG_B_002",
-        "ARG_A_001"
-      ],
-      [
-        "ARG_B_002",
-        "ARG_A_002"
+        "ARG_B_001",
+        "ARG_A_003"
       ],
       [
         "OPP_A_001",
@@ -349,12 +543,20 @@
         "ARG_A_002"
       ],
       [
+        "OPP_A_001",
+        "ARG_A_003"
+      ],
+      [
         "OPP_A_002",
         "ARG_A_001"
       ],
       [
         "OPP_A_002",
         "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_003"
       ]
     ],
     "accepted_arguments": [
@@ -363,47 +565,60 @@
         "claim": "OPTION_A",
         "dimension": "team_continuity",
         "support": {
-          "existing_relationships": true,
-          "familiarity_with_codebase": true
+          "existing_relationships": true
         },
-        "reasoning": "Existing relationships and familiarity with the codebase contribute to team continuity.",
+        "reasoning": "Internal promotion maintains existing relationships, ensuring a smooth transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4466666666666667,
-        "score": 0.29926666666666674
+        "base_strength": 0.85,
+        "survival_factor": 0.5,
+        "score": 0.425
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "morale",
+        "dimension": "cultural_alignment",
         "support": {
-          "existing_relationships": true,
-          "familiarity_with_codebase": true
+          "familiarity_with_culture": true
         },
-        "reasoning": "Existing relationships and familiarity with the codebase support morale.",
+        "reasoning": "Familiarity with the company culture promotes team morale during a critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4466666666666667,
-        "score": 0.29926666666666674
+        "base_strength": 0.7,
+        "survival_factor": 0.43749999999999994,
+        "score": 0.30624999999999997
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "technical_understanding",
+        "support": {
+          "familiarity_with_codebase": true
+        },
+        "reasoning": "Familiarity with the codebase supports team continuity and morale during a critical product transition.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39999999999999997,
+        "score": 0.23999999999999996
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
         "dimension": "continuity",
         "support": {
-          "team_leadership_experience": true
+          "team_leading_experience": true
         },
-        "reasoning": "The fact team_leadership_experience=true suggests that the external hire has leadership experience, which can help maintain continuity within the team.",
+        "reasoning": "The team leading experience of the external hire ensures a smoother transition and maintains team continuity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
+        "base_strength": 0.9,
         "survival_factor": 1.0,
-        "score": 0.83
+        "score": 0.9
       },
       {
         "id": "ARG_B_002",
@@ -412,38 +627,73 @@
         "support": {
           "fresh_perspective": true
         },
-        "reasoning": "A fresh perspective, as indicated by fresh_perspective=true, can boost team morale and create a more positive work environment.",
+        "reasoning": "A fresh perspective from the external hire can boost team morale and engagement during the critical product transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
+        "base_strength": 0.4,
+        "survival_factor": 0.32,
+        "score": 0.128
       }
     ],
-    "defeated_arguments": [],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "adaptability",
+        "support": {
+          "outside_perspective": true
+        },
+        "reasoning": "An outside perspective from the external hire can facilitate better adaptation to the changing product requirements and enhance team resilience.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.3,
+        "survival_factor": 0.2608695652173913,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "conflict_resolution",
+        "support": {
+          "conflict_handling": true
+        },
+        "reasoning": "The conflict handling skills of the external hire can help resolve potential team conflicts and maintain a positive team dynamic.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
+      }
+    ],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
           "ARG_A_002",
+          "ARG_A_003",
           "ARG_B_001",
           "ARG_B_002"
         ],
-        "defeated": []
+        "defeated": [
+          "ARG_B_003",
+          "ARG_B_004"
+        ]
       }
     ],
     "decision": "OPTION_B",
     "decision_label": "External Hire",
-    "justification": "Based on the decision criterion of Team Continuity and Morale, I recommend choosing External Hire (Option B) as the best option. The strongest reason for this recommendation is that an external hire with leadership experience can help maintain continuity within the team, as indicated by the fact that they have leadership experience. \n\nWhile Internal Promotion (Option A) has some advantages, such as existing relationships and familiarity with the codebase, which can contribute to team continuity and morale, it is ultimately outweighed by the benefits of an external hire. Notably, an external hire can bring a fresh perspective that can boost team morale and create a more positive work environment. This is a clear win for Option B.",
-    "option_a_total_score": 0.5985333333333335,
-    "option_b_total_score": 1.66
+    "justification": "Based on the decision criterion of team continuity and morale during a critical product transition, I recommend hiring an external candidate. The strongest reason for this recommendation is that the external hire brings team leading experience, ensuring a smoother transition and maintaining team continuity. \n\nWhile internal promotion has its advantages, such as maintaining existing relationships and familiarity with the company culture, the external hire's leadership capabilities and experience in leading teams are notable strengths. It's worth noting that internal promotion may struggle with leadership and conflict resolution, which could negatively impact team morale and continuity. This decision is a clear win for the external hire, given the strong evidence supporting their ability to maintain team continuity and morale during a critical product transition.",
+    "option_a_total_score": 0.97125,
+    "option_b_total_score": 1.028
   },
   "metadata": {
-    "input_tokens": 5540,
-    "output_tokens": 1111,
-    "total_tokens": 6651,
+    "input_tokens": 7040,
+    "output_tokens": 1471,
+    "total_tokens": 8511,
     "llm_calls": 8
   }
 }

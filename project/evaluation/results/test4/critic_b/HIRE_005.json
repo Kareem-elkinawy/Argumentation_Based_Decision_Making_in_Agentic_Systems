@@ -30,47 +30,39 @@
     "case_id": "CASE_001",
     "option_a_label": "Internal Promotion",
     "option_b_label": "External Hire",
-    "decision_criterion": "Team Continuity and Morale",
+    "decision_criterion": "team continuity and morale during a critical product transition",
     "option_a_facts": {
-      "team_experience": {
-        "value": 4,
-        "polarity": "supporting"
-      },
       "existing_relationships": {
         "value": true,
         "polarity": "supporting"
       },
-      "codebase_familiarity": {
+      "familiarity_with_codebase": {
         "value": true,
         "polarity": "supporting"
       },
-      "culture_familiarity": {
+      "familiarity_with_culture": {
         "value": true,
         "polarity": "supporting"
       },
-      "leadership_experience": {
+      "team_leading_experience": {
         "value": false,
         "polarity": "opposing"
       },
-      "conflict_handling": {
+      "conflict_handling_skills": {
         "value": false,
         "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "team_lead_experience": {
-        "value": 6,
-        "polarity": "supporting"
-      },
-      "outside_perspective": {
+      "team_leading_experience": {
         "value": true,
         "polarity": "supporting"
       },
-      "successful_transitions": {
+      "fresh_perspective": {
         "value": true,
         "polarity": "supporting"
       },
-      "team_continuity_risk": {
+      "outside_experience": {
         "value": true,
         "polarity": "opposing"
       }
@@ -81,95 +73,78 @@
         "claim": "OPTION_A",
         "dimension": "team_continuity",
         "support": {
-          "existing_relationships": true,
-          "codebase_familiarity": true,
-          "culture_familiarity": true
+          "existing_relationships": true
         },
-        "reasoning": "The employee's existing relationships with team members (existing_relationships=true) and their familiarity with the codebase (codebase_familiarity=true) and culture (culture_familiarity=true) ensure a smooth transition and maintain team continuity.",
+        "reasoning": "The existing relationships within the team will be maintained, ensuring a smoother transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4240506329113924,
-        "score": 0.2841139240506329
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "morale",
+        "dimension": "team_morale",
         "support": {
-          "team_experience": 4,
-          "existing_relationships": true
+          "familiarity_with_codebase": true,
+          "familiarity_with_culture": true
         },
-        "reasoning": "The employee's experience working with the team (team_experience=4) and their existing relationships with team members (existing_relationships=true) contribute to a positive morale and team cohesion.",
+        "reasoning": "Familiarity with the codebase and team culture will help maintain team morale during the transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.83
+        "score": 0.92
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "team_lead_experience",
+        "dimension": "continuity",
         "support": {
-          "team_lead_experience": 6
+          "team_leading_experience": true
         },
-        "reasoning": "A team lead with 6 years of experience can provide continuity and stability to the team.",
-        "status": "defeated",
+        "reasoning": "The fact that the candidate has team leading experience demonstrates their ability to integrate with the existing team and contribute to continuity.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.1981132075471698,
-        "score": 0.0
+        "base_strength": 0.88,
+        "survival_factor": 0.5146198830409356,
+        "score": 0.45286549707602336
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "outside_perspective",
+        "dimension": "morale",
         "support": {
-          "outside_perspective": true
+          "fresh_perspective": true
         },
-        "reasoning": "An outside perspective can bring new ideas and fresh approaches to the team, improving morale.",
+        "reasoning": "A fresh perspective can bring new ideas and enthusiasm, which can positively impact team morale.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.58,
-        "survival_factor": 0.40559440559440557,
-        "score": 0.23524475524475522
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "successful_transitions",
-        "support": {
-          "successful_transitions": true
-        },
-        "reasoning": "A history of successful transitions suggests that the team can adapt to new members and maintain morale.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.91,
-        "survival_factor": 0.5170454545454546,
-        "score": 0.4705113636363637
+        "base_strength": 0.75,
+        "survival_factor": 0.4411764705882353,
+        "score": 0.33088235294117646
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "team_continuity",
+        "dimension": "integration_difficulty",
         "support": {
-          "team_continuity_risk": true
+          "outside_experience": true
         },
-        "reasoning": "The fact that team continuity risk is high (team_continuity_risk=true) suggests that External Hire may struggle to maintain a stable team, negatively impacting Team Continuity and Morale.",
+        "reasoning": "External Hire's outside experience may lead to difficulties in integrating with the existing team during the critical product transition, negatively impacting team continuity and morale.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -180,151 +155,110 @@
         "claim": "OPTION_A",
         "dimension": "team_continuity",
         "support": {
-          "existing_relationships": true,
-          "codebase_familiarity": true,
-          "culture_familiarity": true
+          "existing_relationships": true
         },
-        "reasoning": "The employee's existing relationships with team members (existing_relationships=true) and their familiarity with the codebase (codebase_familiarity=true) and culture (culture_familiarity=true) ensure a smooth transition and maintain team continuity.",
+        "reasoning": "The existing relationships within the team will be maintained, ensuring a smoother transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4240506329113924,
-        "score": 0.2841139240506329
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "morale",
+        "dimension": "team_morale",
         "support": {
-          "team_experience": 4,
-          "existing_relationships": true
+          "familiarity_with_codebase": true,
+          "familiarity_with_culture": true
         },
-        "reasoning": "The employee's experience working with the team (team_experience=4) and their existing relationships with team members (existing_relationships=true) contribute to a positive morale and team cohesion.",
+        "reasoning": "Familiarity with the codebase and team culture will help maintain team morale during the transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.83
+        "score": 0.92
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "team_lead_experience",
+        "dimension": "continuity",
         "support": {
-          "team_lead_experience": 6
+          "team_leading_experience": true
         },
-        "reasoning": "A team lead with 6 years of experience can provide continuity and stability to the team.",
-        "status": "defeated",
+        "reasoning": "The fact that the candidate has team leading experience demonstrates their ability to integrate with the existing team and contribute to continuity.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.1981132075471698,
-        "score": 0.0
+        "base_strength": 0.88,
+        "survival_factor": 0.5146198830409356,
+        "score": 0.45286549707602336
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "outside_perspective",
+        "dimension": "morale",
         "support": {
-          "outside_perspective": true
+          "fresh_perspective": true
         },
-        "reasoning": "An outside perspective can bring new ideas and fresh approaches to the team, improving morale.",
+        "reasoning": "A fresh perspective can bring new ideas and enthusiasm, which can positively impact team morale.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.58,
-        "survival_factor": 0.40559440559440557,
-        "score": 0.23524475524475522
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "successful_transitions",
-        "support": {
-          "successful_transitions": true
-        },
-        "reasoning": "A history of successful transitions suggests that the team can adapt to new members and maintain morale.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.91,
-        "survival_factor": 0.5170454545454546,
-        "score": 0.4705113636363637
+        "base_strength": 0.75,
+        "survival_factor": 0.4411764705882353,
+        "score": 0.33088235294117646
       }
     ],
     "all_attacks": [
       {
         "id": "ATK_001",
         "attacker_id": "ARG_A_001",
-        "target_argument_id": "ARG_B_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (team_continuity, rel=0.67) preferred over ARG_B_001 (team_lead_experience, rel=0.21) on criterion 'Team Continuity and Morale'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (team_continuity, rel=0.95) preferred over ARG_B_002 (morale, rel=0.75) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_002",
         "attacker_id": "ARG_A_002",
-        "target_argument_id": "ARG_B_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_A_002 (morale, rel=0.83) preferred over ARG_B_001 (team_lead_experience, rel=0.21) on criterion 'Team Continuity and Morale'"
+        "strength": 0.92,
+        "label": "ARG_A_002 (team_morale, rel=0.92) preferred over ARG_B_002 (morale, rel=0.75) on criterion 'team continuity and morale during a critical product transition'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_A_002",
-        "target_argument_id": "ARG_B_002",
-        "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_A_002 (morale, rel=0.83) preferred over ARG_B_002 (outside_perspective, rel=0.58) on criterion 'Team Continuity and Morale'"
-      },
-      {
-        "id": "ATK_004",
-        "attacker_id": "ARG_B_003",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "preference",
-        "strength": 0.91,
-        "label": "ARG_B_003 (successful_transitions, rel=0.91) preferred over ARG_A_001 (team_continuity, rel=0.67) on criterion 'Team Continuity and Morale'"
-      },
-      {
-        "id": "ATK_005",
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (team_continuity, rel=0.85) targets ARG_B_001 (team_lead_experience, rel=0.21) of OPTION_B"
+        "strength": 0.83,
+        "label": "OPP_B_001 (integration_difficulty, rel=0.83) targets ARG_B_001 (continuity, rel=0.88) of OPTION_B"
       },
       {
-        "id": "ATK_006",
+        "id": "ATK_004",
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_002",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (team_continuity, rel=0.85) targets ARG_B_002 (outside_perspective, rel=0.58) of OPTION_B"
-      },
-      {
-        "id": "ATK_007",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_003",
-        "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (team_continuity, rel=0.85) targets ARG_B_003 (successful_transitions, rel=0.91) of OPTION_B"
+        "strength": 0.83,
+        "label": "OPP_B_001 (integration_difficulty, rel=0.83) targets ARG_B_002 (morale, rel=0.75) of OPTION_B"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "team_continuity",
+        "dimension": "integration_difficulty",
         "support": {
-          "team_continuity_risk": true
+          "outside_experience": true
         },
-        "reasoning": "The fact that team continuity risk is high (team_continuity_risk=true) suggests that External Hire may struggle to maintain a stable team, negatively impacting Team Continuity and Morale.",
+        "reasoning": "External Hire's outside experience may lead to difficulties in integrating with the existing team during the critical product transition, negatively impacting team continuity and morale.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -332,19 +266,11 @@
     "attack_relations": [
       [
         "ARG_A_001",
-        "ARG_B_001"
-      ],
-      [
-        "ARG_A_002",
-        "ARG_B_001"
+        "ARG_B_002"
       ],
       [
         "ARG_A_002",
         "ARG_B_002"
-      ],
-      [
-        "ARG_B_003",
-        "ARG_A_001"
       ],
       [
         "OPP_B_001",
@@ -353,10 +279,6 @@
       [
         "OPP_B_001",
         "ARG_B_002"
-      ],
-      [
-        "OPP_B_001",
-        "ARG_B_003"
       ]
     ],
     "accepted_arguments": [
@@ -365,106 +287,86 @@
         "claim": "OPTION_A",
         "dimension": "team_continuity",
         "support": {
-          "existing_relationships": true,
-          "codebase_familiarity": true,
-          "culture_familiarity": true
+          "existing_relationships": true
         },
-        "reasoning": "The employee's existing relationships with team members (existing_relationships=true) and their familiarity with the codebase (codebase_familiarity=true) and culture (culture_familiarity=true) ensure a smooth transition and maintain team continuity.",
+        "reasoning": "The existing relationships within the team will be maintained, ensuring a smoother transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4240506329113924,
-        "score": 0.2841139240506329
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "morale",
+        "dimension": "team_morale",
         "support": {
-          "team_experience": 4,
-          "existing_relationships": true
+          "familiarity_with_codebase": true,
+          "familiarity_with_culture": true
         },
-        "reasoning": "The employee's experience working with the team (team_experience=4) and their existing relationships with team members (existing_relationships=true) contribute to a positive morale and team cohesion.",
+        "reasoning": "Familiarity with the codebase and team culture will help maintain team morale during the transition.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.83
+        "score": 0.92
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "continuity",
+        "support": {
+          "team_leading_experience": true
+        },
+        "reasoning": "The fact that the candidate has team leading experience demonstrates their ability to integrate with the existing team and contribute to continuity.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 0.5146198830409356,
+        "score": 0.45286549707602336
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "outside_perspective",
+        "dimension": "morale",
         "support": {
-          "outside_perspective": true
+          "fresh_perspective": true
         },
-        "reasoning": "An outside perspective can bring new ideas and fresh approaches to the team, improving morale.",
+        "reasoning": "A fresh perspective can bring new ideas and enthusiasm, which can positively impact team morale.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.58,
-        "survival_factor": 0.40559440559440557,
-        "score": 0.23524475524475522
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "successful_transitions",
-        "support": {
-          "successful_transitions": true
-        },
-        "reasoning": "A history of successful transitions suggests that the team can adapt to new members and maintain morale.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.91,
-        "survival_factor": 0.5170454545454546,
-        "score": 0.4705113636363637
+        "base_strength": 0.75,
+        "survival_factor": 0.4411764705882353,
+        "score": 0.33088235294117646
       }
     ],
-    "defeated_arguments": [
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "team_lead_experience",
-        "support": {
-          "team_lead_experience": 6
-        },
-        "reasoning": "A team lead with 6 years of experience can provide continuity and stability to the team.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.1981132075471698,
-        "score": 0.0
-      }
-    ],
+    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
           "ARG_A_002",
-          "ARG_B_002",
-          "ARG_B_003"
+          "ARG_B_001",
+          "ARG_B_002"
         ],
-        "defeated": [
-          "ARG_B_001"
-        ]
+        "defeated": []
       }
     ],
     "decision": "OPTION_A",
     "decision_label": "Internal Promotion",
-    "justification": "Based on the decision criterion of Team Continuity and Morale, I recommend choosing Internal Promotion. The strongest reason for this choice is that an internal promotion ensures a smooth transition and maintains team continuity, thanks to the employee's existing relationships with team members, familiarity with the codebase, and culture. While External Hire can bring new ideas and fresh approaches, it also risks disrupting team continuity, which is a significant concern given the high risk of team continuity issues. This was a clear win for Internal Promotion.",
-    "option_a_total_score": 1.1141139240506328,
-    "option_b_total_score": 0.7057561188811189
+    "justification": "Based on the decision criterion of team continuity and morale during a critical product transition, I recommend choosing Internal Promotion. The strongest reason for this choice is that Internal Promotion will maintain the existing relationships within the team, ensuring a smoother transition. While External Hire's candidate has team leading experience, which can contribute to continuity, there is a notable risk of integration difficulties, which could negatively impact team continuity and morale. This was a clear win for Internal Promotion.",
+    "option_a_total_score": 1.87,
+    "option_b_total_score": 0.7837478500171998
   },
   "metadata": {
-    "input_tokens": 5245,
-    "output_tokens": 1099,
-    "total_tokens": 6344,
+    "input_tokens": 5287,
+    "output_tokens": 851,
+    "total_tokens": 6138,
     "llm_calls": 7
   }
 }

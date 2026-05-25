@@ -27,9 +27,9 @@
     "case_id": "CASE_001",
     "option_a_label": "Lease from FleetCo",
     "option_b_label": "Buy from RentMax",
-    "decision_criterion": "Total cost over the next five years",
+    "decision_criterion": "total cost over the next five years",
     "option_a_facts": {
-      "monthly_lease": {
+      "lease_cost": {
         "value": 80000,
         "polarity": "supporting"
       },
@@ -37,17 +37,17 @@
         "value": true,
         "polarity": "supporting"
       },
-      "replacement_vehicles_on_demand": {
+      "replacement_vehicles_available": {
         "value": true,
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
-      "upfront_purchase": {
+      "purchase_cost": {
         "value": 6000000,
         "polarity": "opposing"
       },
-      "maintenance_costs": {
+      "maintenance_cost": {
         "value": 200000,
         "polarity": "opposing"
       },
@@ -62,15 +62,45 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "total_cost",
+        "dimension": "initial_outlay",
         "support": {
-          "upfront_purchase": 6000000
+          "purchase_cost": 6000000
         },
-        "reasoning": "The high upfront purchase cost of 6 million dollars directly contributes to the total cost over the next five years.",
+        "reasoning": "The high purchase cost of 6 million dollars is a significant upfront expense that contributes to the total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
         "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ongoing_expenses",
+        "support": {
+          "maintenance_cost": 200000
+        },
+        "reasoning": "The high maintenance cost of 200 thousand dollars per year is a recurring expense that adds to the total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "long_term_expenses",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The vehicle's depreciation rate of 20% over the next five years means that a significant portion of its initial value will be lost, contributing to the total cost.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -81,15 +111,45 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "total_cost",
+        "dimension": "initial_outlay",
         "support": {
-          "upfront_purchase": 6000000
+          "purchase_cost": 6000000
         },
-        "reasoning": "The high upfront purchase cost of 6 million dollars directly contributes to the total cost over the next five years.",
+        "reasoning": "The high purchase cost of 6 million dollars is a significant upfront expense that contributes to the total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
         "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ongoing_expenses",
+        "support": {
+          "maintenance_cost": 200000
+        },
+        "reasoning": "The high maintenance cost of 200 thousand dollars per year is a recurring expense that adds to the total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "long_term_expenses",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The vehicle's depreciation rate of 20% over the next five years means that a significant portion of its initial value will be lost, contributing to the total cost.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -104,16 +164,16 @@
         "defeated": []
       }
     ],
-    "decision": "OPTION_A",
-    "decision_label": "Lease from FleetCo",
-    "justification": "Based on the decision criterion of total cost over the next five years, I recommend leasing from FleetCo. The strongest reason for this recommendation is that the upfront purchase cost of buying from RentMax is a significant burden that directly contributes to the total cost over the next five years. While the high upfront purchase cost is a notable weakness of buying from RentMax, it's worth noting that leasing from FleetCo doesn't entirely avoid costs, but it may provide more flexibility in managing expenses. This was a clear win for leasing from FleetCo.",
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "No defensible recommendation can be made: every constructive argument on both sides was defeated by attacks, leaving no surviving evidence to ground a decision on the stated criterion.",
     "option_a_total_score": 0,
     "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 2995,
-    "output_tokens": 553,
-    "total_tokens": 3548,
-    "llm_calls": 5
+    "input_tokens": 2936,
+    "output_tokens": 639,
+    "total_tokens": 3575,
+    "llm_calls": 4
   }
 }

@@ -25,7 +25,7 @@
     "case_id": "CASE_001",
     "option_a_label": "Kafka",
     "option_b_label": "RabbitMQ",
-    "decision_criterion": "sustaining high-throughput event streaming",
+    "decision_criterion": "sustaining high-throughput event streaming above one million events per second",
     "option_a_facts": {
       "log_based_architecture": {
         "value": true,
@@ -36,25 +36,29 @@
         "polarity": "supporting"
       },
       "production_deployments": {
-        "value": "tens of millions",
+        "value": "tens of millions of events per second",
         "polarity": "supporting"
       },
       "sustained_throughput": {
-        "value": "above one million",
+        "value": "above one million events per second",
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
-      "low_latency": {
+      "low_latency_task_queues": {
         "value": true,
         "polarity": "supporting"
       },
-      "operationally_simpler": {
+      "operational_simplicity": {
         "value": true,
         "polarity": "supporting"
+      },
+      "production_throughput": {
+        "value": "50,000 messages per second",
+        "polarity": "opposing"
       },
       "sustained_throughput": {
-        "value": "up to 50000",
+        "value": "below one million events per second",
         "polarity": "opposing"
       }
     },
@@ -67,43 +71,29 @@
           "log_based_architecture": true,
           "horizontal_partitioning": true
         },
-        "reasoning": "Kafka's log-based architecture and horizontal partitioning enable it to handle large volumes of data and scale horizontally.",
+        "reasoning": "Kafka's log-based architecture and horizontal partitioning enable it to handle large volumes of data, supporting high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
         "dimension": "performance",
         "support": {
-          "sustained_throughput": "above one million"
+          "sustained_throughput": "above one million events per second",
+          "production_deployments": "tens of millions of events per second"
         },
-        "reasoning": "Kafka's sustained throughput of above one million events per second makes it suitable for high-throughput event streaming.",
+        "reasoning": "Kafka has demonstrated sustained throughput above one million events per second and production deployments handling tens of millions of events per second, showcasing its ability to sustain high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.98,
         "survival_factor": 1.0,
         "score": 0.98
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "reliability",
-        "support": {
-          "production_deployments": "tens of millions"
-        },
-        "reasoning": "Kafka's production deployments in tens of millions demonstrate its reliability and ability to handle large-scale event streaming workloads.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.43,
-        "survival_factor": 1.0,
-        "score": 0.43
       }
     ],
     "option_b_arguments": [
@@ -112,14 +102,14 @@
         "claim": "OPTION_B",
         "dimension": "low_latency",
         "support": {
-          "low_latency": true
+          "low_latency_task_queues": true
         },
-        "reasoning": "RabbitMQ's low latency enables high-throughput event streaming.",
+        "reasoning": "RabbitMQ's low_latency_task_queues=true allows for low-latency processing, which is essential for sustaining high-throughput event streaming.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.22222222222222224,
+        "base_strength": 0.2,
+        "survival_factor": 0.16949152542372883,
         "score": 0.0
       },
       {
@@ -127,14 +117,14 @@
         "claim": "OPTION_B",
         "dimension": "operational_simplicity",
         "support": {
-          "operationally_simpler": true
+          "operational_simplicity": true
         },
-        "reasoning": "RabbitMQ's operational simplicity makes it easier to manage high-throughput event streaming.",
+        "reasoning": "RabbitMQ's operational_simplicity=true makes it easier to manage and maintain, reducing the complexity of sustaining high-throughput event streaming.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.18,
-        "survival_factor": 0.15517241379310345,
+        "base_strength": 0.3,
+        "survival_factor": 0.234375,
         "score": 0.0
       }
     ],
@@ -144,13 +134,13 @@
         "claim": "OPTION_B",
         "dimension": "throughput_capacity",
         "support": {
-          "sustained_throughput": "up to 50000"
+          "production_throughput": "50,000 messages per second"
         },
-        "reasoning": "The fact that sustained throughput is limited to up to 50000 directly undermines RabbitMQ's ability to sustain high-throughput event streaming.",
+        "reasoning": "RabbitMQ's production throughput of 50,000 messages per second is significantly lower than the required one million events per second, indicating a capacity limitation that undermines its ability to sustain high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -164,22 +154,23 @@
           "log_based_architecture": true,
           "horizontal_partitioning": true
         },
-        "reasoning": "Kafka's log-based architecture and horizontal partitioning enable it to handle large volumes of data and scale horizontally.",
+        "reasoning": "Kafka's log-based architecture and horizontal partitioning enable it to handle large volumes of data, supporting high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
         "dimension": "performance",
         "support": {
-          "sustained_throughput": "above one million"
+          "sustained_throughput": "above one million events per second",
+          "production_deployments": "tens of millions of events per second"
         },
-        "reasoning": "Kafka's sustained throughput of above one million events per second makes it suitable for high-throughput event streaming.",
+        "reasoning": "Kafka has demonstrated sustained throughput above one million events per second and production deployments handling tens of millions of events per second, showcasing its ability to sustain high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -188,33 +179,18 @@
         "score": 0.98
       },
       {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "reliability",
-        "support": {
-          "production_deployments": "tens of millions"
-        },
-        "reasoning": "Kafka's production deployments in tens of millions demonstrate its reliability and ability to handle large-scale event streaming workloads.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.43,
-        "survival_factor": 1.0,
-        "score": 0.43
-      },
-      {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
         "dimension": "low_latency",
         "support": {
-          "low_latency": true
+          "low_latency_task_queues": true
         },
-        "reasoning": "RabbitMQ's low latency enables high-throughput event streaming.",
+        "reasoning": "RabbitMQ's low_latency_task_queues=true allows for low-latency processing, which is essential for sustaining high-throughput event streaming.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.22222222222222224,
+        "base_strength": 0.2,
+        "survival_factor": 0.16949152542372883,
         "score": 0.0
       },
       {
@@ -222,14 +198,14 @@
         "claim": "OPTION_B",
         "dimension": "operational_simplicity",
         "support": {
-          "operationally_simpler": true
+          "operational_simplicity": true
         },
-        "reasoning": "RabbitMQ's operational simplicity makes it easier to manage high-throughput event streaming.",
+        "reasoning": "RabbitMQ's operational_simplicity=true makes it easier to manage and maintain, reducing the complexity of sustaining high-throughput event streaming.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.18,
-        "survival_factor": 0.15517241379310345,
+        "base_strength": 0.3,
+        "survival_factor": 0.234375,
         "score": 0.0
       }
     ],
@@ -239,16 +215,16 @@
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (scalability, rel=0.67) preferred over ARG_B_001 (low_latency, rel=0.28) on criterion 'sustaining high-throughput event streaming'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (scalability, rel=0.85) preferred over ARG_B_001 (low_latency, rel=0.20) on criterion 'sustaining high-throughput event streaming above one million events per second'"
       },
       {
         "id": "ATK_002",
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (scalability, rel=0.67) preferred over ARG_B_002 (operational_simplicity, rel=0.18) on criterion 'sustaining high-throughput event streaming'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (scalability, rel=0.85) preferred over ARG_B_002 (operational_simplicity, rel=0.30) on criterion 'sustaining high-throughput event streaming above one million events per second'"
       },
       {
         "id": "ATK_003",
@@ -256,7 +232,7 @@
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
         "strength": 0.98,
-        "label": "ARG_A_002 (performance, rel=0.98) preferred over ARG_B_001 (low_latency, rel=0.28) on criterion 'sustaining high-throughput event streaming'"
+        "label": "ARG_A_002 (performance, rel=0.98) preferred over ARG_B_001 (low_latency, rel=0.20) on criterion 'sustaining high-throughput event streaming above one million events per second'"
       },
       {
         "id": "ATK_004",
@@ -264,39 +240,23 @@
         "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
         "strength": 0.98,
-        "label": "ARG_A_002 (performance, rel=0.98) preferred over ARG_B_002 (operational_simplicity, rel=0.18) on criterion 'sustaining high-throughput event streaming'"
+        "label": "ARG_A_002 (performance, rel=0.98) preferred over ARG_B_002 (operational_simplicity, rel=0.30) on criterion 'sustaining high-throughput event streaming above one million events per second'"
       },
       {
         "id": "ATK_005",
-        "attacker_id": "ARG_A_003",
+        "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_001",
-        "attack_type": "preference",
-        "strength": 0.43,
-        "label": "ARG_A_003 (reliability, rel=0.43) preferred over ARG_B_001 (low_latency, rel=0.28) on criterion 'sustaining high-throughput event streaming'"
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_B_001 (throughput_capacity, rel=0.92) targets ARG_B_001 (low_latency, rel=0.20) of OPTION_B"
       },
       {
         "id": "ATK_006",
-        "attacker_id": "ARG_A_003",
-        "target_argument_id": "ARG_B_002",
-        "attack_type": "preference",
-        "strength": 0.43,
-        "label": "ARG_A_003 (reliability, rel=0.43) preferred over ARG_B_002 (operational_simplicity, rel=0.18) on criterion 'sustaining high-throughput event streaming'"
-      },
-      {
-        "id": "ATK_007",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (throughput_capacity, rel=0.85) targets ARG_B_001 (low_latency, rel=0.28) of OPTION_B"
-      },
-      {
-        "id": "ATK_008",
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_002",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (throughput_capacity, rel=0.85) targets ARG_B_002 (operational_simplicity, rel=0.18) of OPTION_B"
+        "strength": 0.92,
+        "label": "OPP_B_001 (throughput_capacity, rel=0.92) targets ARG_B_002 (operational_simplicity, rel=0.30) of OPTION_B"
       }
     ],
     "all_opposing_claims": [
@@ -305,13 +265,13 @@
         "claim": "OPTION_B",
         "dimension": "throughput_capacity",
         "support": {
-          "sustained_throughput": "up to 50000"
+          "production_throughput": "50,000 messages per second"
         },
-        "reasoning": "The fact that sustained throughput is limited to up to 50000 directly undermines RabbitMQ's ability to sustain high-throughput event streaming.",
+        "reasoning": "RabbitMQ's production throughput of 50,000 messages per second is significantly lower than the required one million events per second, indicating a capacity limitation that undermines its ability to sustain high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -334,14 +294,6 @@
         "ARG_B_002"
       ],
       [
-        "ARG_A_003",
-        "ARG_B_001"
-      ],
-      [
-        "ARG_A_003",
-        "ARG_B_002"
-      ],
-      [
         "OPP_B_001",
         "ARG_B_001"
       ],
@@ -359,43 +311,29 @@
           "log_based_architecture": true,
           "horizontal_partitioning": true
         },
-        "reasoning": "Kafka's log-based architecture and horizontal partitioning enable it to handle large volumes of data and scale horizontally.",
+        "reasoning": "Kafka's log-based architecture and horizontal partitioning enable it to handle large volumes of data, supporting high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
         "dimension": "performance",
         "support": {
-          "sustained_throughput": "above one million"
+          "sustained_throughput": "above one million events per second",
+          "production_deployments": "tens of millions of events per second"
         },
-        "reasoning": "Kafka's sustained throughput of above one million events per second makes it suitable for high-throughput event streaming.",
+        "reasoning": "Kafka has demonstrated sustained throughput above one million events per second and production deployments handling tens of millions of events per second, showcasing its ability to sustain high-throughput event streaming.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.98,
         "survival_factor": 1.0,
         "score": 0.98
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "reliability",
-        "support": {
-          "production_deployments": "tens of millions"
-        },
-        "reasoning": "Kafka's production deployments in tens of millions demonstrate its reliability and ability to handle large-scale event streaming workloads.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.43,
-        "survival_factor": 1.0,
-        "score": 0.43
       }
     ],
     "defeated_arguments": [
@@ -404,14 +342,14 @@
         "claim": "OPTION_B",
         "dimension": "low_latency",
         "support": {
-          "low_latency": true
+          "low_latency_task_queues": true
         },
-        "reasoning": "RabbitMQ's low latency enables high-throughput event streaming.",
+        "reasoning": "RabbitMQ's low_latency_task_queues=true allows for low-latency processing, which is essential for sustaining high-throughput event streaming.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.22222222222222224,
+        "base_strength": 0.2,
+        "survival_factor": 0.16949152542372883,
         "score": 0.0
       },
       {
@@ -419,14 +357,14 @@
         "claim": "OPTION_B",
         "dimension": "operational_simplicity",
         "support": {
-          "operationally_simpler": true
+          "operational_simplicity": true
         },
-        "reasoning": "RabbitMQ's operational simplicity makes it easier to manage high-throughput event streaming.",
+        "reasoning": "RabbitMQ's operational_simplicity=true makes it easier to manage and maintain, reducing the complexity of sustaining high-throughput event streaming.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.18,
-        "survival_factor": 0.15517241379310345,
+        "base_strength": 0.3,
+        "survival_factor": 0.234375,
         "score": 0.0
       }
     ],
@@ -435,8 +373,7 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
-          "ARG_A_002",
-          "ARG_A_003"
+          "ARG_A_002"
         ],
         "defeated": [
           "ARG_B_001",
@@ -446,14 +383,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "Kafka",
-    "justification": "Based on the decision criterion of sustaining high-throughput event streaming, I recommend choosing Kafka. The strongest reason for this recommendation is Kafka's ability to handle large volumes of data and scale horizontally, thanks to its log-based architecture and horizontal partitioning. This is particularly important for high-throughput event streaming, where the system needs to be able to handle a large number of events per second.\n\nRabbitMQ also had some points going for it, including its low latency, which could be beneficial for high-throughput event streaming. However, its limited sustained throughput of up to 50,000 directly undermines its ability to sustain high-throughput event streaming, making it a less suitable choice for this criterion. This was a clear win for Kafka, with its superior scalability and performance making it the better choice for sustaining high-throughput event streaming.",
-    "option_a_total_score": 2.08,
+    "justification": "Based on the decision criterion of sustaining high-throughput event streaming above one million events per second, I recommend choosing Kafka. The strongest reason for this recommendation is Kafka's proven ability to sustain high-throughput event streaming, as demonstrated by its production deployments handling tens of millions of events per second. \n\nRabbitMQ, on the other hand, has a notable weakness in its throughput capacity, which is a critical dimension for sustaining high-throughput event streaming. Specifically, RabbitMQ's production throughput of 50,000 messages per second is significantly lower than the required one million events per second, indicating a capacity limitation that undermines its ability to meet this criterion. \n\nThis is a clear win for Kafka, as its strengths in scalability and performance far outweigh RabbitMQ's limitations in these areas.",
+    "option_a_total_score": 1.83,
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 5608,
-    "output_tokens": 1177,
-    "total_tokens": 6785,
-    "llm_calls": 8
+    "input_tokens": 5662,
+    "output_tokens": 1197,
+    "total_tokens": 6859,
+    "llm_calls": 7
   }
 }

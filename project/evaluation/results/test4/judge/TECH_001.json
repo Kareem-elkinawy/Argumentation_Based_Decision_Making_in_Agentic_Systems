@@ -28,9 +28,9 @@
     "case_id": "CASE_001",
     "option_a_label": "MongoDB",
     "option_b_label": "PostgreSQL",
-    "decision_criterion": "strong data consistency",
+    "decision_criterion": "strong data consistency for monetary transactions",
     "option_a_facts": {
-      "schema_flexibility": {
+      "flexible_schema": {
         "value": true,
         "polarity": "supporting"
       },
@@ -38,11 +38,11 @@
         "value": true,
         "polarity": "supporting"
       },
-      "consistency": {
-        "value": "eventual",
+      "eventual_consistency": {
+        "value": true,
         "polarity": "opposing"
       },
-      "acid_guarantees": {
+      "multi_document_acid_guarantees": {
         "value": "limited",
         "polarity": "opposing"
       }
@@ -57,11 +57,11 @@
         "polarity": "supporting"
       },
       "horizontal_scalability": {
-        "value": false,
+        "value": "less easily",
         "polarity": "opposing"
       },
       "schema_strictness": {
-        "value": "strict",
+        "value": "stricter",
         "polarity": "opposing"
       }
     },
@@ -69,11 +69,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "schema_adaptability",
+        "dimension": "schema_flexibility",
         "support": {
-          "schema_flexibility": true
+          "flexible_schema": true
         },
-        "reasoning": "MongoDB's flexible schema allows for easy adaptation to changing data structures, supporting strong data consistency.",
+        "reasoning": "MongoDB's flexible schema allows for easy adaptation to changing data structures, which is beneficial for handling complex monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -88,7 +88,7 @@
         "support": {
           "horizontal_scalability": true
         },
-        "reasoning": "MongoDB's horizontal scalability enables it to handle large amounts of data and scale with the application's needs, supporting strong data consistency.",
+        "reasoning": "MongoDB's horizontal scalability enables it to handle increased loads and large amounts of data, making it suitable for high-traffic financial applications.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -106,7 +106,7 @@
           "acid_compliance": true,
           "transactional_guarantees": "mature"
         },
-        "reasoning": "PostgreSQL's strong ACID compliance and transactional guarantees ensure data consistency.",
+        "reasoning": "PostgreSQL's strong ACID compliance and mature transactional guarantees ensure data consistency for monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -119,11 +119,11 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "data_consistency",
+        "dimension": "data_consistency_transactional",
         "support": {
-          "horizontal_scalability": false
+          "horizontal_scalability": "less easily"
         },
-        "reasoning": "PostgreSQL's inability to scale horizontally (horizontal_scalability=false) may lead to inconsistent data across distributed systems, compromising strong data consistency.",
+        "reasoning": "PostgreSQL's horizontal scalability limitations may compromise its ability to maintain strong data consistency for concurrent monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -136,24 +136,9 @@
         "claim": "OPTION_A",
         "dimension": "consistency",
         "support": {
-          "consistency": "eventual"
+          "eventual_consistency": true
         },
-        "reasoning": "MongoDB's eventual consistency model undermines strong data consistency by allowing data to be temporarily inconsistent across replicas.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_A_002",
-        "claim": "OPTION_A",
-        "dimension": "transactional_integrity",
-        "support": {
-          "acid_guarantees": "limited"
-        },
-        "reasoning": "MongoDB's limited ACID guarantees compromise strong data consistency by failing to ensure atomicity, consistency, isolation, and durability in all transactions.",
+        "reasoning": "MongoDB's eventual consistency model may lead to data inconsistencies in monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -166,11 +151,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "schema_adaptability",
+        "dimension": "schema_flexibility",
         "support": {
-          "schema_flexibility": true
+          "flexible_schema": true
         },
-        "reasoning": "MongoDB's flexible schema allows for easy adaptation to changing data structures, supporting strong data consistency.",
+        "reasoning": "MongoDB's flexible schema allows for easy adaptation to changing data structures, which is beneficial for handling complex monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -185,7 +170,7 @@
         "support": {
           "horizontal_scalability": true
         },
-        "reasoning": "MongoDB's horizontal scalability enables it to handle large amounts of data and scale with the application's needs, supporting strong data consistency.",
+        "reasoning": "MongoDB's horizontal scalability enables it to handle increased loads and large amounts of data, making it suitable for high-traffic financial applications.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -201,7 +186,7 @@
           "acid_compliance": true,
           "transactional_guarantees": "mature"
         },
-        "reasoning": "PostgreSQL's strong ACID compliance and transactional guarantees ensure data consistency.",
+        "reasoning": "PostgreSQL's strong ACID compliance and mature transactional guarantees ensure data consistency for monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -215,11 +200,11 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "data_consistency",
+        "dimension": "data_consistency_transactional",
         "support": {
-          "horizontal_scalability": false
+          "horizontal_scalability": "less easily"
         },
-        "reasoning": "PostgreSQL's inability to scale horizontally (horizontal_scalability=false) may lead to inconsistent data across distributed systems, compromising strong data consistency.",
+        "reasoning": "PostgreSQL's horizontal scalability limitations may compromise its ability to maintain strong data consistency for concurrent monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -232,24 +217,9 @@
         "claim": "OPTION_A",
         "dimension": "consistency",
         "support": {
-          "consistency": "eventual"
+          "eventual_consistency": true
         },
-        "reasoning": "MongoDB's eventual consistency model undermines strong data consistency by allowing data to be temporarily inconsistent across replicas.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_A_002",
-        "claim": "OPTION_A",
-        "dimension": "transactional_integrity",
-        "support": {
-          "acid_guarantees": "limited"
-        },
-        "reasoning": "MongoDB's limited ACID guarantees compromise strong data consistency by failing to ensure atomicity, consistency, isolation, and durability in all transactions.",
+        "reasoning": "MongoDB's eventual consistency model may lead to data inconsistencies in monetary transactions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -273,9 +243,9 @@
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 2820,
-    "output_tokens": 637,
-    "total_tokens": 3457,
-    "llm_calls": 5
+    "input_tokens": 3501,
+    "output_tokens": 756,
+    "total_tokens": 4257,
+    "llm_calls": 6
   }
 }

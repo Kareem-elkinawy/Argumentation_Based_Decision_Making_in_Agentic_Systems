@@ -28,111 +28,69 @@
     "case_id": "CASE_001",
     "option_a_label": "Candidate Alpha",
     "option_b_label": "Candidate Beta",
-    "decision_criterion": "production experience and reliability",
+    "decision_criterion": "shipping existing models reliably into production",
     "option_a_facts": {
-      "education": {
-        "value": "PhD",
-        "polarity": "supporting"
-      },
-      "research_publications": {
-        "value": "strong",
+      "research_background": {
+        "value": "PhD in statistics with strong publications in causal inference",
         "polarity": "supporting"
       },
       "theoretical_depth": {
-        "value": "deep",
+        "value": "deep theoretical depth in experimental design",
         "polarity": "supporting"
       },
-      "production_experience": {
-        "value": false,
+      "deployment_experience": {
+        "value": "never deployed a model to production",
         "polarity": "opposing"
       },
-      "research_focus": {
-        "value": true,
-        "polarity": "supporting"
+      "focus": {
+        "value": "research-focused",
+        "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "education": {
-        "value": "master's",
-        "polarity": "opposing"
-      },
-      "research_publications": {
-        "value": "limited",
-        "polarity": "opposing"
-      },
-      "production_experience": {
-        "value": true,
+      "deployment_experience": {
+        "value": "shipped a dozen production models at scale",
         "polarity": "supporting"
       },
       "mlops_experience": {
-        "value": true,
+        "value": "deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment",
         "polarity": "supporting"
       },
-      "model_serving_infrastructure": {
-        "value": true,
-        "polarity": "supporting"
+      "education": {
+        "value": "master's degree",
+        "polarity": "opposing"
       }
     },
     "option_a_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "theoretical_depth",
+        "dimension": "research_ability",
         "support": {
-          "theoretical_depth": "deep"
+          "research_background": "PhD in statistics with strong publications in causal inference"
         },
-        "reasoning": "Candidate Alpha's deep theoretical understanding demonstrates a strong foundation for production experience and reliability.",
-        "status": "defeated",
+        "reasoning": "Candidate Alpha's PhD in statistics with strong publications in causal inference demonstrates a strong research background, indicating ability to develop reliable models.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.22,
-        "survival_factor": 0.18333333333333335,
-        "score": 0.0
+        "base_strength": 0.92,
+        "survival_factor": 0.5,
+        "score": 0.46
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "research_focus",
+        "dimension": "theoretical_understanding",
         "support": {
-          "research_focus": true
+          "theoretical_depth": "deep theoretical depth in experimental design"
         },
-        "reasoning": "Candidate Alpha's research focus indicates a commitment to producing reliable and effective solutions.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.2949640287769784,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "research_publications",
-        "support": {
-          "research_publications": "strong"
-        },
-        "reasoning": "Candidate Alpha's strong research publications showcase their ability to produce high-quality work, contributing to reliability.",
+        "reasoning": "Candidate Alpha's deep theoretical depth in experimental design shows a strong grasp of theoretical concepts, essential for reliable model deployment.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4060606060606061,
-        "score": 0.2720606060606061
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "education",
-        "support": {
-          "education": "PhD"
-        },
-        "reasoning": "Candidate Alpha's PhD education demonstrates a high level of expertise and knowledge, essential for reliable production.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.46448087431693985,
-        "score": 0.39480874316939885
+        "base_strength": 0.88,
+        "survival_factor": 0.4888888888888889,
+        "score": 0.43022222222222223
       }
     ],
     "option_b_arguments": [],
@@ -140,45 +98,45 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "production_experience",
+        "dimension": "production_readiness",
         "support": {
-          "education": "master's"
+          "education": "master's degree"
         },
-        "reasoning": "A master's degree may not provide sufficient preparation for hands-on production experience, which is crucial for reliability.",
+        "reasoning": "A master's degree may not provide sufficient experience or training for shipping existing models reliably into production.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.42,
-        "survival_factor": 1.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_002",
-        "claim": "OPTION_B",
-        "dimension": "reliability",
-        "support": {
-          "research_publications": "limited"
-        },
-        "reasoning": "Limited research publications suggest a lack of rigorous testing and validation, which are essential for ensuring reliability.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.74,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "production_experience",
+        "dimension": "deployment_experience",
         "support": {
-          "production_experience": false
+          "deployment_experience": "never deployed a model to production"
         },
-        "reasoning": "The fact that Candidate Alpha has no production experience directly undermines its ability to deliver reliable results on the criterion of production experience and reliability.",
+        "reasoning": "Candidate Alpha's lack of deployment experience directly undermines its ability to ship existing models reliably into production.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.98,
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "research_focus",
+        "support": {
+          "focus": "research-focused"
+        },
+        "reasoning": "Candidate Alpha's research-focused approach may not prioritize the reliability and stability required for shipping models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.41,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -187,62 +145,32 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "theoretical_depth",
+        "dimension": "research_ability",
         "support": {
-          "theoretical_depth": "deep"
+          "research_background": "PhD in statistics with strong publications in causal inference"
         },
-        "reasoning": "Candidate Alpha's deep theoretical understanding demonstrates a strong foundation for production experience and reliability.",
-        "status": "defeated",
+        "reasoning": "Candidate Alpha's PhD in statistics with strong publications in causal inference demonstrates a strong research background, indicating ability to develop reliable models.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.22,
-        "survival_factor": 0.18333333333333335,
-        "score": 0.0
+        "base_strength": 0.92,
+        "survival_factor": 0.5,
+        "score": 0.46
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "research_focus",
+        "dimension": "theoretical_understanding",
         "support": {
-          "research_focus": true
+          "theoretical_depth": "deep theoretical depth in experimental design"
         },
-        "reasoning": "Candidate Alpha's research focus indicates a commitment to producing reliable and effective solutions.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.2949640287769784,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "research_publications",
-        "support": {
-          "research_publications": "strong"
-        },
-        "reasoning": "Candidate Alpha's strong research publications showcase their ability to produce high-quality work, contributing to reliability.",
+        "reasoning": "Candidate Alpha's deep theoretical depth in experimental design shows a strong grasp of theoretical concepts, essential for reliable model deployment.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4060606060606061,
-        "score": 0.2720606060606061
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "education",
-        "support": {
-          "education": "PhD"
-        },
-        "reasoning": "Candidate Alpha's PhD education demonstrates a high level of expertise and knowledge, essential for reliable production.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.46448087431693985,
-        "score": 0.39480874316939885
+        "base_strength": 0.88,
+        "survival_factor": 0.4888888888888889,
+        "score": 0.43022222222222223
       }
     ],
     "all_attacks": [
@@ -251,77 +179,77 @@
         "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.98,
-        "label": "OPP_A_001 (production_experience, rel=0.98) targets ARG_A_001 (theoretical_depth, rel=0.22) of OPTION_A"
+        "strength": 0.92,
+        "label": "OPP_A_001 (deployment_experience, rel=0.92) targets ARG_A_001 (research_ability, rel=0.92) of OPTION_A"
       },
       {
         "id": "ATK_002",
         "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.98,
-        "label": "OPP_A_001 (production_experience, rel=0.98) targets ARG_A_002 (research_focus, rel=0.41) of OPTION_A"
+        "strength": 0.92,
+        "label": "OPP_A_001 (deployment_experience, rel=0.92) targets ARG_A_002 (theoretical_understanding, rel=0.88) of OPTION_A"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_003",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.98,
-        "label": "OPP_A_001 (production_experience, rel=0.98) targets ARG_A_003 (research_publications, rel=0.67) of OPTION_A"
+        "strength": 0.41,
+        "label": "OPP_A_002 (research_focus, rel=0.41) targets ARG_A_001 (research_ability, rel=0.92) of OPTION_A"
       },
       {
         "id": "ATK_004",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_004",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.98,
-        "label": "OPP_A_001 (production_experience, rel=0.98) targets ARG_A_004 (education, rel=0.85) of OPTION_A"
+        "strength": 0.41,
+        "label": "OPP_A_002 (research_focus, rel=0.41) targets ARG_A_002 (theoretical_understanding, rel=0.88) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "production_experience",
+        "dimension": "production_readiness",
         "support": {
-          "education": "master's"
+          "education": "master's degree"
         },
-        "reasoning": "A master's degree may not provide sufficient preparation for hands-on production experience, which is crucial for reliability.",
+        "reasoning": "A master's degree may not provide sufficient experience or training for shipping existing models reliably into production.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.42,
-        "survival_factor": 1.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_002",
-        "claim": "OPTION_B",
-        "dimension": "reliability",
-        "support": {
-          "research_publications": "limited"
-        },
-        "reasoning": "Limited research publications suggest a lack of rigorous testing and validation, which are essential for ensuring reliability.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.74,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "production_experience",
+        "dimension": "deployment_experience",
         "support": {
-          "production_experience": false
+          "deployment_experience": "never deployed a model to production"
         },
-        "reasoning": "The fact that Candidate Alpha has no production experience directly undermines its ability to deliver reliable results on the criterion of production experience and reliability.",
+        "reasoning": "Candidate Alpha's lack of deployment experience directly undermines its ability to ship existing models reliably into production.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.98,
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "research_focus",
+        "support": {
+          "focus": "research-focused"
+        },
+        "reasoning": "Candidate Alpha's research-focused approach may not prioritize the reliability and stability required for shipping models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.41,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -336,101 +264,67 @@
         "ARG_A_002"
       ],
       [
-        "OPP_A_001",
-        "ARG_A_003"
+        "OPP_A_002",
+        "ARG_A_001"
       ],
       [
-        "OPP_A_001",
-        "ARG_A_004"
+        "OPP_A_002",
+        "ARG_A_002"
       ]
     ],
     "accepted_arguments": [
       {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "research_publications",
-        "support": {
-          "research_publications": "strong"
-        },
-        "reasoning": "Candidate Alpha's strong research publications showcase their ability to produce high-quality work, contributing to reliability.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.4060606060606061,
-        "score": 0.2720606060606061
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "education",
-        "support": {
-          "education": "PhD"
-        },
-        "reasoning": "Candidate Alpha's PhD education demonstrates a high level of expertise and knowledge, essential for reliable production.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.46448087431693985,
-        "score": 0.39480874316939885
-      }
-    ],
-    "defeated_arguments": [
-      {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "theoretical_depth",
+        "dimension": "research_ability",
         "support": {
-          "theoretical_depth": "deep"
+          "research_background": "PhD in statistics with strong publications in causal inference"
         },
-        "reasoning": "Candidate Alpha's deep theoretical understanding demonstrates a strong foundation for production experience and reliability.",
-        "status": "defeated",
+        "reasoning": "Candidate Alpha's PhD in statistics with strong publications in causal inference demonstrates a strong research background, indicating ability to develop reliable models.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.22,
-        "survival_factor": 0.18333333333333335,
-        "score": 0.0
+        "base_strength": 0.92,
+        "survival_factor": 0.5,
+        "score": 0.46
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "research_focus",
+        "dimension": "theoretical_understanding",
         "support": {
-          "research_focus": true
+          "theoretical_depth": "deep theoretical depth in experimental design"
         },
-        "reasoning": "Candidate Alpha's research focus indicates a commitment to producing reliable and effective solutions.",
-        "status": "defeated",
+        "reasoning": "Candidate Alpha's deep theoretical depth in experimental design shows a strong grasp of theoretical concepts, essential for reliable model deployment.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.2949640287769784,
-        "score": 0.0
+        "base_strength": 0.88,
+        "survival_factor": 0.4888888888888889,
+        "score": 0.43022222222222223
       }
     ],
+    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
-          "ARG_A_003",
-          "ARG_A_004"
-        ],
-        "defeated": [
           "ARG_A_001",
           "ARG_A_002"
-        ]
+        ],
+        "defeated": []
       }
     ],
     "decision": "OPTION_A",
     "decision_label": "Candidate Alpha",
-    "justification": "Based on the decision criterion of production experience and reliability, I recommend Candidate Alpha. The strongest reason for this recommendation is Candidate Alpha's PhD education, which demonstrates a high level of expertise and knowledge essential for reliable production. \n\nWhile Candidate Beta has no arguments to support its case, it's worth noting that Candidate Alpha's lack of direct production experience is a notable weakness. This is a clear win for Candidate Alpha, as its strengths in education and research publications outweigh this weakness.",
-    "option_a_total_score": 0.666869349230005,
+    "justification": "Based on the decision criterion of shipping existing models reliably into production, I recommend Candidate Alpha. The strongest reason for this recommendation is Candidate Alpha's deep theoretical understanding of experimental design, which demonstrates a strong grasp of theoretical concepts essential for reliable model deployment.\n\nWhile Candidate Beta has no arguments in its favor, Candidate Alpha's strongest counter-point is its lack of deployment experience, which directly undermines its ability to ship existing models reliably into production. However, it's worth noting that Candidate Alpha's research-focused approach may not prioritize the reliability and stability required for shipping models into production, which is a notable weakness.\n\nThis is a clear win for Candidate Alpha, with its strong theoretical understanding and research background outweighing its lack of deployment experience.",
+    "option_a_total_score": 0.8902222222222222,
     "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 4708,
-    "output_tokens": 1079,
-    "total_tokens": 5787,
-    "llm_calls": 7
+    "input_tokens": 5466,
+    "output_tokens": 1090,
+    "total_tokens": 6556,
+    "llm_calls": 8
   }
 }

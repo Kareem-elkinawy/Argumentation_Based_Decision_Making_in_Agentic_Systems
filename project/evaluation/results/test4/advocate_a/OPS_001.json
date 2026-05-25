@@ -27,7 +27,7 @@
     "case_id": "CASE_001",
     "option_a_label": "SwiftShip",
     "option_b_label": "BudgetPost",
-    "decision_criterion": "on-time delivery reliability",
+    "decision_criterion": "on-time delivery reliability for next-day shipments",
     "option_a_facts": {
       "on_time_delivery_rate": {
         "value": 96,
@@ -37,8 +37,12 @@
         "value": 47,
         "polarity": "supporting"
       },
-      "automated_tracking": {
-        "value": true,
+      "next_day_coverage_percentage": {
+        "value": 94,
+        "polarity": "supporting"
+      },
+      "tracking_frequency": {
+        "value": "real-time",
         "polarity": "supporting"
       }
     },
@@ -49,15 +53,15 @@
       },
       "on_time_delivery_rate": {
         "value": 75,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
       "next_day_coverage_states": {
         "value": 30,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
-      "tracking_updates_frequency": {
-        "value": 1,
-        "polarity": "supporting"
+      "tracking_frequency": {
+        "value": "once per day",
+        "polarity": "opposing"
       }
     },
     "option_a_arguments": [],
@@ -65,100 +69,185 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "cost_per_parcel": 0.7
+        },
+        "reasoning": "A lower cost per parcel indicates cost-effectiveness, supporting BudgetPost's reliability for next-day shipments.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
         "dimension": "on_time_delivery",
         "support": {
           "on_time_delivery_rate": 75
         },
-        "reasoning": "The on-time delivery rate of 75% indicates a high level of reliability in meeting delivery deadlines.",
+        "reasoning": "A 75% on-time delivery rate is below the expected standard for next-day shipments, indicating a significant weakness in BudgetPost's reliability for this criterion.",
         "status": "accepted",
         "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
+        "argument_role": "opposing",
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.0
       },
       {
-        "id": "ARG_B_002",
+        "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "coverage",
+        "dimension": "geographic_coverage",
         "support": {
           "next_day_coverage_states": 30
         },
-        "reasoning": "BudgetPost covers 30 states with next-day delivery, indicating a strong presence and ability to meet tight delivery windows.",
+        "reasoning": "BudgetPost's limited next-day coverage in 30 states severely restricts its ability to meet the reliability requirement for on-time delivery across a wide geographic area.",
         "status": "accepted",
         "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
+        "argument_role": "opposing",
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.17
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "transparency",
+        "support": {
+          "tracking_frequency": "once per day"
+        },
+        "reasoning": "BudgetPost's infrequent tracking updates (once per day) compromise transparency and make it difficult for customers to track the status of their shipments, undermining trust in the company's reliability for on-time delivery.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
       }
     ],
-    "opposing_claims": [],
     "all_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "cost_per_parcel": 0.7
+        },
+        "reasoning": "A lower cost per parcel indicates cost-effectiveness, supporting BudgetPost's reliability for next-day shipments.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_B_001 (on_time_delivery, rel=0.95) targets ARG_B_001 (cost_effectiveness, rel=0.85) of OPTION_B"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_B_002 (geographic_coverage, rel=0.80) targets ARG_B_001 (cost_effectiveness, rel=0.85) of OPTION_B"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_B_003 (transparency, rel=0.60) targets ARG_B_001 (cost_effectiveness, rel=0.85) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
         "dimension": "on_time_delivery",
         "support": {
           "on_time_delivery_rate": 75
         },
-        "reasoning": "The on-time delivery rate of 75% indicates a high level of reliability in meeting delivery deadlines.",
+        "reasoning": "A 75% on-time delivery rate is below the expected standard for next-day shipments, indicating a significant weakness in BudgetPost's reliability for this criterion.",
         "status": "accepted",
         "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
+        "argument_role": "opposing",
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.0
       },
       {
-        "id": "ARG_B_002",
+        "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "coverage",
+        "dimension": "geographic_coverage",
         "support": {
           "next_day_coverage_states": 30
         },
-        "reasoning": "BudgetPost covers 30 states with next-day delivery, indicating a strong presence and ability to meet tight delivery windows.",
+        "reasoning": "BudgetPost's limited next-day coverage in 30 states severely restricts its ability to meet the reliability requirement for on-time delivery across a wide geographic area.",
         "status": "accepted",
         "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
+        "argument_role": "opposing",
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.17
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "transparency",
+        "support": {
+          "tracking_frequency": "once per day"
+        },
+        "reasoning": "BudgetPost's infrequent tracking updates (once per day) compromise transparency and make it difficult for customers to track the status of their shipments, undermining trust in the company's reliability for on-time delivery.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
       }
     ],
-    "all_attacks": [],
-    "all_opposing_claims": [],
-    "attack_relations": [],
+    "attack_relations": [
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ]
+    ],
     "accepted_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "on_time_delivery",
+        "dimension": "cost_effectiveness",
         "support": {
-          "on_time_delivery_rate": 75
+          "cost_per_parcel": 0.7
         },
-        "reasoning": "The on-time delivery rate of 75% indicates a high level of reliability in meeting delivery deadlines.",
+        "reasoning": "A lower cost per parcel indicates cost-effectiveness, supporting BudgetPost's reliability for next-day shipments.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "coverage",
-        "support": {
-          "next_day_coverage_states": 30
-        },
-        "reasoning": "BudgetPost covers 30 states with next-day delivery, indicating a strong presence and ability to meet tight delivery windows.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 1.0,
-        "score": 0.17
+        "base_strength": 0.85,
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
       }
     ],
     "defeated_arguments": [],
@@ -166,22 +255,21 @@
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
-          "ARG_B_001",
-          "ARG_B_002"
+          "ARG_B_001"
         ],
         "defeated": []
       }
     ],
     "decision": "OPTION_B",
     "decision_label": "BudgetPost",
-    "justification": "Based on the decision criterion of on-time delivery reliability, I recommend BudgetPost as the preferred option. The strongest reason for this recommendation is BudgetPost's high on-time delivery rate of 75%, which indicates a high level of reliability in meeting delivery deadlines. While SwiftShip does not have any arguments to support its case, BudgetPost's strong presence and ability to meet tight delivery windows, as evidenced by its coverage of 30 states with next-day delivery, is a notable advantage. This is a clear win for BudgetPost.",
+    "justification": "Based on the decision criterion of on-time delivery reliability for next-day shipments, I recommend BudgetPost as the best option. The strongest reason for this recommendation is BudgetPost's cost-effectiveness, which is supported by its lower cost per parcel. This suggests that BudgetPost can maintain reliability for next-day shipments without breaking the bank.\n\nWhile SwiftShip has no arguments to support its case, BudgetPost's strongest counter-point is its limited geographic coverage, which restricts its ability to meet the reliability requirement for on-time delivery across a wide area. However, it's worth noting that BudgetPost's cost-effectiveness is a significant advantage, and its lower cost per parcel may help offset the limitations of its coverage.\n\nThis was a close call, with BudgetPost's cost-effectiveness ultimately tipping the scales in its favor.",
     "option_a_total_score": 0,
-    "option_b_total_score": 1.09
+    "option_b_total_score": 0.4013888888888889
   },
   "metadata": {
-    "input_tokens": 2665,
-    "output_tokens": 513,
-    "total_tokens": 3178,
-    "llm_calls": 4
+    "input_tokens": 4581,
+    "output_tokens": 888,
+    "total_tokens": 5469,
+    "llm_calls": 6
   }
 }

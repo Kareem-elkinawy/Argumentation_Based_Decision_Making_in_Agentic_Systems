@@ -28,46 +28,42 @@
   "result": {
     "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow.",
     "case_id": "CASE_001",
-    "option_a_label": "leasing enterprise printer-copier units",
-    "option_b_label": "buying mid-tier multifunction printers",
+    "option_a_label": "Leasing",
+    "option_b_label": "Buying",
     "decision_criterion": "total cost of ownership over three years",
     "option_a_facts": {
-      "monthly_service_cost": {
-        "value": 1000,
-        "polarity": "supporting"
-      },
-      "total_service_cost": {
+      "total_cost": {
         "value": 36000,
         "polarity": "supporting"
       },
       "exposure_to_repair_surprises": {
         "value": false,
         "polarity": "supporting"
+      },
+      "service_included": {
+        "value": true,
+        "polarity": "supporting"
       }
     },
     "option_b_facts": {
+      "total_cost": {
+        "value": 39000,
+        "polarity": "opposing"
+      },
+      "exposure_to_repair_surprises": {
+        "value": true,
+        "polarity": "opposing"
+      },
       "upfront_cost": {
         "value": 12000,
         "polarity": "opposing"
       },
       "annual_toner_and_parts": {
         "value": 5000,
-        "polarity": "supporting"
-      },
-      "total_toner_and_parts": {
-        "value": 45000,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
       "annual_service_calls": {
         "value": 4000,
-        "polarity": "supporting"
-      },
-      "total_service_calls": {
-        "value": 12000,
-        "polarity": "supporting"
-      },
-      "exposure_to_repair_surprises": {
-        "value": true,
         "polarity": "opposing"
       }
     },
@@ -75,12 +71,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost",
         "support": {
-          "monthly_service_cost": 1000,
-          "total_service_cost": 36000
+          "total_cost": 36000
         },
-        "reasoning": "The monthly and total service costs are predictable, reducing uncertainty in our expenses.",
+        "reasoning": "The total cost of leasing over three years is $36000, which is a clear indicator of cost-effectiveness.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -91,11 +86,12 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "reduced_financial_risk",
+        "dimension": "maintenance",
         "support": {
+          "service_included": true,
           "exposure_to_repair_surprises": false
         },
-        "reasoning": "By leasing, we avoid exposure to repair surprises, reducing our financial risk.",
+        "reasoning": "With service included, leasing eliminates the need to budget for maintenance and repairs, reducing exposure to repair surprises.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -104,49 +100,61 @@
         "score": 0.0
       }
     ],
-    "option_b_arguments": [
+    "option_b_arguments": [],
+    "opposing_claims": [
       {
-        "id": "ARG_B_001",
+        "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "toner_and_parts_cost",
+        "dimension": "total_cost",
         "support": {
-          "annual_toner_and_parts": 5000,
-          "total_toner_and_parts": 45000
+          "total_cost": 39000
         },
-        "reasoning": "Annual toner and parts costs of $5000 and total costs of $45000 demonstrate a significant cost savings over the three-year period.",
+        "reasoning": "The high total cost of 39000 directly contributes to increased total cost of ownership over three years.",
         "status": "accepted",
         "attacks": [],
-        "argument_role": "constructive",
+        "argument_role": "opposing",
         "base_strength": 0.0,
         "survival_factor": 0.0,
         "score": 0.0
       },
       {
-        "id": "ARG_B_002",
+        "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "service_call_cost",
+        "dimension": "repair_and_maintenance",
         "support": {
-          "annual_service_calls": 4000,
-          "total_service_calls": 12000
+          "exposure_to_repair_surprises": true
         },
-        "reasoning": "Annual service call costs of $4000 and total costs of $12000 contribute to lower total cost of ownership.",
+        "reasoning": "Exposure to repair surprises indicates a higher likelihood of unexpected maintenance costs, negatively impacting total cost of ownership.",
         "status": "accepted",
         "attacks": [],
-        "argument_role": "constructive",
+        "argument_role": "opposing",
         "base_strength": 0.0,
         "survival_factor": 0.0,
         "score": 0.0
-      }
-    ],
-    "opposing_claims": [
+      },
       {
-        "id": "OPP_B_001",
+        "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "total_cost_of_ownership",
+        "dimension": "initial_outlay",
         "support": {
           "upfront_cost": 12000
         },
-        "reasoning": "A high upfront cost contributes to a higher total cost of ownership over three years.",
+        "reasoning": "A high upfront cost of 12000 contributes to increased total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "operating_expenses",
+        "support": {
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "Annual toner and parts expenses of 5000 contribute to increased total cost of ownership over three years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -159,12 +167,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost",
         "support": {
-          "monthly_service_cost": 1000,
-          "total_service_cost": 36000
+          "total_cost": 36000
         },
-        "reasoning": "The monthly and total service costs are predictable, reducing uncertainty in our expenses.",
+        "reasoning": "The total cost of leasing over three years is $36000, which is a clear indicator of cost-effectiveness.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -175,43 +182,12 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "reduced_financial_risk",
+        "dimension": "maintenance",
         "support": {
+          "service_included": true,
           "exposure_to_repair_surprises": false
         },
-        "reasoning": "By leasing, we avoid exposure to repair surprises, reducing our financial risk.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "toner_and_parts_cost",
-        "support": {
-          "annual_toner_and_parts": 5000,
-          "total_toner_and_parts": 45000
-        },
-        "reasoning": "Annual toner and parts costs of $5000 and total costs of $45000 demonstrate a significant cost savings over the three-year period.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "service_call_cost",
-        "support": {
-          "annual_service_calls": 4000,
-          "total_service_calls": 12000
-        },
-        "reasoning": "Annual service call costs of $4000 and total costs of $12000 contribute to lower total cost of ownership.",
+        "reasoning": "With service included, leasing eliminates the need to budget for maintenance and repairs, reducing exposure to repair surprises.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -225,11 +201,56 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "total_cost_of_ownership",
+        "dimension": "total_cost",
+        "support": {
+          "total_cost": 39000
+        },
+        "reasoning": "The high total cost of 39000 directly contributes to increased total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "repair_and_maintenance",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "Exposure to repair surprises indicates a higher likelihood of unexpected maintenance costs, negatively impacting total cost of ownership.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "initial_outlay",
         "support": {
           "upfront_cost": 12000
         },
-        "reasoning": "A high upfront cost contributes to a higher total cost of ownership over three years.",
+        "reasoning": "A high upfront cost of 12000 contributes to increased total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.0,
+        "survival_factor": 0.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "operating_expenses",
+        "support": {
+          "annual_toner_and_parts": 5000
+        },
+        "reasoning": "Annual toner and parts expenses of 5000 contribute to increased total cost of ownership over three years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -253,9 +274,9 @@
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 2691,
-    "output_tokens": 643,
-    "total_tokens": 3334,
-    "llm_calls": 4
+    "input_tokens": 3320,
+    "output_tokens": 999,
+    "total_tokens": 4319,
+    "llm_calls": 5
   }
 }

@@ -27,7 +27,7 @@
     "case_id": "CASE_001",
     "option_a_label": "Stripe",
     "option_b_label": "In-house payment processor",
-    "decision_criterion": "time-to-market",
+    "decision_criterion": "time-to-market for launching payments to customers",
     "option_a_facts": {
       "integration_time": {
         "value": 2,
@@ -38,7 +38,7 @@
         "polarity": "supporting"
       },
       "supported_currencies": {
-        "value": true,
+        "value": "required currencies",
         "polarity": "supporting"
       }
     },
@@ -51,8 +51,12 @@
         "value": true,
         "polarity": "opposing"
       },
-      "banking_partner_integrations_required": {
+      "banking_partners_integration_required": {
         "value": true,
+        "polarity": "opposing"
+      },
+      "engineering_time_required": {
+        "value": 6,
         "polarity": "opposing"
       }
     },
@@ -66,11 +70,11 @@
         "support": {
           "integration_time": 6
         },
-        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and effort to integrate, which can negatively impact time-to-market.",
+        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and effort to integrate with other systems, potentially slowing down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -81,26 +85,41 @@
         "support": {
           "pci_dss_compliance_required": true
         },
-        "reasoning": "The requirement for PCI DSS compliance can introduce additional regulatory hurdles, which may slow down the development and deployment process, ultimately affecting time-to-market.",
+        "reasoning": "The requirement for PCI DSS compliance adds an extra layer of complexity and regulatory burden, which can divert resources away from launching payments to customers and slow down the time-to-market.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.91,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "partner_dependency",
+        "dimension": "partner_management",
         "support": {
-          "banking_partner_integrations_required": true
+          "banking_partners_integration_required": true
         },
-        "reasoning": "The need for banking partner integrations can introduce dependencies on external partners, which may lead to delays and slow down the time-to-market for In-house payment processor.",
+        "reasoning": "The need to integrate with banking partners can introduce additional dependencies and complexities, potentially slowing down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.58,
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "development_effort",
+        "support": {
+          "engineering_time_required": 6
+        },
+        "reasoning": "A required engineering time of 6 indicates that In-house payment processor may require significant development effort, which can delay the launch of payments to customers and slow down the time-to-market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -115,11 +134,11 @@
         "support": {
           "integration_time": 6
         },
-        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and effort to integrate, which can negatively impact time-to-market.",
+        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and effort to integrate with other systems, potentially slowing down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -130,26 +149,41 @@
         "support": {
           "pci_dss_compliance_required": true
         },
-        "reasoning": "The requirement for PCI DSS compliance can introduce additional regulatory hurdles, which may slow down the development and deployment process, ultimately affecting time-to-market.",
+        "reasoning": "The requirement for PCI DSS compliance adds an extra layer of complexity and regulatory burden, which can divert resources away from launching payments to customers and slow down the time-to-market.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.91,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "partner_dependency",
+        "dimension": "partner_management",
         "support": {
-          "banking_partner_integrations_required": true
+          "banking_partners_integration_required": true
         },
-        "reasoning": "The need for banking partner integrations can introduce dependencies on external partners, which may lead to delays and slow down the time-to-market for In-house payment processor.",
+        "reasoning": "The need to integrate with banking partners can introduce additional dependencies and complexities, potentially slowing down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.58,
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "development_effort",
+        "support": {
+          "engineering_time_required": 6
+        },
+        "reasoning": "A required engineering time of 6 indicates that In-house payment processor may require significant development effort, which can delay the launch of payments to customers and slow down the time-to-market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -164,16 +198,16 @@
         "defeated": []
       }
     ],
-    "decision": "OPTION_A",
-    "decision_label": "Stripe",
-    "justification": "Based on the decision criterion of time-to-market, I recommend choosing Stripe. The strongest reason for this choice is that In-house payment processor may require more time and effort to integrate, as indicated by a longer integration time of 6. \n\nWhile In-house payment processor does have some notable weaknesses, including the potential for additional regulatory hurdles due to PCI DSS compliance and dependencies on external banking partners, Stripe's integration process is likely to be smoother and faster. This decision is a clear win for Stripe.",
+    "decision": "UNDECIDED",
+    "decision_label": null,
+    "justification": "No defensible recommendation can be made: every constructive argument on both sides was defeated by attacks, leaving no surviving evidence to ground a decision on the stated criterion.",
     "option_a_total_score": 0,
     "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 3235,
-    "output_tokens": 667,
-    "total_tokens": 3902,
-    "llm_calls": 5
+    "input_tokens": 3062,
+    "output_tokens": 705,
+    "total_tokens": 3767,
+    "llm_calls": 4
   }
 }

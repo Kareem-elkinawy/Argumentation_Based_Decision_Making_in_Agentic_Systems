@@ -27,7 +27,7 @@
     "case_id": "CASE_001",
     "option_a_label": "Flat subscription pricing",
     "option_b_label": "Usage-based pricing",
-    "decision_criterion": "Aligning revenue with customer value",
+    "decision_criterion": "aligning revenue with customer value",
     "option_a_facts": {
       "predictability": {
         "value": true,
@@ -37,17 +37,21 @@
         "value": true,
         "polarity": "supporting"
       },
-      "heavy_users_same_cost": {
+      "heavy_users_pay_same_as_light_users": {
         "value": true,
         "polarity": "opposing"
       },
-      "inefficient_resource_allocation": {
-        "value": true,
+      "heaviest_users_generate_most_load": {
+        "value": 15,
         "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "scales_revenue_directly": {
+      "scales_revenue_with_queries_processed": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "scales_revenue_with_data_volume_ingested": {
         "value": true,
         "polarity": "supporting"
       },
@@ -55,7 +59,7 @@
         "value": true,
         "polarity": "supporting"
       },
-      "dominant_pricing_model": {
+      "dominant_pricing_model_among_competitors": {
         "value": true,
         "polarity": "supporting"
       }
@@ -64,32 +68,32 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictability",
+        "dimension": "revenue_alignment",
         "support": {
           "predictability": true
         },
-        "reasoning": "The predictable nature of Flat subscription pricing aligns revenue with customer value by providing a stable and consistent revenue stream.",
+        "reasoning": "The predictable nature of Flat subscription pricing ensures that revenue aligns with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.44078947368421056,
-        "score": 0.2953289473684211
+        "base_strength": 0.92,
+        "survival_factor": 0.5,
+        "score": 0.46
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "procurement_ease",
+        "dimension": "procurement_efficiency",
         "support": {
           "simpler_procurement": true
         },
-        "reasoning": "The simpler procurement process of Flat subscription pricing aligns revenue with customer value by reducing friction and making it easier for customers to commit to a subscription.",
+        "reasoning": "The simpler procurement process of Flat subscription pricing aligns with customer value by reducing complexity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.32539682539682535,
-        "score": 0.1334126984126984
+        "base_strength": 0.58,
+        "survival_factor": 0.38666666666666666,
+        "score": 0.22426666666666664
       }
     ],
     "option_b_arguments": [],
@@ -99,28 +103,28 @@
         "claim": "OPTION_A",
         "dimension": "revenue_injustice",
         "support": {
-          "heavy_users_same_cost": true
+          "heavy_users_pay_same_as_light_users": true
         },
-        "reasoning": "The fact that heavy users pay the same cost as light users reveals a structural weakness in Flat subscription pricing that directly undermines its ability to align revenue with customer value.",
+        "reasoning": "The fact that heavy users pay the same as light users reveals a structural weakness in Flat subscription pricing that directly undermines its ability to align revenue with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "inefficiency",
+        "dimension": "inefficient_resource_allocation",
         "support": {
-          "inefficient_resource_allocation": true
+          "heaviest_users_generate_most_load": 15
         },
-        "reasoning": "The fact that Flat subscription pricing leads to inefficient resource allocation indicates a fundamental flaw in its design that hinders its capacity to align revenue with customer value.",
+        "reasoning": "The fact that the heaviest users generate 15% of the load reveals a structural weakness in Flat subscription pricing that directly undermines its ability to efficiently allocate resources and align revenue with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -129,32 +133,32 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictability",
+        "dimension": "revenue_alignment",
         "support": {
           "predictability": true
         },
-        "reasoning": "The predictable nature of Flat subscription pricing aligns revenue with customer value by providing a stable and consistent revenue stream.",
+        "reasoning": "The predictable nature of Flat subscription pricing ensures that revenue aligns with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.44078947368421056,
-        "score": 0.2953289473684211
+        "base_strength": 0.92,
+        "survival_factor": 0.5,
+        "score": 0.46
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "procurement_ease",
+        "dimension": "procurement_efficiency",
         "support": {
           "simpler_procurement": true
         },
-        "reasoning": "The simpler procurement process of Flat subscription pricing aligns revenue with customer value by reducing friction and making it easier for customers to commit to a subscription.",
+        "reasoning": "The simpler procurement process of Flat subscription pricing aligns with customer value by reducing complexity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.32539682539682535,
-        "score": 0.1334126984126984
+        "base_strength": 0.58,
+        "survival_factor": 0.38666666666666666,
+        "score": 0.22426666666666664
       }
     ],
     "all_attacks": [
@@ -163,32 +167,32 @@
         "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_A_001 (revenue_injustice, rel=0.85) targets ARG_A_001 (predictability, rel=0.67) of OPTION_A"
+        "strength": 0.92,
+        "label": "OPP_A_001 (revenue_injustice, rel=0.92) targets ARG_A_001 (revenue_alignment, rel=0.92) of OPTION_A"
       },
       {
         "id": "ATK_002",
         "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_A_001 (revenue_injustice, rel=0.85) targets ARG_A_002 (procurement_ease, rel=0.41) of OPTION_A"
+        "strength": 0.92,
+        "label": "OPP_A_001 (revenue_injustice, rel=0.92) targets ARG_A_002 (procurement_efficiency, rel=0.58) of OPTION_A"
       },
       {
         "id": "ATK_003",
         "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_A_002 (inefficiency, rel=0.67) targets ARG_A_001 (predictability, rel=0.67) of OPTION_A"
+        "strength": 0.88,
+        "label": "OPP_A_002 (inefficient_resource_allocation, rel=0.88) targets ARG_A_001 (revenue_alignment, rel=0.92) of OPTION_A"
       },
       {
         "id": "ATK_004",
         "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_A_002 (inefficiency, rel=0.67) targets ARG_A_002 (procurement_ease, rel=0.41) of OPTION_A"
+        "strength": 0.88,
+        "label": "OPP_A_002 (inefficient_resource_allocation, rel=0.88) targets ARG_A_002 (procurement_efficiency, rel=0.58) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
@@ -197,28 +201,28 @@
         "claim": "OPTION_A",
         "dimension": "revenue_injustice",
         "support": {
-          "heavy_users_same_cost": true
+          "heavy_users_pay_same_as_light_users": true
         },
-        "reasoning": "The fact that heavy users pay the same cost as light users reveals a structural weakness in Flat subscription pricing that directly undermines its ability to align revenue with customer value.",
+        "reasoning": "The fact that heavy users pay the same as light users reveals a structural weakness in Flat subscription pricing that directly undermines its ability to align revenue with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "inefficiency",
+        "dimension": "inefficient_resource_allocation",
         "support": {
-          "inefficient_resource_allocation": true
+          "heaviest_users_generate_most_load": 15
         },
-        "reasoning": "The fact that Flat subscription pricing leads to inefficient resource allocation indicates a fundamental flaw in its design that hinders its capacity to align revenue with customer value.",
+        "reasoning": "The fact that the heaviest users generate 15% of the load reveals a structural weakness in Flat subscription pricing that directly undermines its ability to efficiently allocate resources and align revenue with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -245,32 +249,32 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictability",
+        "dimension": "revenue_alignment",
         "support": {
           "predictability": true
         },
-        "reasoning": "The predictable nature of Flat subscription pricing aligns revenue with customer value by providing a stable and consistent revenue stream.",
+        "reasoning": "The predictable nature of Flat subscription pricing ensures that revenue aligns with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.44078947368421056,
-        "score": 0.2953289473684211
+        "base_strength": 0.92,
+        "survival_factor": 0.5,
+        "score": 0.46
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "procurement_ease",
+        "dimension": "procurement_efficiency",
         "support": {
           "simpler_procurement": true
         },
-        "reasoning": "The simpler procurement process of Flat subscription pricing aligns revenue with customer value by reducing friction and making it easier for customers to commit to a subscription.",
+        "reasoning": "The simpler procurement process of Flat subscription pricing aligns with customer value by reducing complexity.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.32539682539682535,
-        "score": 0.1334126984126984
+        "base_strength": 0.58,
+        "survival_factor": 0.38666666666666666,
+        "score": 0.22426666666666664
       }
     ],
     "defeated_arguments": [],
@@ -286,14 +290,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "Flat subscription pricing",
-    "justification": "Based on the decision criterion of aligning revenue with customer value, I recommend Flat subscription pricing. The strongest reason for this recommendation is that Flat subscription pricing provides a stable and consistent revenue stream, making it predictable and easier for customers to commit to a subscription. While the opposing side raises valid concerns about revenue injustice and inefficiency, the fact that heavy users pay the same cost as light users is a notable weakness in Flat subscription pricing. This is a clear win for Flat subscription pricing, with its predictable nature and simpler procurement process outweighing the concerns about revenue injustice and inefficiency.",
-    "option_a_total_score": 0.4287416457811195,
+    "justification": "Based on the decision criterion of aligning revenue with customer value, I recommend Flat subscription pricing. The strongest reason for this recommendation is that Flat subscription pricing ensures predictable revenue alignment with customer value, which is a key advantage. \n\nWhile Usage-based pricing does not have any arguments in its favor, Flat subscription pricing's strongest point is somewhat countered by the fact that heavy users pay the same as light users, which could be seen as a structural weakness. However, it's worth noting that this weakness is acknowledged by the proponents of Flat subscription pricing, who argue that the simpler procurement process of this pricing model aligns with customer value by reducing complexity. \n\nThis is a clear win for Flat subscription pricing, as its advantages outweigh the acknowledged weaknesses.",
+    "option_a_total_score": 0.6842666666666667,
     "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 4142,
-    "output_tokens": 874,
-    "total_tokens": 5016,
+    "input_tokens": 4635,
+    "output_tokens": 901,
+    "total_tokens": 5536,
     "llm_calls": 6
   }
 }

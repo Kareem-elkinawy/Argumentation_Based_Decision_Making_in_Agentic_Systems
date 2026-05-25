@@ -26,7 +26,7 @@
   "result": {
     "input_text": "We must decide between scaling our in-house customer support team or outsourcing to a specialized BPO partner. The primary concern is providing 24-hour multilingual coverage across English, Spanish, French, German, and Mandarin within 90 days. Hiring in-house would require recruiting 14 additional reps across multiple language skills, average recruiting timelines for our location suggest 4 to 6 months to fill, and we currently have no staff in two of the required languages. The BPO partner already operates a 24-7 multilingual center with native-speaker coverage in all five required languages, can ramp our account in 30 days, and has documented support SLAs we can include in our customer contracts.",
     "case_id": "CASE_001",
-    "option_a_label": "in-house customer support team",
+    "option_a_label": "In-house team",
     "option_b_label": "BPO partner",
     "decision_criterion": "24-hour multilingual coverage within 90 days",
     "option_a_facts": {
@@ -34,22 +34,18 @@
         "value": 4,
         "polarity": "opposing"
       },
-      "language_skills": {
-        "value": "multiple",
+      "language_coverage": {
+        "value": "partial",
         "polarity": "opposing"
       },
-      "staff_availability": {
-        "value": "none",
+      "ramp_time": {
+        "value": 4,
         "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "coverage": {
-        "value": "24-7",
-        "polarity": "supporting"
-      },
       "language_coverage": {
-        "value": "native-speaker",
+        "value": "full",
         "polarity": "supporting"
       },
       "ramp_time": {
@@ -66,77 +62,92 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "multilingual_coverage",
+        "dimension": "language_coverage",
         "support": {
-          "language_coverage": "native-speaker"
+          "language_coverage": "full"
         },
-        "reasoning": "The BPO partner offers native-speaker language coverage, ensuring effective communication with diverse clients.",
+        "reasoning": "The fact that language coverage is full ensures multilingual support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.85
+        "score": 0.8
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "timely_coverage",
+        "dimension": "implementation_speed",
         "support": {
           "ramp_time": 30
         },
-        "reasoning": "The BPO partner can establish coverage within 30 days, meeting the 90-day deadline.",
+        "reasoning": "The fact that ramp time is 30 days indicates a relatively fast implementation.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.4,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.4
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "service_agreement",
+        "support": {
+          "SLAs": "documented"
+        },
+        "reasoning": "The fact that SLAs are documented demonstrates a commitment to service quality.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "coverage_speed",
+        "dimension": "timeliness",
         "support": {
           "recruiting_time": 4
         },
-        "reasoning": "A recruiting time of 4 days indicates that the in-house customer support team may not be able to meet the 90-day deadline for 24-hour multilingual coverage.",
+        "reasoning": "A recruiting time of 4 days indicates that In-house team may struggle to meet the tight timeline of 90 days for 24-hour multilingual coverage.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.22,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "language_coverage",
+        "dimension": "completeness",
         "support": {
-          "language_skills": "multiple"
+          "language_coverage": "partial"
         },
-        "reasoning": "The fact that the in-house customer support team has multiple language skills suggests that they may be able to meet the multilingual coverage requirement, but does not guarantee 24-hour coverage.",
+        "reasoning": "Partial language coverage suggests that In-house team may not be able to provide comprehensive multilingual support within the 90-day timeframe.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.41,
+        "base_strength": 0.67,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_003",
         "claim": "OPTION_A",
-        "dimension": "coverage_extent",
+        "dimension": "scalability",
         "support": {
-          "staff_availability": "none"
+          "ramp_time": 4
         },
-        "reasoning": "The lack of staff availability indicates that the in-house customer support team may not be able to provide 24-hour coverage, undermining their ability to meet the decision criterion.",
+        "reasoning": "A ramp time of 4 days implies that In-house team may face challenges in scaling up to meet the demands of 24-hour multilingual coverage within the specified timeframe.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.73,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -145,32 +156,47 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "multilingual_coverage",
+        "dimension": "language_coverage",
         "support": {
-          "language_coverage": "native-speaker"
+          "language_coverage": "full"
         },
-        "reasoning": "The BPO partner offers native-speaker language coverage, ensuring effective communication with diverse clients.",
+        "reasoning": "The fact that language coverage is full ensures multilingual support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.85
+        "score": 0.8
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "timely_coverage",
+        "dimension": "implementation_speed",
         "support": {
           "ramp_time": 30
         },
-        "reasoning": "The BPO partner can establish coverage within 30 days, meeting the 90-day deadline.",
+        "reasoning": "The fact that ramp time is 30 days indicates a relatively fast implementation.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.4,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.4
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "service_agreement",
+        "support": {
+          "SLAs": "documented"
+        },
+        "reasoning": "The fact that SLAs are documented demonstrates a commitment to service quality.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
       }
     ],
     "all_attacks": [],
@@ -178,45 +204,45 @@
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "coverage_speed",
+        "dimension": "timeliness",
         "support": {
           "recruiting_time": 4
         },
-        "reasoning": "A recruiting time of 4 days indicates that the in-house customer support team may not be able to meet the 90-day deadline for 24-hour multilingual coverage.",
+        "reasoning": "A recruiting time of 4 days indicates that In-house team may struggle to meet the tight timeline of 90 days for 24-hour multilingual coverage.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.22,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "language_coverage",
+        "dimension": "completeness",
         "support": {
-          "language_skills": "multiple"
+          "language_coverage": "partial"
         },
-        "reasoning": "The fact that the in-house customer support team has multiple language skills suggests that they may be able to meet the multilingual coverage requirement, but does not guarantee 24-hour coverage.",
+        "reasoning": "Partial language coverage suggests that In-house team may not be able to provide comprehensive multilingual support within the 90-day timeframe.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.41,
+        "base_strength": 0.67,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_003",
         "claim": "OPTION_A",
-        "dimension": "coverage_extent",
+        "dimension": "scalability",
         "support": {
-          "staff_availability": "none"
+          "ramp_time": 4
         },
-        "reasoning": "The lack of staff availability indicates that the in-house customer support team may not be able to provide 24-hour coverage, undermining their ability to meet the decision criterion.",
+        "reasoning": "A ramp time of 4 days implies that In-house team may face challenges in scaling up to meet the demands of 24-hour multilingual coverage within the specified timeframe.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.73,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -226,32 +252,47 @@
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "multilingual_coverage",
+        "dimension": "language_coverage",
         "support": {
-          "language_coverage": "native-speaker"
+          "language_coverage": "full"
         },
-        "reasoning": "The BPO partner offers native-speaker language coverage, ensuring effective communication with diverse clients.",
+        "reasoning": "The fact that language coverage is full ensures multilingual support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.85
+        "score": 0.8
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "timely_coverage",
+        "dimension": "implementation_speed",
         "support": {
           "ramp_time": 30
         },
-        "reasoning": "The BPO partner can establish coverage within 30 days, meeting the 90-day deadline.",
+        "reasoning": "The fact that ramp time is 30 days indicates a relatively fast implementation.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.4,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.4
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "service_agreement",
+        "support": {
+          "SLAs": "documented"
+        },
+        "reasoning": "The fact that SLAs are documented demonstrates a commitment to service quality.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
       }
     ],
     "defeated_arguments": [],
@@ -260,21 +301,22 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_B_001",
-          "ARG_B_002"
+          "ARG_B_002",
+          "ARG_B_003"
         ],
         "defeated": []
       }
     ],
     "decision": "OPTION_B",
     "decision_label": "BPO partner",
-    "justification": "Based on the decision criterion of achieving 24-hour multilingual coverage within 90 days, I recommend choosing the BPO partner. The strongest reason for this choice is that the BPO partner offers native-speaker language coverage, ensuring effective communication with diverse clients. While the in-house customer support team may have some potential for meeting the multilingual coverage requirement, the BPO partner's ability to establish coverage within 30 days, meeting the 90-day deadline, is a significant advantage. It's worth noting that the in-house team's recruiting time of 4 days raises concerns about their ability to meet the deadline.",
+    "justification": "Based on the decision criterion of achieving 24-hour multilingual coverage within 90 days, I recommend choosing the BPO partner option. The strongest reason for this recommendation is that the BPO partner can provide full language coverage, ensuring multilingual support. \n\nWhile the In-house team option had some notable weaknesses, including concerns about timeliness, completeness, and scalability, the BPO partner's ability to deliver comprehensive multilingual support within the 90-day timeframe is a decisive factor in this decision. This was a clear win for the BPO partner option.",
     "option_a_total_score": 0,
-    "option_b_total_score": 1.52
+    "option_b_total_score": 1.4000000000000001
   },
   "metadata": {
-    "input_tokens": 4684,
-    "output_tokens": 937,
-    "total_tokens": 5621,
+    "input_tokens": 5155,
+    "output_tokens": 1085,
+    "total_tokens": 6240,
     "llm_calls": 7
   }
 }

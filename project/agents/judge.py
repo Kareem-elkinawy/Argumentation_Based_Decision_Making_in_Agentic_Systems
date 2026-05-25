@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.1, max_tokens=1500)
+llm = ChatGroq(model="llama-3.1-8b-instant", temperature=0.0, max_tokens=1500)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -55,13 +55,25 @@ RULES:
 - Do NOT anchor on round numbers (50, 70, 90) unless genuinely correct.
 - Be fair across both sides. Score on merit, not on which side argues it.
 
-Respond ONLY with this JSON, no markdown:
+CRITICAL — RELEVANCE IS NOT VALUE:
+The score measures HOW DIRECTLY the argument's dimension addresses the criterion. It does
+NOT measure whether the cited value is favorable or unfavorable for the side arguing it.
+Whether a cited number is "good" or "bad" for that side is handled separately by the
+scoring pipeline and must NOT be reflected in this relevance score.
+
+If two arguments cite the SAME TYPE of fact about the criterion targeting the same
+criterion, they should receive SIMILAR scores — the relevance of the DIMENSION is
+identical even when the cited VALUES are very different. Giving wildly different
+relevance scores to two arguments that both directly cite the criterion's measurable
+dimension is an error. Re-check before submitting.
+
+Respond ONLY with JSON in this exact shape, no markdown:
 {
   "scores": [
-    {"argument_id": "ARG_A_001", "score": 17, "rationale": "short justification"},
-    {"argument_id": "ARG_B_001", "score": 92, "rationale": "short justification"}
+    {"argument_id": "<id>", "score": <integer 1-100>, "rationale": "<short justification>"}
   ]
-}"""
+}
+Include one entry per argument provided."""
 
 
 def _score_arguments_by_criterion(arguments: list, decision_criterion: str) -> dict:
@@ -382,7 +394,13 @@ def judge_agent(state: ArgumentationState) -> dict:
     elif total_b > total_a:
         winner = "OPTION_B"
         winner_label = option_b_label
+    elif total_a == 0 and total_b == 0:
+        # Both sides have no surviving arguments — no defensible decision can be made.
+        winner = "UNDECIDED"
+        winner_label = None
+        print("[Judge] No surviving arguments on either side — UNDECIDED")
     else:
+        # Non-zero tie — fall back to argument count
         if len(arguments_a) >= len(arguments_b):
             winner = "OPTION_A"
             winner_label = option_a_label
@@ -392,11 +410,18 @@ def judge_agent(state: ArgumentationState) -> dict:
         print(f"[Judge] Tied scores — broke tie via argument count → {winner}")
 
     # ── Step 5: Justification ────────────────────────────────────────────────
-    justification = _build_justification(
-        arguments_a, arguments_b, attacks, all_opposing_claims,
-        option_a_label, option_b_label, decision_criterion,
-        total_a, total_b, winner,
-    )
+    if winner == "UNDECIDED":
+        justification = (
+            "No defensible recommendation can be made: every constructive argument on "
+            "both sides was defeated by attacks, leaving no surviving evidence to "
+            "ground a decision on the stated criterion."
+        )
+    else:
+        justification = _build_justification(
+            arguments_a, arguments_b, attacks, all_opposing_claims,
+            option_a_label, option_b_label, decision_criterion,
+            total_a, total_b, winner,
+        )
 
     print(f"[Judge] Decision           : {winner} ({winner_label})")
     print(f"[Judge] Justification      : {justification}")

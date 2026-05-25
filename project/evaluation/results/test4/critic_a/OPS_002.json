@@ -27,40 +27,40 @@
     "case_id": "CASE_001",
     "option_a_label": "Downtown office space",
     "option_b_label": "Suburban business park",
-    "decision_criterion": "employee commute times under 45 minutes",
+    "decision_criterion": "keeping employee commute times under 45 minutes one way",
     "option_a_facts": {
       "public_transit_access": {
-        "value": true,
+        "value": "78 percent",
         "polarity": "supporting"
       },
       "transit_lines": {
-        "value": 3,
+        "value": "three",
         "polarity": "supporting"
       },
       "bike_share_infrastructure": {
-        "value": true,
+        "value": "on site",
         "polarity": "supporting"
       },
       "commute_time": {
-        "value": 30,
+        "value": "30 minutes",
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
       "public_transit_access": {
-        "value": false,
+        "value": "none within walking distance",
         "polarity": "opposing"
       },
       "car_access": {
-        "value": true,
+        "value": "car-only",
         "polarity": "supporting"
       },
       "commute_time": {
-        "value": 62.5,
+        "value": "55 to 70 minutes",
         "polarity": "opposing"
       },
       "employee_retention_risk": {
-        "value": "high",
+        "value": "40 percent",
         "polarity": "opposing"
       }
     },
@@ -68,64 +68,49 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "public_transport_availability",
+        "dimension": "commute_time",
         "support": {
-          "public_transit_access": true,
-          "transit_lines": 3
+          "commute_time": "30 minutes"
         },
-        "reasoning": "The presence of public transit access and multiple transit lines (3) ensures convenient and reliable transportation options for employees.",
+        "reasoning": "The fact that commute time is 30 minutes directly supports keeping employee commute times under 45 minutes one way.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "alternative_transportation_options",
+        "dimension": "transportation_options",
         "support": {
-          "bike_share_infrastructure": true
+          "bike_share_infrastructure": "on site",
+          "public_transit_access": "78 percent"
         },
-        "reasoning": "The availability of bike-share infrastructure provides employees with a healthy and environmentally friendly alternative to driving.",
+        "reasoning": "Downtown office space has on-site bike share infrastructure and is accessible by public transit, making it easy for employees to choose a mode of transportation that suits them.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.31,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.31
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "commute_time",
-        "support": {
-          "commute_time": 30
-        },
-        "reasoning": "The existing commute time of 30 minutes is already under the desired threshold of 45 minutes.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.98,
-        "survival_factor": 1.0,
-        "score": 0.98
+        "score": 0.8
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "transportation_options",
+        "dimension": "car_accessibility",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The availability of car access makes it easier for employees to commute to the business park.",
+        "reasoning": "The car-only access to the business park allows employees to commute by car, which is a convenient option.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.14782608695652177,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -134,62 +119,47 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "public_transport_availability",
+        "dimension": "commute_time",
         "support": {
-          "public_transit_access": true,
-          "transit_lines": 3
+          "commute_time": "30 minutes"
         },
-        "reasoning": "The presence of public transit access and multiple transit lines (3) ensures convenient and reliable transportation options for employees.",
+        "reasoning": "The fact that commute time is 30 minutes directly supports keeping employee commute times under 45 minutes one way.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "alternative_transportation_options",
+        "dimension": "transportation_options",
         "support": {
-          "bike_share_infrastructure": true
+          "bike_share_infrastructure": "on site",
+          "public_transit_access": "78 percent"
         },
-        "reasoning": "The availability of bike-share infrastructure provides employees with a healthy and environmentally friendly alternative to driving.",
+        "reasoning": "Downtown office space has on-site bike share infrastructure and is accessible by public transit, making it easy for employees to choose a mode of transportation that suits them.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.31,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.31
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "commute_time",
-        "support": {
-          "commute_time": 30
-        },
-        "reasoning": "The existing commute time of 30 minutes is already under the desired threshold of 45 minutes.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.98,
-        "survival_factor": 1.0,
-        "score": 0.98
+        "score": 0.8
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "transportation_options",
+        "dimension": "car_accessibility",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The availability of car access makes it easier for employees to commute to the business park.",
+        "reasoning": "The car-only access to the business park allows employees to commute by car, which is a convenient option.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.14782608695652177,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -199,24 +169,16 @@
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (public_transport_availability, rel=0.67) preferred over ARG_B_001 (transportation_options, rel=0.17) on criterion 'employee commute times under 45 minutes'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (commute_time, rel=0.95) preferred over ARG_B_001 (car_accessibility, rel=0.20) on criterion 'keeping employee commute times under 45 minutes one way'"
       },
       {
         "id": "ATK_002",
         "attacker_id": "ARG_A_002",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.31,
-        "label": "ARG_A_002 (alternative_transportation_options, rel=0.31) preferred over ARG_B_001 (transportation_options, rel=0.17) on criterion 'employee commute times under 45 minutes'"
-      },
-      {
-        "id": "ATK_003",
-        "attacker_id": "ARG_A_003",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "preference",
-        "strength": 0.98,
-        "label": "ARG_A_003 (commute_time, rel=0.98) preferred over ARG_B_001 (transportation_options, rel=0.17) on criterion 'employee commute times under 45 minutes'"
+        "strength": 0.8,
+        "label": "ARG_A_002 (transportation_options, rel=0.80) preferred over ARG_B_001 (car_accessibility, rel=0.20) on criterion 'keeping employee commute times under 45 minutes one way'"
       }
     ],
     "all_opposing_claims": [],
@@ -228,74 +190,55 @@
       [
         "ARG_A_002",
         "ARG_B_001"
-      ],
-      [
-        "ARG_A_003",
-        "ARG_B_001"
       ]
     ],
     "accepted_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "public_transport_availability",
+        "dimension": "commute_time",
         "support": {
-          "public_transit_access": true,
-          "transit_lines": 3
+          "commute_time": "30 minutes"
         },
-        "reasoning": "The presence of public transit access and multiple transit lines (3) ensures convenient and reliable transportation options for employees.",
+        "reasoning": "The fact that commute time is 30 minutes directly supports keeping employee commute times under 45 minutes one way.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "alternative_transportation_options",
+        "dimension": "transportation_options",
         "support": {
-          "bike_share_infrastructure": true
+          "bike_share_infrastructure": "on site",
+          "public_transit_access": "78 percent"
         },
-        "reasoning": "The availability of bike-share infrastructure provides employees with a healthy and environmentally friendly alternative to driving.",
+        "reasoning": "Downtown office space has on-site bike share infrastructure and is accessible by public transit, making it easy for employees to choose a mode of transportation that suits them.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.31,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
-        "score": 0.31
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "commute_time",
-        "support": {
-          "commute_time": 30
-        },
-        "reasoning": "The existing commute time of 30 minutes is already under the desired threshold of 45 minutes.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.98,
-        "survival_factor": 1.0,
-        "score": 0.98
+        "score": 0.8
       }
     ],
     "defeated_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "transportation_options",
+        "dimension": "car_accessibility",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The availability of car access makes it easier for employees to commute to the business park.",
+        "reasoning": "The car-only access to the business park allows employees to commute by car, which is a convenient option.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.14782608695652177,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -304,8 +247,7 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
-          "ARG_A_002",
-          "ARG_A_003"
+          "ARG_A_002"
         ],
         "defeated": [
           "ARG_B_001"
@@ -314,14 +256,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "Downtown office space",
-    "justification": "Based on the decision criterion of employee commute times under 45 minutes, I recommend choosing Downtown office space. The strongest reason for this choice is that the existing commute time of 30 minutes is already under the desired threshold of 45 minutes, making it a convenient option for employees.\n\nWhile the Suburban business park has some advantages, including the ease of car access, the Downtown office space has a significant advantage in terms of public transportation options, which provides employees with a reliable and convenient way to commute. This is a clear win, with the Downtown office space offering a strong and well-supported solution to the decision criterion.",
-    "option_a_total_score": 1.96,
+    "justification": "Based on the decision criterion of keeping employee commute times under 45 minutes one way, I recommend choosing Downtown office space. The strongest reason for this choice is that the commute time is 30 minutes, which directly supports keeping employee commute times under 45 minutes one way. While the Suburban business park has car-only access, which is a convenient option for some employees, the Downtown office space has on-site bike share infrastructure and is accessible by public transit, making it easy for employees to choose a mode of transportation that suits them. This was a clear win, with the Downtown office space having a strong advantage in terms of commute time and transportation options.",
+    "option_a_total_score": 1.75,
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 3763,
-    "output_tokens": 844,
-    "total_tokens": 4607,
+    "input_tokens": 3999,
+    "output_tokens": 730,
+    "total_tokens": 4729,
     "llm_calls": 5
   }
 }

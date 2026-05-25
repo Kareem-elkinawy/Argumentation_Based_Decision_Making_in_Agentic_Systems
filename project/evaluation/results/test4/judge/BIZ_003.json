@@ -27,18 +27,18 @@
     "case_id": "CASE_001",
     "option_a_label": "Stripe",
     "option_b_label": "In-house payment processor",
-    "decision_criterion": "time-to-market",
+    "decision_criterion": "time-to-market for launching payments to customers",
     "option_a_facts": {
       "integration_time": {
-        "value": 2,
+        "value": 3,
         "polarity": "supporting"
       },
-      "integration_paths": {
-        "value": "documented",
+      "integration_paths_documented": {
+        "value": true,
         "polarity": "supporting"
       },
       "supported_currencies": {
-        "value": "all required",
+        "value": "required currencies",
         "polarity": "supporting"
       }
     },
@@ -47,12 +47,16 @@
         "value": 6,
         "polarity": "opposing"
       },
-      "pci_dss_compliance": {
-        "value": "required",
+      "pci_dss_compliance_required": {
+        "value": true,
         "polarity": "opposing"
       },
-      "banking_partners": {
-        "value": "multiple",
+      "banking_partners_integration_required": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "engineering_time_required": {
+        "value": 7.5,
         "polarity": "opposing"
       }
     },
@@ -60,11 +64,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "fast_integration",
+        "dimension": "integration_speed",
         "support": {
-          "integration_time": 2
+          "integration_time": 3
         },
-        "reasoning": "Stripe's integration time of 2 days enables fast market entry.",
+        "reasoning": "Stripe's integration time is only 3 days, allowing for rapid deployment of payment solutions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -75,11 +79,11 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "easy_integration",
+        "dimension": "integration_documentation",
         "support": {
-          "integration_paths": "documented"
+          "integration_paths_documented": true
         },
-        "reasoning": "Stripe's well-documented integration paths facilitate a smooth onboarding process.",
+        "reasoning": "Stripe provides well-documented integration paths, facilitating a smooth onboarding process for developers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -92,9 +96,9 @@
         "claim": "OPTION_A",
         "dimension": "currency_support",
         "support": {
-          "supported_currencies": "all required"
+          "supported_currencies": "required currencies"
         },
-        "reasoning": "Stripe supports all required currencies, reducing the need for additional setup.",
+        "reasoning": "Stripe supports a wide range of required currencies, enabling businesses to expand their customer base globally.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -108,41 +112,11 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "integration_complexity",
+        "dimension": "time_to_market",
         "support": {
           "integration_time": 6
         },
-        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and resources to integrate with other systems, potentially slowing down time-to-market.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_002",
-        "claim": "OPTION_B",
-        "dimension": "regulatory_burden",
-        "support": {
-          "pci_dss_compliance": "required"
-        },
-        "reasoning": "The requirement for PCI DSS compliance adds an extra layer of complexity and regulatory burden, which can delay the time-to-market of In-house payment processor.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_003",
-        "claim": "OPTION_B",
-        "dimension": "vendor_lockin",
-        "support": {
-          "banking_partners": "multiple"
-        },
-        "reasoning": "Having multiple banking partners may lead to vendor lock-in, making it difficult to switch to a different payment processor if needed, and thus affecting time-to-market.",
+        "reasoning": "A longer integration time of 6 days directly contributes to a slower time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -155,11 +129,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "fast_integration",
+        "dimension": "integration_speed",
         "support": {
-          "integration_time": 2
+          "integration_time": 3
         },
-        "reasoning": "Stripe's integration time of 2 days enables fast market entry.",
+        "reasoning": "Stripe's integration time is only 3 days, allowing for rapid deployment of payment solutions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -170,11 +144,11 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "easy_integration",
+        "dimension": "integration_documentation",
         "support": {
-          "integration_paths": "documented"
+          "integration_paths_documented": true
         },
-        "reasoning": "Stripe's well-documented integration paths facilitate a smooth onboarding process.",
+        "reasoning": "Stripe provides well-documented integration paths, facilitating a smooth onboarding process for developers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -187,9 +161,9 @@
         "claim": "OPTION_A",
         "dimension": "currency_support",
         "support": {
-          "supported_currencies": "all required"
+          "supported_currencies": "required currencies"
         },
-        "reasoning": "Stripe supports all required currencies, reducing the need for additional setup.",
+        "reasoning": "Stripe supports a wide range of required currencies, enabling businesses to expand their customer base globally.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -203,41 +177,11 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "integration_complexity",
+        "dimension": "time_to_market",
         "support": {
           "integration_time": 6
         },
-        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and resources to integrate with other systems, potentially slowing down time-to-market.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_002",
-        "claim": "OPTION_B",
-        "dimension": "regulatory_burden",
-        "support": {
-          "pci_dss_compliance": "required"
-        },
-        "reasoning": "The requirement for PCI DSS compliance adds an extra layer of complexity and regulatory burden, which can delay the time-to-market of In-house payment processor.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.0,
-        "survival_factor": 0.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_003",
-        "claim": "OPTION_B",
-        "dimension": "vendor_lockin",
-        "support": {
-          "banking_partners": "multiple"
-        },
-        "reasoning": "Having multiple banking partners may lead to vendor lock-in, making it difficult to switch to a different payment processor if needed, and thus affecting time-to-market.",
+        "reasoning": "A longer integration time of 6 days directly contributes to a slower time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -261,9 +205,9 @@
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 2444,
-    "output_tokens": 559,
-    "total_tokens": 3003,
+    "input_tokens": 2717,
+    "output_tokens": 483,
+    "total_tokens": 3200,
     "llm_calls": 4
   }
 }

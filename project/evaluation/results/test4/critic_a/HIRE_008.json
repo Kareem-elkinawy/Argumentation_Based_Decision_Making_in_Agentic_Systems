@@ -28,145 +28,131 @@
     "case_id": "CASE_001",
     "option_a_label": "Candidate Alpha",
     "option_b_label": "Candidate Beta",
-    "decision_criterion": "production experience and reliability",
+    "decision_criterion": "shipping existing models reliably into production",
     "option_a_facts": {
-      "education": {
-        "value": "PhD",
-        "polarity": "supporting"
-      },
-      "publications": {
-        "value": "strong",
+      "research_background": {
+        "value": "PhD in statistics with strong publications in causal inference",
         "polarity": "supporting"
       },
       "theoretical_depth": {
-        "value": "deep",
+        "value": "deep theoretical depth in experimental design",
         "polarity": "supporting"
       },
       "deployment_experience": {
-        "value": false,
+        "value": "never deployed a model to production",
         "polarity": "opposing"
       },
-      "research_focus": {
-        "value": true,
-        "polarity": "supporting"
+      "focus": {
+        "value": "research-focused",
+        "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "education": {
-        "value": "master's",
-        "polarity": "opposing"
-      },
-      "publications": {
-        "value": "limited",
-        "polarity": "opposing"
-      },
-      "production_experience": {
-        "value": true,
+      "deployment_experience": {
+        "value": "shipped a dozen production models at scale",
         "polarity": "supporting"
       },
       "mlops_experience": {
-        "value": true,
+        "value": "deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment",
         "polarity": "supporting"
       },
-      "deployment_scale": {
-        "value": "dozen",
-        "polarity": "supporting"
+      "education": {
+        "value": "master's degree",
+        "polarity": "opposing"
       }
     },
     "option_a_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "theoretical_understanding",
+        "dimension": "research_capability",
         "support": {
-          "education": "PhD",
-          "theoretical_depth": "deep",
-          "research_focus": true
+          "research_background": "PhD in statistics with strong publications in causal inference"
         },
-        "reasoning": "Candidate Alpha's deep theoretical understanding is demonstrated by their PhD and deep theoretical depth, as well as strong research focus.",
-        "status": "defeated",
+        "reasoning": "Candidate Alpha's PhD in statistics with strong publications in causal inference demonstrates a strong research background, indicating a high level of research capability.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.85,
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "research_productivity",
+        "dimension": "theoretical_understanding",
         "support": {
-          "publications": "strong"
+          "theoretical_depth": "deep theoretical depth in experimental design"
         },
-        "reasoning": "Candidate Alpha's strong research productivity is demonstrated by their strong publications.",
-        "status": "defeated",
+        "reasoning": "Candidate Alpha's deep theoretical depth in experimental design shows a strong understanding of theoretical concepts, indicating a high level of theoretical understanding.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.9,
+        "survival_factor": 0.48648648648648646,
+        "score": 0.4378378378378378
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "production_experience",
+        "dimension": "production_readiness",
         "support": {
-          "production_experience": true
+          "deployment_experience": "shipped a dozen production models at scale"
         },
-        "reasoning": "Candidate Beta has actual experience in production environments.",
+        "reasoning": "Candidate Beta has shipped a dozen production models at scale, demonstrating their ability to deploy models reliably into production.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.92
+        "score": 0.95
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "reliability_at_scale",
+        "dimension": "mlops_capabilities",
         "support": {
-          "deployment_scale": "dozen"
+          "mlops_experience": "deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment"
         },
-        "reasoning": "With experience in deploying at a scale of a dozen, Candidate Beta has demonstrated reliability in a real-world setting.",
+        "reasoning": "Candidate Beta has deep experience in MLOps, model serving infrastructure, monitoring, and A/B test deployment, indicating strong capabilities in these areas.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 1.0,
-        "score": 0.85
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "mlops_skills",
-        "support": {
-          "mlops_experience": true
-        },
-        "reasoning": "Candidate Beta has experience with MLOps, indicating they can handle the complexities of model deployment.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 1.0,
-        "score": 0.17
+        "base_strength": 0.6,
+        "survival_factor": 0.39999999999999997,
+        "score": 0.23999999999999996
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "production_experience",
+        "dimension": "deployment_experience",
         "support": {
-          "deployment_experience": false
+          "deployment_experience": "never deployed a model to production"
         },
-        "reasoning": "The lack of deployment experience directly undermines confidence in Candidate Alpha's ability to perform reliably in a production environment.",
+        "reasoning": "Candidate Alpha's lack of deployment experience directly undermines its ability to ship existing models reliably into production.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "research_focus",
+        "support": {
+          "focus": "research-focused"
+        },
+        "reasoning": "Candidate Alpha's research-focused approach may not prioritize the reliability and stability required for shipping models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -175,164 +161,154 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "theoretical_understanding",
+        "dimension": "research_capability",
         "support": {
-          "education": "PhD",
-          "theoretical_depth": "deep",
-          "research_focus": true
+          "research_background": "PhD in statistics with strong publications in causal inference"
         },
-        "reasoning": "Candidate Alpha's deep theoretical understanding is demonstrated by their PhD and deep theoretical depth, as well as strong research focus.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "research_productivity",
-        "support": {
-          "publications": "strong"
-        },
-        "reasoning": "Candidate Alpha's strong research productivity is demonstrated by their strong publications.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "production_experience",
-        "support": {
-          "production_experience": true
-        },
-        "reasoning": "Candidate Beta has actual experience in production environments.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "reliability_at_scale",
-        "support": {
-          "deployment_scale": "dozen"
-        },
-        "reasoning": "With experience in deploying at a scale of a dozen, Candidate Beta has demonstrated reliability in a real-world setting.",
+        "reasoning": "Candidate Alpha's PhD in statistics with strong publications in causal inference demonstrates a strong research background, indicating a high level of research capability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.85,
-        "survival_factor": 1.0,
-        "score": 0.85
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
       },
       {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "mlops_skills",
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "theoretical_understanding",
         "support": {
-          "mlops_experience": true
+          "theoretical_depth": "deep theoretical depth in experimental design"
         },
-        "reasoning": "Candidate Beta has experience with MLOps, indicating they can handle the complexities of model deployment.",
+        "reasoning": "Candidate Alpha's deep theoretical depth in experimental design shows a strong understanding of theoretical concepts, indicating a high level of theoretical understanding.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
+        "base_strength": 0.9,
+        "survival_factor": 0.48648648648648646,
+        "score": 0.4378378378378378
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "deployment_experience": "shipped a dozen production models at scale"
+        },
+        "reasoning": "Candidate Beta has shipped a dozen production models at scale, demonstrating their ability to deploy models reliably into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.17
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "mlops_capabilities",
+        "support": {
+          "mlops_experience": "deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment"
+        },
+        "reasoning": "Candidate Beta has deep experience in MLOps, model serving infrastructure, monitoring, and A/B test deployment, indicating strong capabilities in these areas.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39999999999999997,
+        "score": 0.23999999999999996
       }
     ],
     "all_attacks": [
       {
         "id": "ATK_001",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (production_experience, rel=0.92) preferred over ARG_A_001 (theoretical_understanding, rel=0.17) on criterion 'production experience and reliability'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (research_capability, rel=0.85) preferred over ARG_B_002 (mlops_capabilities, rel=0.60) on criterion 'shipping existing models reliably into production'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (production_experience, rel=0.92) preferred over ARG_A_002 (research_productivity, rel=0.17) on criterion 'production experience and reliability'"
+        "strength": 0.9,
+        "label": "ARG_A_002 (theoretical_understanding, rel=0.90) preferred over ARG_B_002 (mlops_capabilities, rel=0.60) on criterion 'shipping existing models reliably into production'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_B_002",
+        "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_001",
-        "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_B_002 (reliability_at_scale, rel=0.85) preferred over ARG_A_001 (theoretical_understanding, rel=0.17) on criterion 'production experience and reliability'"
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_A_001 (deployment_experience, rel=0.95) targets ARG_A_001 (research_capability, rel=0.85) of OPTION_A"
       },
       {
         "id": "ATK_004",
-        "attacker_id": "ARG_B_002",
+        "attacker_id": "OPP_A_001",
         "target_argument_id": "ARG_A_002",
-        "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_B_002 (reliability_at_scale, rel=0.85) preferred over ARG_A_002 (research_productivity, rel=0.17) on criterion 'production experience and reliability'"
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_A_001 (deployment_experience, rel=0.95) targets ARG_A_002 (theoretical_understanding, rel=0.90) of OPTION_A"
       },
       {
         "id": "ATK_005",
-        "attacker_id": "OPP_A_001",
+        "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_A_001 (production_experience, rel=0.85) targets ARG_A_001 (theoretical_understanding, rel=0.17) of OPTION_A"
+        "strength": 0.6,
+        "label": "OPP_A_002 (research_focus, rel=0.60) targets ARG_A_001 (research_capability, rel=0.85) of OPTION_A"
       },
       {
         "id": "ATK_006",
-        "attacker_id": "OPP_A_001",
+        "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_A_001 (production_experience, rel=0.85) targets ARG_A_002 (research_productivity, rel=0.17) of OPTION_A"
+        "strength": 0.6,
+        "label": "OPP_A_002 (research_focus, rel=0.60) targets ARG_A_002 (theoretical_understanding, rel=0.90) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "production_experience",
+        "dimension": "deployment_experience",
         "support": {
-          "deployment_experience": false
+          "deployment_experience": "never deployed a model to production"
         },
-        "reasoning": "The lack of deployment experience directly undermines confidence in Candidate Alpha's ability to perform reliably in a production environment.",
+        "reasoning": "Candidate Alpha's lack of deployment experience directly undermines its ability to ship existing models reliably into production.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "research_focus",
+        "support": {
+          "focus": "research-focused"
+        },
+        "reasoning": "Candidate Alpha's research-focused approach may not prioritize the reliability and stability required for shipping models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
     "attack_relations": [
       [
-        "ARG_B_001",
-        "ARG_A_001"
+        "ARG_A_001",
+        "ARG_B_002"
       ],
       [
-        "ARG_B_001",
-        "ARG_A_002"
-      ],
-      [
-        "ARG_B_002",
-        "ARG_A_001"
-      ],
-      [
-        "ARG_B_002",
-        "ARG_A_002"
+        "ARG_A_002",
+        "ARG_B_002"
       ],
       [
         "OPP_A_001",
@@ -340,114 +316,102 @@
       ],
       [
         "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
         "ARG_A_002"
       ]
     ],
     "accepted_arguments": [
       {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "production_experience",
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "research_capability",
         "support": {
-          "production_experience": true
+          "research_background": "PhD in statistics with strong publications in causal inference"
         },
-        "reasoning": "Candidate Beta has actual experience in production environments.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "reliability_at_scale",
-        "support": {
-          "deployment_scale": "dozen"
-        },
-        "reasoning": "With experience in deploying at a scale of a dozen, Candidate Beta has demonstrated reliability in a real-world setting.",
+        "reasoning": "Candidate Alpha's PhD in statistics with strong publications in causal inference demonstrates a strong research background, indicating a high level of research capability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.85,
-        "survival_factor": 1.0,
-        "score": 0.85
-      },
-      {
-        "id": "ARG_B_003",
-        "claim": "OPTION_B",
-        "dimension": "mlops_skills",
-        "support": {
-          "mlops_experience": true
-        },
-        "reasoning": "Candidate Beta has experience with MLOps, indicating they can handle the complexities of model deployment.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 1.0,
-        "score": 0.17
-      }
-    ],
-    "defeated_arguments": [
-      {
-        "id": "ARG_A_001",
-        "claim": "OPTION_A",
-        "dimension": "theoretical_understanding",
-        "support": {
-          "education": "PhD",
-          "theoretical_depth": "deep",
-          "research_focus": true
-        },
-        "reasoning": "Candidate Alpha's deep theoretical understanding is demonstrated by their PhD and deep theoretical depth, as well as strong research focus.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "research_productivity",
+        "dimension": "theoretical_understanding",
         "support": {
-          "publications": "strong"
+          "theoretical_depth": "deep theoretical depth in experimental design"
         },
-        "reasoning": "Candidate Alpha's strong research productivity is demonstrated by their strong publications.",
-        "status": "defeated",
+        "reasoning": "Candidate Alpha's deep theoretical depth in experimental design shows a strong understanding of theoretical concepts, indicating a high level of theoretical understanding.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.9,
+        "survival_factor": 0.48648648648648646,
+        "score": 0.4378378378378378
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "deployment_experience": "shipped a dozen production models at scale"
+        },
+        "reasoning": "Candidate Beta has shipped a dozen production models at scale, demonstrating their ability to deploy models reliably into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "mlops_capabilities",
+        "support": {
+          "mlops_experience": "deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment"
+        },
+        "reasoning": "Candidate Beta has deep experience in MLOps, model serving infrastructure, monitoring, and A/B test deployment, indicating strong capabilities in these areas.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39999999999999997,
+        "score": 0.23999999999999996
       }
     ],
+    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
-          "ARG_B_001",
-          "ARG_B_002",
-          "ARG_B_003"
-        ],
-        "defeated": [
           "ARG_A_001",
-          "ARG_A_002"
-        ]
+          "ARG_A_002",
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": []
       }
     ],
     "decision": "OPTION_B",
     "decision_label": "Candidate Beta",
-    "justification": "Based on the decision criterion of production experience and reliability, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's actual experience in production environments, which demonstrates their ability to handle the complexities of production and deploy models reliably. \n\nWhile Candidate Alpha has a strong theoretical understanding and research productivity, these points were not as convincing in the context of production experience and reliability. In fact, the opposing claim against Candidate Alpha highlights the lack of deployment experience, which directly undermines confidence in their ability to perform reliably in a production environment. \n\nThis was a clear win for Candidate Beta, with a strong advantage in the area of production experience and reliability.",
-    "option_a_total_score": 0.0,
-    "option_b_total_score": 1.94
+    "justification": "Based on the decision criterion of shipping existing models reliably into production, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's proven ability to deploy models reliably into production, demonstrated by their experience shipping a dozen production models at scale. While Candidate Alpha has a strong research background and deep theoretical understanding, their lack of deployment experience is a notable weakness that undermines their ability to meet the decision criterion. This was a clear win for Candidate Beta, with a significant advantage in terms of production readiness.",
+    "option_a_total_score": 0.8392267267267267,
+    "option_b_total_score": 1.19
   },
   "metadata": {
-    "input_tokens": 5009,
-    "output_tokens": 956,
-    "total_tokens": 5965,
+    "input_tokens": 5590,
+    "output_tokens": 1125,
+    "total_tokens": 6715,
     "llm_calls": 7
   }
 }
