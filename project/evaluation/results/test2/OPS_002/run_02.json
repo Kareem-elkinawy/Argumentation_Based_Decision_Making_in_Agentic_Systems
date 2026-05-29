@@ -27,40 +27,40 @@
     "case_id": "CASE_001",
     "option_a_label": "Downtown office space",
     "option_b_label": "Suburban business park",
-    "decision_criterion": "employee commute times under 45 minutes",
+    "decision_criterion": "keeping employee commute times under 45 minutes one way",
     "option_a_facts": {
       "public_transit_access": {
-        "value": "high",
+        "value": "78 percent",
         "polarity": "supporting"
       },
       "transit_lines": {
-        "value": 3,
+        "value": "three major transit lines",
         "polarity": "supporting"
       },
       "bike_share_infrastructure": {
-        "value": true,
+        "value": "on site",
         "polarity": "supporting"
       },
       "commute_time": {
-        "value": 30,
+        "value": "30 minutes",
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
       "public_transit_access": {
-        "value": "none",
+        "value": "none within walking distance",
         "polarity": "opposing"
       },
       "car_access": {
-        "value": true,
+        "value": "car-only",
         "polarity": "supporting"
       },
       "commute_time": {
-        "value": 62.5,
+        "value": "55 to 70 minutes",
         "polarity": "opposing"
       },
-      "employee_satisfaction": {
-        "value": "low",
+      "employee_retention_risk": {
+        "value": "40 percent of employees would consider leaving",
         "polarity": "opposing"
       }
     },
@@ -70,62 +70,48 @@
         "claim": "OPTION_A",
         "dimension": "public_transportation_options",
         "support": {
-          "public_transit_access": "high",
-          "transit_lines": 3
+          "transit_lines": "three major transit lines",
+          "bike_share_infrastructure": "on site",
+          "public_transit_access": "78 percent"
         },
-        "reasoning": "The presence of high public transit access and multiple transit lines (3) ensures employees have convenient and reliable options for commuting to Downtown office space.",
+        "reasoning": "The presence of three major transit lines and on-site bike share infrastructure, combined with 78 percent public transit access, make it easier for employees to commute to Downtown office space.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "sustainable_transportation_options",
-        "support": {
-          "bike_share_infrastructure": true
-        },
-        "reasoning": "The availability of bike share infrastructure provides employees with an environmentally friendly transportation option for commuting to Downtown office space.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.31,
-        "survival_factor": 1.0,
-        "score": 0.31
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
         "dimension": "commute_time",
         "support": {
-          "commute_time": 30
+          "commute_time": "30 minutes"
         },
-        "reasoning": "The average commute time of 30 minutes is well within the desired limit of under 45 minutes, making Downtown office space an attractive option for employees.",
+        "reasoning": "The commute time of 30 minutes is well within the target of under 45 minutes one way.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.98,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.98
+        "score": 0.95
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "transportation_options",
+        "dimension": "car_accessibility",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The presence of car access facilitates employee commutes",
+        "reasoning": "The fact that Suburban business park is car-only provides easy access for employees who rely on driving to commute.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.14782608695652177,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -133,15 +119,15 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "public_transport_availability",
+        "dimension": "public_transportation_availability",
         "support": {
-          "public_transit_access": "none"
+          "public_transit_access": "none within walking distance"
         },
-        "reasoning": "The lack of public transit access at Suburban business park directly contributes to longer commute times, undermining its ability to meet the criterion of employee commute times under 45 minutes.",
+        "reasoning": "The lack of public transportation within walking distance makes it difficult for employees to commute to Suburban business park, increasing the likelihood of long commute times.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.21,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -150,28 +136,28 @@
         "claim": "OPTION_B",
         "dimension": "commute_time",
         "support": {
-          "commute_time": 62.5
+          "commute_time": "55 to 70 minutes"
         },
-        "reasoning": "Suburban business park's acknowledged average commute time of 62.5 minutes is significantly above the criterion threshold of 45 minutes, indicating a substantial weakness in its ability to meet the criterion.",
+        "reasoning": "The existing commute time of 55 to 70 minutes is already above the target of 45 minutes, indicating a need for improvement to meet the criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.98,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "employee_satisfaction",
+        "dimension": "employee_retention",
         "support": {
-          "employee_satisfaction": "low"
+          "employee_retention_risk": "40 percent of employees would consider leaving"
         },
-        "reasoning": "Low employee satisfaction at Suburban business park may be a result of long commute times, which in turn undermines its ability to meet the criterion of employee commute times under 45 minutes.",
+        "reasoning": "The high employee retention risk suggests that long commute times may be a significant factor in employee dissatisfaction, making it harder to keep commute times under 45 minutes.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.35,
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -182,60 +168,46 @@
         "claim": "OPTION_A",
         "dimension": "public_transportation_options",
         "support": {
-          "public_transit_access": "high",
-          "transit_lines": 3
+          "transit_lines": "three major transit lines",
+          "bike_share_infrastructure": "on site",
+          "public_transit_access": "78 percent"
         },
-        "reasoning": "The presence of high public transit access and multiple transit lines (3) ensures employees have convenient and reliable options for commuting to Downtown office space.",
+        "reasoning": "The presence of three major transit lines and on-site bike share infrastructure, combined with 78 percent public transit access, make it easier for employees to commute to Downtown office space.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "sustainable_transportation_options",
-        "support": {
-          "bike_share_infrastructure": true
-        },
-        "reasoning": "The availability of bike share infrastructure provides employees with an environmentally friendly transportation option for commuting to Downtown office space.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.31,
-        "survival_factor": 1.0,
-        "score": 0.31
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
         "dimension": "commute_time",
         "support": {
-          "commute_time": 30
+          "commute_time": "30 minutes"
         },
-        "reasoning": "The average commute time of 30 minutes is well within the desired limit of under 45 minutes, making Downtown office space an attractive option for employees.",
+        "reasoning": "The commute time of 30 minutes is well within the target of under 45 minutes one way.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.98,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.98
+        "score": 0.95
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "transportation_options",
+        "dimension": "car_accessibility",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The presence of car access facilitates employee commutes",
+        "reasoning": "The fact that Suburban business park is car-only provides easy access for employees who rely on driving to commute.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.14782608695652177,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -245,63 +217,55 @@
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (public_transportation_options, rel=0.67) preferred over ARG_B_001 (transportation_options, rel=0.17) on criterion 'employee commute times under 45 minutes'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (public_transportation_options, rel=0.85) preferred over ARG_B_001 (car_accessibility, rel=0.20) on criterion 'keeping employee commute times under 45 minutes one way'"
       },
       {
         "id": "ATK_002",
         "attacker_id": "ARG_A_002",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.31,
-        "label": "ARG_A_002 (sustainable_transportation_options, rel=0.31) preferred over ARG_B_001 (transportation_options, rel=0.17) on criterion 'employee commute times under 45 minutes'"
+        "strength": 0.95,
+        "label": "ARG_A_002 (commute_time, rel=0.95) preferred over ARG_B_001 (car_accessibility, rel=0.20) on criterion 'keeping employee commute times under 45 minutes one way'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_A_003",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "preference",
-        "strength": 0.98,
-        "label": "ARG_A_003 (commute_time, rel=0.98) preferred over ARG_B_001 (transportation_options, rel=0.17) on criterion 'employee commute times under 45 minutes'"
-      },
-      {
-        "id": "ATK_004",
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.21,
-        "label": "OPP_B_001 (public_transport_availability, rel=0.21) targets ARG_B_001 (transportation_options, rel=0.17) of OPTION_B"
+        "strength": 0.85,
+        "label": "OPP_B_001 (public_transportation_availability, rel=0.85) targets ARG_B_001 (car_accessibility, rel=0.20) of OPTION_B"
       },
       {
-        "id": "ATK_005",
+        "id": "ATK_004",
         "attacker_id": "OPP_B_002",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.98,
-        "label": "OPP_B_002 (commute_time, rel=0.98) targets ARG_B_001 (transportation_options, rel=0.17) of OPTION_B"
+        "strength": 0.95,
+        "label": "OPP_B_002 (commute_time, rel=0.95) targets ARG_B_001 (car_accessibility, rel=0.20) of OPTION_B"
       },
       {
-        "id": "ATK_006",
+        "id": "ATK_005",
         "attacker_id": "OPP_B_003",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.35,
-        "label": "OPP_B_003 (employee_satisfaction, rel=0.35) targets ARG_B_001 (transportation_options, rel=0.17) of OPTION_B"
+        "strength": 0.6,
+        "label": "OPP_B_003 (employee_retention, rel=0.60) targets ARG_B_001 (car_accessibility, rel=0.20) of OPTION_B"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "public_transport_availability",
+        "dimension": "public_transportation_availability",
         "support": {
-          "public_transit_access": "none"
+          "public_transit_access": "none within walking distance"
         },
-        "reasoning": "The lack of public transit access at Suburban business park directly contributes to longer commute times, undermining its ability to meet the criterion of employee commute times under 45 minutes.",
+        "reasoning": "The lack of public transportation within walking distance makes it difficult for employees to commute to Suburban business park, increasing the likelihood of long commute times.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.21,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -310,28 +274,28 @@
         "claim": "OPTION_B",
         "dimension": "commute_time",
         "support": {
-          "commute_time": 62.5
+          "commute_time": "55 to 70 minutes"
         },
-        "reasoning": "Suburban business park's acknowledged average commute time of 62.5 minutes is significantly above the criterion threshold of 45 minutes, indicating a substantial weakness in its ability to meet the criterion.",
+        "reasoning": "The existing commute time of 55 to 70 minutes is already above the target of 45 minutes, indicating a need for improvement to meet the criterion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.98,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "employee_satisfaction",
+        "dimension": "employee_retention",
         "support": {
-          "employee_satisfaction": "low"
+          "employee_retention_risk": "40 percent of employees would consider leaving"
         },
-        "reasoning": "Low employee satisfaction at Suburban business park may be a result of long commute times, which in turn undermines its ability to meet the criterion of employee commute times under 45 minutes.",
+        "reasoning": "The high employee retention risk suggests that long commute times may be a significant factor in employee dissatisfaction, making it harder to keep commute times under 45 minutes.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.35,
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -343,10 +307,6 @@
       ],
       [
         "ARG_A_002",
-        "ARG_B_001"
-      ],
-      [
-        "ARG_A_003",
         "ARG_B_001"
       ],
       [
@@ -368,62 +328,48 @@
         "claim": "OPTION_A",
         "dimension": "public_transportation_options",
         "support": {
-          "public_transit_access": "high",
-          "transit_lines": 3
+          "transit_lines": "three major transit lines",
+          "bike_share_infrastructure": "on site",
+          "public_transit_access": "78 percent"
         },
-        "reasoning": "The presence of high public transit access and multiple transit lines (3) ensures employees have convenient and reliable options for commuting to Downtown office space.",
+        "reasoning": "The presence of three major transit lines and on-site bike share infrastructure, combined with 78 percent public transit access, make it easier for employees to commute to Downtown office space.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "sustainable_transportation_options",
-        "support": {
-          "bike_share_infrastructure": true
-        },
-        "reasoning": "The availability of bike share infrastructure provides employees with an environmentally friendly transportation option for commuting to Downtown office space.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.31,
-        "survival_factor": 1.0,
-        "score": 0.31
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
         "dimension": "commute_time",
         "support": {
-          "commute_time": 30
+          "commute_time": "30 minutes"
         },
-        "reasoning": "The average commute time of 30 minutes is well within the desired limit of under 45 minutes, making Downtown office space an attractive option for employees.",
+        "reasoning": "The commute time of 30 minutes is well within the target of under 45 minutes one way.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.98,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
-        "score": 0.98
+        "score": 0.95
       }
     ],
     "defeated_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "transportation_options",
+        "dimension": "car_accessibility",
         "support": {
-          "car_access": true
+          "car_access": "car-only"
         },
-        "reasoning": "The presence of car access facilitates employee commutes",
+        "reasoning": "The fact that Suburban business park is car-only provides easy access for employees who rely on driving to commute.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.14782608695652177,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -432,8 +378,7 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
-          "ARG_A_002",
-          "ARG_A_003"
+          "ARG_A_002"
         ],
         "defeated": [
           "ARG_B_001"
@@ -442,14 +387,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "Downtown office space",
-    "justification": "Based on the decision criterion of employee commute times under 45 minutes, I recommend Downtown office space as the best option. The strongest reason for this recommendation is that Downtown office space has a convenient and reliable public transportation system, with multiple transit lines, making it easy for employees to commute within the desired 45-minute limit.\n\nWhile Suburban business park has some advantages, its main weakness is its significantly longer average commute time of 62.5 minutes, which is well above the desired limit. This is a substantial concern, as it directly undermines its ability to meet the criterion.\n\nThis is a clear win for Downtown office space, as its strengths in public transportation and commute time far outweigh the weaknesses of Suburban business park.",
-    "option_a_total_score": 1.96,
+    "justification": "Based on the decision criterion of keeping employee commute times under 45 minutes one way, I recommend Downtown office space as the best option. The strongest reason for this recommendation is that Downtown office space has a well-developed public transportation system, making it easier for employees to commute, and the actual commute time of 30 minutes is well within the target. \n\nWhile Suburban business park has the advantage of easy car access, which is a notable benefit for employees who rely on driving, the lack of public transportation options and the existing long commute time of 55 to 70 minutes are significant drawbacks. \n\nThis is a clear win for Downtown office space, with a strong advantage in terms of commute time and public transportation options.",
+    "option_a_total_score": 1.7999999999999998,
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 5346,
-    "output_tokens": 1228,
-    "total_tokens": 6574,
+    "input_tokens": 5728,
+    "output_tokens": 1183,
+    "total_tokens": 6911,
     "llm_calls": 7
   }
 }

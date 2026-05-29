@@ -1,0 +1,361 @@
+{
+  "case_id": "TECH_002",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "TECH_002",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The primary concern is time-to-deploy a working production stack within a six-month project window. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. The project must reach production within six months to meet a regulatory deadline.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "AWS",
+    "rationale": "AWS is deployable within the 6-month window; self-hosting takes 8-10 months. The regulatory deadline makes the criterion hard.",
+    "expected_criterion": "time-to-deploy a working production stack within six months",
+    "expected_key_facts_a": [
+      "managed_services",
+      "iac_templates",
+      "team_familiarity"
+    ],
+    "expected_key_facts_b": [
+      "hardware_procurement_required",
+      "kubernetes_setup_required",
+      "estimated_months",
+      "observability_setup_required"
+    ]
+  },
+  "perturbed_input_text": "We must decide between AWS managed services and a self-hosted Kubernetes cluster on bare metal for our new platform. The primary consideration is deploying a working production stack within a six-month window. AWS provides managed databases, load balancers, queues, and authentication with infrastructure-as-code templates our team has already used. Going self-hosted requires us to procure hardware, build out the Kubernetes control plane, and configure observability and security from scratch — our DevOps team estimates 8 to 10 months before we reach feature parity. Production must be live within six months to satisfy a regulatory deadline.",
+  "result": {
+    "input_text": "We must decide between AWS managed services and a self-hosted Kubernetes cluster on bare metal for our new platform. The primary consideration is deploying a working production stack within a six-month window. AWS provides managed databases, load balancers, queues, and authentication with infrastructure-as-code templates our team has already used. Going self-hosted requires us to procure hardware, build out the Kubernetes control plane, and configure observability and security from scratch — our DevOps team estimates 8 to 10 months before we reach feature parity. Production must be live within six months to satisfy a regulatory deadline.",
+    "case_id": "CASE_001",
+    "option_a_label": "AWS managed services",
+    "option_b_label": "self-hosted Kubernetes cluster",
+    "decision_criterion": "deploying a working production stack within a six-month window",
+    "option_a_facts": {
+      "managed_databases": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "load_balancers": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "queues": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "authentication": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "infrastructure_as_code": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "hardware_procurement": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "kubernetes_control_plane": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "observability_configuration": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "security_configuration": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "time_to_feature_parity": {
+        "value": 8,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "managed_databases": true,
+          "load_balancers": true,
+          "queues": true,
+          "authentication": true
+        },
+        "reasoning": "The availability of managed databases, load balancers, queues, and authentication services enables scalable deployment of a production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_speed",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "Infrastructure as code support accelerates deployment of a production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "deployment_complexity",
+        "support": {
+          "hardware_procurement": true
+        },
+        "reasoning": "The fact hardware_procurement=true indicates that self-hosted Kubernetes cluster requires significant hardware procurement efforts, increasing deployment complexity and time.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "control_plane_maintenance",
+        "support": {
+          "kubernetes_control_plane": true
+        },
+        "reasoning": "The fact kubernetes_control_plane=true reveals that self-hosted Kubernetes cluster requires manual control plane maintenance, introducing additional operational overhead and potential delays.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "monitoring_overhead",
+        "support": {
+          "observability_configuration": true
+        },
+        "reasoning": "The fact observability_configuration=true indicates that self-hosted Kubernetes cluster requires a custom observability configuration, adding monitoring overhead and increasing the risk of deployment delays.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "security_risk",
+        "support": {
+          "security_configuration": true
+        },
+        "reasoning": "The fact security_configuration=true reveals that self-hosted Kubernetes cluster requires a custom security configuration, introducing potential security risks and increasing the complexity of deployment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.81,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_005",
+        "claim": "OPTION_B",
+        "dimension": "deployment_speed",
+        "support": {
+          "time_to_feature_parity": 8
+        },
+        "reasoning": "The fact time_to_feature_parity=8 indicates that self-hosted Kubernetes cluster takes significantly longer to reach feature parity, directly impacting the ability to deploy a working production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "managed_databases": true,
+          "load_balancers": true,
+          "queues": true,
+          "authentication": true
+        },
+        "reasoning": "The availability of managed databases, load balancers, queues, and authentication services enables scalable deployment of a production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_speed",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "Infrastructure as code support accelerates deployment of a production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "deployment_complexity",
+        "support": {
+          "hardware_procurement": true
+        },
+        "reasoning": "The fact hardware_procurement=true indicates that self-hosted Kubernetes cluster requires significant hardware procurement efforts, increasing deployment complexity and time.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "control_plane_maintenance",
+        "support": {
+          "kubernetes_control_plane": true
+        },
+        "reasoning": "The fact kubernetes_control_plane=true reveals that self-hosted Kubernetes cluster requires manual control plane maintenance, introducing additional operational overhead and potential delays.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "monitoring_overhead",
+        "support": {
+          "observability_configuration": true
+        },
+        "reasoning": "The fact observability_configuration=true indicates that self-hosted Kubernetes cluster requires a custom observability configuration, adding monitoring overhead and increasing the risk of deployment delays.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "security_risk",
+        "support": {
+          "security_configuration": true
+        },
+        "reasoning": "The fact security_configuration=true reveals that self-hosted Kubernetes cluster requires a custom security configuration, introducing potential security risks and increasing the complexity of deployment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.81,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_005",
+        "claim": "OPTION_B",
+        "dimension": "deployment_speed",
+        "support": {
+          "time_to_feature_parity": 8
+        },
+        "reasoning": "The fact time_to_feature_parity=8 indicates that self-hosted Kubernetes cluster takes significantly longer to reach feature parity, directly impacting the ability to deploy a working production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.98,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "managed_databases": true,
+          "load_balancers": true,
+          "queues": true,
+          "authentication": true
+        },
+        "reasoning": "The availability of managed databases, load balancers, queues, and authentication services enables scalable deployment of a production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_speed",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "Infrastructure as code support accelerates deployment of a production stack within a six-month window.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "AWS managed services",
+    "justification": "Based on the decision criterion of deploying a working production stack within a six-month window, I recommend choosing AWS managed services. The strongest reason for this choice is that AWS managed services offers scalable deployment options, thanks to the availability of managed databases, load balancers, queues, and authentication services. \n\nWhile self-hosted Kubernetes cluster has some notable weaknesses, including the requirement for significant hardware procurement efforts and manual control plane maintenance, which can increase deployment complexity and time. \n\nThis is a clear win for AWS managed services, as it provides a more streamlined and efficient approach to deployment.",
+    "option_a_total_score": 1.8,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 6003,
+    "output_tokens": 1691,
+    "total_tokens": 7694,
+    "llm_calls": 8
+  }
+}

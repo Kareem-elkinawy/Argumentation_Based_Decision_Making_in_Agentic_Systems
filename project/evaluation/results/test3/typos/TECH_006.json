@@ -1,0 +1,286 @@
+{
+  "case_id": "TECH_006",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "TECH_006",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Docker + Kubernetes",
+    "rationale": "On scaling responsiveness: 15-30s vs 4-6 min, against a minute-long 5x spike profile. Kubernetes is the only option that can actually scale fast enough.",
+    "expected_criterion": "horizontal scaling responsiveness during sudden traffic spikes",
+    "expected_key_facts_a": [
+      "autoscale_time_seconds",
+      "rolling_deployments",
+      "observability_integration"
+    ],
+    "expected_key_facts_b": [
+      "provision_time_minutes",
+      "custom_scripting_required"
+    ]
+  },
+  "perturbed_input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for OUR new web service. The primary concern is horizontal scaling responsiveness during SUDDEN TRAFFIC spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports ROLLING deployments with zero downtime, and integrates with our exsiting observability stack. Bre VMs REQUIRE imge baking and provisioning steps THAT average 4 to 6 minutes per new instance, and OUR load balancer integraion would require custom scripting to REGISTER new intsances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+  "result": {
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for OUR new web service. The primary concern is horizontal scaling responsiveness during SUDDEN TRAFFIC spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports ROLLING deployments with zero downtime, and integrates with our exsiting observability stack. Bre VMs REQUIRE imge baking and provisioning steps THAT average 4 to 6 minutes per new instance, and OUR load balancer integraion would require custom scripting to REGISTER new intsances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+    "case_id": "CASE_001",
+    "option_a_label": "containerized deployment with Docker plus Kubernetes",
+    "option_b_label": "bare virtual machines",
+    "decision_criterion": "horizontal scaling responsiveness during SUDDEN TRAFFIC spikes",
+    "option_a_facts": {
+      "autoscaling_speed": {
+        "value": 30,
+        "polarity": "supporting"
+      },
+      "rolling_deployment_support": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "observability_integration": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "image_baking_time": {
+        "value": 6,
+        "polarity": "opposing"
+      },
+      "load_balancer_integration_complexity": {
+        "value": "custom scripting",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The ability to rapidly scale with autoscaling_speed=30 ensures responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_control",
+        "support": {
+          "rolling_deployment_support": true
+        },
+        "reasoning": "The support for rolling_deployment=true allows for controlled deployment and minimizes downtime during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "incident_management",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability=true enables efficient monitoring and incident management during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_latency",
+        "support": {
+          "image_baking_time": 6
+        },
+        "reasoning": "The long image baking time of 6 seconds can lead to delays in deploying new virtual machines during sudden traffic spikes, negatively impacting responsiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "load_balancer_integration_complexity": "custom scripting"
+        },
+        "reasoning": "The complexity of custom scripting required for load balancer integration can hinder the ability to quickly scale bare virtual machines in response to sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The ability to rapidly scale with autoscaling_speed=30 ensures responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_control",
+        "support": {
+          "rolling_deployment_support": true
+        },
+        "reasoning": "The support for rolling_deployment=true allows for controlled deployment and minimizes downtime during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "incident_management",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability=true enables efficient monitoring and incident management during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_latency",
+        "support": {
+          "image_baking_time": 6
+        },
+        "reasoning": "The long image baking time of 6 seconds can lead to delays in deploying new virtual machines during sudden traffic spikes, negatively impacting responsiveness.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "load_balancer_integration_complexity": "custom scripting"
+        },
+        "reasoning": "The complexity of custom scripting required for load balancer integration can hinder the ability to quickly scale bare virtual machines in response to sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The ability to rapidly scale with autoscaling_speed=30 ensures responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_control",
+        "support": {
+          "rolling_deployment_support": true
+        },
+        "reasoning": "The support for rolling_deployment=true allows for controlled deployment and minimizes downtime during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "incident_management",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability=true enables efficient monitoring and incident management during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 1.0,
+        "score": 0.2
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "containerized deployment with Docker plus Kubernetes",
+    "justification": "Based on the decision criterion of horizontal scaling responsiveness during sudden traffic spikes, I recommend containerized deployment with Docker plus Kubernetes. The strongest reason for this recommendation is that it can rapidly scale with a speed of 30, ensuring responsiveness during sudden traffic spikes. \n\nWhile bare virtual machines do not have any direct arguments, they do have some notable weaknesses. One of the main concerns with containerized deployment is the potential complexity of managing multiple containers, but in this case, the benefits of rapid scaling and controlled deployment with Kubernetes outweigh this complexity. \n\nThis was a clear win for containerized deployment, as it offers a significant advantage in terms of responsiveness during sudden traffic spikes.",
+    "option_a_total_score": 1.35,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 5090,
+    "output_tokens": 989,
+    "total_tokens": 6079,
+    "llm_calls": 7
+  }
+}

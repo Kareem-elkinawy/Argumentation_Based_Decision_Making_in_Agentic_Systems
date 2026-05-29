@@ -27,7 +27,7 @@
     "option_b_label": "LinkedIn",
     "decision_criterion": "reaching Gen-Z consumers aged 18 to 24",
     "option_a_facts": {
-      "user_age_distribution": {
+      "active_user_percentage_under_25": {
         "value": 60,
         "polarity": "supporting"
       },
@@ -35,18 +35,22 @@
         "value": 4.2,
         "polarity": "supporting"
       },
-      "cost": {
-        "value": 200000,
-        "polarity": "opposing"
+      "user_age_skew": {
+        "value": "young",
+        "polarity": "supporting"
       }
     },
     "option_b_facts": {
-      "user_age_distribution": {
-        "value": 35,
+      "active_user_percentage_under_25": {
+        "value": 65,
         "polarity": "opposing"
       },
       "engagement_rate": {
         "value": 0.3,
+        "polarity": "opposing"
+      },
+      "user_age_skew": {
+        "value": "old",
         "polarity": "opposing"
       }
     },
@@ -54,32 +58,47 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "relevance_to_target_audience",
+        "dimension": "gen_z_reach",
         "support": {
-          "user_age_distribution": 60
+          "active_user_percentage_under_25": 60
         },
-        "reasoning": "TikTok's user age distribution of 60% aligns well with its target audience of Gen-Z consumers aged 18 to 24.",
+        "reasoning": "TikTok's high percentage of active users under 25 (60%) indicates its strong presence among Gen-Z consumers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.6836734693877552,
-        "score": 0.458061224489796
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "user_engagement",
+        "dimension": "engagement",
         "support": {
           "engagement_rate": 4.2
         },
-        "reasoning": "The high engagement rate of 4.2 demonstrates that users are actively interacting with the platform.",
+        "reasoning": "The high engagement rate of 4.2 demonstrates that Gen-Z users are actively participating and interacting with content on TikTok.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.4038461538461538,
-        "score": 0.08480769230769229
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "demographic_skew",
+        "support": {
+          "user_age_skew": "young"
+        },
+        "reasoning": "TikTok's user age skew towards 'young' users aligns with the target demographic of Gen-Z consumers aged 18 to 24.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
       }
     ],
     "option_b_arguments": [],
@@ -89,43 +108,43 @@
         "claim": "OPTION_B",
         "dimension": "demographic_reach",
         "support": {
-          "user_age_distribution": 35
+          "active_user_percentage_under_25": 65
         },
-        "reasoning": "The fact that the user age distribution is skewed towards older users (35) indicates a significant weakness in LinkedIn's ability to reach Gen-Z consumers aged 18 to 24, which is a key demographic for the decision criterion.",
+        "reasoning": "The fact that only 65% of active users are under 25 indicates a significant gap in LinkedIn's ability to reach Gen-Z consumers, undermining its potential to effectively target this demographic.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "user_engagement",
+        "dimension": "engagement_effectiveness",
         "support": {
           "engagement_rate": 0.3
         },
-        "reasoning": "The low engagement rate of 0.3 suggests that LinkedIn's content is not resonating with users, which is a critical factor in reaching and retaining Gen-Z consumers, a key demographic for the decision criterion.",
+        "reasoning": "LinkedIn's low engagement rate of 0.3 suggests that its content is not resonating with Gen-Z consumers, making it less effective at capturing their attention and interest.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_A_001",
-        "claim": "OPTION_A",
-        "dimension": "cost_effectiveness",
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "targeted_marketing",
         "support": {
-          "cost": 200000
+          "user_age_skew": "old"
         },
-        "reasoning": "The high cost of TikTok's operations may limit its ability to effectively reach Gen-Z consumers aged 18 to 24, as it may not be able to allocate sufficient resources to targeted marketing and content creation.",
+        "reasoning": "LinkedIn's user base is skewed towards an older demographic, making it challenging for the platform to effectively target and engage with Gen-Z consumers, who are a key target market for many businesses.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.31,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -134,139 +153,143 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "relevance_to_target_audience",
+        "dimension": "gen_z_reach",
         "support": {
-          "user_age_distribution": 60
+          "active_user_percentage_under_25": 60
         },
-        "reasoning": "TikTok's user age distribution of 60% aligns well with its target audience of Gen-Z consumers aged 18 to 24.",
+        "reasoning": "TikTok's high percentage of active users under 25 (60%) indicates its strong presence among Gen-Z consumers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.6836734693877552,
-        "score": 0.458061224489796
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "user_engagement",
+        "dimension": "engagement",
         "support": {
           "engagement_rate": 4.2
         },
-        "reasoning": "The high engagement rate of 4.2 demonstrates that users are actively interacting with the platform.",
+        "reasoning": "The high engagement rate of 4.2 demonstrates that Gen-Z users are actively participating and interacting with content on TikTok.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.4038461538461538,
-        "score": 0.08480769230769229
-      }
-    ],
-    "all_attacks": [
-      {
-        "id": "ATK_001",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "self_weakness",
-        "strength": 0.31,
-        "label": "OPP_A_001 (cost_effectiveness, rel=0.31) targets ARG_A_001 (relevance_to_target_audience, rel=0.67) of OPTION_A"
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
       },
       {
-        "id": "ATK_002",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "self_weakness",
-        "strength": 0.31,
-        "label": "OPP_A_001 (cost_effectiveness, rel=0.31) targets ARG_A_002 (user_engagement, rel=0.21) of OPTION_A"
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "demographic_skew",
+        "support": {
+          "user_age_skew": "young"
+        },
+        "reasoning": "TikTok's user age skew towards 'young' users aligns with the target demographic of Gen-Z consumers aged 18 to 24.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
       }
     ],
+    "all_attacks": [],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
         "dimension": "demographic_reach",
         "support": {
-          "user_age_distribution": 35
+          "active_user_percentage_under_25": 65
         },
-        "reasoning": "The fact that the user age distribution is skewed towards older users (35) indicates a significant weakness in LinkedIn's ability to reach Gen-Z consumers aged 18 to 24, which is a key demographic for the decision criterion.",
+        "reasoning": "The fact that only 65% of active users are under 25 indicates a significant gap in LinkedIn's ability to reach Gen-Z consumers, undermining its potential to effectively target this demographic.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "user_engagement",
+        "dimension": "engagement_effectiveness",
         "support": {
           "engagement_rate": 0.3
         },
-        "reasoning": "The low engagement rate of 0.3 suggests that LinkedIn's content is not resonating with users, which is a critical factor in reaching and retaining Gen-Z consumers, a key demographic for the decision criterion.",
+        "reasoning": "LinkedIn's low engagement rate of 0.3 suggests that its content is not resonating with Gen-Z consumers, making it less effective at capturing their attention and interest.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_A_001",
-        "claim": "OPTION_A",
-        "dimension": "cost_effectiveness",
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "targeted_marketing",
         "support": {
-          "cost": 200000
+          "user_age_skew": "old"
         },
-        "reasoning": "The high cost of TikTok's operations may limit its ability to effectively reach Gen-Z consumers aged 18 to 24, as it may not be able to allocate sufficient resources to targeted marketing and content creation.",
+        "reasoning": "LinkedIn's user base is skewed towards an older demographic, making it challenging for the platform to effectively target and engage with Gen-Z consumers, who are a key target market for many businesses.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.31,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
-    "attack_relations": [
-      [
-        "OPP_A_001",
-        "ARG_A_001"
-      ],
-      [
-        "OPP_A_001",
-        "ARG_A_002"
-      ]
-    ],
+    "attack_relations": [],
     "accepted_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "relevance_to_target_audience",
+        "dimension": "gen_z_reach",
         "support": {
-          "user_age_distribution": 60
+          "active_user_percentage_under_25": 60
         },
-        "reasoning": "TikTok's user age distribution of 60% aligns well with its target audience of Gen-Z consumers aged 18 to 24.",
+        "reasoning": "TikTok's high percentage of active users under 25 (60%) indicates its strong presence among Gen-Z consumers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.6836734693877552,
-        "score": 0.458061224489796
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "user_engagement",
+        "dimension": "engagement",
         "support": {
           "engagement_rate": 4.2
         },
-        "reasoning": "The high engagement rate of 4.2 demonstrates that users are actively interacting with the platform.",
+        "reasoning": "The high engagement rate of 4.2 demonstrates that Gen-Z users are actively participating and interacting with content on TikTok.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.4038461538461538,
-        "score": 0.08480769230769229
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "demographic_skew",
+        "support": {
+          "user_age_skew": "young"
+        },
+        "reasoning": "TikTok's user age skew towards 'young' users aligns with the target demographic of Gen-Z consumers aged 18 to 24.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
       }
     ],
     "defeated_arguments": [],
@@ -275,21 +298,22 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
-          "ARG_A_002"
+          "ARG_A_002",
+          "ARG_A_003"
         ],
         "defeated": []
       }
     ],
     "decision": "OPTION_A",
     "decision_label": "TikTok",
-    "justification": "Based on the decision criterion of reaching Gen-Z consumers aged 18 to 24, I recommend choosing TikTok as the best option. The strongest reason for this recommendation is that TikTok's user age distribution aligns well with its target audience, with 60% of users falling within the 18-24 age range. \n\nWhile LinkedIn has a notable weakness in its ability to reach Gen-Z consumers, as its user age distribution is skewed towards older users, TikTok's high engagement rate of 4.2 suggests that users are actively interacting with the platform. \n\nThis was a clear win for TikTok, with its strengths in relevance to the target audience and user engagement outweighing LinkedIn's weaknesses.",
-    "option_a_total_score": 0.5428689167974883,
+    "justification": "Based on the decision criterion of reaching Gen-Z consumers aged 18 to 24, I recommend choosing TikTok as the best option. The strongest reason for this recommendation is TikTok's strong presence among Gen-Z consumers, with 60% of its active users under 25. This is a significant advantage, as it aligns with the target demographic.\n\nWhile LinkedIn has some notable weaknesses, its inability to effectively target Gen-Z consumers is a major concern. Specifically, only 65% of its active users are under 25, which indicates a significant gap in its ability to reach this demographic. This is a notable weakness that undermines LinkedIn's potential to effectively target Gen-Z consumers.\n\nThis is a clear win for TikTok, as its strengths in reaching and engaging with Gen-Z consumers are substantial and difficult to overcome.",
+    "option_a_total_score": 2.35,
     "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 5128,
-    "output_tokens": 1040,
-    "total_tokens": 6168,
-    "llm_calls": 8
+    "input_tokens": 5252,
+    "output_tokens": 1217,
+    "total_tokens": 6469,
+    "llm_calls": 7
   }
 }

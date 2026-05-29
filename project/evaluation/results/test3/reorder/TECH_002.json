@@ -22,194 +22,166 @@
       "observability_setup_required"
     ]
   },
-  "perturbed_input_text": "AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before. The primary concern is time-to-deploy a working production stack within a six-month project window. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The project must reach production within six months to meet a regulatory deadline.",
+  "perturbed_input_text": "The project must reach production within six months to meet a regulatory deadline. The primary concern is time-to-deploy a working production stack within a six-month project window. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before.",
   "result": {
-    "input_text": "AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before. The primary concern is time-to-deploy a working production stack within a six-month project window. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The project must reach production within six months to meet a regulatory deadline.",
+    "input_text": "The project must reach production within six months to meet a regulatory deadline. The primary concern is time-to-deploy a working production stack within a six-month project window. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before.",
     "case_id": "CASE_001",
     "option_a_label": "AWS managed services",
     "option_b_label": "Self-hosted Kubernetes cluster",
-    "decision_criterion": "time-to-deploy a working production stack",
+    "decision_criterion": "time-to-deploy a working production stack within a six-month project window",
     "option_a_facts": {
-      "time_to_deploy": {
-        "value": 0,
-        "polarity": "supporting"
-      },
-      "infrastructure_cost": {
-        "value": "low",
-        "polarity": "supporting"
-      },
-      "infrastructure_complexity": {
-        "value": "low",
-        "polarity": "supporting"
-      },
-      "feature_parity": {
+      "managed_infrastructure": {
         "value": true,
         "polarity": "supporting"
       },
-      "regulatory_compliance": {
+      "database_management": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "load_balancing": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "queue_management": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "authentication": {
         "value": true,
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
-      "time_to_deploy": {
+      "hardware_provisioning": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "kubernetes_control_plane_configuration": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "observability_stack_setup": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "security_stack_setup": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "devops_effort": {
         "value": 8,
         "polarity": "opposing"
-      },
-      "infrastructure_cost": {
-        "value": "high",
-        "polarity": "opposing"
-      },
-      "infrastructure_complexity": {
-        "value": "high",
-        "polarity": "opposing"
-      },
-      "feature_parity": {
-        "value": false,
-        "polarity": "opposing"
-      },
-      "regulatory_compliance": {
-        "value": true,
-        "polarity": "supporting"
       }
     },
     "option_a_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "time_to_deploy",
+        "dimension": "faster_deployment",
         "support": {
-          "time_to_deploy": 0
+          "managed_infrastructure": true,
+          "load_balancing": true,
+          "queue_management": true
         },
-        "reasoning": "The fact that time_to_deploy is 0 seconds demonstrates that AWS managed services can be deployed instantly.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "infrastructure_simplicity",
-        "support": {
-          "infrastructure_complexity": "low"
-        },
-        "reasoning": "Low infrastructure complexity makes it easier to deploy and manage a production stack.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "feature_completeness",
-        "support": {
-          "feature_parity": true
-        },
-        "reasoning": "Feature parity ensures that AWS managed services have all the necessary features to deploy a working production stack.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.18584070796460175,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "regulatory_readiness",
-        "support": {
-          "regulatory_compliance": true
-        },
-        "reasoning": "Regulatory compliance ensures that AWS managed services meet all necessary regulatory requirements for a production stack.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3082706766917293,
-        "score": 0.126390977443609
-      }
-    ],
-    "option_b_arguments": [
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "regulatory_compliance",
-        "support": {
-          "regulatory_compliance": true
-        },
-        "reasoning": "The fact regulatory_compliance=true demonstrates that Self-hosted Kubernetes cluster meets regulatory requirements, allowing for faster deployment by reducing the risk of non-compliance.",
+        "reasoning": "The ability to quickly set up managed infrastructure, load balancing, and queue management enables faster deployment of a working production stack.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.92,
-        "survival_factor": 0.4919786096256684,
-        "score": 0.452620320855615
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "simplified_stack_setup",
+        "support": {
+          "database_management": true,
+          "authentication": true
+        },
+        "reasoning": "Managed database management and authentication simplify the setup of a production stack by reducing the complexity of these components.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.78
       }
     ],
+    "option_b_arguments": [],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "time_to_deploy",
+        "dimension": "complexity",
         "support": {
-          "time_to_deploy": 8
+          "hardware_provisioning": true
         },
-        "reasoning": "A time-to-deploy of 8 indicates a significant delay in getting a production stack up and running, directly impacting the criterion of time-to-deploy.",
+        "reasoning": "The fact hardware_provisioning=true indicates that provisioning hardware for a Self-hosted Kubernetes cluster can be a complex and time-consuming process, which may negatively impact the time-to-deploy a working production stack within a six-month project window.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.95,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "infrastructure_cost",
+        "dimension": "configuration_overhead",
         "support": {
-          "infrastructure_cost": "high"
+          "kubernetes_control_plane_configuration": true
         },
-        "reasoning": "High infrastructure costs associated with Self-hosted Kubernetes cluster can divert resources away from timely deployment, hindering the achievement of the criterion.",
+        "reasoning": "The fact kubernetes_control_plane_configuration=true reveals that configuring the Kubernetes control plane can be a time-consuming and labor-intensive task, which may delay the deployment of a working production stack within the project window.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "infrastructure_complexity",
+        "dimension": "monitoring_overhead",
         "support": {
-          "infrastructure_complexity": "high"
+          "observability_stack_setup": true
         },
-        "reasoning": "High infrastructure complexity can lead to longer deployment times and increased risk of errors, negatively impacting the criterion of time-to-deploy.",
+        "reasoning": "The fact observability_stack_setup=true indicates that setting up an observability stack for a Self-hosted Kubernetes cluster can add complexity and time to the deployment process, potentially impacting the project's time-to-deploy goal.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.82,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_004",
         "claim": "OPTION_B",
-        "dimension": "feature_parity",
+        "dimension": "security_overhead",
         "support": {
-          "feature_parity": false
+          "security_stack_setup": true
         },
-        "reasoning": "Lack of feature parity means Self-hosted Kubernetes cluster may not offer the necessary tools and functionalities to efficiently deploy a production stack, directly affecting the criterion.",
+        "reasoning": "The fact security_stack_setup=true reveals that setting up a security stack for a Self-hosted Kubernetes cluster can be a time-consuming and resource-intensive process, which may delay the deployment of a working production stack within the project window.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.41,
+        "base_strength": 0.86,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_005",
+        "claim": "OPTION_B",
+        "dimension": "resource_intensiveness",
+        "support": {
+          "devops_effort": 8
+        },
+        "reasoning": "The fact devops_effort=8 indicates that a Self-hosted Kubernetes cluster requires a significant amount of DevOps effort, which can be a time-consuming and resource-intensive process, potentially impacting the project's time-to-deploy goal.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -218,344 +190,172 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "time_to_deploy",
+        "dimension": "faster_deployment",
         "support": {
-          "time_to_deploy": 0
+          "managed_infrastructure": true,
+          "load_balancing": true,
+          "queue_management": true
         },
-        "reasoning": "The fact that time_to_deploy is 0 seconds demonstrates that AWS managed services can be deployed instantly.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "infrastructure_simplicity",
-        "support": {
-          "infrastructure_complexity": "low"
-        },
-        "reasoning": "Low infrastructure complexity makes it easier to deploy and manage a production stack.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "feature_completeness",
-        "support": {
-          "feature_parity": true
-        },
-        "reasoning": "Feature parity ensures that AWS managed services have all the necessary features to deploy a working production stack.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.18584070796460175,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "regulatory_readiness",
-        "support": {
-          "regulatory_compliance": true
-        },
-        "reasoning": "Regulatory compliance ensures that AWS managed services meet all necessary regulatory requirements for a production stack.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3082706766917293,
-        "score": 0.126390977443609
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "regulatory_compliance",
-        "support": {
-          "regulatory_compliance": true
-        },
-        "reasoning": "The fact regulatory_compliance=true demonstrates that Self-hosted Kubernetes cluster meets regulatory requirements, allowing for faster deployment by reducing the risk of non-compliance.",
+        "reasoning": "The ability to quickly set up managed infrastructure, load balancing, and queue management enables faster deployment of a working production stack.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.92,
-        "survival_factor": 0.4919786096256684,
-        "score": 0.452620320855615
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "simplified_stack_setup",
+        "support": {
+          "database_management": true,
+          "authentication": true
+        },
+        "reasoning": "Managed database management and authentication simplify the setup of a production stack by reducing the complexity of these components.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.78
       }
     ],
-    "all_attacks": [
-      {
-        "id": "ATK_001",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (regulatory_compliance, rel=0.92) preferred over ARG_A_001 (time_to_deploy, rel=0.17) on criterion 'time-to-deploy a working production stack'"
-      },
-      {
-        "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (regulatory_compliance, rel=0.92) preferred over ARG_A_002 (infrastructure_simplicity, rel=0.67) on criterion 'time-to-deploy a working production stack'"
-      },
-      {
-        "id": "ATK_003",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_003",
-        "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (regulatory_compliance, rel=0.92) preferred over ARG_A_003 (feature_completeness, rel=0.21) on criterion 'time-to-deploy a working production stack'"
-      },
-      {
-        "id": "ATK_004",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_004",
-        "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (regulatory_compliance, rel=0.92) preferred over ARG_A_004 (regulatory_readiness, rel=0.41) on criterion 'time-to-deploy a working production stack'"
-      },
-      {
-        "id": "ATK_005",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.95,
-        "label": "OPP_B_001 (time_to_deploy, rel=0.95) targets ARG_B_001 (regulatory_compliance, rel=0.92) of OPTION_B"
-      },
-      {
-        "id": "ATK_006",
-        "attacker_id": "OPP_B_002",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_002 (infrastructure_cost, rel=0.67) targets ARG_B_001 (regulatory_compliance, rel=0.92) of OPTION_B"
-      },
-      {
-        "id": "ATK_007",
-        "attacker_id": "OPP_B_003",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.83,
-        "label": "OPP_B_003 (infrastructure_complexity, rel=0.83) targets ARG_B_001 (regulatory_compliance, rel=0.92) of OPTION_B"
-      },
-      {
-        "id": "ATK_008",
-        "attacker_id": "OPP_B_004",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.41,
-        "label": "OPP_B_004 (feature_parity, rel=0.41) targets ARG_B_001 (regulatory_compliance, rel=0.92) of OPTION_B"
-      }
-    ],
+    "all_attacks": [],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "time_to_deploy",
+        "dimension": "complexity",
         "support": {
-          "time_to_deploy": 8
+          "hardware_provisioning": true
         },
-        "reasoning": "A time-to-deploy of 8 indicates a significant delay in getting a production stack up and running, directly impacting the criterion of time-to-deploy.",
+        "reasoning": "The fact hardware_provisioning=true indicates that provisioning hardware for a Self-hosted Kubernetes cluster can be a complex and time-consuming process, which may negatively impact the time-to-deploy a working production stack within a six-month project window.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.95,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "infrastructure_cost",
+        "dimension": "configuration_overhead",
         "support": {
-          "infrastructure_cost": "high"
+          "kubernetes_control_plane_configuration": true
         },
-        "reasoning": "High infrastructure costs associated with Self-hosted Kubernetes cluster can divert resources away from timely deployment, hindering the achievement of the criterion.",
+        "reasoning": "The fact kubernetes_control_plane_configuration=true reveals that configuring the Kubernetes control plane can be a time-consuming and labor-intensive task, which may delay the deployment of a working production stack within the project window.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "infrastructure_complexity",
+        "dimension": "monitoring_overhead",
         "support": {
-          "infrastructure_complexity": "high"
+          "observability_stack_setup": true
         },
-        "reasoning": "High infrastructure complexity can lead to longer deployment times and increased risk of errors, negatively impacting the criterion of time-to-deploy.",
+        "reasoning": "The fact observability_stack_setup=true indicates that setting up an observability stack for a Self-hosted Kubernetes cluster can add complexity and time to the deployment process, potentially impacting the project's time-to-deploy goal.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.82,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_004",
         "claim": "OPTION_B",
-        "dimension": "feature_parity",
+        "dimension": "security_overhead",
         "support": {
-          "feature_parity": false
+          "security_stack_setup": true
         },
-        "reasoning": "Lack of feature parity means Self-hosted Kubernetes cluster may not offer the necessary tools and functionalities to efficiently deploy a production stack, directly affecting the criterion.",
+        "reasoning": "The fact security_stack_setup=true reveals that setting up a security stack for a Self-hosted Kubernetes cluster can be a time-consuming and resource-intensive process, which may delay the deployment of a working production stack within the project window.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.41,
+        "base_strength": 0.86,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_005",
+        "claim": "OPTION_B",
+        "dimension": "resource_intensiveness",
+        "support": {
+          "devops_effort": 8
+        },
+        "reasoning": "The fact devops_effort=8 indicates that a Self-hosted Kubernetes cluster requires a significant amount of DevOps effort, which can be a time-consuming and resource-intensive process, potentially impacting the project's time-to-deploy goal.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
-    "attack_relations": [
-      [
-        "ARG_B_001",
-        "ARG_A_001"
-      ],
-      [
-        "ARG_B_001",
-        "ARG_A_002"
-      ],
-      [
-        "ARG_B_001",
-        "ARG_A_003"
-      ],
-      [
-        "ARG_B_001",
-        "ARG_A_004"
-      ],
-      [
-        "OPP_B_001",
-        "ARG_B_001"
-      ],
-      [
-        "OPP_B_002",
-        "ARG_B_001"
-      ],
-      [
-        "OPP_B_003",
-        "ARG_B_001"
-      ],
-      [
-        "OPP_B_004",
-        "ARG_B_001"
-      ]
-    ],
+    "attack_relations": [],
     "accepted_arguments": [
       {
-        "id": "ARG_A_002",
+        "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "infrastructure_simplicity",
+        "dimension": "faster_deployment",
         "support": {
-          "infrastructure_complexity": "low"
+          "managed_infrastructure": true,
+          "load_balancing": true,
+          "queue_management": true
         },
-        "reasoning": "Low infrastructure complexity makes it easier to deploy and manage a production stack.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "regulatory_readiness",
-        "support": {
-          "regulatory_compliance": true
-        },
-        "reasoning": "Regulatory compliance ensures that AWS managed services meet all necessary regulatory requirements for a production stack.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3082706766917293,
-        "score": 0.126390977443609
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "regulatory_compliance",
-        "support": {
-          "regulatory_compliance": true
-        },
-        "reasoning": "The fact regulatory_compliance=true demonstrates that Self-hosted Kubernetes cluster meets regulatory requirements, allowing for faster deployment by reducing the risk of non-compliance.",
+        "reasoning": "The ability to quickly set up managed infrastructure, load balancing, and queue management enables faster deployment of a working production stack.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.92,
-        "survival_factor": 0.4919786096256684,
-        "score": 0.452620320855615
-      }
-    ],
-    "defeated_arguments": [
-      {
-        "id": "ARG_A_001",
-        "claim": "OPTION_A",
-        "dimension": "time_to_deploy",
-        "support": {
-          "time_to_deploy": 0
-        },
-        "reasoning": "The fact that time_to_deploy is 0 seconds demonstrates that AWS managed services can be deployed instantly.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "survival_factor": 1.0,
+        "score": 0.92
       },
       {
-        "id": "ARG_A_003",
+        "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "feature_completeness",
+        "dimension": "simplified_stack_setup",
         "support": {
-          "feature_parity": true
+          "database_management": true,
+          "authentication": true
         },
-        "reasoning": "Feature parity ensures that AWS managed services have all the necessary features to deploy a working production stack.",
-        "status": "defeated",
+        "reasoning": "Managed database management and authentication simplify the setup of a production stack by reducing the complexity of these components.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.18584070796460175,
-        "score": 0.0
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.78
       }
     ],
+    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
-          "ARG_A_002",
-          "ARG_A_004",
-          "ARG_B_001"
-        ],
-        "defeated": [
           "ARG_A_001",
-          "ARG_A_003"
-        ]
+          "ARG_A_002"
+        ],
+        "defeated": []
       }
     ],
-    "decision": "OPTION_B",
-    "decision_label": "Self-hosted Kubernetes cluster",
-    "justification": "Based on the decision criterion of time-to-deploy a working production stack, I recommend choosing Self-hosted Kubernetes cluster. The strongest reason for this choice is that it meets regulatory requirements, which reduces the risk of non-compliance and allows for faster deployment. \n\nWhile AWS managed services has the advantage of being able to deploy instantly, it is not enough to outweigh the benefits of Self-hosted Kubernetes cluster's regulatory compliance. \n\nThis was a close call, with both options having their strengths and weaknesses, but ultimately, Self-hosted Kubernetes cluster's ability to meet regulatory requirements gives it the edge it needs to deploy a working production stack more efficiently.",
-    "option_a_total_score": 0.40871802146876623,
-    "option_b_total_score": 0.452620320855615
+    "decision": "OPTION_A",
+    "decision_label": "AWS managed services",
+    "justification": "Based on the decision criterion of deploying a working production stack within a six-month project window, I recommend choosing AWS managed services. The strongest reason for this choice is that AWS managed services enable faster deployment of a working production stack due to its ability to quickly set up managed infrastructure, load balancing, and queue management.\n\nWhile Self-hosted Kubernetes cluster has some notable weaknesses, one of its strongest counter-points is that it can simplify the setup of a production stack by reducing the complexity of certain components. However, this advantage is outweighed by the complexity and time-consuming nature of provisioning hardware, configuring the Kubernetes control plane, setting up an observability stack, and establishing a security stack, all of which can delay the deployment of a working production stack within the project window.\n\nThis is a clear win for AWS managed services, given the significant advantages it offers in terms of speed and simplicity.",
+    "option_a_total_score": 1.7000000000000002,
+    "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 5712,
-    "output_tokens": 1355,
-    "total_tokens": 7067,
+    "input_tokens": 5676,
+    "output_tokens": 1548,
+    "total_tokens": 7224,
     "llm_calls": 7
   }
 }

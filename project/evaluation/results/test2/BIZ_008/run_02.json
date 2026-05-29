@@ -25,8 +25,8 @@
   "result": {
     "input_text": "Our B2B analytics company is deciding between a flat monthly subscription fee or a usage-based pricing model. The primary concern is aligning our revenue with the value customers extract from the product. Flat subscription pricing offers predictability and simpler procurement conversations, but recent customer interviews show heavy users pay the same as light users, with the heaviest 15 percent of accounts generating 80 percent of platform load. Usage-based pricing scales revenue directly with queries processed and data volume ingested, mirrors how customers measure value internally, and is the dominant pricing model among recently funded competitors in our space. Our finance team has confirmed both models are operationally feasible.",
     "case_id": "CASE_001",
-    "option_a_label": "flat monthly subscription fee",
-    "option_b_label": "usage-based pricing model",
+    "option_a_label": "Flat subscription pricing",
+    "option_b_label": "Usage-based pricing",
     "decision_criterion": "aligning revenue with customer value",
     "option_a_facts": {
       "predictability": {
@@ -51,45 +51,49 @@
         "value": true,
         "polarity": "supporting"
       },
-      "mirrors_customer_value_measurement": {
+      "mirrors_customer_measurement": {
         "value": true,
         "polarity": "supporting"
       },
       "dominant_pricing_model": {
         "value": true,
         "polarity": "supporting"
+      },
+      "inefficient_resource_allocation": {
+        "value": false,
+        "polarity": "opposing"
       }
     },
     "option_a_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictability",
+        "dimension": "revenue_alignment",
         "support": {
           "predictability": true
         },
-        "reasoning": "The predictable nature of flat monthly subscription fee aligns revenue with customer value.",
+        "reasoning": "The predictable nature of Flat subscription pricing allows for better alignment with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.41875,
-        "score": 0.28056250000000005
+        "base_strength": 0.85,
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "simplified_cost_structure",
+        "dimension": "procurement_effort",
         "support": {
           "simpler_procurement": true
         },
-        "reasoning": "The simpler procurement process of flat monthly subscription fee aligns revenue with customer value by removing complexity.",
-        "status": "accepted",
+        "reasoning": "Flat subscription pricing simplifies the procurement process, reducing the effort required to manage subscriptions.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3059701492537313,
-        "score": 0.1254477611940298
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       }
     ],
     "option_b_arguments": [
@@ -100,28 +104,28 @@
         "support": {
           "scales_revenue_directly": true
         },
-        "reasoning": "The fact that usage-based pricing model scales revenue directly with customer usage supports aligning revenue with customer value.",
+        "reasoning": "Usage-based pricing directly scales revenue, aligning it with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.93,
-        "survival_factor": 1.0,
-        "score": 0.93
+        "base_strength": 0.95,
+        "survival_factor": 0.5,
+        "score": 0.475
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "customer_value_reflection",
         "support": {
-          "mirrors_customer_value_measurement": true
+          "mirrors_customer_measurement": true
         },
-        "reasoning": "The fact that usage-based pricing model mirrors customer value measurement supports aligning revenue with customer value.",
+        "reasoning": "By mirroring customer measurement, Usage-based pricing ensures revenue is tied to customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 1.0,
-        "score": 0.85
+        "base_strength": 0.9,
+        "survival_factor": 0.48648648648648646,
+        "score": 0.4378378378378378
       },
       {
         "id": "ARG_B_003",
@@ -130,16 +134,31 @@
         "support": {
           "dominant_pricing_model": true
         },
-        "reasoning": "The fact that usage-based pricing model is the dominant pricing model supports aligning revenue with customer value, as it is widely adopted and accepted in the industry.",
+        "reasoning": "Usage-based pricing is the dominant pricing model, indicating widespread adoption and alignment with customer value.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.2947368421052632,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
     "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "resource_allocation_efficiency",
+        "support": {
+          "inefficient_resource_allocation": false
+        },
+        "reasoning": "The fact that Usage-based pricing leads to inefficient resource allocation directly undermines its ability to align revenue with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
@@ -147,11 +166,11 @@
         "support": {
           "heavy_users_pay_same": true
         },
-        "reasoning": "The fact that heavy users pay the same as light users reveals a structural weakness in flat monthly subscription fee that directly undermines its ability to align revenue with customer value.",
+        "reasoning": "The fact that heavy users pay the same as light users reveals a structural weakness in Flat subscription pricing that directly undermines its ability to align revenue with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -162,11 +181,11 @@
         "support": {
           "inefficient_resource_allocation": true
         },
-        "reasoning": "The fact that flat monthly subscription fee leads to inefficient resource allocation directly undermines its ability to align revenue with customer value by wasting resources on low-value customers.",
+        "reasoning": "The fact that Flat subscription pricing leads to inefficient resource allocation directly undermines its ability to align revenue with customer value by failing to optimize resource utilization based on customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -175,32 +194,32 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictability",
+        "dimension": "revenue_alignment",
         "support": {
           "predictability": true
         },
-        "reasoning": "The predictable nature of flat monthly subscription fee aligns revenue with customer value.",
+        "reasoning": "The predictable nature of Flat subscription pricing allows for better alignment with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.41875,
-        "score": 0.28056250000000005
+        "base_strength": 0.85,
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "simplified_cost_structure",
+        "dimension": "procurement_effort",
         "support": {
           "simpler_procurement": true
         },
-        "reasoning": "The simpler procurement process of flat monthly subscription fee aligns revenue with customer value by removing complexity.",
-        "status": "accepted",
+        "reasoning": "Flat subscription pricing simplifies the procurement process, reducing the effort required to manage subscriptions.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3059701492537313,
-        "score": 0.1254477611940298
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       },
       {
         "id": "ARG_B_001",
@@ -209,28 +228,28 @@
         "support": {
           "scales_revenue_directly": true
         },
-        "reasoning": "The fact that usage-based pricing model scales revenue directly with customer usage supports aligning revenue with customer value.",
+        "reasoning": "Usage-based pricing directly scales revenue, aligning it with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.93,
-        "survival_factor": 1.0,
-        "score": 0.93
+        "base_strength": 0.95,
+        "survival_factor": 0.5,
+        "score": 0.475
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "customer_value_reflection",
         "support": {
-          "mirrors_customer_value_measurement": true
+          "mirrors_customer_measurement": true
         },
-        "reasoning": "The fact that usage-based pricing model mirrors customer value measurement supports aligning revenue with customer value.",
+        "reasoning": "By mirroring customer measurement, Usage-based pricing ensures revenue is tied to customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 1.0,
-        "score": 0.85
+        "base_strength": 0.9,
+        "survival_factor": 0.48648648648648646,
+        "score": 0.4378378378378378
       },
       {
         "id": "ARG_B_003",
@@ -239,12 +258,12 @@
         "support": {
           "dominant_pricing_model": true
         },
-        "reasoning": "The fact that usage-based pricing model is the dominant pricing model supports aligning revenue with customer value, as it is widely adopted and accepted in the industry.",
+        "reasoning": "Usage-based pricing is the dominant pricing model, indicating widespread adoption and alignment with customer value.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.2947368421052632,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -254,83 +273,106 @@
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (predictability, rel=0.67) preferred over ARG_B_003 (industry_adoption, rel=0.28) on criterion 'aligning revenue with customer value'"
+        "strength": 0.85,
+        "label": "ARG_A_001 (revenue_alignment, rel=0.85) preferred over ARG_B_003 (industry_adoption, rel=0.20) on criterion 'aligning revenue with customer value'"
       },
       {
         "id": "ATK_002",
         "attacker_id": "ARG_A_002",
         "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
-        "strength": 0.41,
-        "label": "ARG_A_002 (simplified_cost_structure, rel=0.41) preferred over ARG_B_003 (industry_adoption, rel=0.28) on criterion 'aligning revenue with customer value'"
+        "strength": 0.4,
+        "label": "ARG_A_002 (procurement_effort, rel=0.40) preferred over ARG_B_003 (industry_adoption, rel=0.20) on criterion 'aligning revenue with customer value'"
       },
       {
         "id": "ATK_003",
         "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "target_argument_id": "ARG_A_002",
         "attack_type": "preference",
-        "strength": 0.93,
-        "label": "ARG_B_001 (revenue_alignment, rel=0.93) preferred over ARG_A_001 (predictability, rel=0.67) on criterion 'aligning revenue with customer value'"
+        "strength": 0.95,
+        "label": "ARG_B_001 (revenue_alignment, rel=0.95) preferred over ARG_A_002 (procurement_effort, rel=0.40) on criterion 'aligning revenue with customer value'"
       },
       {
         "id": "ATK_004",
-        "attacker_id": "ARG_B_001",
+        "attacker_id": "ARG_B_002",
         "target_argument_id": "ARG_A_002",
         "attack_type": "preference",
-        "strength": 0.93,
-        "label": "ARG_B_001 (revenue_alignment, rel=0.93) preferred over ARG_A_002 (simplified_cost_structure, rel=0.41) on criterion 'aligning revenue with customer value'"
+        "strength": 0.9,
+        "label": "ARG_B_002 (customer_value_reflection, rel=0.90) preferred over ARG_A_002 (procurement_effort, rel=0.40) on criterion 'aligning revenue with customer value'"
       },
       {
         "id": "ATK_005",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_B_002 (customer_value_reflection, rel=0.85) preferred over ARG_A_001 (predictability, rel=0.67) on criterion 'aligning revenue with customer value'"
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_B_001 (resource_allocation_efficiency, rel=0.95) targets ARG_B_001 (revenue_alignment, rel=0.95) of OPTION_B"
       },
       {
         "id": "ATK_006",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_B_002 (customer_value_reflection, rel=0.85) preferred over ARG_A_002 (simplified_cost_structure, rel=0.41) on criterion 'aligning revenue with customer value'"
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_B_001 (resource_allocation_efficiency, rel=0.95) targets ARG_B_002 (customer_value_reflection, rel=0.90) of OPTION_B"
       },
       {
         "id": "ATK_007",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_A_001 (revenue_injustice, rel=0.67) targets ARG_A_001 (predictability, rel=0.67) of OPTION_A"
+        "strength": 0.95,
+        "label": "OPP_B_001 (resource_allocation_efficiency, rel=0.95) targets ARG_B_003 (industry_adoption, rel=0.20) of OPTION_B"
       },
       {
         "id": "ATK_008",
         "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_002",
+        "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_A_001 (revenue_injustice, rel=0.67) targets ARG_A_002 (simplified_cost_structure, rel=0.41) of OPTION_A"
+        "strength": 0.95,
+        "label": "OPP_A_001 (revenue_injustice, rel=0.95) targets ARG_A_001 (revenue_alignment, rel=0.85) of OPTION_A"
       },
       {
         "id": "ATK_009",
-        "attacker_id": "OPP_A_002",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.83,
-        "label": "OPP_A_002 (inefficiency, rel=0.83) targets ARG_A_001 (predictability, rel=0.67) of OPTION_A"
+        "strength": 0.95,
+        "label": "OPP_A_001 (revenue_injustice, rel=0.95) targets ARG_A_002 (procurement_effort, rel=0.40) of OPTION_A"
       },
       {
         "id": "ATK_010",
         "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_A_002 (inefficiency, rel=0.80) targets ARG_A_001 (revenue_alignment, rel=0.85) of OPTION_A"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.83,
-        "label": "OPP_A_002 (inefficiency, rel=0.83) targets ARG_A_002 (simplified_cost_structure, rel=0.41) of OPTION_A"
+        "strength": 0.8,
+        "label": "OPP_A_002 (inefficiency, rel=0.80) targets ARG_A_002 (procurement_effort, rel=0.40) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "resource_allocation_efficiency",
+        "support": {
+          "inefficient_resource_allocation": false
+        },
+        "reasoning": "The fact that Usage-based pricing leads to inefficient resource allocation directly undermines its ability to align revenue with customer value.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
@@ -338,11 +380,11 @@
         "support": {
           "heavy_users_pay_same": true
         },
-        "reasoning": "The fact that heavy users pay the same as light users reveals a structural weakness in flat monthly subscription fee that directly undermines its ability to align revenue with customer value.",
+        "reasoning": "The fact that heavy users pay the same as light users reveals a structural weakness in Flat subscription pricing that directly undermines its ability to align revenue with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -353,11 +395,11 @@
         "support": {
           "inefficient_resource_allocation": true
         },
-        "reasoning": "The fact that flat monthly subscription fee leads to inefficient resource allocation directly undermines its ability to align revenue with customer value by wasting resources on low-value customers.",
+        "reasoning": "The fact that Flat subscription pricing leads to inefficient resource allocation directly undermines its ability to align revenue with customer value by failing to optimize resource utilization based on customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -373,19 +415,23 @@
       ],
       [
         "ARG_B_001",
-        "ARG_A_001"
-      ],
-      [
-        "ARG_B_001",
         "ARG_A_002"
       ],
       [
         "ARG_B_002",
-        "ARG_A_001"
+        "ARG_A_002"
       ],
       [
-        "ARG_B_002",
-        "ARG_A_002"
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
       ],
       [
         "OPP_A_001",
@@ -408,32 +454,17 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictability",
+        "dimension": "revenue_alignment",
         "support": {
           "predictability": true
         },
-        "reasoning": "The predictable nature of flat monthly subscription fee aligns revenue with customer value.",
+        "reasoning": "The predictable nature of Flat subscription pricing allows for better alignment with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.41875,
-        "score": 0.28056250000000005
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "simplified_cost_structure",
-        "support": {
-          "simpler_procurement": true
-        },
-        "reasoning": "The simpler procurement process of flat monthly subscription fee aligns revenue with customer value by removing complexity.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3059701492537313,
-        "score": 0.1254477611940298
+        "base_strength": 0.85,
+        "survival_factor": 0.47222222222222227,
+        "score": 0.4013888888888889
       },
       {
         "id": "ARG_B_001",
@@ -442,31 +473,46 @@
         "support": {
           "scales_revenue_directly": true
         },
-        "reasoning": "The fact that usage-based pricing model scales revenue directly with customer usage supports aligning revenue with customer value.",
+        "reasoning": "Usage-based pricing directly scales revenue, aligning it with customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.93,
-        "survival_factor": 1.0,
-        "score": 0.93
+        "base_strength": 0.95,
+        "survival_factor": 0.5,
+        "score": 0.475
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "customer_value_reflection",
         "support": {
-          "mirrors_customer_value_measurement": true
+          "mirrors_customer_measurement": true
         },
-        "reasoning": "The fact that usage-based pricing model mirrors customer value measurement supports aligning revenue with customer value.",
+        "reasoning": "By mirroring customer measurement, Usage-based pricing ensures revenue is tied to customer value.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 1.0,
-        "score": 0.85
+        "base_strength": 0.9,
+        "survival_factor": 0.48648648648648646,
+        "score": 0.4378378378378378
       }
     ],
     "defeated_arguments": [
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "procurement_effort",
+        "support": {
+          "simpler_procurement": true
+        },
+        "reasoning": "Flat subscription pricing simplifies the procurement process, reducing the effort required to manage subscriptions.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      },
       {
         "id": "ARG_B_003",
         "claim": "OPTION_B",
@@ -474,12 +520,12 @@
         "support": {
           "dominant_pricing_model": true
         },
-        "reasoning": "The fact that usage-based pricing model is the dominant pricing model supports aligning revenue with customer value, as it is widely adopted and accepted in the industry.",
+        "reasoning": "Usage-based pricing is the dominant pricing model, indicating widespread adoption and alignment with customer value.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.28,
-        "survival_factor": 0.2947368421052632,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       }
     ],
@@ -488,25 +534,25 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
-          "ARG_A_002",
           "ARG_B_001",
           "ARG_B_002"
         ],
         "defeated": [
+          "ARG_A_002",
           "ARG_B_003"
         ]
       }
     ],
     "decision": "OPTION_B",
-    "decision_label": "usage-based pricing model",
-    "justification": "Based on the decision criterion of aligning revenue with customer value, I recommend choosing the usage-based pricing model. The strongest reason for this choice is that it directly scales revenue with customer usage, which effectively mirrors customer value measurement. This is a key advantage of the usage-based pricing model, as it ensures that revenue is closely tied to the value provided to customers.\n\nWhile the flat monthly subscription fee has its own strengths, such as predictability and a simpler procurement process, it also has a notable weakness. The fact that heavy users pay the same as light users reveals a structural weakness in flat monthly subscription fee that directly undermines its ability to align revenue with customer value. This is a significant concern, as it suggests that the flat monthly subscription fee may not be as effective at reflecting customer value as the usage-based pricing model.\n\nThis was a clear win for the usage-based pricing model, with a decisive advantage in terms of aligning revenue with customer value.",
-    "option_a_total_score": 0.40601026119402983,
-    "option_b_total_score": 1.78
+    "decision_label": "Usage-based pricing",
+    "justification": "Based on the decision criterion of aligning revenue with customer value, I recommend Usage-based pricing. The strongest reason for this recommendation is that Usage-based pricing directly scales revenue, ensuring it is tied to customer value. \n\nWhile Flat subscription pricing has its advantages, such as simplifying the procurement process, Usage-based pricing has a notable strength in mirroring customer measurement, which is a key aspect of aligning revenue with customer value. \n\nThis was a clear win for Usage-based pricing, with a significant advantage in terms of aligning revenue with customer value.",
+    "option_a_total_score": 0.4013888888888889,
+    "option_b_total_score": 0.9128378378378378
   },
   "metadata": {
-    "input_tokens": 5519,
-    "output_tokens": 1264,
-    "total_tokens": 6783,
-    "llm_calls": 7
+    "input_tokens": 6930,
+    "output_tokens": 1334,
+    "total_tokens": 8264,
+    "llm_calls": 9
   }
 }

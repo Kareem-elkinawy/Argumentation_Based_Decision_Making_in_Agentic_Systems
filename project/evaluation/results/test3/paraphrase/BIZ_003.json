@@ -1,0 +1,330 @@
+{
+  "case_id": "BIZ_003",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "BIZ_003",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "We need to choose between integrating Stripe or building an in-house payment processor for our marketplace. The primary concern is time-to-market for launching payments to customers. Stripe provides a fully managed API with documented integration paths and supports our required currencies out of the box, with typical integration taking two to four weeks. Building in-house would require PCI-DSS compliance certification, integrations with multiple banking partners, and our team estimates six to nine months of engineering work. We need to launch within the next quarter to meet investor milestones.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Stripe",
+    "rationale": "Stripe ships in 2-4 weeks vs 6-9 months in-house, against a one-quarter launch deadline. The criterion makes this decisive.",
+    "expected_criterion": "time-to-market for launching payments",
+    "expected_key_facts_a": [
+      "managed_api",
+      "documented_integration",
+      "currency_support",
+      "integration_weeks"
+    ],
+    "expected_key_facts_b": [
+      "pci_compliance_required",
+      "banking_integrations",
+      "engineering_months"
+    ]
+  },
+  "perturbed_input_text": "We are deciding between Stripe or building our own payment processor for our marketplace. What matters most is how quickly we can get payments live for customers. Stripe offers a fully managed API with documented integration paths supporting our required currencies, and typical integrations finish in two to four weeks. Building in-house would demand PCI-DSS certification, multiple banking partnerships, and our team projects six to nine months of engineering effort. We must go live within the next quarter to satisfy investor milestones.",
+  "result": {
+    "input_text": "We are deciding between Stripe or building our own payment processor for our marketplace. What matters most is how quickly we can get payments live for customers. Stripe offers a fully managed API with documented integration paths supporting our required currencies, and typical integrations finish in two to four weeks. Building in-house would demand PCI-DSS certification, multiple banking partnerships, and our team projects six to nine months of engineering effort. We must go live within the next quarter to satisfy investor milestones.",
+    "case_id": "CASE_001",
+    "option_a_label": "Stripe",
+    "option_b_label": "In-house payment processor",
+    "decision_criterion": "how quickly we can get payments live for customers",
+    "option_a_facts": {
+      "integration_time": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "integration_time_range": {
+        "value": "two to four weeks",
+        "polarity": "supporting"
+      },
+      "integration_paths": {
+        "value": "documented",
+        "polarity": "supporting"
+      },
+      "supported_currencies": {
+        "value": "our required currencies",
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "certification_requirement": {
+        "value": "PCI-DSS certification",
+        "polarity": "opposing"
+      },
+      "banking_partnerships": {
+        "value": "multiple banking partnerships",
+        "polarity": "opposing"
+      },
+      "engineering_effort": {
+        "value": 6,
+        "polarity": "opposing"
+      },
+      "engineering_effort_range": {
+        "value": "six to nine months",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "integration_speed",
+        "support": {
+          "integration_time": "2"
+        },
+        "reasoning": "Stripe's integration time of 2 days enables quick payment setup for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "integration_documentation",
+        "support": {
+          "integration_paths": "documented"
+        },
+        "reasoning": "Stripe provides well-documented integration paths, facilitating smooth payment setup.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "currency_support",
+        "support": {
+          "supported_currencies": "our required currencies"
+        },
+        "reasoning": "Stripe supports our required currencies, ensuring seamless payment processing.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "implementation_complexity",
+        "support": {
+          "certification_requirement": "PCI-DSS certification"
+        },
+        "reasoning": "The requirement for PCI-DSS certification indicates a high level of complexity in implementing In-house payment processor, which can slow down the process of getting payments live for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_difficulty",
+        "support": {
+          "banking_partnerships": "multiple banking partnerships"
+        },
+        "reasoning": "The presence of multiple banking partnerships suggests that integrating In-house payment processor with various banking systems can be challenging, leading to delays in getting payments live for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "development_time",
+        "support": {
+          "engineering_effort": 6
+        },
+        "reasoning": "The high engineering effort required to implement In-house payment processor indicates a significant amount of time and resources needed, which can slow down the process of getting payments live for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "integration_speed",
+        "support": {
+          "integration_time": "2"
+        },
+        "reasoning": "Stripe's integration time of 2 days enables quick payment setup for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "integration_documentation",
+        "support": {
+          "integration_paths": "documented"
+        },
+        "reasoning": "Stripe provides well-documented integration paths, facilitating smooth payment setup.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "currency_support",
+        "support": {
+          "supported_currencies": "our required currencies"
+        },
+        "reasoning": "Stripe supports our required currencies, ensuring seamless payment processing.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "implementation_complexity",
+        "support": {
+          "certification_requirement": "PCI-DSS certification"
+        },
+        "reasoning": "The requirement for PCI-DSS certification indicates a high level of complexity in implementing In-house payment processor, which can slow down the process of getting payments live for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_difficulty",
+        "support": {
+          "banking_partnerships": "multiple banking partnerships"
+        },
+        "reasoning": "The presence of multiple banking partnerships suggests that integrating In-house payment processor with various banking systems can be challenging, leading to delays in getting payments live for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "development_time",
+        "support": {
+          "engineering_effort": 6
+        },
+        "reasoning": "The high engineering effort required to implement In-house payment processor indicates a significant amount of time and resources needed, which can slow down the process of getting payments live for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "integration_speed",
+        "support": {
+          "integration_time": "2"
+        },
+        "reasoning": "Stripe's integration time of 2 days enables quick payment setup for customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "integration_documentation",
+        "support": {
+          "integration_paths": "documented"
+        },
+        "reasoning": "Stripe provides well-documented integration paths, facilitating smooth payment setup.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "currency_support",
+        "support": {
+          "supported_currencies": "our required currencies"
+        },
+        "reasoning": "Stripe supports our required currencies, ensuring seamless payment processing.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Stripe",
+    "justification": "Based on the decision criterion of how quickly we can get payments live for customers, I recommend choosing Stripe. The strongest reason for this is that Stripe's integration time of just 2 days enables quick payment setup for customers, which aligns perfectly with our goal. \n\nWhile In-house payment processor has some notable weaknesses, including the high complexity of implementation and the potential difficulty of integrating it with various banking systems, Stripe's strengths in these areas are significant. \n\nThis was a clear win for Stripe, with its advantages in integration speed and documentation providing a decisive edge over In-house payment processor.",
+    "option_a_total_score": 2.35,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 5223,
+    "output_tokens": 1200,
+    "total_tokens": 6423,
+    "llm_calls": 7
+  }
+}

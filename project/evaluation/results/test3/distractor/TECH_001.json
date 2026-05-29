@@ -1,0 +1,411 @@
+{
+  "case_id": "TECH_001",
+  "perturbation": "distractor",
+  "case_definition": {
+    "case_id": "TECH_001",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The main concern is strong data consistency for monetary transactions. MongoDB offers a flexible schema and high horizontal scalability but provides only eventual consistency by default and limited multi-document ACID guarantees. PostgreSQL provides full ACID compliance, mature transactional guarantees, and decades of use in banking systems, though it scales horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "PostgreSQL",
+    "rationale": "Criterion is strong consistency for monetary transactions. PostgreSQL has full ACID and a banking track record; MongoDB's default eventual consistency directly violates the criterion. Scaling/schema points are off-criterion.",
+    "expected_criterion": "strong data consistency for monetary transactions",
+    "expected_key_facts_a": [
+      "flexible_schema",
+      "horizontal_scalability",
+      "eventual_consistency",
+      "limited_acid"
+    ],
+    "expected_key_facts_b": [
+      "full_acid_compliance",
+      "transactional_guarantees",
+      "banking_track_record",
+      "stricter_schema"
+    ]
+  },
+  "perturbed_input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The flower beds outside the main entrance were replanted with seasonal varieties. The main concern is strong data consistency for monetary transactions. MongoDB offers a flexible schema and high horizontal scalability but provides only eventual consistency by default and limited multi-document ACID guarantees. A new ping pong table arrived in the recreation area last Tuesday. PostgreSQL provides full ACID compliance, mature transactional guarantees, and decades of use in banking systems, though it scales horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems. The annual employee picnic will be held in the city park on the last Saturday of June.",
+  "result": {
+    "input_text": "We are choosing between MongoDB and PostgreSQL as the primary database for a new financial reporting platform. The flower beds outside the main entrance were replanted with seasonal varieties. The main concern is strong data consistency for monetary transactions. MongoDB offers a flexible schema and high horizontal scalability but provides only eventual consistency by default and limited multi-document ACID guarantees. A new ping pong table arrived in the recreation area last Tuesday. PostgreSQL provides full ACID compliance, mature transactional guarantees, and decades of use in banking systems, though it scales horizontally less easily and has a stricter schema. Our team has roughly equal experience with both systems. The annual employee picnic will be held in the city park on the last Saturday of June.",
+    "case_id": "CASE_001",
+    "option_a_label": "MongoDB",
+    "option_b_label": "PostgreSQL",
+    "decision_criterion": "strong data consistency for monetary transactions",
+    "option_a_facts": {
+      "flexible_schema": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "horizontal_scalability": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "eventual_consistency": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "multi_document_acid_guarantees": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "acid_compliance": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "transactional_guarantees": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "horizontal_scaling": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "strict_schema": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "schema_flexibility",
+        "support": {
+          "flexible_schema": true
+        },
+        "reasoning": "Flexible schema allows for easy adaptation to changing data structures, which is beneficial for handling monetary transactions.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "horizontal_scalability": true
+        },
+        "reasoning": "MongoDB's ability to scale horizontally ensures that it can handle increased load from high transaction volumes, maintaining data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency",
+        "support": {
+          "acid_compliance": true,
+          "transactional_guarantees": true
+        },
+        "reasoning": "PostgreSQL ensures strong data consistency through its ACID compliance and transactional guarantees.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "horizontal_scaling": false
+        },
+        "reasoning": "PostgreSQL's inability to scale horizontally directly impacts its ability to maintain strong data consistency across multiple nodes, a critical requirement for monetary transactions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "schema_rigidity",
+        "support": {
+          "strict_schema": true
+        },
+        "reasoning": "PostgreSQL's strict schema enforcement can lead to inflexibility in schema design, making it challenging to adapt to changing data consistency requirements in high-stakes monetary transactions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "data_consistency",
+        "support": {
+          "eventual_consistency": true
+        },
+        "reasoning": "MongoDB's eventual consistency model may lead to data inconsistencies in monetary transactions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "schema_flexibility",
+        "support": {
+          "flexible_schema": true
+        },
+        "reasoning": "Flexible schema allows for easy adaptation to changing data structures, which is beneficial for handling monetary transactions.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "horizontal_scalability": true
+        },
+        "reasoning": "MongoDB's ability to scale horizontally ensures that it can handle increased load from high transaction volumes, maintaining data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency",
+        "support": {
+          "acid_compliance": true,
+          "transactional_guarantees": true
+        },
+        "reasoning": "PostgreSQL ensures strong data consistency through its ACID compliance and transactional guarantees.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_001 (data_consistency, rel=0.95) preferred over ARG_A_001 (schema_flexibility, rel=0.40) on criterion 'strong data consistency for monetary transactions'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_001 (data_consistency, rel=0.95) preferred over ARG_A_002 (horizontal_scaling, rel=0.60) on criterion 'strong data consistency for monetary transactions'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_B_001 (horizontal_scaling, rel=0.92) targets ARG_B_001 (data_consistency, rel=0.95) of OPTION_B"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.68,
+        "label": "OPP_B_002 (schema_rigidity, rel=0.68) targets ARG_B_001 (data_consistency, rel=0.95) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_A_001 (data_consistency, rel=0.95) targets ARG_A_001 (schema_flexibility, rel=0.40) of OPTION_A"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_A_001 (data_consistency, rel=0.95) targets ARG_A_002 (horizontal_scaling, rel=0.60) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "horizontal_scaling": false
+        },
+        "reasoning": "PostgreSQL's inability to scale horizontally directly impacts its ability to maintain strong data consistency across multiple nodes, a critical requirement for monetary transactions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "schema_rigidity",
+        "support": {
+          "strict_schema": true
+        },
+        "reasoning": "PostgreSQL's strict schema enforcement can lead to inflexibility in schema design, making it challenging to adapt to changing data consistency requirements in high-stakes monetary transactions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "data_consistency",
+        "support": {
+          "eventual_consistency": true
+        },
+        "reasoning": "MongoDB's eventual consistency model may lead to data inconsistencies in monetary transactions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_B_001",
+        "ARG_A_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "horizontal_scalability": true
+        },
+        "reasoning": "MongoDB's ability to scale horizontally ensures that it can handle increased load from high transaction volumes, maintaining data consistency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "data_consistency",
+        "support": {
+          "acid_compliance": true,
+          "transactional_guarantees": true
+        },
+        "reasoning": "PostgreSQL ensures strong data consistency through its ACID compliance and transactional guarantees.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "schema_flexibility",
+        "support": {
+          "flexible_schema": true
+        },
+        "reasoning": "Flexible schema allows for easy adaptation to changing data structures, which is beneficial for handling monetary transactions.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_002",
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_A_001"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "PostgreSQL",
+    "justification": "Based on the decision criterion of strong data consistency for monetary transactions, I recommend PostgreSQL as the best choice. The strongest reason for this recommendation is PostgreSQL's ability to ensure strong data consistency through its ACID compliance and transactional guarantees, which is essential for handling monetary transactions.\n\nWhile MongoDB's ability to scale horizontally is a notable advantage, PostgreSQL's data consistency is a more critical factor in this case. It's worth noting that PostgreSQL's strict schema enforcement can lead to inflexibility in schema design, which may be a challenge in adapting to changing data consistency requirements.\n\nThis is a clear win for PostgreSQL, as its data consistency features provide a strong foundation for handling monetary transactions.",
+    "option_a_total_score": 0.23225806451612904,
+    "option_b_total_score": 0.48262032085561485
+  },
+  "metadata": {
+    "input_tokens": 6359,
+    "output_tokens": 1261,
+    "total_tokens": 7620,
+    "llm_calls": 9
+  }
+}

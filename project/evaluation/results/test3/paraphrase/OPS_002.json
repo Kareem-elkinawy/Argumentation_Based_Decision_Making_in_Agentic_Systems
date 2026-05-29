@@ -1,0 +1,286 @@
+{
+  "case_id": "OPS_002",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "OPS_002",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "Our company must choose between leasing office space downtown or in a suburban business park. The primary concern is keeping employee commute times under 45 minutes one way for the majority of our workforce. Downtown is within 30 minutes of public transit for 78 percent of current employees per HR survey data, sits at the intersection of three major transit lines, and has bike-share infrastructure on site. The suburban park is car-only access, has no public transit within walking distance, and current employee mapping shows average commutes there of 55 to 70 minutes by car, with 40 percent of employees reporting they would consider leaving the company over the commute change. Rent is comparable for both locations.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Downtown",
+    "rationale": "Commute criterion: Downtown hits the under-45min target for 78% of employees; suburban park averages 55-70min with 40% threatening exit. Clear.",
+    "expected_criterion": "keeping employee commute times under 45 minutes",
+    "expected_key_facts_a": [
+      "transit_accessibility",
+      "transit_line_count",
+      "bike_share"
+    ],
+    "expected_key_facts_b": [
+      "car_only_access",
+      "no_transit",
+      "average_commute_minutes",
+      "employee_exit_risk"
+    ]
+  },
+  "perturbed_input_text": "Our company must decide between leasing office space downtown or in a suburban business park. The primary factor is whether most employees can keep their commute to under 45 minutes each way. Downtown is reachable in under 30 minutes by public transit for 78 percent of current employees according to HR survey data, sits at the junction of three major transit lines, and has bike-share on site. The suburban park is car-only with no public transit within walking distance; employee mapping shows average car commutes of 55 to 70 minutes, and 40 percent of employees say they would consider leaving if moved there. Rent is similar at both locations.",
+  "result": {
+    "input_text": "Our company must decide between leasing office space downtown or in a suburban business park. The primary factor is whether most employees can keep their commute to under 45 minutes each way. Downtown is reachable in under 30 minutes by public transit for 78 percent of current employees according to HR survey data, sits at the junction of three major transit lines, and has bike-share on site. The suburban park is car-only with no public transit within walking distance; employee mapping shows average car commutes of 55 to 70 minutes, and 40 percent of employees say they would consider leaving if moved there. Rent is similar at both locations.",
+    "case_id": "CASE_001",
+    "option_a_label": "Downtown office space",
+    "option_b_label": "Suburban business park",
+    "decision_criterion": "employee commute time under 45 minutes each way",
+    "option_a_facts": {
+      "reachable_by_public_transit": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "transit_lines_available": {
+        "value": 3,
+        "polarity": "supporting"
+      },
+      "bike_share_available": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "percent_of_employees_reached": {
+        "value": 78,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "reachable_by_public_transit": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "car_commute_time": {
+        "value": 62.5,
+        "polarity": "opposing"
+      },
+      "percent_of_employees_consider_leaving": {
+        "value": 40,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "commute_options",
+        "support": {
+          "reachable_by_public_transit": true,
+          "transit_lines_available": 3,
+          "bike_share_available": true
+        },
+        "reasoning": "Downtown office space is accessible by multiple modes of transportation, including public transit and bike share, making it easier for employees to commute.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "employee_coverage",
+        "support": {
+          "percent_of_employees_reached": 78
+        },
+        "reasoning": "A significant percentage of employees can be reached within a reasonable commute time, indicating that Downtown office space is a viable option for many employees.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.68
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "public_transport_availability",
+        "support": {
+          "reachable_by_public_transit": false
+        },
+        "reasoning": "The lack of public transportation options makes it difficult for employees to commute to Suburban business park under 45 minutes each way.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "commute_time",
+        "support": {
+          "car_commute_time": 62.5
+        },
+        "reasoning": "The car commute time of 62.5 minutes exceeds the desired threshold of under 45 minutes each way, indicating a significant challenge for employees relying on personal vehicles.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "employee_satisfaction",
+        "support": {
+          "percent_of_employees_consider_leaving": 40
+        },
+        "reasoning": "A high percentage of employees considering leaving the business park suggests dissatisfaction with the current commute situation, which may be exacerbated by long commute times or lack of transportation options.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "commute_options",
+        "support": {
+          "reachable_by_public_transit": true,
+          "transit_lines_available": 3,
+          "bike_share_available": true
+        },
+        "reasoning": "Downtown office space is accessible by multiple modes of transportation, including public transit and bike share, making it easier for employees to commute.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "employee_coverage",
+        "support": {
+          "percent_of_employees_reached": 78
+        },
+        "reasoning": "A significant percentage of employees can be reached within a reasonable commute time, indicating that Downtown office space is a viable option for many employees.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.68
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "public_transport_availability",
+        "support": {
+          "reachable_by_public_transit": false
+        },
+        "reasoning": "The lack of public transportation options makes it difficult for employees to commute to Suburban business park under 45 minutes each way.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "commute_time",
+        "support": {
+          "car_commute_time": 62.5
+        },
+        "reasoning": "The car commute time of 62.5 minutes exceeds the desired threshold of under 45 minutes each way, indicating a significant challenge for employees relying on personal vehicles.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "employee_satisfaction",
+        "support": {
+          "percent_of_employees_consider_leaving": 40
+        },
+        "reasoning": "A high percentage of employees considering leaving the business park suggests dissatisfaction with the current commute situation, which may be exacerbated by long commute times or lack of transportation options.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "commute_options",
+        "support": {
+          "reachable_by_public_transit": true,
+          "transit_lines_available": 3,
+          "bike_share_available": true
+        },
+        "reasoning": "Downtown office space is accessible by multiple modes of transportation, including public transit and bike share, making it easier for employees to commute.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "employee_coverage",
+        "support": {
+          "percent_of_employees_reached": 78
+        },
+        "reasoning": "A significant percentage of employees can be reached within a reasonable commute time, indicating that Downtown office space is a viable option for many employees.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.68
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Downtown office space",
+    "justification": "Based on the decision criterion of keeping employee commute time under 45 minutes each way, I recommend choosing Downtown office space. The strongest reason for this choice is that Downtown office space is easily accessible by multiple modes of transportation, including public transit and bike share, making it easier for employees to commute.\n\nWhile Suburban business park has some drawbacks, the strongest counter-point is that it lacks public transportation options, which would make it difficult for employees to commute under 45 minutes each way. This is a notable weakness that should be considered. This was a clear win for Downtown office space.",
+    "option_a_total_score": 1.6,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 5219,
+    "output_tokens": 1209,
+    "total_tokens": 6428,
+    "llm_calls": 7
+  }
+}

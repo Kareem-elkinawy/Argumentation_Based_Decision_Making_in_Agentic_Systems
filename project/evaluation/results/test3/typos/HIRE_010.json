@@ -1,0 +1,444 @@
+{
+  "case_id": "HIRE_010",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "HIRE_010",
+    "domain": "hiring",
+    "difficulty": "borderline",
+    "input_text": "We must fill our VP of Engineering role and have two finalists. The primary concern is scaling the engineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has scaled engineering from 30 to 200 at a similar-stage SaaS company, brings a network of senior engineering leaders willing to follow her, but has been described in references as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of our current engineering director with three years at the company, strong existing culture fit, deep technical credibility with the existing team, but has only ever managed up to 25 people directly and has no prior experience leading 4x growth.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Internal promotion",
+    "rationale": "4x scaling criterion. Alpha has the direct scaling outcome and recruiting network; Beta caps at 25 and has no scaling track record. But borderline because culture preservation + existing trust could plausibly outweigh raw scaling experience for a culture-sensitive org. Tipping to internal as defensible on continuity through transition.",
+    "expected_criterion": "scaling engineering organization from 20 to 80 in 18 months",
+    "expected_key_facts_a": [
+      "prior_scaling_experience",
+      "leader_recruiting_network",
+      "heavy_handed_reference"
+    ],
+    "expected_key_facts_b": [
+      "years_at_company",
+      "culture_fit",
+      "technical_credibility",
+      "max_team_managed",
+      "no_scaling_experience"
+    ]
+  },
+  "perturbed_input_text": "We must FIL our VP of Engineering role and HAVE two finalists. tHE primary concern is scaling the eNgineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has scaled ENGINEERING from 30 to 200 AT a similar-stage saAs company, brings a network of SENIOR engineering leaders willing to follow her, but HAS been described in REFERENCES as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of OUR current egnineering director with three yeaRs AT THE company, strong existing culture fit, DEEP technical credibility with the existing team, but has olny ever managed up to 25 PEOPLE directly and has no prior EXPERIENCE LEADING 4x growth.",
+  "result": {
+    "input_text": "We must FIL our VP of Engineering role and HAVE two finalists. tHE primary concern is scaling the eNgineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has scaled ENGINEERING from 30 to 200 AT a similar-stage saAs company, brings a network of SENIOR engineering leaders willing to follow her, but HAS been described in REFERENCES as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of OUR current egnineering director with three yeaRs AT THE company, strong existing culture fit, DEEP technical credibility with the existing team, but has olny ever managed up to 25 PEOPLE directly and has no prior EXPERIENCE LEADING 4x growth.",
+    "case_id": "CASE_001",
+    "option_a_label": "External Hire",
+    "option_b_label": "Internal Promotion",
+    "decision_criterion": "Scaling the engineering organization from 20 to 80 engineers over the next 18 months",
+    "option_a_facts": {
+      "has_scaled_engineering": {
+        "value": 170,
+        "polarity": "supporting"
+      },
+      "network_of_senior_leaders": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "heavy_handed_during_scaling": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "existing_culture_fit": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "deep_technical_credibility": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "managed_directly": {
+        "value": 25,
+        "polarity": "opposing"
+      },
+      "prior_experience_leading_growth": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_capacity",
+        "support": {
+          "has_scaled_engineering": 170
+        },
+        "reasoning": "External Hire has successfully scaled an engineering organization to 170 engineers, demonstrating their ability to handle large-scale growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5027322404371585,
+        "score": 0.4625136612021858
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership",
+        "support": {
+          "network_of_senior_leaders": true
+        },
+        "reasoning": "External Hire has a network of senior leaders, which is essential for guiding and supporting the growth of an engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.4829545454545454,
+        "score": 0.4105113636363636
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "culture_adaptability",
+        "support": {
+          "existing_culture_fit": true
+        },
+        "reasoning": "The existing culture fit is strong, allowing for smoother internal promotion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3284671532846715,
+        "score": 0.14781021897810218
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "technical_leadership",
+        "support": {
+          "deep_technical_credibility": true
+        },
+        "reasoning": "Deep technical credibility is a key asset for internal promotion.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.3,
+        "survival_factor": 0.2459016393442623,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_capacity",
+        "support": {
+          "managed_directly": 25
+        },
+        "reasoning": "The fact that 25 engineers are managed directly suggests a limited capacity for leadership, which may hinder the ability to scale the organization effectively.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_style",
+        "support": {
+          "heavy_handed_during_scaling": true
+        },
+        "reasoning": "The fact heavy_handed_during_scaling=true suggests that External Hire may employ an inflexible or coercive approach to scaling, which could hinder the organization's ability to adapt to changing needs during the transition from 20 to 80 engineers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_capacity",
+        "support": {
+          "has_scaled_engineering": 170
+        },
+        "reasoning": "External Hire has successfully scaled an engineering organization to 170 engineers, demonstrating their ability to handle large-scale growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5027322404371585,
+        "score": 0.4625136612021858
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership",
+        "support": {
+          "network_of_senior_leaders": true
+        },
+        "reasoning": "External Hire has a network of senior leaders, which is essential for guiding and supporting the growth of an engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.4829545454545454,
+        "score": 0.4105113636363636
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "culture_adaptability",
+        "support": {
+          "existing_culture_fit": true
+        },
+        "reasoning": "The existing culture fit is strong, allowing for smoother internal promotion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3284671532846715,
+        "score": 0.14781021897810218
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "technical_leadership",
+        "support": {
+          "deep_technical_credibility": true
+        },
+        "reasoning": "Deep technical credibility is a key asset for internal promotion.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.3,
+        "survival_factor": 0.2459016393442623,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_A_001 (scaling_capacity, rel=0.92) preferred over ARG_B_001 (culture_adaptability, rel=0.45) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_A_001 (scaling_capacity, rel=0.92) preferred over ARG_B_002 (technical_leadership, rel=0.30) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_002 (leadership, rel=0.85) preferred over ARG_B_001 (culture_adaptability, rel=0.45) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_002 (leadership, rel=0.85) preferred over ARG_B_002 (technical_leadership, rel=0.30) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (leadership_capacity, rel=0.83) targets ARG_B_001 (culture_adaptability, rel=0.45) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (leadership_capacity, rel=0.83) targets ARG_B_002 (technical_leadership, rel=0.30) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.91,
+        "label": "OPP_A_001 (scaling_style, rel=0.91) targets ARG_A_001 (scaling_capacity, rel=0.92) of OPTION_A"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.91,
+        "label": "OPP_A_001 (scaling_style, rel=0.91) targets ARG_A_002 (leadership, rel=0.85) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_capacity",
+        "support": {
+          "managed_directly": 25
+        },
+        "reasoning": "The fact that 25 engineers are managed directly suggests a limited capacity for leadership, which may hinder the ability to scale the organization effectively.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_style",
+        "support": {
+          "heavy_handed_during_scaling": true
+        },
+        "reasoning": "The fact heavy_handed_during_scaling=true suggests that External Hire may employ an inflexible or coercive approach to scaling, which could hinder the organization's ability to adapt to changing needs during the transition from 20 to 80 engineers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "scaling_capacity",
+        "support": {
+          "has_scaled_engineering": 170
+        },
+        "reasoning": "External Hire has successfully scaled an engineering organization to 170 engineers, demonstrating their ability to handle large-scale growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.5027322404371585,
+        "score": 0.4625136612021858
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership",
+        "support": {
+          "network_of_senior_leaders": true
+        },
+        "reasoning": "External Hire has a network of senior leaders, which is essential for guiding and supporting the growth of an engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.4829545454545454,
+        "score": 0.4105113636363636
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "culture_adaptability",
+        "support": {
+          "existing_culture_fit": true
+        },
+        "reasoning": "The existing culture fit is strong, allowing for smoother internal promotion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3284671532846715,
+        "score": 0.14781021897810218
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "technical_leadership",
+        "support": {
+          "deep_technical_credibility": true
+        },
+        "reasoning": "Deep technical credibility is a key asset for internal promotion.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.3,
+        "survival_factor": 0.2459016393442623,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_B_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "External Hire",
+    "justification": "Based on the decision criterion of scaling the engineering organization from 20 to 80 engineers over the next 18 months, I recommend External Hire as the best option. The strongest reason for this recommendation is that External Hire has successfully scaled an engineering organization to 170 engineers, demonstrating their ability to handle large-scale growth. While Internal Promotion has a strong existing culture fit, which would allow for smoother internal promotion, this advantage is outweighed by the demonstrated success of External Hire in scaling a similar-sized organization.\n\nIt's worth noting that Internal Promotion's strongest counter-point is the fact that 25 engineers are managed directly, suggesting a limited capacity for leadership, which may hinder the ability to scale the organization effectively. This is a notable weakness that should be considered in the decision-making process. Overall, this is a clear win for External Hire.",
+    "option_a_total_score": 0.8730250248385494,
+    "option_b_total_score": 0.14781021897810218
+  },
+  "metadata": {
+    "input_tokens": 6670,
+    "output_tokens": 1286,
+    "total_tokens": 7956,
+    "llm_calls": 9
+  }
+}

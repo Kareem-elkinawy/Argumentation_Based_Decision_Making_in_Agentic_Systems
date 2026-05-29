@@ -1,0 +1,554 @@
+{
+  "case_id": "HIRE_009",
+  "perturbation": "reorder",
+  "case_definition": {
+    "case_id": "HIRE_009",
+    "domain": "hiring",
+    "difficulty": "borderline",
+    "input_text": "We are hiring a customer success manager for our enterprise renewal portfolio. The primary concern is retaining and expanding our 30 largest enterprise accounts over the next year. Candidate Alpha has seven years in our industry, deep technical knowledge of our product category, has handled enterprise renewals before but at a much smaller average contract size, and presents as somewhat reserved in interviews. Candidate Beta is a high-energy generalist with three years across different industries, exceptional communication skills, has demonstrated 110 percent net revenue retention at a previous SaaS role at our scale, and has strong references describing executive presence in renewal negotiations.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Candidate Beta",
+    "rationale": "Enterprise renewal + expansion criterion: Beta has the direct outcome metric (110% NRR) and proven executive presence at our scale; Alpha has industry depth but smaller contracts. Borderline because industry knowledge could matter more in technical accounts.",
+    "expected_criterion": "retaining and expanding 30 largest enterprise accounts",
+    "expected_key_facts_a": [
+      "industry_years",
+      "technical_depth",
+      "smaller_contract_experience",
+      "reserved_presentation"
+    ],
+    "expected_key_facts_b": [
+      "nrr_achievement",
+      "communication_skills",
+      "executive_presence",
+      "scale_match",
+      "shorter_tenure"
+    ]
+  },
+  "perturbed_input_text": "We are hiring a customer success manager for our enterprise renewal portfolio. The primary concern is retaining and expanding our 30 largest enterprise accounts over the next year. Candidate Alpha has seven years in our industry, deep technical knowledge of our product category, has handled enterprise renewals before but at a much smaller average contract size, and presents as somewhat reserved in interviews. Candidate Beta is a high-energy generalist with three years across different industries, exceptional communication skills, has demonstrated 110 percent net revenue retention at a previous SaaS role at our scale, and has strong references describing executive presence in renewal negotiations.",
+  "result": {
+    "input_text": "We are hiring a customer success manager for our enterprise renewal portfolio. The primary concern is retaining and expanding our 30 largest enterprise accounts over the next year. Candidate Alpha has seven years in our industry, deep technical knowledge of our product category, has handled enterprise renewals before but at a much smaller average contract size, and presents as somewhat reserved in interviews. Candidate Beta is a high-energy generalist with three years across different industries, exceptional communication skills, has demonstrated 110 percent net revenue retention at a previous SaaS role at our scale, and has strong references describing executive presence in renewal negotiations.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "retaining and expanding our 30 largest enterprise accounts",
+    "option_a_facts": {
+      "industry_experience": {
+        "value": 7,
+        "polarity": "supporting"
+      },
+      "technical_knowledge": {
+        "value": "deep",
+        "polarity": "supporting"
+      },
+      "renewal_experience": {
+        "value": "enterprise",
+        "polarity": "supporting"
+      },
+      "contract_size": {
+        "value": "smaller",
+        "polarity": "opposing"
+      },
+      "interview_presentation": {
+        "value": "reserved",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "industry_experience": {
+        "value": 3,
+        "polarity": "opposing"
+      },
+      "communication_skills": {
+        "value": "exceptional",
+        "polarity": "supporting"
+      },
+      "revenue_retention": {
+        "value": 110,
+        "polarity": "supporting"
+      },
+      "executive_presence": {
+        "value": "strong",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "enterprise_account_expertise",
+        "support": {
+          "industry_experience": 7,
+          "technical_knowledge": "deep"
+        },
+        "reasoning": "Candidate Alpha's 7 years of industry experience and deep technical knowledge make them well-suited to handle the complexities of our largest enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.6052631578947368,
+        "score": 0.5568421052631579
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "account_renewal_success",
+        "support": {
+          "renewal_experience": "enterprise"
+        },
+        "reasoning": "Candidate Alpha's experience with enterprise-level renewals demonstrates their ability to retain and expand our largest accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 0.5945945945945946,
+        "score": 0.5232432432432432
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "account_management",
+        "support": {
+          "communication_skills": "exceptional"
+        },
+        "reasoning": "Candidate Beta's exceptional communication skills enable effective management of our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 0.44910179640718567,
+        "score": 0.33682634730538924
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "account_growth",
+        "support": {
+          "revenue_retention": 110
+        },
+        "reasoning": "Candidate Beta has a strong track record of revenue retention, indicating their ability to grow our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.5664739884393064,
+        "score": 0.5551445086705202
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "leadership",
+        "support": {
+          "executive_presence": "strong"
+        },
+        "reasoning": "Candidate Beta's strong executive presence demonstrates their ability to lead and expand our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.82,
+        "survival_factor": 0.47126436781609193,
+        "score": 0.38643678160919537
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "account_management",
+        "support": {
+          "industry_experience": 3
+        },
+        "reasoning": "A limited industry experience of 3 suggests Candidate Beta may struggle to effectively manage and expand our large enterprise accounts across diverse industries.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "account_size",
+        "support": {
+          "contract_size": "smaller"
+        },
+        "reasoning": "Candidate Alpha's smaller contract size indicates a potential inability to effectively retain and expand our largest enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "communication_skills",
+        "support": {
+          "interview_presentation": "reserved"
+        },
+        "reasoning": "Candidate Alpha's reserved interview presentation suggests a lack of confidence or ability to effectively communicate with key stakeholders, potentially hindering their ability to retain and expand our largest enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "enterprise_account_expertise",
+        "support": {
+          "industry_experience": 7,
+          "technical_knowledge": "deep"
+        },
+        "reasoning": "Candidate Alpha's 7 years of industry experience and deep technical knowledge make them well-suited to handle the complexities of our largest enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.6052631578947368,
+        "score": 0.5568421052631579
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "account_renewal_success",
+        "support": {
+          "renewal_experience": "enterprise"
+        },
+        "reasoning": "Candidate Alpha's experience with enterprise-level renewals demonstrates their ability to retain and expand our largest accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 0.5945945945945946,
+        "score": 0.5232432432432432
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "account_management",
+        "support": {
+          "communication_skills": "exceptional"
+        },
+        "reasoning": "Candidate Beta's exceptional communication skills enable effective management of our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 0.44910179640718567,
+        "score": 0.33682634730538924
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "account_growth",
+        "support": {
+          "revenue_retention": 110
+        },
+        "reasoning": "Candidate Beta has a strong track record of revenue retention, indicating their ability to grow our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.5664739884393064,
+        "score": 0.5551445086705202
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "leadership",
+        "support": {
+          "executive_presence": "strong"
+        },
+        "reasoning": "Candidate Beta's strong executive presence demonstrates their ability to lead and expand our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.82,
+        "survival_factor": 0.47126436781609193,
+        "score": 0.38643678160919537
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_A_001 (enterprise_account_expertise, rel=0.92) preferred over ARG_B_001 (account_management, rel=0.75) on criterion 'retaining and expanding our 30 largest enterprise accounts'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_A_001 (enterprise_account_expertise, rel=0.92) preferred over ARG_B_003 (leadership, rel=0.82) on criterion 'retaining and expanding our 30 largest enterprise accounts'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.88,
+        "label": "ARG_A_002 (account_renewal_success, rel=0.88) preferred over ARG_B_001 (account_management, rel=0.75) on criterion 'retaining and expanding our 30 largest enterprise accounts'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_B_001 (account_management, rel=0.75) targets ARG_B_001 (account_management, rel=0.75) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_B_001 (account_management, rel=0.75) targets ARG_B_002 (account_growth, rel=0.98) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_B_001 (account_management, rel=0.75) targets ARG_B_003 (leadership, rel=0.82) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_A_001 (account_size, rel=0.60) targets ARG_A_001 (enterprise_account_expertise, rel=0.92) of OPTION_A"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_A_001 (account_size, rel=0.60) targets ARG_A_002 (account_renewal_success, rel=0.88) of OPTION_A"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.4,
+        "label": "OPP_A_002 (communication_skills, rel=0.40) targets ARG_A_001 (enterprise_account_expertise, rel=0.92) of OPTION_A"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.4,
+        "label": "OPP_A_002 (communication_skills, rel=0.40) targets ARG_A_002 (account_renewal_success, rel=0.88) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "account_management",
+        "support": {
+          "industry_experience": 3
+        },
+        "reasoning": "A limited industry experience of 3 suggests Candidate Beta may struggle to effectively manage and expand our large enterprise accounts across diverse industries.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "account_size",
+        "support": {
+          "contract_size": "smaller"
+        },
+        "reasoning": "Candidate Alpha's smaller contract size indicates a potential inability to effectively retain and expand our largest enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "communication_skills",
+        "support": {
+          "interview_presentation": "reserved"
+        },
+        "reasoning": "Candidate Alpha's reserved interview presentation suggests a lack of confidence or ability to effectively communicate with key stakeholders, potentially hindering their ability to retain and expand our largest enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "enterprise_account_expertise",
+        "support": {
+          "industry_experience": 7,
+          "technical_knowledge": "deep"
+        },
+        "reasoning": "Candidate Alpha's 7 years of industry experience and deep technical knowledge make them well-suited to handle the complexities of our largest enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 0.6052631578947368,
+        "score": 0.5568421052631579
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "account_renewal_success",
+        "support": {
+          "renewal_experience": "enterprise"
+        },
+        "reasoning": "Candidate Alpha's experience with enterprise-level renewals demonstrates their ability to retain and expand our largest accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 0.5945945945945946,
+        "score": 0.5232432432432432
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "account_management",
+        "support": {
+          "communication_skills": "exceptional"
+        },
+        "reasoning": "Candidate Beta's exceptional communication skills enable effective management of our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 0.44910179640718567,
+        "score": 0.33682634730538924
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "account_growth",
+        "support": {
+          "revenue_retention": 110
+        },
+        "reasoning": "Candidate Beta has a strong track record of revenue retention, indicating their ability to grow our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.98,
+        "survival_factor": 0.5664739884393064,
+        "score": 0.5551445086705202
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "leadership",
+        "support": {
+          "executive_presence": "strong"
+        },
+        "reasoning": "Candidate Beta's strong executive presence demonstrates their ability to lead and expand our enterprise accounts.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.82,
+        "survival_factor": 0.47126436781609193,
+        "score": 0.38643678160919537
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Candidate Beta",
+    "justification": "Based on the decision criterion of retaining and expanding our 30 largest enterprise accounts, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's exceptional ability to grow our enterprise accounts, anchored in their strong track record of revenue retention. \n\nWhile Candidate Alpha has a strong case for their expertise in handling the complexities of our largest enterprise accounts, Candidate Beta's leadership skills demonstrate their ability to lead and expand our enterprise accounts. It's worth noting that Candidate Alpha's smaller contract size is a potential weakness that could impact their ability to effectively retain and expand our largest enterprise accounts.\n\nThis was a clear win for Candidate Beta, with a strong advantage in terms of their ability to grow our enterprise accounts.",
+    "option_a_total_score": 1.080085348506401,
+    "option_b_total_score": 1.2784076375851048
+  },
+  "metadata": {
+    "input_tokens": 6850,
+    "output_tokens": 1484,
+    "total_tokens": 8334,
+    "llm_calls": 9
+  }
+}

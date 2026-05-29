@@ -1,0 +1,624 @@
+{
+  "case_id": "TECH_009",
+  "perturbation": "distractor",
+  "case_definition": {
+    "case_id": "TECH_009",
+    "domain": "tech",
+    "difficulty": "borderline",
+    "input_text": "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes of user-uploaded video that is served globally. The primary concern is egress bandwidth cost over the next 12 months. S3 charges 0.09 USD per gigabyte for egress to the internet, has the most mature ecosystem of integrations, and our existing infrastructure already uses S3 SDKs throughout the codebase. R2 charges zero for egress bandwidth, offers an S3-compatible API our existing code would work against with minor configuration changes, but is a newer service with less proven track record at our projected scale and somewhat fewer third-party integration tools available.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Cloudflare R2",
+    "rationale": "On egress cost: R2 is zero vs S3's 0.09/GB on 800TB of globally-served video — that's hundreds of thousands of dollars annually. Borderline because R2's maturity concerns and ecosystem gap could plausibly justify the premium for risk-averse teams.",
+    "expected_criterion": "egress bandwidth cost over the next 12 months",
+    "expected_key_facts_a": [
+      "egress_cost_per_gb",
+      "mature_ecosystem",
+      "existing_sdk_integration"
+    ],
+    "expected_key_facts_b": [
+      "zero_egress_cost",
+      "s3_compatible_api",
+      "newer_service",
+      "fewer_integrations"
+    ]
+  },
+  "perturbed_input_text": "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes of user-uploaded video that is served globally. The patio umbrellas were replaced with sturdier weather-resistant models this spring. The primary concern is egress bandwidth cost over the next 12 months. S3 charges 0.09 USD per gigabyte for egress to the internet, has the most mature ecosystem of integrations, and our existing infrastructure already uses S3 SDKs throughout the codebase. A book exchange shelf was installed in the lobby for staff to swap personal reading. R2 charges zero for egress bandwidth, offers an S3-compatible API our existing code would work against with minor configuration changes, but is a newer service with less proven track record at our projected scale and somewhat fewer third-party integration tools available. The annual photography contest theme this year is 'urban landscapes'.",
+  "result": {
+    "input_text": "Our media platform must choose between Amazon S3 and Cloudflare R2 for storing 800 terabytes of user-uploaded video that is served globally. The patio umbrellas were replaced with sturdier weather-resistant models this spring. The primary concern is egress bandwidth cost over the next 12 months. S3 charges 0.09 USD per gigabyte for egress to the internet, has the most mature ecosystem of integrations, and our existing infrastructure already uses S3 SDKs throughout the codebase. A book exchange shelf was installed in the lobby for staff to swap personal reading. R2 charges zero for egress bandwidth, offers an S3-compatible API our existing code would work against with minor configuration changes, but is a newer service with less proven track record at our projected scale and somewhat fewer third-party integration tools available. The annual photography contest theme this year is 'urban landscapes'.",
+    "case_id": "CASE_001",
+    "option_a_label": "Amazon S3",
+    "option_b_label": "Cloudflare R2",
+    "decision_criterion": "egress bandwidth cost over the next 12 months",
+    "option_a_facts": {
+      "egress_cost_per_gigabyte": {
+        "value": 0.09,
+        "polarity": "supporting"
+      },
+      "mature_ecosystem": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "existing_infrastructure_support": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "proven_track_record": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "third_party_integration_tools": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "egress_cost_per_gigabyte": {
+        "value": 0,
+        "polarity": "supporting"
+      },
+      "s3_compatible_api": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "existing_code_compatibility": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "proven_track_record": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "third_party_integration_tools": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": "0.09"
+        },
+        "reasoning": "The low egress cost per gigabyte of 0.09 dollars makes Amazon S3 a cost-effective option.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5277777777777778,
+        "score": 0.5013888888888889
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "mature_ecosystem": true,
+          "existing_infrastructure_support": true
+        },
+        "reasoning": "Amazon S3's mature ecosystem and existing infrastructure support enable seamless scalability.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.16666666666666669,
+        "score": 0.0
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0
+        },
+        "reasoning": "The egress cost per gigabyte of $0 demonstrates significant cost savings over the next 12 months.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 1.0,
+        "survival_factor": 0.5405405405405405,
+        "score": 0.5405405405405405
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "api_compatibility",
+        "support": {
+          "s3_compatible_api": true
+        },
+        "reasoning": "The S3 compatible API ensures seamless integration with existing infrastructure and codebases.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.1,
+        "survival_factor": 0.09523809523809523,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "code_reusability",
+        "support": {
+          "existing_code_compatibility": true
+        },
+        "reasoning": "Existing code compatibility enables developers to reuse their existing codebases, reducing development time and costs.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.1,
+        "survival_factor": 0.09523809523809523,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_transparency",
+        "support": {
+          "proven_track_record": false
+        },
+        "reasoning": "The lack of a proven track record in cost management undermines confidence in Cloudflare R2's ability to optimize egress bandwidth cost over the next 12 months.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "third_party_integration_tools": false
+        },
+        "reasoning": "The absence of third-party integration tools increases the complexity of integrating Cloudflare R2 with other services, potentially leading to higher egress bandwidth costs due to inefficient usage or misconfiguration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_uncertainty",
+        "support": {
+          "proven_track_record": false
+        },
+        "reasoning": "The lack of a proven track record in egress bandwidth cost over the next 12 months makes it uncertain whether Amazon S3 will be able to manage costs effectively.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "integration_complexity",
+        "support": {
+          "third_party_integration_tools": false
+        },
+        "reasoning": "The absence of third-party integration tools for egress bandwidth cost management over the next 12 months increases the complexity of integrating Amazon S3 with other systems, potentially leading to higher costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": "0.09"
+        },
+        "reasoning": "The low egress cost per gigabyte of 0.09 dollars makes Amazon S3 a cost-effective option.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5277777777777778,
+        "score": 0.5013888888888889
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "mature_ecosystem": true,
+          "existing_infrastructure_support": true
+        },
+        "reasoning": "Amazon S3's mature ecosystem and existing infrastructure support enable seamless scalability.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.16666666666666669,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0
+        },
+        "reasoning": "The egress cost per gigabyte of $0 demonstrates significant cost savings over the next 12 months.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 1.0,
+        "survival_factor": 0.5405405405405405,
+        "score": 0.5405405405405405
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "api_compatibility",
+        "support": {
+          "s3_compatible_api": true
+        },
+        "reasoning": "The S3 compatible API ensures seamless integration with existing infrastructure and codebases.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.1,
+        "survival_factor": 0.09523809523809523,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "code_reusability",
+        "support": {
+          "existing_code_compatibility": true
+        },
+        "reasoning": "Existing code compatibility enables developers to reuse their existing codebases, reducing development time and costs.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.1,
+        "survival_factor": 0.09523809523809523,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (cost_effectiveness, rel=0.95) preferred over ARG_B_002 (api_compatibility, rel=0.10) on criterion 'egress bandwidth cost over the next 12 months'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (cost_effectiveness, rel=0.95) preferred over ARG_B_003 (code_reusability, rel=0.10) on criterion 'egress bandwidth cost over the next 12 months'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 1.0,
+        "label": "ARG_B_001 (cost_effectiveness, rel=1.00) preferred over ARG_A_002 (scalability, rel=0.20) on criterion 'egress bandwidth cost over the next 12 months'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_B_001 (cost_transparency, rel=0.75) targets ARG_B_001 (cost_effectiveness, rel=1.00) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_B_001 (cost_transparency, rel=0.75) targets ARG_B_002 (api_compatibility, rel=0.10) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_B_001 (cost_transparency, rel=0.75) targets ARG_B_003 (code_reusability, rel=0.10) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_002 (integration_complexity, rel=0.85) targets ARG_B_001 (cost_effectiveness, rel=1.00) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_002 (integration_complexity, rel=0.85) targets ARG_B_002 (api_compatibility, rel=0.10) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_002 (integration_complexity, rel=0.85) targets ARG_B_003 (code_reusability, rel=0.10) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_A_001 (cost_uncertainty, rel=0.80) targets ARG_A_001 (cost_effectiveness, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_A_001 (cost_uncertainty, rel=0.80) targets ARG_A_002 (scalability, rel=0.20) of OPTION_A"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_A_002 (integration_complexity, rel=0.85) targets ARG_A_001 (cost_effectiveness, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_013",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_A_002 (integration_complexity, rel=0.85) targets ARG_A_002 (scalability, rel=0.20) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_transparency",
+        "support": {
+          "proven_track_record": false
+        },
+        "reasoning": "The lack of a proven track record in cost management undermines confidence in Cloudflare R2's ability to optimize egress bandwidth cost over the next 12 months.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "integration_complexity",
+        "support": {
+          "third_party_integration_tools": false
+        },
+        "reasoning": "The absence of third-party integration tools increases the complexity of integrating Cloudflare R2 with other services, potentially leading to higher egress bandwidth costs due to inefficient usage or misconfiguration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_uncertainty",
+        "support": {
+          "proven_track_record": false
+        },
+        "reasoning": "The lack of a proven track record in egress bandwidth cost over the next 12 months makes it uncertain whether Amazon S3 will be able to manage costs effectively.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "integration_complexity",
+        "support": {
+          "third_party_integration_tools": false
+        },
+        "reasoning": "The absence of third-party integration tools for egress bandwidth cost management over the next 12 months increases the complexity of integrating Amazon S3 with other systems, potentially leading to higher costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": "0.09"
+        },
+        "reasoning": "The low egress cost per gigabyte of 0.09 dollars makes Amazon S3 a cost-effective option.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5277777777777778,
+        "score": 0.5013888888888889
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "egress_cost_per_gigabyte": 0
+        },
+        "reasoning": "The egress cost per gigabyte of $0 demonstrates significant cost savings over the next 12 months.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 1.0,
+        "survival_factor": 0.5405405405405405,
+        "score": 0.5405405405405405
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "scalability",
+        "support": {
+          "mature_ecosystem": true,
+          "existing_infrastructure_support": true
+        },
+        "reasoning": "Amazon S3's mature ecosystem and existing infrastructure support enable seamless scalability.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.16666666666666669,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "api_compatibility",
+        "support": {
+          "s3_compatible_api": true
+        },
+        "reasoning": "The S3 compatible API ensures seamless integration with existing infrastructure and codebases.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.1,
+        "survival_factor": 0.09523809523809523,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "code_reusability",
+        "support": {
+          "existing_code_compatibility": true
+        },
+        "reasoning": "Existing code compatibility enables developers to reuse their existing codebases, reducing development time and costs.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.1,
+        "survival_factor": 0.09523809523809523,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_B_001"
+        ],
+        "defeated": [
+          "ARG_A_002",
+          "ARG_B_002",
+          "ARG_B_003"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Cloudflare R2",
+    "justification": "Based on the decision criterion of egress bandwidth cost over the next 12 months, I recommend Cloudflare R2 as the best option. The strongest reason for this recommendation is that Cloudflare R2 offers significant cost savings, with an egress cost per gigabyte of $0, making it a highly cost-effective option. \n\nWhile Amazon S3 also has its strengths, including a low egress cost per gigabyte, Cloudflare R2's cost-effectiveness is a decisive factor in this decision. It's worth noting that Amazon S3's scalability is a notable weakness, as it may not be able to seamlessly adapt to changing egress bandwidth needs. \n\nThis is a clear win for Cloudflare R2, with a significant advantage in cost-effectiveness that outweighs Amazon S3's strengths.",
+    "option_a_total_score": 0.5013888888888889,
+    "option_b_total_score": 0.5405405405405405
+  },
+  "metadata": {
+    "input_tokens": 6989,
+    "output_tokens": 1611,
+    "total_tokens": 8600,
+    "llm_calls": 8
+  }
+}

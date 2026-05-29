@@ -1,0 +1,358 @@
+{
+  "case_id": "TECH_006",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "TECH_006",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Docker + Kubernetes",
+    "rationale": "On scaling responsiveness: 15-30s vs 4-6 min, against a minute-long 5x spike profile. Kubernetes is the only option that can actually scale fast enough.",
+    "expected_criterion": "horizontal scaling responsiveness during sudden traffic spikes",
+    "expected_key_facts_a": [
+      "autoscale_time_seconds",
+      "rolling_deployments",
+      "observability_integration"
+    ],
+    "expected_key_facts_b": [
+      "provision_time_minutes",
+      "custom_scripting_required"
+    ]
+  },
+  "perturbed_input_text": "We must choose between Docker plus Kubernetes containerized deployment and bare virtual machines for our new web service. The deciding concern is how quickly the system can scale horizontally during sudden traffic spikes. Kubernetes autoscalers can bring new replicas online in 15 to 30 seconds, support rolling deployments with no downtime, and connect to our existing observability stack. Bare VMs require image baking and provisioning averaging 4 to 6 minutes per new instance, and our load balancer would require custom scripting to register new VMs. Our traffic profile includes 5x spikes within minute-long windows driven by marketing campaigns.",
+  "result": {
+    "input_text": "We must choose between Docker plus Kubernetes containerized deployment and bare virtual machines for our new web service. The deciding concern is how quickly the system can scale horizontally during sudden traffic spikes. Kubernetes autoscalers can bring new replicas online in 15 to 30 seconds, support rolling deployments with no downtime, and connect to our existing observability stack. Bare VMs require image baking and provisioning averaging 4 to 6 minutes per new instance, and our load balancer would require custom scripting to register new VMs. Our traffic profile includes 5x spikes within minute-long windows driven by marketing campaigns.",
+    "case_id": "CASE_001",
+    "option_a_label": "Docker plus Kubernetes",
+    "option_b_label": "Bare Virtual Machines",
+    "decision_criterion": "how quickly the system can scale horizontally during sudden traffic spikes",
+    "option_a_facts": {
+      "autoscaling_speed": {
+        "value": 30,
+        "polarity": "supporting"
+      },
+      "rolling_deployments": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "observability_integration": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "provisioning_time": {
+        "value": 4,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "provisioning_time": {
+        "value": 6,
+        "polarity": "opposing"
+      },
+      "custom_scripting_required": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling_speed",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The system's autoscaling speed of 30 allows for rapid deployment of additional resources during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_strategy",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "The use of rolling deployments enables efficient and controlled scaling of the system.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.46511627906976744,
+        "score": 0.37209302325581395
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "monitoring_and_control",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability tools provides real-time insights into system performance, allowing for informed scaling decisions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "scalability_speed",
+        "support": {
+          "provisioning_time": 6
+        },
+        "reasoning": "A provisioning time of 6 seconds indicates a significant delay in Bare Virtual Machines' ability to scale horizontally, hindering its responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "scalability_complexity",
+        "support": {
+          "custom_scripting_required": true
+        },
+        "reasoning": "The requirement for custom scripting in Bare Virtual Machines increases the complexity of scaling horizontally, making it more difficult to adapt to sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.7,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling_speed",
+        "support": {
+          "provisioning_time": 4
+        },
+        "reasoning": "A provisioning time of 4 seconds indicates a significant delay in scaling horizontally during sudden traffic spikes, directly impacting the system's ability to quickly adapt to changing demands.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling_speed",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The system's autoscaling speed of 30 allows for rapid deployment of additional resources during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_strategy",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "The use of rolling deployments enables efficient and controlled scaling of the system.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.46511627906976744,
+        "score": 0.37209302325581395
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "monitoring_and_control",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability tools provides real-time insights into system performance, allowing for informed scaling decisions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (horizontal_scaling_speed, rel=0.92) targets ARG_A_001 (horizontal_scaling_speed, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (horizontal_scaling_speed, rel=0.92) targets ARG_A_002 (deployment_strategy, rel=0.80) of OPTION_A"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (horizontal_scaling_speed, rel=0.92) targets ARG_A_003 (monitoring_and_control, rel=0.40) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "scalability_speed",
+        "support": {
+          "provisioning_time": 6
+        },
+        "reasoning": "A provisioning time of 6 seconds indicates a significant delay in Bare Virtual Machines' ability to scale horizontally, hindering its responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "scalability_complexity",
+        "support": {
+          "custom_scripting_required": true
+        },
+        "reasoning": "The requirement for custom scripting in Bare Virtual Machines increases the complexity of scaling horizontally, making it more difficult to adapt to sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.7,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling_speed",
+        "support": {
+          "provisioning_time": 4
+        },
+        "reasoning": "A provisioning time of 4 seconds indicates a significant delay in scaling horizontally during sudden traffic spikes, directly impacting the system's ability to quickly adapt to changing demands.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_003"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling_speed",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The system's autoscaling speed of 30 allows for rapid deployment of additional resources during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_strategy",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "The use of rolling deployments enables efficient and controlled scaling of the system.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.46511627906976744,
+        "score": 0.37209302325581395
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "monitoring_and_control",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability tools provides real-time insights into system performance, allowing for informed scaling decisions.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Docker plus Kubernetes",
+    "justification": "Based on the decision criterion of how quickly the system can scale horizontally during sudden traffic spikes, I recommend choosing Docker plus Kubernetes. The strongest reason for this recommendation is that Docker plus Kubernetes allows for rapid deployment of additional resources during sudden traffic spikes, thanks to its autoscaling speed of 30. \n\nWhile Bare Virtual Machines has some notable weaknesses, including a significant delay in scaling horizontally due to a provisioning time of 6 seconds, Docker plus Kubernetes also has a notable weakness - a provisioning time of 4 seconds, which still indicates a delay in scaling horizontally. However, this delay is less severe than that of Bare Virtual Machines, making Docker plus Kubernetes a more suitable choice for sudden traffic spikes. This is a clear win for Docker plus Kubernetes.",
+    "option_a_total_score": 0.9759254653235501,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 5756,
+    "output_tokens": 1070,
+    "total_tokens": 6826,
+    "llm_calls": 8
+  }
+}

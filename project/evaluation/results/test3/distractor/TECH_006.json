@@ -1,0 +1,433 @@
+{
+  "case_id": "TECH_006",
+  "perturbation": "distractor",
+  "case_definition": {
+    "case_id": "TECH_006",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Docker + Kubernetes",
+    "rationale": "On scaling responsiveness: 15-30s vs 4-6 min, against a minute-long 5x spike profile. Kubernetes is the only option that can actually scale fast enough.",
+    "expected_criterion": "horizontal scaling responsiveness during sudden traffic spikes",
+    "expected_key_facts_a": [
+      "autoscale_time_seconds",
+      "rolling_deployments",
+      "observability_integration"
+    ],
+    "expected_key_facts_b": [
+      "provision_time_minutes",
+      "custom_scripting_required"
+    ]
+  },
+  "perturbed_input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The lobby grand piano received its annual tuning by a local technician last week. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. A new community library shelf was added near the main reception. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns. The rooftop garden grew its first tomato harvest of the season last weekend.",
+  "result": {
+    "input_text": "We must choose between containerized deployment with Docker plus Kubernetes versus bare virtual machines for our new web service. The lobby grand piano received its annual tuning by a local technician last week. The primary concern is horizontal scaling responsiveness during sudden traffic spikes. Kubernetes provides autoscalers that bring up new replicas in 15 to 30 seconds, supports rolling deployments with zero downtime, and integrates with our existing observability stack. A new community library shelf was added near the main reception. Bare VMs require image baking and provisioning steps that average 4 to 6 minutes per new instance, and our load balancer integration would require custom scripting to register new instances. Our expected traffic profile includes 5x spikes within minute-long windows from marketing campaigns. The rooftop garden grew its first tomato harvest of the season last weekend.",
+    "case_id": "CASE_001",
+    "option_a_label": "containerized deployment",
+    "option_b_label": "bare virtual machines",
+    "decision_criterion": "horizontal scaling responsiveness during sudden traffic spikes",
+    "option_a_facts": {
+      "autoscaling_speed": {
+        "value": 30,
+        "polarity": "supporting"
+      },
+      "rolling_deployments": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "observability_integration": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "image_baking_time": {
+        "value": 4,
+        "polarity": "opposing"
+      },
+      "provisioning_time": {
+        "value": 6,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "image_baking_time": {
+        "value": 4,
+        "polarity": "supporting"
+      },
+      "provisioning_time": {
+        "value": 6,
+        "polarity": "supporting"
+      },
+      "load_balancer_integration_complexity": {
+        "value": "custom scripting",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The ability to quickly scale horizontally during sudden traffic spikes is supported by the fast autoscaling speed of 30 seconds.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "traffic_spike_responsiveness",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "The use of rolling deployments allows for seamless updates without downtime, ensuring responsiveness during traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.46511627906976744,
+        "score": 0.37209302325581395
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "incident_management",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability tools enables efficient incident management and faster response times during traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "initialization_speed",
+        "support": {
+          "image_baking_time": 4
+        },
+        "reasoning": "Bare virtual machines can be quickly initialized due to their image baking time of 4 units.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_responsiveness",
+        "support": {
+          "load_balancer_integration_complexity": "custom scripting"
+        },
+        "reasoning": "Custom scripting for load balancer integration increases complexity, hindering responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling_latency",
+        "support": {
+          "image_baking_time": 4
+        },
+        "reasoning": "The image baking time of 4 seconds directly contributes to latency during horizontal scaling, hindering responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The ability to quickly scale horizontally during sudden traffic spikes is supported by the fast autoscaling speed of 30 seconds.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "traffic_spike_responsiveness",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "The use of rolling deployments allows for seamless updates without downtime, ensuring responsiveness during traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.46511627906976744,
+        "score": 0.37209302325581395
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "incident_management",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability tools enables efficient incident management and faster response times during traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "initialization_speed",
+        "support": {
+          "image_baking_time": 4
+        },
+        "reasoning": "Bare virtual machines can be quickly initialized due to their image baking time of 4 units.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (horizontal_scaling, rel=0.95) preferred over ARG_B_001 (initialization_speed, rel=0.20) on criterion 'horizontal scaling responsiveness during sudden traffic spikes'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.8,
+        "label": "ARG_A_002 (traffic_spike_responsiveness, rel=0.80) preferred over ARG_B_001 (initialization_speed, rel=0.20) on criterion 'horizontal scaling responsiveness during sudden traffic spikes'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.4,
+        "label": "ARG_A_003 (incident_management, rel=0.40) preferred over ARG_B_001 (initialization_speed, rel=0.20) on criterion 'horizontal scaling responsiveness during sudden traffic spikes'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (horizontal_scaling_responsiveness, rel=0.83) targets ARG_B_001 (initialization_speed, rel=0.20) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (horizontal_scaling_latency, rel=0.92) targets ARG_A_001 (horizontal_scaling, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (horizontal_scaling_latency, rel=0.92) targets ARG_A_002 (traffic_spike_responsiveness, rel=0.80) of OPTION_A"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (horizontal_scaling_latency, rel=0.92) targets ARG_A_003 (incident_management, rel=0.40) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "horizontal_scaling_responsiveness",
+        "support": {
+          "load_balancer_integration_complexity": "custom scripting"
+        },
+        "reasoning": "Custom scripting for load balancer integration increases complexity, hindering responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling_latency",
+        "support": {
+          "image_baking_time": 4
+        },
+        "reasoning": "The image baking time of 4 seconds directly contributes to latency during horizontal scaling, hindering responsiveness during sudden traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_003"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "horizontal_scaling",
+        "support": {
+          "autoscaling_speed": 30
+        },
+        "reasoning": "The ability to quickly scale horizontally during sudden traffic spikes is supported by the fast autoscaling speed of 30 seconds.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "traffic_spike_responsiveness",
+        "support": {
+          "rolling_deployments": true
+        },
+        "reasoning": "The use of rolling deployments allows for seamless updates without downtime, ensuring responsiveness during traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.46511627906976744,
+        "score": 0.37209302325581395
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "incident_management",
+        "support": {
+          "observability_integration": true
+        },
+        "reasoning": "The integration of observability tools enables efficient incident management and faster response times during traffic spikes.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.30303030303030304,
+        "score": 0.12121212121212122
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "initialization_speed",
+        "support": {
+          "image_baking_time": 4
+        },
+        "reasoning": "Bare virtual machines can be quickly initialized due to their image baking time of 4 units.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003"
+        ],
+        "defeated": [
+          "ARG_B_001"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "containerized deployment",
+    "justification": "Based on the decision criterion of horizontal scaling responsiveness during sudden traffic spikes, I recommend containerized deployment, also known as Option A. The strongest reason for this recommendation is that containerized deployment can quickly scale horizontally during sudden traffic spikes, thanks to its fast autoscaling speed of 30 seconds. This is a significant advantage over bare virtual machines, which can be hindered by the complexity of custom scripting for load balancer integration.\n\nWhile bare virtual machines can be quickly initialized, this advantage is not enough to outweigh the limitations of containerized deployment. In fact, the image baking time of 4 seconds directly contributes to latency during horizontal scaling, which is a notable weakness of Option A. However, this weakness is not as significant as the benefits of containerized deployment, making it the clear winner in this case.",
+    "option_a_total_score": 0.9759254653235501,
+    "option_b_total_score": 0.0
+  },
+  "metadata": {
+    "input_tokens": 6946,
+    "output_tokens": 1409,
+    "total_tokens": 8355,
+    "llm_calls": 10
+  }
+}

@@ -22,13 +22,13 @@
       "engineering_months"
     ]
   },
-  "perturbed_input_text": "We need TO choose between integrating Stripe or building AN in-house payment processor for our marketplace. The primary concern is time-to-market for launching payments to customers. Stripe provides a FULLY managed API with documented integration paths and supports our required currencies out of the box, wiht typical integratin taking two to four weeks. Building in-house would require PCI-DSS compliance certification, integrations with multiple banking partners, and our team estimates six to nine months of engineering work. We need to LAUNCH within the net quarter to meet investor milestones.",
+  "perturbed_input_text": "We need to choose between integrating Stripe or bilding AN in-house payment processor for our marketplace. The primary concern is time-to-market for launching payments to customers. Stripe provides A fully managed API with documented integration PATHS and supports our required currencies out of the box, with typical integration taking two to four weeks. Building in-house would require PCI-DSS compliance certification, integrations with multiple baning partners, and our team estimates six to nine months of engineering work. We need to launch within the next QUARTER to meet investor milesotnes.",
   "result": {
-    "input_text": "We need TO choose between integrating Stripe or building AN in-house payment processor for our marketplace. The primary concern is time-to-market for launching payments to customers. Stripe provides a FULLY managed API with documented integration paths and supports our required currencies out of the box, wiht typical integratin taking two to four weeks. Building in-house would require PCI-DSS compliance certification, integrations with multiple banking partners, and our team estimates six to nine months of engineering work. We need to LAUNCH within the net quarter to meet investor milestones.",
+    "input_text": "We need to choose between integrating Stripe or bilding AN in-house payment processor for our marketplace. The primary concern is time-to-market for launching payments to customers. Stripe provides A fully managed API with documented integration PATHS and supports our required currencies out of the box, with typical integration taking two to four weeks. Building in-house would require PCI-DSS compliance certification, integrations with multiple baning partners, and our team estimates six to nine months of engineering work. We need to launch within the next QUARTER to meet investor milesotnes.",
     "case_id": "CASE_001",
     "option_a_label": "Stripe",
     "option_b_label": "In-house payment processor",
-    "decision_criterion": "time-to-market",
+    "decision_criterion": "time-to-market for launching payments to customers",
     "option_a_facts": {
       "integration_time": {
         "value": 2,
@@ -39,7 +39,7 @@
         "polarity": "supporting"
       },
       "supported_currencies": {
-        "value": true,
+        "value": "all required currencies",
         "polarity": "supporting"
       }
     },
@@ -55,6 +55,10 @@
       "banking_partners_integration_required": {
         "value": true,
         "polarity": "opposing"
+      },
+      "engineering_work_required": {
+        "value": 6,
+        "polarity": "opposing"
       }
     },
     "option_a_arguments": [
@@ -65,43 +69,43 @@
         "support": {
           "integration_time": 2
         },
-        "reasoning": "With an integration time of 2, Stripe enables fast integration into new projects.",
+        "reasoning": "Stripe's integration time of 2 days allows for quick deployment of payment functionality.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.17
+        "score": 0.92
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "clear_onboarding",
+        "dimension": "easy_onboarding",
         "support": {
           "integration_paths_documented": true
         },
-        "reasoning": "The documentation of integration paths ensures a clear onboarding process for developers.",
+        "reasoning": "Stripe's well-documented integration paths enable developers to quickly and easily onboard payment functionality.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.42,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
-        "score": 0.42
+        "score": 0.88
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "broad_payment_options",
+        "dimension": "currency_support",
         "support": {
-          "supported_currencies": true
+          "supported_currencies": "all required currencies"
         },
-        "reasoning": "Support for multiple currencies allows businesses to expand their payment options more quickly.",
+        "reasoning": "Stripe supports all required currencies, ensuring that customers can use their preferred payment methods.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.45,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.45
       }
     ],
     "option_b_arguments": [],
@@ -113,11 +117,11 @@
         "support": {
           "integration_time": 6
         },
-        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and resources to integrate, which can negatively impact time-to-market.",
+        "reasoning": "A longer integration time of 6 indicates that In-house payment processor requires more time and effort to integrate with other systems, which can slow down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -128,26 +132,41 @@
         "support": {
           "pci_dss_compliance_required": true
         },
-        "reasoning": "The requirement for PCI DSS compliance can introduce additional regulatory hurdles and costs, which can slow down the development and deployment process and negatively impact time-to-market.",
+        "reasoning": "The requirement for PCI DSS compliance adds regulatory complexity and overhead, which can delay the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.91,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "partner_dependency",
+        "dimension": "partner_management",
         "support": {
           "banking_partners_integration_required": true
         },
-        "reasoning": "The need to integrate with banking partners can introduce dependencies and delays in the development and deployment process, which can negatively impact time-to-market.",
+        "reasoning": "The need to integrate with banking partners can introduce additional dependencies and complexities, which can slow down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.58,
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "development_effort",
+        "support": {
+          "engineering_work_required": 6
+        },
+        "reasoning": "A significant amount of engineering work required (6) indicates that In-house payment processor demands substantial development effort, which can delay the time-to-market for launching payments to customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -160,43 +179,43 @@
         "support": {
           "integration_time": 2
         },
-        "reasoning": "With an integration time of 2, Stripe enables fast integration into new projects.",
+        "reasoning": "Stripe's integration time of 2 days allows for quick deployment of payment functionality.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.17
+        "score": 0.92
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "clear_onboarding",
+        "dimension": "easy_onboarding",
         "support": {
           "integration_paths_documented": true
         },
-        "reasoning": "The documentation of integration paths ensures a clear onboarding process for developers.",
+        "reasoning": "Stripe's well-documented integration paths enable developers to quickly and easily onboard payment functionality.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.42,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
-        "score": 0.42
+        "score": 0.88
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "broad_payment_options",
+        "dimension": "currency_support",
         "support": {
-          "supported_currencies": true
+          "supported_currencies": "all required currencies"
         },
-        "reasoning": "Support for multiple currencies allows businesses to expand their payment options more quickly.",
+        "reasoning": "Stripe supports all required currencies, ensuring that customers can use their preferred payment methods.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.45,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.45
       }
     ],
     "all_attacks": [],
@@ -208,11 +227,11 @@
         "support": {
           "integration_time": 6
         },
-        "reasoning": "A longer integration time of 6 indicates that In-house payment processor may require more time and resources to integrate, which can negatively impact time-to-market.",
+        "reasoning": "A longer integration time of 6 indicates that In-house payment processor requires more time and effort to integrate with other systems, which can slow down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
@@ -223,26 +242,41 @@
         "support": {
           "pci_dss_compliance_required": true
         },
-        "reasoning": "The requirement for PCI DSS compliance can introduce additional regulatory hurdles and costs, which can slow down the development and deployment process and negatively impact time-to-market.",
+        "reasoning": "The requirement for PCI DSS compliance adds regulatory complexity and overhead, which can delay the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.83,
+        "base_strength": 0.91,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_003",
         "claim": "OPTION_B",
-        "dimension": "partner_dependency",
+        "dimension": "partner_management",
         "support": {
           "banking_partners_integration_required": true
         },
-        "reasoning": "The need to integrate with banking partners can introduce dependencies and delays in the development and deployment process, which can negatively impact time-to-market.",
+        "reasoning": "The need to integrate with banking partners can introduce additional dependencies and complexities, which can slow down the time-to-market for launching payments to customers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.58,
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "development_effort",
+        "support": {
+          "engineering_work_required": 6
+        },
+        "reasoning": "A significant amount of engineering work required (6) indicates that In-house payment processor demands substantial development effort, which can delay the time-to-market for launching payments to customers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -256,43 +290,43 @@
         "support": {
           "integration_time": 2
         },
-        "reasoning": "With an integration time of 2, Stripe enables fast integration into new projects.",
+        "reasoning": "Stripe's integration time of 2 days allows for quick deployment of payment functionality.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.17
+        "score": 0.92
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "clear_onboarding",
+        "dimension": "easy_onboarding",
         "support": {
           "integration_paths_documented": true
         },
-        "reasoning": "The documentation of integration paths ensures a clear onboarding process for developers.",
+        "reasoning": "Stripe's well-documented integration paths enable developers to quickly and easily onboard payment functionality.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.42,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
-        "score": 0.42
+        "score": 0.88
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "broad_payment_options",
+        "dimension": "currency_support",
         "support": {
-          "supported_currencies": true
+          "supported_currencies": "all required currencies"
         },
-        "reasoning": "Support for multiple currencies allows businesses to expand their payment options more quickly.",
+        "reasoning": "Stripe supports all required currencies, ensuring that customers can use their preferred payment methods.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
+        "base_strength": 0.45,
         "survival_factor": 1.0,
-        "score": 0.67
+        "score": 0.45
       }
     ],
     "defeated_arguments": [],
@@ -309,14 +343,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "Stripe",
-    "justification": "Based on the decision criterion of time-to-market, I recommend choosing Stripe. The strongest reason for this is that Stripe enables fast integration into new projects, which is crucial for meeting the time-to-market goal. While In-house payment processor does have some notable weaknesses, such as the potential for a longer integration time and additional regulatory hurdles, Stripe's clear onboarding process and broad payment options also give it a significant advantage. This is a clear win for Stripe, as its strengths in integration and onboarding far outweigh the potential drawbacks of In-house payment processor.",
-    "option_a_total_score": 1.26,
+    "justification": "Based on the decision criterion of time-to-market for launching payments to customers, I recommend choosing Stripe. The strongest reason for this recommendation is that Stripe's integration time is significantly faster, allowing for quick deployment of payment functionality. \n\nWhile In-house payment processor has some notable weaknesses, including a longer integration time and the need for PCI DSS compliance, which can add regulatory complexity and overhead. \n\nThis was a clear win for Stripe, with its fast integration and easy onboarding processes giving it a significant advantage in terms of time-to-market.",
+    "option_a_total_score": 2.25,
     "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 4625,
-    "output_tokens": 927,
-    "total_tokens": 5552,
+    "input_tokens": 5327,
+    "output_tokens": 1200,
+    "total_tokens": 6527,
     "llm_calls": 7
   }
 }

@@ -1,0 +1,491 @@
+{
+  "case_id": "OPS_007",
+  "perturbation": "reorder",
+  "case_definition": {
+    "case_id": "OPS_007",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements for our new government client. The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Tier-3 colocation",
+    "rationale": "Physical security certification criterion: colocation already has SOC2 + ISO + FedRAMP; on-prem needs 12-18 months and capex. Decisive against the client deadline.",
+    "expected_criterion": "meeting physical security certification requirements",
+    "expected_key_facts_a": [
+      "badge_access",
+      "guard_rounds",
+      "no_third_party_certifications",
+      "certification_timeline_months",
+      "capex_required"
+    ],
+    "expected_key_facts_b": [
+      "soc2_iso_fedramp_certified",
+      "armed_security",
+      "biometric_access",
+      "third_party_pentest_reports"
+    ]
+  },
+  "perturbed_input_text": "The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. The primary concern is meeting physical security certification requirements for our new government client. Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+  "result": {
+    "input_text": "The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. The primary concern is meeting physical security certification requirements for our new government client. Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+    "case_id": "CASE_001",
+    "option_a_label": "on-premises data center",
+    "option_b_label": "Tier-3 colocation facility",
+    "decision_criterion": "meeting physical security certification requirements",
+    "option_a_facts": {
+      "third_party_certifications": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "security_team_effort": {
+        "value": "12 to 18 months",
+        "polarity": "opposing"
+      },
+      "security_team_capex": {
+        "value": "significant",
+        "polarity": "opposing"
+      },
+      "security_guard_rounds": {
+        "value": "night-only",
+        "polarity": "opposing"
+      },
+      "badge_access": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "third_party_certifications": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "security_team_effort": {
+        "value": false,
+        "polarity": "supporting"
+      },
+      "security_team_capex": {
+        "value": false,
+        "polarity": "supporting"
+      },
+      "security_guard_rounds": {
+        "value": "24-7",
+        "polarity": "supporting"
+      },
+      "badge_access": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "access_control",
+        "support": {
+          "badge_access": true
+        },
+        "reasoning": "The fact badge_access=true demonstrates effective access control measures.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4848484848484849,
+        "score": 0.38787878787878793
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "third_party_certification",
+        "support": {
+          "third_party_certifications": true
+        },
+        "reasoning": "The facility has third-party certifications, ensuring compliance with physical security standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "badge_access": true
+        },
+        "reasoning": "The facility has badge access, allowing for controlled entry and exit, and enhancing overall physical security.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "round_the_clock_security",
+        "support": {
+          "security_guard_rounds": "24-7"
+        },
+        "reasoning": "The facility has 24-7 security guard rounds, providing continuous monitoring and response to security incidents.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "third_party_certifications",
+        "support": {
+          "third_party_certifications": false
+        },
+        "reasoning": "The fact third_party_certifications=false indicates a lack of external validation, undermining confidence in the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "security_team_effort",
+        "support": {
+          "security_team_effort": "12 to 18 months"
+        },
+        "reasoning": "The fact security_team_effort='12 to 18 months' suggests an extended timeline for security team effort, implying potential delays or inefficiencies in meeting physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.65,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "security_team_capex",
+        "support": {
+          "security_team_capex": "significant"
+        },
+        "reasoning": "The fact security_team_capex='significant' indicates substantial financial investment, which may divert resources away from other critical areas, potentially compromising the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_004",
+        "claim": "OPTION_A",
+        "dimension": "security_guard_rounds",
+        "support": {
+          "security_guard_rounds": "night-only"
+        },
+        "reasoning": "The fact security_guard_rounds='night-only' implies limited security presence during critical periods, undermining the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "access_control",
+        "support": {
+          "badge_access": true
+        },
+        "reasoning": "The fact badge_access=true demonstrates effective access control measures.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4848484848484849,
+        "score": 0.38787878787878793
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "third_party_certification",
+        "support": {
+          "third_party_certifications": true
+        },
+        "reasoning": "The facility has third-party certifications, ensuring compliance with physical security standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "badge_access": true
+        },
+        "reasoning": "The facility has badge access, allowing for controlled entry and exit, and enhancing overall physical security.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "round_the_clock_security",
+        "support": {
+          "security_guard_rounds": "24-7"
+        },
+        "reasoning": "The facility has 24-7 security guard rounds, providing continuous monitoring and response to security incidents.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.8,
+        "label": "ARG_A_001 (access_control, rel=0.80) preferred over ARG_B_001 (third_party_certification, rel=0.60) on criterion 'meeting physical security certification requirements'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.8,
+        "label": "ARG_A_001 (access_control, rel=0.80) preferred over ARG_B_003 (round_the_clock_security, rel=0.60) on criterion 'meeting physical security certification requirements'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_A_001 (third_party_certifications, rel=0.85) targets ARG_A_001 (access_control, rel=0.80) of OPTION_A"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.65,
+        "label": "OPP_A_002 (security_team_effort, rel=0.65) targets ARG_A_001 (access_control, rel=0.80) of OPTION_A"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_A_003",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_A_003 (security_team_capex, rel=0.75) targets ARG_A_001 (access_control, rel=0.80) of OPTION_A"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_A_004",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_A_004 (security_guard_rounds, rel=0.80) targets ARG_A_001 (access_control, rel=0.80) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "third_party_certifications",
+        "support": {
+          "third_party_certifications": false
+        },
+        "reasoning": "The fact third_party_certifications=false indicates a lack of external validation, undermining confidence in the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "security_team_effort",
+        "support": {
+          "security_team_effort": "12 to 18 months"
+        },
+        "reasoning": "The fact security_team_effort='12 to 18 months' suggests an extended timeline for security team effort, implying potential delays or inefficiencies in meeting physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.65,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "security_team_capex",
+        "support": {
+          "security_team_capex": "significant"
+        },
+        "reasoning": "The fact security_team_capex='significant' indicates substantial financial investment, which may divert resources away from other critical areas, potentially compromising the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_004",
+        "claim": "OPTION_A",
+        "dimension": "security_guard_rounds",
+        "support": {
+          "security_guard_rounds": "night-only"
+        },
+        "reasoning": "The fact security_guard_rounds='night-only' implies limited security presence during critical periods, undermining the on-premises data center's ability to meet physical security certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_003",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_004",
+        "ARG_A_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "access_control",
+        "support": {
+          "badge_access": true
+        },
+        "reasoning": "The fact badge_access=true demonstrates effective access control measures.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4848484848484849,
+        "score": 0.38787878787878793
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "third_party_certification",
+        "support": {
+          "third_party_certifications": true
+        },
+        "reasoning": "The facility has third-party certifications, ensuring compliance with physical security standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "badge_access": true
+        },
+        "reasoning": "The facility has badge access, allowing for controlled entry and exit, and enhancing overall physical security.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "round_the_clock_security",
+        "support": {
+          "security_guard_rounds": "24-7"
+        },
+        "reasoning": "The facility has 24-7 security guard rounds, providing continuous monitoring and response to security incidents.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Tier-3 colocation facility",
+    "justification": "Based on the decision criterion of meeting physical security certification requirements, I recommend choosing the Tier-3 colocation facility. The strongest reason for this recommendation is that the facility has badge access, allowing for controlled entry and exit, and enhancing overall physical security. \n\nWhile the on-premises data center has effective access control measures, it is vulnerable to the lack of third-party certifications, which undermines confidence in its ability to meet physical security certification requirements. This is a notable weakness of the on-premises data center. \n\nThis is a clear win for the Tier-3 colocation facility, with its robust physical security measures and third-party certifications providing a significant advantage over the on-premises data center.",
+    "option_a_total_score": 0.38787878787878793,
+    "option_b_total_score": 1.3142857142857145
+  },
+  "metadata": {
+    "input_tokens": 6542,
+    "output_tokens": 1656,
+    "total_tokens": 8198,
+    "llm_calls": 8
+  }
+}

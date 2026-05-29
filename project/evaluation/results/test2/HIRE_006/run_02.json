@@ -27,18 +27,18 @@
     "case_id": "CASE_001",
     "option_a_label": "structured hybrid model",
     "option_b_label": "fully remote",
-    "decision_criterion": "effective onboarding of new graduate engineers",
+    "decision_criterion": "effectively onboarding new graduate engineers",
     "option_a_facts": {
-      "mentorship": {
-        "value": true,
-        "polarity": "supporting"
-      },
-      "office_days": {
+      "mandatory_office_days": {
         "value": 2,
         "polarity": "supporting"
       },
-      "commute_costs": {
-        "value": "low",
+      "in_person_mentorship": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "early_career_mentorship": {
+        "value": true,
         "polarity": "supporting"
       }
     },
@@ -47,12 +47,20 @@
         "value": true,
         "polarity": "supporting"
       },
-      "commute_costs": {
-        "value": "low",
+      "lower_commute_costs": {
+        "value": true,
         "polarity": "supporting"
       },
       "attrition_rate": {
         "value": 35,
+        "polarity": "opposing"
+      },
+      "isolation": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "lack_of_mentorship": {
+        "value": true,
         "polarity": "opposing"
       }
     },
@@ -60,94 +68,109 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "structured_learning",
+        "dimension": "structured_support",
         "support": {
-          "mentorship": true
+          "early_career_mentorship": true
         },
-        "reasoning": "The presence of a mentorship program facilitates structured learning and guidance for new graduate engineers.",
+        "reasoning": "Early career mentorship is available, which is crucial for onboarding new graduate engineers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "flexibility",
+        "dimension": "personalized_support",
         "support": {
-          "office_days": 2
+          "in_person_mentorship": true
         },
-        "reasoning": "The model allows for a flexible schedule with only 2 office days per week, accommodating different learning styles and preferences.",
+        "reasoning": "In-person mentorship is provided, allowing for tailored guidance and support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3082706766917293,
-        "score": 0.126390977443609
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "cost_effectiveness",
-        "support": {
-          "commute_costs": "low"
-        },
-        "reasoning": "The low commute costs associated with this model reduce financial burdens on new graduate engineers, allowing them to focus on their onboarding and development.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.58,
-        "survival_factor": 0.38666666666666666,
-        "score": 0.22426666666666664
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "onboarding_flexibility",
+        "dimension": "onboarding_efficiency",
         "support": {
           "geographic_flexibility": true
         },
-        "reasoning": "Geographic flexibility allows for easier recruitment and onboarding of new graduate engineers from diverse locations.",
-        "status": "accepted",
+        "reasoning": "Geographic flexibility allows for a more diverse pool of candidates, making it easier to find the right fit for the team.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.5592105263157895,
-        "score": 0.4753289473684211
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "cost_effectiveness",
         "support": {
-          "commute_costs": "low"
+          "lower_commute_costs": true
         },
-        "reasoning": "Low commute costs can help reduce the financial burden on new graduate engineers, making it easier for them to join the team.",
+        "reasoning": "Lower commute costs reduce the financial burden on new engineers, making it easier for them to join the team.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.5786163522012578,
-        "score": 0.5323270440251573
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "onboarding_success",
+        "dimension": "onboarding_difficulty",
         "support": {
           "attrition_rate": 35
         },
-        "reasoning": "A high attrition rate of 35% indicates that fully remote may struggle to retain new graduate engineers, negatively impacting its effectiveness in onboarding them.",
+        "reasoning": "A high attrition rate of 35% indicates that fully remote struggles to effectively retain new graduate engineers, making onboarding a challenging task.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "social_support",
+        "support": {
+          "isolation": true
+        },
+        "reasoning": "The fact that fully remote leads to isolation suggests that it lacks the social support necessary for new graduate engineers to thrive during the onboarding process.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "mentorship_quality",
+        "support": {
+          "lack_of_mentorship": true
+        },
+        "reasoning": "The absence of mentorship in fully remote settings directly hinders the ability to provide new graduate engineers with the guidance and support they need to succeed during onboarding.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.9,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -156,186 +179,209 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "structured_learning",
+        "dimension": "structured_support",
         "support": {
-          "mentorship": true
+          "early_career_mentorship": true
         },
-        "reasoning": "The presence of a mentorship program facilitates structured learning and guidance for new graduate engineers.",
+        "reasoning": "Early career mentorship is available, which is crucial for onboarding new graduate engineers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "flexibility",
+        "dimension": "personalized_support",
         "support": {
-          "office_days": 2
+          "in_person_mentorship": true
         },
-        "reasoning": "The model allows for a flexible schedule with only 2 office days per week, accommodating different learning styles and preferences.",
+        "reasoning": "In-person mentorship is provided, allowing for tailored guidance and support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3082706766917293,
-        "score": 0.126390977443609
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "cost_effectiveness",
-        "support": {
-          "commute_costs": "low"
-        },
-        "reasoning": "The low commute costs associated with this model reduce financial burdens on new graduate engineers, allowing them to focus on their onboarding and development.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.58,
-        "survival_factor": 0.38666666666666666,
-        "score": 0.22426666666666664
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "onboarding_flexibility",
+        "dimension": "onboarding_efficiency",
         "support": {
           "geographic_flexibility": true
         },
-        "reasoning": "Geographic flexibility allows for easier recruitment and onboarding of new graduate engineers from diverse locations.",
-        "status": "accepted",
+        "reasoning": "Geographic flexibility allows for a more diverse pool of candidates, making it easier to find the right fit for the team.",
+        "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.5592105263157895,
-        "score": 0.4753289473684211
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "cost_effectiveness",
         "support": {
-          "commute_costs": "low"
+          "lower_commute_costs": true
         },
-        "reasoning": "Low commute costs can help reduce the financial burden on new graduate engineers, making it easier for them to join the team.",
+        "reasoning": "Lower commute costs reduce the financial burden on new engineers, making it easier for them to join the team.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.5786163522012578,
-        "score": 0.5323270440251573
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
     "all_attacks": [
       {
         "id": "ATK_001",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_B_001 (onboarding_flexibility, rel=0.85) preferred over ARG_A_001 (structured_learning, rel=0.67) on criterion 'effective onboarding of new graduate engineers'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (structured_support, rel=0.95) preferred over ARG_B_001 (onboarding_efficiency, rel=0.40) on criterion 'effectively onboarding new graduate engineers'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_B_001 (onboarding_flexibility, rel=0.85) preferred over ARG_A_002 (flexibility, rel=0.41) on criterion 'effective onboarding of new graduate engineers'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (structured_support, rel=0.95) preferred over ARG_B_002 (cost_effectiveness, rel=0.60) on criterion 'effectively onboarding new graduate engineers'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_003",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_B_001 (onboarding_flexibility, rel=0.85) preferred over ARG_A_003 (cost_effectiveness, rel=0.58) on criterion 'effective onboarding of new graduate engineers'"
+        "strength": 0.92,
+        "label": "ARG_A_002 (personalized_support, rel=0.92) preferred over ARG_B_001 (onboarding_efficiency, rel=0.40) on criterion 'effectively onboarding new graduate engineers'"
       },
       {
         "id": "ATK_004",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
         "strength": 0.92,
-        "label": "ARG_B_002 (cost_effectiveness, rel=0.92) preferred over ARG_A_001 (structured_learning, rel=0.67) on criterion 'effective onboarding of new graduate engineers'"
+        "label": "ARG_A_002 (personalized_support, rel=0.92) preferred over ARG_B_002 (cost_effectiveness, rel=0.60) on criterion 'effectively onboarding new graduate engineers'"
       },
       {
         "id": "ATK_005",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_002 (cost_effectiveness, rel=0.92) preferred over ARG_A_002 (flexibility, rel=0.41) on criterion 'effective onboarding of new graduate engineers'"
-      },
-      {
-        "id": "ATK_006",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_003",
-        "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_002 (cost_effectiveness, rel=0.92) preferred over ARG_A_003 (cost_effectiveness, rel=0.58) on criterion 'effective onboarding of new graduate engineers'"
-      },
-      {
-        "id": "ATK_007",
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_001 (onboarding_success, rel=0.67) targets ARG_B_001 (onboarding_flexibility, rel=0.85) of OPTION_B"
+        "strength": 0.85,
+        "label": "OPP_B_001 (onboarding_difficulty, rel=0.85) targets ARG_B_001 (onboarding_efficiency, rel=0.40) of OPTION_B"
       },
       {
-        "id": "ATK_008",
+        "id": "ATK_006",
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_002",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_001 (onboarding_success, rel=0.67) targets ARG_B_002 (cost_effectiveness, rel=0.92) of OPTION_B"
+        "strength": 0.85,
+        "label": "OPP_B_001 (onboarding_difficulty, rel=0.85) targets ARG_B_002 (cost_effectiveness, rel=0.60) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_B_002 (social_support, rel=0.80) targets ARG_B_001 (onboarding_efficiency, rel=0.40) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_B_002 (social_support, rel=0.80) targets ARG_B_002 (cost_effectiveness, rel=0.60) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.9,
+        "label": "OPP_B_003 (mentorship_quality, rel=0.90) targets ARG_B_001 (onboarding_efficiency, rel=0.40) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.9,
+        "label": "OPP_B_003 (mentorship_quality, rel=0.90) targets ARG_B_002 (cost_effectiveness, rel=0.60) of OPTION_B"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "onboarding_success",
+        "dimension": "onboarding_difficulty",
         "support": {
           "attrition_rate": 35
         },
-        "reasoning": "A high attrition rate of 35% indicates that fully remote may struggle to retain new graduate engineers, negatively impacting its effectiveness in onboarding them.",
+        "reasoning": "A high attrition rate of 35% indicates that fully remote struggles to effectively retain new graduate engineers, making onboarding a challenging task.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "social_support",
+        "support": {
+          "isolation": true
+        },
+        "reasoning": "The fact that fully remote leads to isolation suggests that it lacks the social support necessary for new graduate engineers to thrive during the onboarding process.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "mentorship_quality",
+        "support": {
+          "lack_of_mentorship": true
+        },
+        "reasoning": "The absence of mentorship in fully remote settings directly hinders the ability to provide new graduate engineers with the guidance and support they need to succeed during onboarding.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.9,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
     "attack_relations": [
       [
-        "ARG_B_001",
-        "ARG_A_001"
+        "ARG_A_001",
+        "ARG_B_001"
       ],
       [
-        "ARG_B_001",
-        "ARG_A_002"
+        "ARG_A_001",
+        "ARG_B_002"
       ],
       [
-        "ARG_B_001",
-        "ARG_A_003"
+        "ARG_A_002",
+        "ARG_B_001"
       ],
       [
-        "ARG_B_002",
-        "ARG_A_001"
-      ],
-      [
-        "ARG_B_002",
-        "ARG_A_002"
-      ],
-      [
-        "ARG_B_002",
-        "ARG_A_003"
+        "ARG_A_002",
+        "ARG_B_002"
       ],
       [
         "OPP_B_001",
@@ -344,109 +390,111 @@
       [
         "OPP_B_001",
         "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_002"
       ]
     ],
     "accepted_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "structured_learning",
+        "dimension": "structured_support",
         "support": {
-          "mentorship": true
+          "early_career_mentorship": true
         },
-        "reasoning": "The presence of a mentorship program facilitates structured learning and guidance for new graduate engineers.",
+        "reasoning": "Early career mentorship is available, which is crucial for onboarding new graduate engineers.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.42138364779874216,
-        "score": 0.28232704402515724
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "flexibility",
+        "dimension": "personalized_support",
         "support": {
-          "office_days": 2
+          "in_person_mentorship": true
         },
-        "reasoning": "The model allows for a flexible schedule with only 2 office days per week, accommodating different learning styles and preferences.",
+        "reasoning": "In-person mentorship is provided, allowing for tailored guidance and support.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3082706766917293,
-        "score": 0.126390977443609
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "cost_effectiveness",
-        "support": {
-          "commute_costs": "low"
-        },
-        "reasoning": "The low commute costs associated with this model reduce financial burdens on new graduate engineers, allowing them to focus on their onboarding and development.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.58,
-        "survival_factor": 0.38666666666666666,
-        "score": 0.22426666666666664
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "onboarding_flexibility",
-        "support": {
-          "geographic_flexibility": true
-        },
-        "reasoning": "Geographic flexibility allows for easier recruitment and onboarding of new graduate engineers from diverse locations.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.85,
-        "survival_factor": 0.5592105263157895,
-        "score": 0.4753289473684211
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
         "dimension": "cost_effectiveness",
         "support": {
-          "commute_costs": "low"
+          "lower_commute_costs": true
         },
-        "reasoning": "Low commute costs can help reduce the financial burden on new graduate engineers, making it easier for them to join the team.",
+        "reasoning": "Lower commute costs reduce the financial burden on new engineers, making it easier for them to join the team.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 0.5786163522012578,
-        "score": 0.5323270440251573
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
-    "defeated_arguments": [],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "onboarding_efficiency",
+        "support": {
+          "geographic_flexibility": true
+        },
+        "reasoning": "Geographic flexibility allows for a more diverse pool of candidates, making it easier to find the right fit for the team.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      }
+    ],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
           "ARG_A_002",
-          "ARG_A_003",
-          "ARG_B_001",
           "ARG_B_002"
         ],
-        "defeated": []
+        "defeated": [
+          "ARG_B_001"
+        ]
       }
     ],
-    "decision": "OPTION_B",
-    "decision_label": "fully remote",
-    "justification": "Based on the analysis, I recommend choosing the fully remote model for effective onboarding of new graduate engineers. The strongest reason for this choice is that it offers geographic flexibility, which allows for easier recruitment and onboarding of new graduate engineers from diverse locations. \n\nWhile the structured hybrid model has some advantages, such as a mentorship program and flexible scheduling, the fully remote model's cost-effectiveness and flexibility ultimately give it an edge. It's worth noting that the structured hybrid model's low commute costs are a notable benefit, but the fully remote model's stronger cost-effectiveness and flexibility make it a more compelling choice. This is a clear win for the fully remote model.",
-    "option_a_total_score": 0.6329846881354328,
-    "option_b_total_score": 1.0076559913935783
+    "decision": "OPTION_A",
+    "decision_label": "structured hybrid model",
+    "justification": "Based on the decision criterion of effectively onboarding new graduate engineers, I recommend the structured hybrid model. The strongest reason for this recommendation is that this model provides early career mentorship, which is crucial for onboarding new graduate engineers. While the fully remote option has some advantages, such as lower commute costs, it struggles with retaining new engineers, with a high attrition rate of 35%. This suggests that fully remote may not be the best choice for effectively onboarding new graduate engineers. This is a clear win for the structured hybrid model.",
+    "option_a_total_score": 1.87,
+    "option_b_total_score": 0.23225806451612904
   },
   "metadata": {
-    "input_tokens": 5184,
-    "output_tokens": 985,
-    "total_tokens": 6169,
+    "input_tokens": 5973,
+    "output_tokens": 1167,
+    "total_tokens": 7140,
     "llm_calls": 7
   }
 }

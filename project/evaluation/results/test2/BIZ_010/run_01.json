@@ -28,10 +28,14 @@
     "case_id": "CASE_001",
     "option_a_label": "BigBrand",
     "option_b_label": "SmallStartup",
-    "decision_criterion": "acquiring rare technical AI talent",
+    "decision_criterion": "rare technical AI talent",
     "option_a_facts": {
       "existing_customers": {
         "value": 2000000,
+        "polarity": "supporting"
+      },
+      "recognized_name": {
+        "value": true,
         "polarity": "supporting"
       },
       "engineering_team_stack": {
@@ -44,11 +48,7 @@
       }
     },
     "option_b_facts": {
-      "published_ai_research": {
-        "value": true,
-        "polarity": "supporting"
-      },
-      "engineers_with_published_research": {
+      "published_ai_research_engineers": {
         "value": 4,
         "polarity": "supporting"
       },
@@ -57,10 +57,6 @@
         "polarity": "supporting"
       },
       "signed_retention_agreements": {
-        "value": true,
-        "polarity": "supporting"
-      },
-      "retention_agreements_valid_for": {
         "value": 36,
         "polarity": "supporting"
       }
@@ -69,77 +65,105 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "market_size",
+        "dimension": "established_customer_base",
         "support": {
           "existing_customers": 2000000
         },
-        "reasoning": "BigBrand's large existing customer base indicates a strong market presence, making it more attractive to rare technical AI talent.",
-        "status": "defeated",
+        "reasoning": "BigBrand's large customer base indicates a strong reputation and established presence in the market, suggesting a higher likelihood of attracting and retaining rare technical AI talent.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.83,
+        "survival_factor": 0.4662921348314607,
+        "score": 0.38702247191011235
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "reputation",
+        "support": {
+          "recognized_name": true
+        },
+        "reasoning": "BigBrand's recognized name contributes to its reputation and credibility, making it a more attractive employer for rare technical AI talent.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.87,
+        "survival_factor": 0.47802197802197804,
+        "score": 0.4158791208791209
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "attracting_talent",
+        "dimension": "talent_pool",
         "support": {
-          "published_ai_research": true,
-          "engineers_with_published_research": 4
+          "published_ai_research_engineers": 4
         },
-        "reasoning": "The fact that SmallStartup has published AI research and has engineers with published research demonstrates its ability to attract and retain rare technical AI talent.",
+        "reasoning": "The fact that SmallStartup has published AI research engineers indicates a strong talent pool.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
+        "base_strength": 0.61,
+        "survival_factor": 0.41216216216216217,
+        "score": 0.25141891891891893
       },
       {
         "id": "ARG_B_002",
         "claim": "OPTION_B",
-        "dimension": "talent_retention",
+        "dimension": "expertise_retention",
         "support": {
-          "signed_retention_agreements": true,
-          "retention_agreements_valid_for": 36
+          "signed_retention_agreements": 36
         },
-        "reasoning": "The fact that SmallStartup has signed retention agreements and these agreements are valid for 36 months shows its commitment to retaining its talent.",
+        "reasoning": "The fact that SmallStartup has signed retention agreements for 36 individuals suggests a high level of expertise retention.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
+        "base_strength": 0.73,
+        "survival_factor": 0.45625,
+        "score": 0.3330625
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "collaboration",
+        "support": {
+          "internal_frameworks_used_by_others": true
+        },
+        "reasoning": "The fact that SmallStartup's internal frameworks are used by others indicates a level of collaboration and sharing of knowledge.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3409090909090909,
+        "score": 0.1534090909090909
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "innovation_capacity",
+        "dimension": "technical_talent_attrition",
         "support": {
-          "engineering_team_stack": "traditional web stack"
+          "attrition_expected": true
         },
-        "reasoning": "BigBrand's reliance on a traditional web stack may hinder its ability to attract and retain rare technical AI talent, who often require cutting-edge technologies to excel.",
+        "reasoning": "The fact that attrition is expected directly undermines BigBrand's ability to retain rare technical AI talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "talent_retention",
+        "dimension": "technical_talent_stack",
         "support": {
-          "attrition_expected": true
+          "engineering_team_stack": "traditional web stack"
         },
-        "reasoning": "BigBrand's expected attrition rate suggests that it may struggle to retain rare technical AI talent, which could undermine its ability to acquire and hold onto such talent.",
+        "reasoning": "The use of a traditional web stack suggests that BigBrand may not be at the forefront of technical innovation, potentially limiting its ability to attract and retain rare technical AI talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -152,109 +176,177 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "market_size",
+        "dimension": "established_customer_base",
         "support": {
           "existing_customers": 2000000
         },
-        "reasoning": "BigBrand's large existing customer base indicates a strong market presence, making it more attractive to rare technical AI talent.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "attracting_talent",
-        "support": {
-          "published_ai_research": true,
-          "engineers_with_published_research": 4
-        },
-        "reasoning": "The fact that SmallStartup has published AI research and has engineers with published research demonstrates its ability to attract and retain rare technical AI talent.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "talent_retention",
-        "support": {
-          "signed_retention_agreements": true,
-          "retention_agreements_valid_for": 36
-        },
-        "reasoning": "The fact that SmallStartup has signed retention agreements and these agreements are valid for 36 months shows its commitment to retaining its talent.",
+        "reasoning": "BigBrand's large customer base indicates a strong reputation and established presence in the market, suggesting a higher likelihood of attracting and retaining rare technical AI talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
+        "survival_factor": 0.4662921348314607,
+        "score": 0.38702247191011235
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "reputation",
+        "support": {
+          "recognized_name": true
+        },
+        "reasoning": "BigBrand's recognized name contributes to its reputation and credibility, making it a more attractive employer for rare technical AI talent.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.87,
+        "survival_factor": 0.47802197802197804,
+        "score": 0.4158791208791209
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "talent_pool",
+        "support": {
+          "published_ai_research_engineers": 4
+        },
+        "reasoning": "The fact that SmallStartup has published AI research engineers indicates a strong talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.61,
+        "survival_factor": 0.41216216216216217,
+        "score": 0.25141891891891893
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "expertise_retention",
+        "support": {
+          "signed_retention_agreements": 36
+        },
+        "reasoning": "The fact that SmallStartup has signed retention agreements for 36 individuals suggests a high level of expertise retention.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.73,
+        "survival_factor": 0.45625,
+        "score": 0.3330625
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "collaboration",
+        "support": {
+          "internal_frameworks_used_by_others": true
+        },
+        "reasoning": "The fact that SmallStartup's internal frameworks are used by others indicates a level of collaboration and sharing of knowledge.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3409090909090909,
+        "score": 0.1534090909090909
       }
     ],
     "all_attacks": [
       {
         "id": "ATK_001",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.92,
-        "label": "ARG_B_001 (attracting_talent, rel=0.92) preferred over ARG_A_001 (market_size, rel=0.17) on criterion 'acquiring rare technical AI talent'"
+        "strength": 0.83,
+        "label": "ARG_A_001 (established_customer_base, rel=0.83) preferred over ARG_B_001 (talent_pool, rel=0.61) on criterion 'rare technical AI talent'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
         "strength": 0.83,
-        "label": "ARG_B_002 (talent_retention, rel=0.83) preferred over ARG_A_001 (market_size, rel=0.17) on criterion 'acquiring rare technical AI talent'"
+        "label": "ARG_A_001 (established_customer_base, rel=0.83) preferred over ARG_B_003 (collaboration, rel=0.45) on criterion 'rare technical AI talent'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "OPP_A_001",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_A_001 (innovation_capacity, rel=0.67) targets ARG_A_001 (market_size, rel=0.17) of OPTION_A"
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.87,
+        "label": "ARG_A_002 (reputation, rel=0.87) preferred over ARG_B_001 (talent_pool, rel=0.61) on criterion 'rare technical AI talent'"
       },
       {
         "id": "ATK_004",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.87,
+        "label": "ARG_A_002 (reputation, rel=0.87) preferred over ARG_B_002 (expertise_retention, rel=0.73) on criterion 'rare technical AI talent'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.87,
+        "label": "ARG_A_002 (reputation, rel=0.87) preferred over ARG_B_003 (collaboration, rel=0.45) on criterion 'rare technical AI talent'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_A_001 (technical_talent_attrition, rel=0.95) targets ARG_A_001 (established_customer_base, rel=0.83) of OPTION_A"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_A_001 (technical_talent_attrition, rel=0.95) targets ARG_A_002 (reputation, rel=0.87) of OPTION_A"
+      },
+      {
+        "id": "ATK_008",
         "attacker_id": "OPP_A_002",
         "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
         "strength": 0.83,
-        "label": "OPP_A_002 (talent_retention, rel=0.83) targets ARG_A_001 (market_size, rel=0.17) of OPTION_A"
+        "label": "OPP_A_002 (technical_talent_stack, rel=0.83) targets ARG_A_001 (established_customer_base, rel=0.83) of OPTION_A"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_A_002 (technical_talent_stack, rel=0.83) targets ARG_A_002 (reputation, rel=0.87) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_A_001",
         "claim": "OPTION_A",
-        "dimension": "innovation_capacity",
+        "dimension": "technical_talent_attrition",
         "support": {
-          "engineering_team_stack": "traditional web stack"
+          "attrition_expected": true
         },
-        "reasoning": "BigBrand's reliance on a traditional web stack may hinder its ability to attract and retain rare technical AI talent, who often require cutting-edge technologies to excel.",
+        "reasoning": "The fact that attrition is expected directly undermines BigBrand's ability to retain rare technical AI talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_A_002",
         "claim": "OPTION_A",
-        "dimension": "talent_retention",
+        "dimension": "technical_talent_stack",
         "support": {
-          "attrition_expected": true
+          "engineering_team_stack": "traditional web stack"
         },
-        "reasoning": "BigBrand's expected attrition rate suggests that it may struggle to retain rare technical AI talent, which could undermine its ability to acquire and hold onto such talent.",
+        "reasoning": "The use of a traditional web stack suggests that BigBrand may not be at the forefront of technical innovation, potentially limiting its ability to attract and retain rare technical AI talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
@@ -265,95 +357,143 @@
     ],
     "attack_relations": [
       [
-        "ARG_B_001",
-        "ARG_A_001"
+        "ARG_A_001",
+        "ARG_B_001"
       ],
       [
-        "ARG_B_002",
-        "ARG_A_001"
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_003"
       ],
       [
         "OPP_A_001",
         "ARG_A_001"
       ],
       [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
         "OPP_A_002",
         "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
       ]
     ],
     "accepted_arguments": [
       {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "attracting_talent",
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "established_customer_base",
         "support": {
-          "published_ai_research": true,
-          "engineers_with_published_research": 4
+          "existing_customers": 2000000
         },
-        "reasoning": "The fact that SmallStartup has published AI research and has engineers with published research demonstrates its ability to attract and retain rare technical AI talent.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.92,
-        "survival_factor": 1.0,
-        "score": 0.92
-      },
-      {
-        "id": "ARG_B_002",
-        "claim": "OPTION_B",
-        "dimension": "talent_retention",
-        "support": {
-          "signed_retention_agreements": true,
-          "retention_agreements_valid_for": 36
-        },
-        "reasoning": "The fact that SmallStartup has signed retention agreements and these agreements are valid for 36 months shows its commitment to retaining its talent.",
+        "reasoning": "BigBrand's large customer base indicates a strong reputation and established presence in the market, suggesting a higher likelihood of attracting and retaining rare technical AI talent.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
         "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
-      }
-    ],
-    "defeated_arguments": [
+        "survival_factor": 0.4662921348314607,
+        "score": 0.38702247191011235
+      },
       {
-        "id": "ARG_A_001",
+        "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "market_size",
+        "dimension": "reputation",
         "support": {
-          "existing_customers": 2000000
+          "recognized_name": true
         },
-        "reasoning": "BigBrand's large existing customer base indicates a strong market presence, making it more attractive to rare technical AI talent.",
-        "status": "defeated",
+        "reasoning": "BigBrand's recognized name contributes to its reputation and credibility, making it a more attractive employer for rare technical AI talent.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.17,
-        "survival_factor": 0.1559633027522936,
-        "score": 0.0
+        "base_strength": 0.87,
+        "survival_factor": 0.47802197802197804,
+        "score": 0.4158791208791209
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "talent_pool",
+        "support": {
+          "published_ai_research_engineers": 4
+        },
+        "reasoning": "The fact that SmallStartup has published AI research engineers indicates a strong talent pool.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.61,
+        "survival_factor": 0.41216216216216217,
+        "score": 0.25141891891891893
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "expertise_retention",
+        "support": {
+          "signed_retention_agreements": 36
+        },
+        "reasoning": "The fact that SmallStartup has signed retention agreements for 36 individuals suggests a high level of expertise retention.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.73,
+        "survival_factor": 0.45625,
+        "score": 0.3330625
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "collaboration",
+        "support": {
+          "internal_frameworks_used_by_others": true
+        },
+        "reasoning": "The fact that SmallStartup's internal frameworks are used by others indicates a level of collaboration and sharing of knowledge.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3409090909090909,
+        "score": 0.1534090909090909
       }
     ],
+    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
           "ARG_B_001",
-          "ARG_B_002"
+          "ARG_B_002",
+          "ARG_B_003"
         ],
-        "defeated": [
-          "ARG_A_001"
-        ]
+        "defeated": []
       }
     ],
-    "decision": "OPTION_B",
-    "decision_label": "SmallStartup",
-    "justification": "Based on the decision criterion of acquiring rare technical AI talent, I recommend SmallStartup as the best option. The strongest reason for this recommendation is that SmallStartup has demonstrated its ability to attract and retain rare technical AI talent through its published AI research and engineers with published research, as well as its commitment to retaining its talent through valid retention agreements.\n\nWhile BigBrand has a large existing customer base, which could be attractive to rare technical AI talent, SmallStartup's ability to attract and retain talent is a more compelling factor in this decision. Additionally, BigBrand's reliance on a traditional web stack and expected high attrition rate are notable weaknesses that could undermine its ability to acquire and hold onto rare technical AI talent.\n\nThis decision is a clear win for SmallStartup, as its strengths in attracting and retaining talent outweigh BigBrand's advantages.",
-    "option_a_total_score": 0.0,
-    "option_b_total_score": 1.75
+    "decision": "OPTION_A",
+    "decision_label": "BigBrand",
+    "justification": "Based on the decision criterion of rare technical AI talent, I recommend BigBrand as the best option. The strongest reason for this recommendation is that BigBrand's large customer base and recognized name contribute to its reputation and credibility, making it a more attractive employer for rare technical AI talent.\n\nSmallStartup also has some notable strengths, including a strong talent pool and high expertise retention, which suggests that it may be able to attract and retain rare technical AI talent. However, BigBrand's reputation and established presence in the market give it a significant advantage in this regard.\n\nThis was a clear win for BigBrand, with its strong reputation and customer base outweighing SmallStartup's advantages in talent pool and expertise retention.",
+    "option_a_total_score": 0.8029015927892332,
+    "option_b_total_score": 0.7378905098280099
   },
   "metadata": {
-    "input_tokens": 4913,
-    "output_tokens": 1111,
-    "total_tokens": 6024,
+    "input_tokens": 5865,
+    "output_tokens": 1183,
+    "total_tokens": 7048,
     "llm_calls": 7
   }
 }

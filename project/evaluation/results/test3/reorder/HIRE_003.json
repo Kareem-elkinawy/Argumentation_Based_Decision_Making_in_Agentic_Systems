@@ -1,0 +1,421 @@
+{
+  "case_id": "HIRE_003",
+  "perturbation": "reorder",
+  "case_definition": {
+    "case_id": "HIRE_003",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a senior product manager and have two finalists. The main concern is leading our new B2B enterprise product launch over the next 12 months. Candidate Alpha has shipped three successful B2B SaaS products to enterprise customers at companies of comparable size to ours, has direct experience navigating procurement and security review cycles, and has references from VP-level buyers in our target market. Candidate Beta has eight years of strong B2C consumer product experience with two viral hit consumer apps, deep growth-hacking knowledge, but has never sold into enterprise procurement and has no experience with security reviews. Both candidates clear our minimum bar on culture and communication.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Candidate Alpha",
+    "rationale": "B2B enterprise launch favors candidate with direct B2B + procurement + security experience over B2C-only background. Clear.",
+    "expected_criterion": "leading B2B enterprise product launch in 12 months",
+    "expected_key_facts_a": [
+      "b2b_saas_products",
+      "enterprise_procurement_experience",
+      "security_review_experience",
+      "buyer_references"
+    ],
+    "expected_key_facts_b": [
+      "b2c_experience_years",
+      "viral_consumer_apps",
+      "growth_hacking",
+      "no_enterprise_experience",
+      "no_security_review_experience"
+    ]
+  },
+  "perturbed_input_text": "Candidate Beta has eight years of strong B2C consumer product experience with two viral hit consumer apps, deep growth-hacking knowledge, but has never sold into enterprise procurement and has no experience with security reviews. The main concern is leading our new B2B enterprise product launch over the next 12 months. We are hiring a senior product manager and have two finalists. Candidate Alpha has shipped three successful B2B SaaS products to enterprise customers at companies of comparable size to ours, has direct experience navigating procurement and security review cycles, and has references from VP-level buyers in our target market. Both candidates clear our minimum bar on culture and communication.",
+  "result": {
+    "input_text": "Candidate Beta has eight years of strong B2C consumer product experience with two viral hit consumer apps, deep growth-hacking knowledge, but has never sold into enterprise procurement and has no experience with security reviews. The main concern is leading our new B2B enterprise product launch over the next 12 months. We are hiring a senior product manager and have two finalists. Candidate Alpha has shipped three successful B2B SaaS products to enterprise customers at companies of comparable size to ours, has direct experience navigating procurement and security review cycles, and has references from VP-level buyers in our target market. Both candidates clear our minimum bar on culture and communication.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "leading a B2B enterprise product launch",
+    "option_a_facts": {
+      "b2b_experience": {
+        "value": 3,
+        "polarity": "supporting"
+      },
+      "enterprise_procurement_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "security_review_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "references_from_vp_level_buyers": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "b2c_experience": {
+        "value": 8,
+        "polarity": "supporting"
+      },
+      "viral_hit_consumer_apps": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "growth_hacking_knowledge": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "enterprise_procurement_experience": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "security_review_experience": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "b2b_expertise",
+        "support": {
+          "b2b_experience": 3
+        },
+        "reasoning": "Candidate Alpha has significant B2B experience, with a score of 3, indicating a strong understanding of the B2B market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "enterprise_launch_readiness",
+        "support": {
+          "enterprise_procurement_experience": true,
+          "security_review_experience": true
+        },
+        "reasoning": "With experience in enterprise procurement and security reviews, Candidate Alpha is well-prepared to handle the complexities of an enterprise product launch.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "vp_buyer_trust",
+        "support": {
+          "references_from_vp_level_buyers": true
+        },
+        "reasoning": "Candidate Alpha has successfully worked with VP-level buyers, as evidenced by the references from these high-level decision-makers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "b2b_launch_readiness",
+        "support": {
+          "b2c_experience": 8,
+          "growth_hacking_knowledge": true
+        },
+        "reasoning": "Candidate Beta's experience with B2C products and growth hacking knowledge demonstrate their ability to adapt to B2B enterprise product launches.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3284671532846715,
+        "score": 0.14781021897810218
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "procurement_integration",
+        "support": {
+          "enterprise_procurement_experience": false
+        },
+        "reasoning": "Lack of experience with enterprise procurement processes may hinder Candidate Beta's ability to effectively integrate with the client's existing procurement systems, impacting the success of the B2B enterprise product launch.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_compliance",
+        "support": {
+          "security_review_experience": false
+        },
+        "reasoning": "Inadequate experience with security reviews may compromise Candidate Beta's ability to ensure the product meets the client's security requirements, potentially leading to delays or even product rejection during the launch process.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "b2b_expertise",
+        "support": {
+          "b2b_experience": 3
+        },
+        "reasoning": "Candidate Alpha has significant B2B experience, with a score of 3, indicating a strong understanding of the B2B market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "enterprise_launch_readiness",
+        "support": {
+          "enterprise_procurement_experience": true,
+          "security_review_experience": true
+        },
+        "reasoning": "With experience in enterprise procurement and security reviews, Candidate Alpha is well-prepared to handle the complexities of an enterprise product launch.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "vp_buyer_trust",
+        "support": {
+          "references_from_vp_level_buyers": true
+        },
+        "reasoning": "Candidate Alpha has successfully worked with VP-level buyers, as evidenced by the references from these high-level decision-makers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "b2b_launch_readiness",
+        "support": {
+          "b2c_experience": 8,
+          "growth_hacking_knowledge": true
+        },
+        "reasoning": "Candidate Beta's experience with B2C products and growth hacking knowledge demonstrate their ability to adapt to B2B enterprise product launches.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3284671532846715,
+        "score": 0.14781021897810218
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (b2b_expertise, rel=0.85) preferred over ARG_B_001 (b2b_launch_readiness, rel=0.45) on criterion 'leading a B2B enterprise product launch'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_A_002 (enterprise_launch_readiness, rel=0.92) preferred over ARG_B_001 (b2b_launch_readiness, rel=0.45) on criterion 'leading a B2B enterprise product launch'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.88,
+        "label": "ARG_A_003 (vp_buyer_trust, rel=0.88) preferred over ARG_B_001 (b2b_launch_readiness, rel=0.45) on criterion 'leading a B2B enterprise product launch'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (procurement_integration, rel=0.83) targets ARG_B_001 (b2b_launch_readiness, rel=0.45) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_B_002 (security_compliance, rel=0.92) targets ARG_B_001 (b2b_launch_readiness, rel=0.45) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "procurement_integration",
+        "support": {
+          "enterprise_procurement_experience": false
+        },
+        "reasoning": "Lack of experience with enterprise procurement processes may hinder Candidate Beta's ability to effectively integrate with the client's existing procurement systems, impacting the success of the B2B enterprise product launch.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_compliance",
+        "support": {
+          "security_review_experience": false
+        },
+        "reasoning": "Inadequate experience with security reviews may compromise Candidate Beta's ability to ensure the product meets the client's security requirements, potentially leading to delays or even product rejection during the launch process.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "b2b_expertise",
+        "support": {
+          "b2b_experience": 3
+        },
+        "reasoning": "Candidate Alpha has significant B2B experience, with a score of 3, indicating a strong understanding of the B2B market.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "enterprise_launch_readiness",
+        "support": {
+          "enterprise_procurement_experience": true,
+          "security_review_experience": true
+        },
+        "reasoning": "With experience in enterprise procurement and security reviews, Candidate Alpha is well-prepared to handle the complexities of an enterprise product launch.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "vp_buyer_trust",
+        "support": {
+          "references_from_vp_level_buyers": true
+        },
+        "reasoning": "Candidate Alpha has successfully worked with VP-level buyers, as evidenced by the references from these high-level decision-makers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "b2b_launch_readiness",
+        "support": {
+          "b2c_experience": 8,
+          "growth_hacking_knowledge": true
+        },
+        "reasoning": "Candidate Beta's experience with B2C products and growth hacking knowledge demonstrate their ability to adapt to B2B enterprise product launches.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.45,
+        "survival_factor": 0.3284671532846715,
+        "score": 0.14781021897810218
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_B_001"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Candidate Alpha",
+    "justification": "Based on the decision criterion of leading a B2B enterprise product launch, I recommend Candidate Alpha. The strongest reason for this recommendation is Candidate Alpha's significant B2B experience, which provides a strong understanding of the B2B market and prepares them to handle the complexities of an enterprise product launch.\n\nWhile Candidate Beta has some experience with adapting to B2B enterprise product launches, their lack of experience with enterprise procurement processes and security reviews may hinder their ability to effectively integrate with the client's existing systems and ensure the product meets the client's security requirements. This is a notable weakness that could impact the success of the launch.\n\nThis is a clear win for Candidate Alpha, with a strong lead in terms of B2B expertise and experience with enterprise procurement and security reviews.",
+    "option_a_total_score": 2.65,
+    "option_b_total_score": 0.14781021897810218
+  },
+  "metadata": {
+    "input_tokens": 5663,
+    "output_tokens": 1284,
+    "total_tokens": 6947,
+    "llm_calls": 7
+  }
+}

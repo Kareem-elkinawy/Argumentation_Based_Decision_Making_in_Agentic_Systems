@@ -24,23 +24,19 @@
       "shared_nut_line"
     ]
   },
-  "perturbed_input_text": "We need to select a daily catering vendor for our 180-person office. The office building's elevator was modernized over the summer with new control panels. The primary concern is reliable dietary inclusion for our diverse team, which includes documented vegan, halal, kosher, gluten-free, and severe nut-allergy requirements. PremiumCater provides separate sealed preparation areas for halal and kosher, daily menu tags with full allergen disclosure, has dedicated nut-free preparation lines, and references from three large tech offices with similar requirements. An internal podcast featuring guest interviews launched its first episode last week. BudgetCater is 35 percent cheaper per meal, offers a vegetarian option daily, but does not currently support kosher preparation, runs all preparation through shared kitchen equipment, and lists nut handling on a shared line. HR has identified 11 employees with strict dietary or allergy requirements. The IT helpdesk has implemented a new ticketing system with improved response tracking.",
+  "perturbed_input_text": "We need to select a daily catering vendor for our 180-person office. The community garden volunteer team will meet next Saturday for spring planting. The primary concern is reliable dietary inclusion for our diverse team, which includes documented vegan, halal, kosher, gluten-free, and severe nut-allergy requirements. PremiumCater provides separate sealed preparation areas for halal and kosher, daily menu tags with full allergen disclosure, has dedicated nut-free preparation lines, and references from three large tech offices with similar requirements. A new sculpture was unveiled in the lobby courtyard during last week's open house. BudgetCater is 35 percent cheaper per meal, offers a vegetarian option daily, but does not currently support kosher preparation, runs all preparation through shared kitchen equipment, and lists nut handling on a shared line. HR has identified 11 employees with strict dietary or allergy requirements. The annual book swap will take place in the main lounge next Tuesday.",
   "result": {
-    "input_text": "We need to select a daily catering vendor for our 180-person office. The office building's elevator was modernized over the summer with new control panels. The primary concern is reliable dietary inclusion for our diverse team, which includes documented vegan, halal, kosher, gluten-free, and severe nut-allergy requirements. PremiumCater provides separate sealed preparation areas for halal and kosher, daily menu tags with full allergen disclosure, has dedicated nut-free preparation lines, and references from three large tech offices with similar requirements. An internal podcast featuring guest interviews launched its first episode last week. BudgetCater is 35 percent cheaper per meal, offers a vegetarian option daily, but does not currently support kosher preparation, runs all preparation through shared kitchen equipment, and lists nut handling on a shared line. HR has identified 11 employees with strict dietary or allergy requirements. The IT helpdesk has implemented a new ticketing system with improved response tracking.",
+    "input_text": "We need to select a daily catering vendor for our 180-person office. The community garden volunteer team will meet next Saturday for spring planting. The primary concern is reliable dietary inclusion for our diverse team, which includes documented vegan, halal, kosher, gluten-free, and severe nut-allergy requirements. PremiumCater provides separate sealed preparation areas for halal and kosher, daily menu tags with full allergen disclosure, has dedicated nut-free preparation lines, and references from three large tech offices with similar requirements. A new sculpture was unveiled in the lobby courtyard during last week's open house. BudgetCater is 35 percent cheaper per meal, offers a vegetarian option daily, but does not currently support kosher preparation, runs all preparation through shared kitchen equipment, and lists nut handling on a shared line. HR has identified 11 employees with strict dietary or allergy requirements. The annual book swap will take place in the main lounge next Tuesday.",
     "case_id": "CASE_001",
     "option_a_label": "PremiumCater",
     "option_b_label": "BudgetCater",
     "decision_criterion": "reliable dietary inclusion",
     "option_a_facts": {
-      "separate_halal_kosher_areas": {
+      "halal_preparation": {
         "value": true,
         "polarity": "supporting"
       },
-      "daily_menu_tags": {
-        "value": true,
-        "polarity": "supporting"
-      },
-      "allergen_disclosure": {
+      "kosher_preparation": {
         "value": true,
         "polarity": "supporting"
       },
@@ -48,130 +44,94 @@
         "value": true,
         "polarity": "supporting"
       },
-      "kosher_support": {
+      "allergen_disclosure": {
         "value": true,
         "polarity": "supporting"
       },
-      "references": {
-        "value": 3,
-        "polarity": "supporting"
+      "vegetarian_option": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "price": {
+        "value": 65,
+        "polarity": "opposing"
       }
     },
     "option_b_facts": {
-      "cost_per_meal": {
-        "value": 0.65,
+      "halal_preparation": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "kosher_preparation": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "nut_free_preparation": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "allergen_disclosure": {
+        "value": true,
         "polarity": "supporting"
       },
       "vegetarian_option": {
         "value": true,
         "polarity": "supporting"
       },
-      "kosher_support": {
-        "value": false,
-        "polarity": "opposing"
-      },
-      "shared_equipment": {
-        "value": true,
-        "polarity": "opposing"
-      },
-      "nut_handling": {
-        "value": "shared line",
-        "polarity": "opposing"
+      "price": {
+        "value": 45,
+        "polarity": "supporting"
       }
     },
     "option_a_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "dietary_inclusion_control",
+        "dimension": "dietary_inclusion",
         "support": {
-          "separate_halal_kosher_areas": true
+          "halal_preparation": true,
+          "kosher_preparation": true
         },
-        "reasoning": "The separate halal and kosher areas ensure that PremiumCater can accommodate diverse dietary needs and preferences.",
+        "reasoning": "PremiumCater's halal and kosher preparation methods ensure inclusion for those with dietary restrictions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 1.0,
-        "score": 0.67
+        "base_strength": 0.95,
+        "survival_factor": 0.5,
+        "score": 0.475
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "transparency",
+        "dimension": "allergen_safety",
         "support": {
-          "daily_menu_tags": true,
-          "allergen_disclosure": true
+          "allergen_disclosure": true,
+          "nut_free_preparation": true
         },
-        "reasoning": "The daily menu tags and allergen disclosure demonstrate a commitment to transparency, allowing customers to make informed choices.",
+        "reasoning": "The company's allergen disclosure and nut-free preparation methods guarantee a safe experience for customers with allergies.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.25609756097560976,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "nutritional_safety",
-        "support": {
-          "nut_free_preparation": true
-        },
-        "reasoning": "The nut-free preparation process ensures that PremiumCater's food is safe for customers with nut allergies.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "kosher_support",
-        "support": {
-          "kosher_support": true
-        },
-        "reasoning": "PremiumCater's support for kosher dietary needs demonstrates its ability to accommodate diverse requirements.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.73,
-        "survival_factor": 1.0,
-        "score": 0.73
-      },
-      {
-        "id": "ARG_A_005",
-        "claim": "OPTION_A",
-        "dimension": "credibility",
-        "support": {
-          "references": 3
-        },
-        "reasoning": "The multiple references suggest that PremiumCater has a strong reputation and is a credible choice.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.31,
-        "survival_factor": 0.33695652173913043,
-        "score": 0.10445652173913043
       }
     ],
     "option_b_arguments": [
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "affordability",
+        "dimension": "allergen_transparency",
         "support": {
-          "cost_per_meal": 0.65
+          "allergen_disclosure": true
         },
-        "reasoning": "The low cost per meal makes BudgetCater a budget-friendly option.",
-        "status": "defeated",
+        "reasoning": "The fact allergen_disclosure=true demonstrates transparency and inclusion of individuals with allergies.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.11,
-        "survival_factor": 0.11458333333333334,
-        "score": 0.0
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       },
       {
         "id": "ARG_B_002",
@@ -180,43 +140,73 @@
         "support": {
           "vegetarian_option": true
         },
-        "reasoning": "BudgetCater offers a vegetarian option, catering to various dietary needs.",
+        "reasoning": "The presence of vegetarian_option=true indicates that BudgetCater caters to various dietary needs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.61,
-        "survival_factor": 0.4178082191780822,
-        "score": 0.2548630136986301
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "affordability",
+        "support": {
+          "price": 45
+        },
+        "reasoning": "The price of 45 is a reasonable cost for a meal, indicating affordability.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.01,
+        "survival_factor": 0.010416666666666668,
+        "score": 0.0
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "kosher_inclusion",
+        "dimension": "dietary_inclusion",
         "support": {
-          "kosher_support": false
+          "halal_preparation": false
         },
-        "reasoning": "The fact kosher_support=false indicates a lack of support for kosher dietary inclusion, directly undermining BudgetCater's reliability in this area.",
+        "reasoning": "The fact halal_preparation=false indicates a lack of halal preparation capability, which undermines reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_B_002",
-        "claim": "OPTION_B",
-        "dimension": "cross_contamination_risk",
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "dietary_inclusion",
         "support": {
-          "nut_handling": "shared line"
+          "vegetarian_option": false
         },
-        "reasoning": "The fact nut_handling='shared line' reveals a high risk of cross-contamination, which is a significant concern for reliable dietary inclusion.",
+        "reasoning": "The fact vegetarian_option=false indicates a lack of vegetarian options, directly undermining reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "affordability",
+        "support": {
+          "price": 65
+        },
+        "reasoning": "The fact price=65 suggests a relatively high cost, which may compromise reliable dietary inclusion for budget-conscious consumers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -225,93 +215,49 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "dietary_inclusion_control",
+        "dimension": "dietary_inclusion",
         "support": {
-          "separate_halal_kosher_areas": true
+          "halal_preparation": true,
+          "kosher_preparation": true
         },
-        "reasoning": "The separate halal and kosher areas ensure that PremiumCater can accommodate diverse dietary needs and preferences.",
+        "reasoning": "PremiumCater's halal and kosher preparation methods ensure inclusion for those with dietary restrictions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 1.0,
-        "score": 0.67
+        "base_strength": 0.95,
+        "survival_factor": 0.5,
+        "score": 0.475
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "transparency",
+        "dimension": "allergen_safety",
         "support": {
-          "daily_menu_tags": true,
-          "allergen_disclosure": true
+          "allergen_disclosure": true,
+          "nut_free_preparation": true
         },
-        "reasoning": "The daily menu tags and allergen disclosure demonstrate a commitment to transparency, allowing customers to make informed choices.",
+        "reasoning": "The company's allergen disclosure and nut-free preparation methods guarantee a safe experience for customers with allergies.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.25609756097560976,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "nutritional_safety",
-        "support": {
-          "nut_free_preparation": true
-        },
-        "reasoning": "The nut-free preparation process ensures that PremiumCater's food is safe for customers with nut allergies.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "kosher_support",
-        "support": {
-          "kosher_support": true
-        },
-        "reasoning": "PremiumCater's support for kosher dietary needs demonstrates its ability to accommodate diverse requirements.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.73,
-        "survival_factor": 1.0,
-        "score": 0.73
-      },
-      {
-        "id": "ARG_A_005",
-        "claim": "OPTION_A",
-        "dimension": "credibility",
-        "support": {
-          "references": 3
-        },
-        "reasoning": "The multiple references suggest that PremiumCater has a strong reputation and is a credible choice.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.31,
-        "survival_factor": 0.33695652173913043,
-        "score": 0.10445652173913043
       },
       {
         "id": "ARG_B_001",
         "claim": "OPTION_B",
-        "dimension": "affordability",
+        "dimension": "allergen_transparency",
         "support": {
-          "cost_per_meal": 0.65
+          "allergen_disclosure": true
         },
-        "reasoning": "The low cost per meal makes BudgetCater a budget-friendly option.",
-        "status": "defeated",
+        "reasoning": "The fact allergen_disclosure=true demonstrates transparency and inclusion of individuals with allergies.",
+        "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.11,
-        "survival_factor": 0.11458333333333334,
-        "score": 0.0
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       },
       {
         "id": "ARG_B_002",
@@ -320,13 +266,28 @@
         "support": {
           "vegetarian_option": true
         },
-        "reasoning": "BudgetCater offers a vegetarian option, catering to various dietary needs.",
+        "reasoning": "The presence of vegetarian_option=true indicates that BudgetCater caters to various dietary needs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.61,
-        "survival_factor": 0.4178082191780822,
-        "score": 0.2548630136986301
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "affordability",
+        "support": {
+          "price": 45
+        },
+        "reasoning": "The price of 45 is a reasonable cost for a meal, indicating affordability.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.01,
+        "survival_factor": 0.010416666666666668,
+        "score": 0.0
       }
     ],
     "all_attacks": [
@@ -335,126 +296,149 @@
         "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.67,
-        "label": "ARG_A_001 (dietary_inclusion_control, rel=0.67) preferred over ARG_B_001 (affordability, rel=0.11) on criterion 'reliable dietary inclusion'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (dietary_inclusion, rel=0.95) preferred over ARG_B_001 (allergen_transparency, rel=0.80) on criterion 'reliable dietary inclusion'"
       },
       {
         "id": "ATK_002",
-        "attacker_id": "ARG_A_003",
-        "target_argument_id": "ARG_B_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
         "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_A_003 (nutritional_safety, rel=0.83) preferred over ARG_B_001 (affordability, rel=0.11) on criterion 'reliable dietary inclusion'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (dietary_inclusion, rel=0.95) preferred over ARG_B_002 (dietary_inclusion, rel=0.60) on criterion 'reliable dietary inclusion'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_A_003",
-        "target_argument_id": "ARG_B_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
-        "strength": 0.83,
-        "label": "ARG_A_003 (nutritional_safety, rel=0.83) preferred over ARG_B_002 (dietary_inclusion, rel=0.61) on criterion 'reliable dietary inclusion'"
+        "strength": 0.95,
+        "label": "ARG_A_001 (dietary_inclusion, rel=0.95) preferred over ARG_B_003 (affordability, rel=0.01) on criterion 'reliable dietary inclusion'"
       },
       {
         "id": "ATK_004",
-        "attacker_id": "ARG_A_004",
-        "target_argument_id": "ARG_B_001",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "preference",
-        "strength": 0.73,
-        "label": "ARG_A_004 (kosher_support, rel=0.73) preferred over ARG_B_001 (affordability, rel=0.11) on criterion 'reliable dietary inclusion'"
+        "strength": 0.2,
+        "label": "ARG_A_002 (allergen_safety, rel=0.20) preferred over ARG_B_003 (affordability, rel=0.01) on criterion 'reliable dietary inclusion'"
       },
       {
         "id": "ATK_005",
-        "attacker_id": "ARG_A_004",
-        "target_argument_id": "ARG_B_002",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
         "attack_type": "preference",
-        "strength": 0.73,
-        "label": "ARG_A_004 (kosher_support, rel=0.73) preferred over ARG_B_002 (dietary_inclusion, rel=0.61) on criterion 'reliable dietary inclusion'"
+        "strength": 0.8,
+        "label": "ARG_B_001 (allergen_transparency, rel=0.80) preferred over ARG_A_002 (allergen_safety, rel=0.20) on criterion 'reliable dietary inclusion'"
       },
       {
         "id": "ATK_006",
-        "attacker_id": "ARG_A_005",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "preference",
-        "strength": 0.31,
-        "label": "ARG_A_005 (credibility, rel=0.31) preferred over ARG_B_001 (affordability, rel=0.11) on criterion 'reliable dietary inclusion'"
-      },
-      {
-        "id": "ATK_007",
         "attacker_id": "ARG_B_002",
         "target_argument_id": "ARG_A_002",
         "attack_type": "preference",
-        "strength": 0.61,
-        "label": "ARG_B_002 (dietary_inclusion, rel=0.61) preferred over ARG_A_002 (transparency, rel=0.21) on criterion 'reliable dietary inclusion'"
+        "strength": 0.6,
+        "label": "ARG_B_002 (dietary_inclusion, rel=0.60) preferred over ARG_A_002 (allergen_safety, rel=0.20) on criterion 'reliable dietary inclusion'"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_B_001 (dietary_inclusion, rel=0.80) targets ARG_B_001 (allergen_transparency, rel=0.80) of OPTION_B"
       },
       {
         "id": "ATK_008",
-        "attacker_id": "ARG_B_002",
-        "target_argument_id": "ARG_A_005",
-        "attack_type": "preference",
-        "strength": 0.61,
-        "label": "ARG_B_002 (dietary_inclusion, rel=0.61) preferred over ARG_A_005 (credibility, rel=0.31) on criterion 'reliable dietary inclusion'"
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.8,
+        "label": "OPP_B_001 (dietary_inclusion, rel=0.80) targets ARG_B_002 (dietary_inclusion, rel=0.60) of OPTION_B"
       },
       {
         "id": "ATK_009",
         "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_001",
+        "target_argument_id": "ARG_B_003",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (kosher_inclusion, rel=0.85) targets ARG_B_001 (affordability, rel=0.11) of OPTION_B"
+        "strength": 0.8,
+        "label": "OPP_B_001 (dietary_inclusion, rel=0.80) targets ARG_B_003 (affordability, rel=0.01) of OPTION_B"
       },
       {
         "id": "ATK_010",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_002",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (kosher_inclusion, rel=0.85) targets ARG_B_002 (dietary_inclusion, rel=0.61) of OPTION_B"
+        "strength": 0.95,
+        "label": "OPP_A_001 (dietary_inclusion, rel=0.95) targets ARG_A_001 (dietary_inclusion, rel=0.95) of OPTION_A"
       },
       {
         "id": "ATK_011",
-        "attacker_id": "OPP_B_002",
-        "target_argument_id": "ARG_B_001",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_002 (cross_contamination_risk, rel=0.67) targets ARG_B_001 (affordability, rel=0.11) of OPTION_B"
+        "strength": 0.95,
+        "label": "OPP_A_001 (dietary_inclusion, rel=0.95) targets ARG_A_002 (allergen_safety, rel=0.20) of OPTION_A"
       },
       {
         "id": "ATK_012",
-        "attacker_id": "OPP_B_002",
-        "target_argument_id": "ARG_B_002",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_002 (cross_contamination_risk, rel=0.67) targets ARG_B_002 (dietary_inclusion, rel=0.61) of OPTION_B"
+        "strength": 0.6,
+        "label": "OPP_A_002 (affordability, rel=0.60) targets ARG_A_001 (dietary_inclusion, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_013",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_A_002 (affordability, rel=0.60) targets ARG_A_002 (allergen_safety, rel=0.20) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "kosher_inclusion",
+        "dimension": "dietary_inclusion",
         "support": {
-          "kosher_support": false
+          "halal_preparation": false
         },
-        "reasoning": "The fact kosher_support=false indicates a lack of support for kosher dietary inclusion, directly undermining BudgetCater's reliability in this area.",
+        "reasoning": "The fact halal_preparation=false indicates a lack of halal preparation capability, which undermines reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.8,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
-        "id": "OPP_B_002",
-        "claim": "OPTION_B",
-        "dimension": "cross_contamination_risk",
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "dietary_inclusion",
         "support": {
-          "nut_handling": "shared line"
+          "vegetarian_option": false
         },
-        "reasoning": "The fact nut_handling='shared line' reveals a high risk of cross-contamination, which is a significant concern for reliable dietary inclusion.",
+        "reasoning": "The fact vegetarian_option=false indicates a lack of vegetarian options, directly undermining reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "affordability",
+        "support": {
+          "price": 65
+        },
+        "reasoning": "The fact price=65 suggests a relatively high cost, which may compromise reliable dietary inclusion for budget-conscious consumers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -465,34 +449,26 @@
         "ARG_B_001"
       ],
       [
-        "ARG_A_003",
-        "ARG_B_001"
-      ],
-      [
-        "ARG_A_003",
+        "ARG_A_001",
         "ARG_B_002"
       ],
       [
-        "ARG_A_004",
-        "ARG_B_001"
+        "ARG_A_001",
+        "ARG_B_003"
       ],
       [
-        "ARG_A_004",
-        "ARG_B_002"
+        "ARG_A_002",
+        "ARG_B_003"
       ],
       [
-        "ARG_A_005",
-        "ARG_B_001"
+        "ARG_B_001",
+        "ARG_A_002"
       ],
       [
         "ARG_B_002",
         "ARG_A_002"
       ],
       [
-        "ARG_B_002",
-        "ARG_A_005"
-      ],
-      [
         "OPP_B_001",
         "ARG_B_001"
       ],
@@ -501,74 +477,57 @@
         "ARG_B_002"
       ],
       [
-        "OPP_B_002",
-        "ARG_B_001"
+        "OPP_B_001",
+        "ARG_B_003"
       ],
       [
-        "OPP_B_002",
-        "ARG_B_002"
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
       ]
     ],
     "accepted_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "dietary_inclusion_control",
+        "dimension": "dietary_inclusion",
         "support": {
-          "separate_halal_kosher_areas": true
+          "halal_preparation": true,
+          "kosher_preparation": true
         },
-        "reasoning": "The separate halal and kosher areas ensure that PremiumCater can accommodate diverse dietary needs and preferences.",
+        "reasoning": "PremiumCater's halal and kosher preparation methods ensure inclusion for those with dietary restrictions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 1.0,
-        "score": 0.67
+        "base_strength": 0.95,
+        "survival_factor": 0.5,
+        "score": 0.475
       },
       {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "nutritional_safety",
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "allergen_transparency",
         "support": {
-          "nut_free_preparation": true
+          "allergen_disclosure": true
         },
-        "reasoning": "The nut-free preparation process ensures that PremiumCater's food is safe for customers with nut allergies.",
+        "reasoning": "The fact allergen_disclosure=true demonstrates transparency and inclusion of individuals with allergies.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.83,
-        "survival_factor": 1.0,
-        "score": 0.83
-      },
-      {
-        "id": "ARG_A_004",
-        "claim": "OPTION_A",
-        "dimension": "kosher_support",
-        "support": {
-          "kosher_support": true
-        },
-        "reasoning": "PremiumCater's support for kosher dietary needs demonstrates its ability to accommodate diverse requirements.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.73,
-        "survival_factor": 1.0,
-        "score": 0.73
-      },
-      {
-        "id": "ARG_A_005",
-        "claim": "OPTION_A",
-        "dimension": "credibility",
-        "support": {
-          "references": 3
-        },
-        "reasoning": "The multiple references suggest that PremiumCater has a strong reputation and is a credible choice.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.31,
-        "survival_factor": 0.33695652173913043,
-        "score": 0.10445652173913043
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       },
       {
         "id": "ARG_B_002",
@@ -577,45 +536,45 @@
         "support": {
           "vegetarian_option": true
         },
-        "reasoning": "BudgetCater offers a vegetarian option, catering to various dietary needs.",
+        "reasoning": "The presence of vegetarian_option=true indicates that BudgetCater caters to various dietary needs.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.61,
-        "survival_factor": 0.4178082191780822,
-        "score": 0.2548630136986301
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
       }
     ],
     "defeated_arguments": [
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "transparency",
+        "dimension": "allergen_safety",
         "support": {
-          "daily_menu_tags": true,
-          "allergen_disclosure": true
+          "allergen_disclosure": true,
+          "nut_free_preparation": true
         },
-        "reasoning": "The daily menu tags and allergen disclosure demonstrate a commitment to transparency, allowing customers to make informed choices.",
+        "reasoning": "The company's allergen disclosure and nut-free preparation methods guarantee a safe experience for customers with allergies.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
-        "survival_factor": 0.25609756097560976,
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
         "score": 0.0
       },
       {
-        "id": "ARG_B_001",
+        "id": "ARG_B_003",
         "claim": "OPTION_B",
         "dimension": "affordability",
         "support": {
-          "cost_per_meal": 0.65
+          "price": 45
         },
-        "reasoning": "The low cost per meal makes BudgetCater a budget-friendly option.",
+        "reasoning": "The price of 45 is a reasonable cost for a meal, indicating affordability.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.11,
-        "survival_factor": 0.11458333333333334,
+        "base_strength": 0.01,
+        "survival_factor": 0.010416666666666668,
         "score": 0.0
       }
     ],
@@ -624,27 +583,25 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
-          "ARG_A_003",
-          "ARG_A_004",
-          "ARG_A_005",
+          "ARG_B_001",
           "ARG_B_002"
         ],
         "defeated": [
           "ARG_A_002",
-          "ARG_B_001"
+          "ARG_B_003"
         ]
       }
     ],
-    "decision": "OPTION_A",
-    "decision_label": "PremiumCater",
-    "justification": "Based on the decision criterion of reliable dietary inclusion, I recommend PremiumCater as the best choice. The strongest reason for this recommendation is PremiumCater's ability to accommodate diverse dietary needs and preferences, thanks to its separate halal and kosher areas. While BudgetCater does offer a vegetarian option, it falls short in terms of overall reliability, particularly due to its lack of support for kosher dietary inclusion and the high risk of cross-contamination. This is a clear win for PremiumCater, given its comprehensive approach to dietary inclusion.",
-    "option_a_total_score": 2.3344565217391304,
-    "option_b_total_score": 0.2548630136986301
+    "decision": "OPTION_B",
+    "decision_label": "BudgetCater",
+    "justification": "Based on the decision criterion of reliable dietary inclusion, I recommend BudgetCater as the best option. The strongest reason for this recommendation is that BudgetCater has a clear advantage in terms of dietary inclusion, with a strong argument that their presence of vegetarian options indicates they cater to various dietary needs. \n\nWhile PremiumCater has a strong argument that their halal and kosher preparation methods ensure inclusion for those with dietary restrictions, BudgetCater's overall approach to dietary inclusion is more comprehensive. It's worth noting that PremiumCater's approach to allergen safety is also a notable strength, but BudgetCater's transparency and inclusion of individuals with allergies is a significant counter-point. This decision was a clear win for BudgetCater.",
+    "option_a_total_score": 0.475,
+    "option_b_total_score": 0.5979723502304148
   },
   "metadata": {
-    "input_tokens": 7751,
-    "output_tokens": 1969,
-    "total_tokens": 9720,
-    "llm_calls": 9
+    "input_tokens": 7664,
+    "output_tokens": 1810,
+    "total_tokens": 9474,
+    "llm_calls": 10
   }
 }

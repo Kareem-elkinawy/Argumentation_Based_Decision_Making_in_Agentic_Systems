@@ -1,0 +1,635 @@
+{
+  "case_id": "HIRE_008",
+  "perturbation": "distractor",
+  "case_definition": {
+    "case_id": "HIRE_008",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a data scientist to take ownership of productionizing our ML pipeline. The primary concern is shipping our existing models reliably into production within the next two quarters. Candidate Alpha holds a PhD in statistics with strong publications in causal inference, deep theoretical depth in experimental design, but has never deployed a model to production and self-describes as research-focused. Candidate Beta has five years as a senior ML engineer with deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment, and has shipped a dozen production models at scale, although she has only a master's degree and limited research publications. Our existing models were built by our research team and just need to ship.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Candidate Beta",
+    "rationale": "Productionizing existing models favors the MLOps practitioner with 12 production ships over the researcher with zero deployments. Clear.",
+    "expected_criterion": "shipping existing models reliably into production within two quarters",
+    "expected_key_facts_a": [
+      "phd_statistics",
+      "research_publications",
+      "no_production_experience",
+      "research_focus"
+    ],
+    "expected_key_facts_b": [
+      "mlops_years",
+      "production_ships",
+      "monitoring_experience",
+      "ab_test_deployment"
+    ]
+  },
+  "perturbed_input_text": "We are hiring a data scientist to take ownership of productionizing our ML pipeline. The flower planters near the entrance were repainted in a soft terracotta color. The primary concern is shipping our existing models reliably into production within the next two quarters. Candidate Alpha holds a PhD in statistics with strong publications in causal inference, deep theoretical depth in experimental design, but has never deployed a model to production and self-describes as research-focused. An office book club selected next month's reading as a classic mystery novel. Candidate Beta has five years as a senior ML engineer with deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment, and has shipped a dozen production models at scale, although she has only a master's degree and limited research publications. Our existing models were built by our research team and just need to ship. The community garden expanded with two new raised beds for winter vegetables.",
+  "result": {
+    "input_text": "We are hiring a data scientist to take ownership of productionizing our ML pipeline. The flower planters near the entrance were repainted in a soft terracotta color. The primary concern is shipping our existing models reliably into production within the next two quarters. Candidate Alpha holds a PhD in statistics with strong publications in causal inference, deep theoretical depth in experimental design, but has never deployed a model to production and self-describes as research-focused. An office book club selected next month's reading as a classic mystery novel. Candidate Beta has five years as a senior ML engineer with deep experience in MLOps, model serving infrastructure, monitoring, A/B test deployment, and has shipped a dozen production models at scale, although she has only a master's degree and limited research publications. Our existing models were built by our research team and just need to ship. The community garden expanded with two new raised beds for winter vegetables.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "shipping existing models reliably into production within the next two quarters",
+    "option_a_facts": {
+      "research_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "theoretical_depth": {
+        "value": "deep",
+        "polarity": "supporting"
+      },
+      "publications": {
+        "value": "strong",
+        "polarity": "supporting"
+      },
+      "production_experience": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "deployment_focus": {
+        "value": "research-focused",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "production_experience": {
+        "value": 12,
+        "polarity": "supporting"
+      },
+      "mlops_experience": {
+        "value": "deep",
+        "polarity": "supporting"
+      },
+      "model_serving_infrastructure": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "research_publications": {
+        "value": "limited",
+        "polarity": "opposing"
+      },
+      "education": {
+        "value": "master's degree",
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "research_background",
+        "support": {
+          "research_experience": true,
+          "theoretical_depth": "deep"
+        },
+        "reasoning": "Candidate Alpha's research experience and theoretical depth demonstrate a strong foundation in research, indicating they can effectively adapt existing models to production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.48022598870056493,
+        "score": 0.40819209039548016
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "publication_record",
+        "support": {
+          "publications": "strong"
+        },
+        "reasoning": "Candidate Alpha's strong publication record suggests they have a track record of producing high-quality work, which can contribute to the reliability of shipping existing models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 0.4411764705882353,
+        "score": 0.33088235294117646
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "production_experience": 12
+        },
+        "reasoning": "Candidate Beta's 12 years of production experience demonstrates a strong track record of shipping models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5337078651685394,
+        "score": 0.5070224719101124
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "mlops_capabilities",
+        "support": {
+          "mlops_experience": "deep"
+        },
+        "reasoning": "Candidate Beta's deep experience with MLOps indicates a high level of proficiency in deploying and managing machine learning models.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.41379310344827586,
+        "score": 0.2482758620689655
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "model_serving",
+        "support": {
+          "model_serving_infrastructure": true
+        },
+        "reasoning": "Candidate Beta's existing model serving infrastructure is a key enabler for reliable model deployment into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.9,
+        "survival_factor": 0.5202312138728324,
+        "score": 0.46820809248554923
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "research_experience",
+        "support": {
+          "research_publications": "limited"
+        },
+        "reasoning": "Limited research publications suggest that Candidate Beta may not have the necessary experience in developing and refining models, which could impact its ability to ship reliable models into production within the next two quarters.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "expertise",
+        "support": {
+          "education": "master's degree"
+        },
+        "reasoning": "A master's degree may not be sufficient to guarantee the necessary expertise in model deployment and production environments, which is critical for shipping existing models reliably into production within the next two quarters.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "production_experience",
+        "support": {
+          "production_experience": false
+        },
+        "reasoning": "The fact production_experience=false indicates a lack of direct experience in shipping models to production, which undermines confidence in Candidate Alpha's ability to meet the decision criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_focus",
+        "support": {
+          "deployment_focus": "research-focused"
+        },
+        "reasoning": "The fact deployment_focus='research-focused' suggests that Candidate Alpha's primary focus is on research rather than deployment, which may hinder its ability to prioritize and execute on shipping models to production within the next two quarters.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.73,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "research_background",
+        "support": {
+          "research_experience": true,
+          "theoretical_depth": "deep"
+        },
+        "reasoning": "Candidate Alpha's research experience and theoretical depth demonstrate a strong foundation in research, indicating they can effectively adapt existing models to production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.48022598870056493,
+        "score": 0.40819209039548016
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "publication_record",
+        "support": {
+          "publications": "strong"
+        },
+        "reasoning": "Candidate Alpha's strong publication record suggests they have a track record of producing high-quality work, which can contribute to the reliability of shipping existing models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 0.4411764705882353,
+        "score": 0.33088235294117646
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "production_experience": 12
+        },
+        "reasoning": "Candidate Beta's 12 years of production experience demonstrates a strong track record of shipping models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5337078651685394,
+        "score": 0.5070224719101124
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "mlops_capabilities",
+        "support": {
+          "mlops_experience": "deep"
+        },
+        "reasoning": "Candidate Beta's deep experience with MLOps indicates a high level of proficiency in deploying and managing machine learning models.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.41379310344827586,
+        "score": 0.2482758620689655
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "model_serving",
+        "support": {
+          "model_serving_infrastructure": true
+        },
+        "reasoning": "Candidate Beta's existing model serving infrastructure is a key enabler for reliable model deployment into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.9,
+        "survival_factor": 0.5202312138728324,
+        "score": 0.46820809248554923
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (research_background, rel=0.85) preferred over ARG_B_002 (mlops_capabilities, rel=0.60) on criterion 'shipping existing models reliably into production within the next two quarters'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.75,
+        "label": "ARG_A_002 (publication_record, rel=0.75) preferred over ARG_B_002 (mlops_capabilities, rel=0.60) on criterion 'shipping existing models reliably into production within the next two quarters'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_001 (production_readiness, rel=0.95) preferred over ARG_A_002 (publication_record, rel=0.75) on criterion 'shipping existing models reliably into production within the next two quarters'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_003",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.9,
+        "label": "ARG_B_003 (model_serving, rel=0.90) preferred over ARG_A_002 (publication_record, rel=0.75) on criterion 'shipping existing models reliably into production within the next two quarters'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (research_experience, rel=0.83) targets ARG_B_001 (production_readiness, rel=0.95) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (research_experience, rel=0.83) targets ARG_B_002 (mlops_capabilities, rel=0.60) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (research_experience, rel=0.83) targets ARG_B_003 (model_serving, rel=0.90) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_002 (expertise, rel=0.67) targets ARG_B_001 (production_readiness, rel=0.95) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_002 (expertise, rel=0.67) targets ARG_B_002 (mlops_capabilities, rel=0.60) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_002 (expertise, rel=0.67) targets ARG_B_003 (model_serving, rel=0.90) of OPTION_B"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (production_experience, rel=0.92) targets ARG_A_001 (research_background, rel=0.85) of OPTION_A"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (production_experience, rel=0.92) targets ARG_A_002 (publication_record, rel=0.75) of OPTION_A"
+      },
+      {
+        "id": "ATK_013",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.73,
+        "label": "OPP_A_002 (deployment_focus, rel=0.73) targets ARG_A_001 (research_background, rel=0.85) of OPTION_A"
+      },
+      {
+        "id": "ATK_014",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.73,
+        "label": "OPP_A_002 (deployment_focus, rel=0.73) targets ARG_A_002 (publication_record, rel=0.75) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "research_experience",
+        "support": {
+          "research_publications": "limited"
+        },
+        "reasoning": "Limited research publications suggest that Candidate Beta may not have the necessary experience in developing and refining models, which could impact its ability to ship reliable models into production within the next two quarters.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "expertise",
+        "support": {
+          "education": "master's degree"
+        },
+        "reasoning": "A master's degree may not be sufficient to guarantee the necessary expertise in model deployment and production environments, which is critical for shipping existing models reliably into production within the next two quarters.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "production_experience",
+        "support": {
+          "production_experience": false
+        },
+        "reasoning": "The fact production_experience=false indicates a lack of direct experience in shipping models to production, which undermines confidence in Candidate Alpha's ability to meet the decision criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "deployment_focus",
+        "support": {
+          "deployment_focus": "research-focused"
+        },
+        "reasoning": "The fact deployment_focus='research-focused' suggests that Candidate Alpha's primary focus is on research rather than deployment, which may hinder its ability to prioritize and execute on shipping models to production within the next two quarters.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.73,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_003",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "research_background",
+        "support": {
+          "research_experience": true,
+          "theoretical_depth": "deep"
+        },
+        "reasoning": "Candidate Alpha's research experience and theoretical depth demonstrate a strong foundation in research, indicating they can effectively adapt existing models to production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.48022598870056493,
+        "score": 0.40819209039548016
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "publication_record",
+        "support": {
+          "publications": "strong"
+        },
+        "reasoning": "Candidate Alpha's strong publication record suggests they have a track record of producing high-quality work, which can contribute to the reliability of shipping existing models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 0.4411764705882353,
+        "score": 0.33088235294117646
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "production_experience": 12
+        },
+        "reasoning": "Candidate Beta's 12 years of production experience demonstrates a strong track record of shipping models into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5337078651685394,
+        "score": 0.5070224719101124
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "mlops_capabilities",
+        "support": {
+          "mlops_experience": "deep"
+        },
+        "reasoning": "Candidate Beta's deep experience with MLOps indicates a high level of proficiency in deploying and managing machine learning models.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.41379310344827586,
+        "score": 0.2482758620689655
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "model_serving",
+        "support": {
+          "model_serving_infrastructure": true
+        },
+        "reasoning": "Candidate Beta's existing model serving infrastructure is a key enabler for reliable model deployment into production.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.9,
+        "survival_factor": 0.5202312138728324,
+        "score": 0.46820809248554923
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Candidate Beta",
+    "justification": "Based on the decision criterion of shipping existing models reliably into production within the next two quarters, I recommend Candidate Beta. The strongest reason for this recommendation is Candidate Beta's extensive production experience, which demonstrates a strong track record of shipping models into production. This is a key enabler for reliable model deployment into production.\n\nWhile Candidate Alpha has a strong research background and publication record, which can contribute to the reliability of shipping existing models into production, Candidate Beta's existing model serving infrastructure and deep experience with MLOps capabilities provide a significant advantage. It's worth noting that Candidate Alpha's research-focused background may hinder its ability to prioritize and execute on shipping models to production within the next two quarters.\n\nThis is a clear win for Candidate Beta, with a strong advantage in production experience and MLOps capabilities.",
+    "option_a_total_score": 0.7390744433366566,
+    "option_b_total_score": 1.2235064264646272
+  },
+  "metadata": {
+    "input_tokens": 7434,
+    "output_tokens": 1740,
+    "total_tokens": 9174,
+    "llm_calls": 9
+  }
+}

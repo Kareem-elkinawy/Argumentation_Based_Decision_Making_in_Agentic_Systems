@@ -1,0 +1,263 @@
+{
+  "case_id": "OPS_005",
+  "perturbation": "distractor",
+  "case_definition": {
+    "case_id": "OPS_005",
+    "domain": "operations",
+    "difficulty": "borderline",
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Lease",
+    "rationale": "On 3-year TCO: lease 36k fixed vs buy 39k expected, plus buy carries surprise-repair exposure and a 12k upfront cash-flow hit. Lease wins by ~3k plus risk transfer. Borderline because the gap is small and operational preferences (asset ownership, depreciation) could plausibly justify buying.",
+    "expected_criterion": "total cost of ownership over three years",
+    "expected_key_facts_a": [
+      "monthly_lease_fee",
+      "service_included",
+      "three_year_total",
+      "no_repair_surprises"
+    ],
+    "expected_key_facts_b": [
+      "upfront_cost",
+      "annual_consumables",
+      "annual_service_estimate",
+      "three_year_total",
+      "surprise_repair_exposure",
+      "cash_flow_strain"
+    ]
+  },
+  "perturbed_input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The lobby ficus tree was repotted and relocated to receive more natural light. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. A monthly trivia evening starts next quarter, hosted in the main lounge. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow. The hallway benches received new cushions in a soft navy blue fabric.",
+  "result": {
+    "input_text": "Our 80-person office must decide between leasing enterprise printer-copier units or buying mid-tier multifunction printers outright. The lobby ficus tree was repotted and relocated to receive more natural light. The primary concern is total cost of ownership over three years. Leasing includes service contracts, toner, parts, and unlimited service calls at 1,000 USD per month for three units totaling 36,000 USD over three years with no exposure to repair surprises. A monthly trivia evening starts next quarter, hosted in the main lounge. Buying three mid-tier units costs 12,000 USD upfront, with estimated annual toner and parts of 5,000 USD per year totaling 15,000 USD across three years, plus an estimated 4,000 USD per year in service calls based on industry averages totaling 12,000 USD across three years, summing to 39,000 USD expected with additional exposure to surprise repair costs not included in those averages. Buying also requires the 12,000 USD up front, which strains our quarterly cash flow. The hallway benches received new cushions in a soft navy blue fabric.",
+    "case_id": "CASE_001",
+    "option_a_label": "Leasing",
+    "option_b_label": "Buying",
+    "decision_criterion": "total cost of ownership over three years",
+    "option_a_facts": {
+      "service_contract_cost": {
+        "value": 36000,
+        "polarity": "supporting"
+      },
+      "exposure_to_repair_surprises": {
+        "value": false,
+        "polarity": "supporting"
+      },
+      "toner_and_parts_cost": {
+        "value": 0,
+        "polarity": "supporting"
+      },
+      "service_calls_included": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "upfront_cost": {
+        "value": 12000,
+        "polarity": "opposing"
+      },
+      "toner_and_parts_cost": {
+        "value": 45000,
+        "polarity": "opposing"
+      },
+      "service_calls_cost": {
+        "value": 12000,
+        "polarity": "opposing"
+      },
+      "exposure_to_repair_surprises": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "total_cost",
+        "support": {
+          "service_contract_cost": 36000,
+          "toner_and_parts_cost": 0
+        },
+        "reasoning": "Leasing reduces the total cost of ownership over three years due to lower service contract costs and toner and parts costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "predictability",
+        "support": {
+          "service_calls_included": true,
+          "exposure_to_repair_surprises": false
+        },
+        "reasoning": "With service calls included and no exposure to repair surprises, leasing provides predictable maintenance costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "The high upfront cost of Buying contributes to its overall total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "predictability",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "The exposure to repair surprises in Buying makes its total cost of ownership over three years less predictable.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "total_cost",
+        "support": {
+          "service_contract_cost": 36000,
+          "toner_and_parts_cost": 0
+        },
+        "reasoning": "Leasing reduces the total cost of ownership over three years due to lower service contract costs and toner and parts costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "predictability",
+        "support": {
+          "service_calls_included": true,
+          "exposure_to_repair_surprises": false
+        },
+        "reasoning": "With service calls included and no exposure to repair surprises, leasing provides predictable maintenance costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "total_cost",
+        "support": {
+          "upfront_cost": 12000
+        },
+        "reasoning": "The high upfront cost of Buying contributes to its overall total cost of ownership over three years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "predictability",
+        "support": {
+          "exposure_to_repair_surprises": true
+        },
+        "reasoning": "The exposure to repair surprises in Buying makes its total cost of ownership over three years less predictable.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.68,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "total_cost",
+        "support": {
+          "service_contract_cost": 36000,
+          "toner_and_parts_cost": 0
+        },
+        "reasoning": "Leasing reduces the total cost of ownership over three years due to lower service contract costs and toner and parts costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "predictability",
+        "support": {
+          "service_calls_included": true,
+          "exposure_to_repair_surprises": false
+        },
+        "reasoning": "With service calls included and no exposure to repair surprises, leasing provides predictable maintenance costs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.75
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Leasing",
+    "justification": "Based on the decision criterion of total cost of ownership over three years, I recommend leasing as the best option. The strongest reason for this recommendation is that leasing reduces the total cost of ownership over three years due to lower service contract costs and toner and parts costs. While buying does have some drawbacks, such as a high upfront cost and unpredictable maintenance costs, leasing's advantages make it the more cost-effective choice. This is a clear win for leasing, with a significant advantage in terms of total cost of ownership.",
+    "option_a_total_score": 1.67,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 5088,
+    "output_tokens": 918,
+    "total_tokens": 6006,
+    "llm_calls": 7
+  }
+}

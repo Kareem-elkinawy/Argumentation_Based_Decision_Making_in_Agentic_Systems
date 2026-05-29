@@ -1,0 +1,284 @@
+{
+  "case_id": "TECH_002",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "TECH_002",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The primary concern is time-to-deploy a working production stack within a six-month project window. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our team has used before. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stack, and our DevOps team estimates 8 to 10 months of work before reaching feature parity. The project must reach production within six months to meet a regulatory deadline.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "AWS",
+    "rationale": "AWS is deployable within the 6-month window; self-hosting takes 8-10 months. The regulatory deadline makes the criterion hard.",
+    "expected_criterion": "time-to-deploy a working production stack within six months",
+    "expected_key_facts_a": [
+      "managed_services",
+      "iac_templates",
+      "team_familiarity"
+    ],
+    "expected_key_facts_b": [
+      "hardware_procurement_required",
+      "kubernetes_setup_required",
+      "estimated_months",
+      "observability_setup_required"
+    ]
+  },
+  "perturbed_input_text": "We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The primary CONCERN is time-to-deploy a working production STACK within a six-month project window. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our TeAM has used before. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stcak, AND our DevOps team ESTIMATES 8 to 10 months of work BEFORE reaching feautre parity. tHE project MUST reach production within six months to meet a regulatory deadline.",
+  "result": {
+    "input_text": "We must pick between AWS managed services and a self-hosted Kubernetes cluster on bare-metal servers for our new platform. The primary CONCERN is time-to-deploy a working production STACK within a six-month project window. AWS provides managed databases, load balancers, queues, and authentication out of the box with infrastructure-as-code templates our TeAM has used before. Self-hosting requires us to procure hardware, install and configure the Kubernetes control plane, set up our own observability and security stcak, AND our DevOps team ESTIMATES 8 to 10 months of work BEFORE reaching feautre parity. tHE project MUST reach production within six months to meet a regulatory deadline.",
+    "case_id": "CASE_001",
+    "option_a_label": "AWS managed services",
+    "option_b_label": "self-hosted Kubernetes cluster",
+    "decision_criterion": "time-to-deploy a working production STACK within a six-month project window",
+    "option_a_facts": {
+      "managed_databases": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "load_balancers": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "queues": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "authentication": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "infrastructure_as_code": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "procurement_time": {
+        "value": 8,
+        "polarity": "opposing"
+      },
+      "configuration_time": {
+        "value": 10,
+        "polarity": "opposing"
+      },
+      "observability_setup_time": {
+        "value": 10,
+        "polarity": "opposing"
+      },
+      "security_setup_time": {
+        "value": 10,
+        "polarity": "opposing"
+      },
+      "feature_parity_time": {
+        "value": 10,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "infrastructure_setup",
+        "support": {
+          "managed_databases": true,
+          "load_balancers": true,
+          "queues": true
+        },
+        "reasoning": "The availability of managed databases, load balancers, and queues enables rapid infrastructure setup, reducing the time-to-deploy a working production stack.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "configuration_management",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "Infrastructure as code enables efficient configuration management, allowing for faster deployment and reducing the risk of human error.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "security",
+        "support": {
+          "authentication": true
+        },
+        "reasoning": "The presence of authentication services ensures secure access to the production stack, reducing the time spent on security setup and configuration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.76,
+        "survival_factor": 1.0,
+        "score": 0.76
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "deployment_complexity",
+        "support": {
+          "procurement_time": 8
+        },
+        "reasoning": "A procurement time of 8 days indicates a lengthy process that complicates the deployment timeline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "infrastructure_setup",
+        "support": {
+          "managed_databases": true,
+          "load_balancers": true,
+          "queues": true
+        },
+        "reasoning": "The availability of managed databases, load balancers, and queues enables rapid infrastructure setup, reducing the time-to-deploy a working production stack.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "configuration_management",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "Infrastructure as code enables efficient configuration management, allowing for faster deployment and reducing the risk of human error.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "security",
+        "support": {
+          "authentication": true
+        },
+        "reasoning": "The presence of authentication services ensures secure access to the production stack, reducing the time spent on security setup and configuration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.76,
+        "survival_factor": 1.0,
+        "score": 0.76
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "deployment_complexity",
+        "support": {
+          "procurement_time": 8
+        },
+        "reasoning": "A procurement time of 8 days indicates a lengthy process that complicates the deployment timeline.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "infrastructure_setup",
+        "support": {
+          "managed_databases": true,
+          "load_balancers": true,
+          "queues": true
+        },
+        "reasoning": "The availability of managed databases, load balancers, and queues enables rapid infrastructure setup, reducing the time-to-deploy a working production stack.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "configuration_management",
+        "support": {
+          "infrastructure_as_code": true
+        },
+        "reasoning": "Infrastructure as code enables efficient configuration management, allowing for faster deployment and reducing the risk of human error.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.88
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "security",
+        "support": {
+          "authentication": true
+        },
+        "reasoning": "The presence of authentication services ensures secure access to the production stack, reducing the time spent on security setup and configuration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.76,
+        "survival_factor": 1.0,
+        "score": 0.76
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "AWS managed services",
+    "justification": "Based on the decision criterion of deploying a working production stack within a six-month project window, I recommend choosing AWS managed services. The strongest reason for this recommendation is that AWS managed services enable rapid infrastructure setup, thanks to the availability of managed databases, load balancers, and queues. This allows for a faster time-to-deploy a working production stack.\n\nWhile self-hosted Kubernetes cluster does not have any arguments in its favor, it's worth noting that AWS managed services have a potential weakness in terms of deployment complexity, as evidenced by the lengthy procurement time of 8 days. However, this does not seem to be a significant concern given the benefits of using AWS managed services. This is a clear win for AWS managed services.",
+    "option_a_total_score": 2.56,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 5663,
+    "output_tokens": 1475,
+    "total_tokens": 7138,
+    "llm_calls": 8
+  }
+}

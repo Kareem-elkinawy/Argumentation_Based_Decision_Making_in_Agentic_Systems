@@ -25,11 +25,11 @@
   "result": {
     "input_text": "Our logistics startup needs to choose between leasing a fleet from FleetCo or buying from RentMax. The primary concern is total cost over the next five years. FleetCo offers a fixed monthly lease of 80,000 USD with full maintenance included and replacement vehicles on demand. RentMax requires an upfront purchase of 6 million USD, with maintenance costs averaging 200,000 USD per year and vehicles depreciating to roughly 20 percent of value by year five. Our company has limited working capital and cannot easily absorb a six-million-dollar upfront expense.",
     "case_id": "CASE_001",
-    "option_a_label": "lease from FleetCo",
-    "option_b_label": "buy from RentMax",
+    "option_a_label": "Lease from FleetCo",
+    "option_b_label": "Buy from RentMax",
     "decision_criterion": "total cost over the next five years",
     "option_a_facts": {
-      "monthly_lease": {
+      "lease_cost": {
         "value": 80000,
         "polarity": "supporting"
       },
@@ -37,103 +37,86 @@
         "value": true,
         "polarity": "supporting"
       },
-      "replacement_vehicles_on_demand": {
+      "replacement_vehicles_available": {
         "value": true,
         "polarity": "supporting"
       }
     },
     "option_b_facts": {
-      "upfront_purchase": {
+      "purchase_cost": {
         "value": 6000000,
         "polarity": "opposing"
       },
-      "maintenance_costs": {
+      "maintenance_cost": {
         "value": 200000,
-        "polarity": "supporting"
+        "polarity": "opposing"
       },
       "vehicle_depreciation": {
         "value": 0.2,
-        "polarity": "supporting"
+        "polarity": "opposing"
       }
     },
     "option_a_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost_control",
         "support": {
-          "monthly_lease": 80000
+          "lease_cost": 80000
         },
-        "reasoning": "The monthly lease of 80000 is a predictable expense.",
+        "reasoning": "The lease cost of 80000 is a fixed upfront expense, which can be budgeted for and helps control costs over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.41614906832298143,
-        "score": 0.27881987577639755
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "cost_savings",
-        "support": {
-          "maintenance_included": true
-        },
-        "reasoning": "Maintenance is included, reducing costs over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3037037037037037,
-        "score": 0.12451851851851851
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "flexibility",
-        "support": {
-          "replacement_vehicles_on_demand": true
-        },
-        "reasoning": "Replacement vehicles can be obtained on demand, allowing for flexibility in fleet management.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.18,
-        "survival_factor": 0.16071428571428573,
-        "score": 0.0
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
       }
     ],
-    "option_b_arguments": [
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "long_term_cost",
-        "support": {
-          "maintenance_costs": 200000,
-          "vehicle_depreciation": 0.2
-        },
-        "reasoning": "The low vehicle depreciation rate and moderate maintenance costs indicate a lower total cost over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.94,
-        "survival_factor": 0.5251396648044693,
-        "score": 0.49363128491620106
-      }
-    ],
+    "option_b_arguments": [],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "total_cost_five_years",
+        "dimension": "initial_outlay",
         "support": {
-          "upfront_purchase": 6000000
+          "purchase_cost": 6000000
         },
-        "reasoning": "The upfront purchase cost of 6,000,000 directly contributes to the total cost over the next five years, making it a significant factor in the overall expense.",
+        "reasoning": "The high purchase cost of 6 million dollars is a significant upfront expense that contributes to the total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ongoing_expenses",
+        "support": {
+          "maintenance_cost": 200000
+        },
+        "reasoning": "The high maintenance cost of 200 thousand dollars per year is a recurring expense that adds to the total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "long_term_expenses",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The vehicle's depreciation rate of 20% over the next five years means that a significant portion of its initial value will be lost, contributing to the total cost.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -142,222 +125,105 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost_control",
         "support": {
-          "monthly_lease": 80000
+          "lease_cost": 80000
         },
-        "reasoning": "The monthly lease of 80000 is a predictable expense.",
+        "reasoning": "The lease cost of 80000 is a fixed upfront expense, which can be budgeted for and helps control costs over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.41614906832298143,
-        "score": 0.27881987577639755
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "cost_savings",
-        "support": {
-          "maintenance_included": true
-        },
-        "reasoning": "Maintenance is included, reducing costs over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3037037037037037,
-        "score": 0.12451851851851851
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "flexibility",
-        "support": {
-          "replacement_vehicles_on_demand": true
-        },
-        "reasoning": "Replacement vehicles can be obtained on demand, allowing for flexibility in fleet management.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.18,
-        "survival_factor": 0.16071428571428573,
-        "score": 0.0
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "long_term_cost",
-        "support": {
-          "maintenance_costs": 200000,
-          "vehicle_depreciation": 0.2
-        },
-        "reasoning": "The low vehicle depreciation rate and moderate maintenance costs indicate a lower total cost over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.94,
-        "survival_factor": 0.5251396648044693,
-        "score": 0.49363128491620106
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
       }
     ],
-    "all_attacks": [
-      {
-        "id": "ATK_001",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_001",
-        "attack_type": "preference",
-        "strength": 0.94,
-        "label": "ARG_B_001 (long_term_cost, rel=0.94) preferred over ARG_A_001 (predictable_expenses, rel=0.67) on criterion 'total cost over the next five years'"
-      },
-      {
-        "id": "ATK_002",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_002",
-        "attack_type": "preference",
-        "strength": 0.94,
-        "label": "ARG_B_001 (long_term_cost, rel=0.94) preferred over ARG_A_002 (cost_savings, rel=0.41) on criterion 'total cost over the next five years'"
-      },
-      {
-        "id": "ATK_003",
-        "attacker_id": "ARG_B_001",
-        "target_argument_id": "ARG_A_003",
-        "attack_type": "preference",
-        "strength": 0.94,
-        "label": "ARG_B_001 (long_term_cost, rel=0.94) preferred over ARG_A_003 (flexibility, rel=0.18) on criterion 'total cost over the next five years'"
-      },
-      {
-        "id": "ATK_004",
-        "attacker_id": "OPP_B_001",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.85,
-        "label": "OPP_B_001 (total_cost_five_years, rel=0.85) targets ARG_B_001 (long_term_cost, rel=0.94) of OPTION_B"
-      }
-    ],
+    "all_attacks": [],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "total_cost_five_years",
+        "dimension": "initial_outlay",
         "support": {
-          "upfront_purchase": 6000000
+          "purchase_cost": 6000000
         },
-        "reasoning": "The upfront purchase cost of 6,000,000 directly contributes to the total cost over the next five years, making it a significant factor in the overall expense.",
+        "reasoning": "The high purchase cost of 6 million dollars is a significant upfront expense that contributes to the total cost over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.85,
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "ongoing_expenses",
+        "support": {
+          "maintenance_cost": 200000
+        },
+        "reasoning": "The high maintenance cost of 200 thousand dollars per year is a recurring expense that adds to the total cost over the next five years.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "long_term_expenses",
+        "support": {
+          "vehicle_depreciation": 0.2
+        },
+        "reasoning": "The vehicle's depreciation rate of 20% over the next five years means that a significant portion of its initial value will be lost, contributing to the total cost.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
-    "attack_relations": [
-      [
-        "ARG_B_001",
-        "ARG_A_001"
-      ],
-      [
-        "ARG_B_001",
-        "ARG_A_002"
-      ],
-      [
-        "ARG_B_001",
-        "ARG_A_003"
-      ],
-      [
-        "OPP_B_001",
-        "ARG_B_001"
-      ]
-    ],
+    "attack_relations": [],
     "accepted_arguments": [
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "predictable_expenses",
+        "dimension": "cost_control",
         "support": {
-          "monthly_lease": 80000
+          "lease_cost": 80000
         },
-        "reasoning": "The monthly lease of 80000 is a predictable expense.",
+        "reasoning": "The lease cost of 80000 is a fixed upfront expense, which can be budgeted for and helps control costs over the next five years.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.67,
-        "survival_factor": 0.41614906832298143,
-        "score": 0.27881987577639755
-      },
-      {
-        "id": "ARG_A_002",
-        "claim": "OPTION_A",
-        "dimension": "cost_savings",
-        "support": {
-          "maintenance_included": true
-        },
-        "reasoning": "Maintenance is included, reducing costs over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.41,
-        "survival_factor": 0.3037037037037037,
-        "score": 0.12451851851851851
-      },
-      {
-        "id": "ARG_B_001",
-        "claim": "OPTION_B",
-        "dimension": "long_term_cost",
-        "support": {
-          "maintenance_costs": 200000,
-          "vehicle_depreciation": 0.2
-        },
-        "reasoning": "The low vehicle depreciation rate and moderate maintenance costs indicate a lower total cost over the next five years.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.94,
-        "survival_factor": 0.5251396648044693,
-        "score": 0.49363128491620106
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
       }
     ],
-    "defeated_arguments": [
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "flexibility",
-        "support": {
-          "replacement_vehicles_on_demand": true
-        },
-        "reasoning": "Replacement vehicles can be obtained on demand, allowing for flexibility in fleet management.",
-        "status": "defeated",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.18,
-        "survival_factor": 0.16071428571428573,
-        "score": 0.0
-      }
-    ],
+    "defeated_arguments": [],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
-          "ARG_A_001",
-          "ARG_A_002",
-          "ARG_B_001"
+          "ARG_A_001"
         ],
-        "defeated": [
-          "ARG_A_003"
-        ]
+        "defeated": []
       }
     ],
-    "decision": "OPTION_B",
-    "decision_label": "buy from RentMax",
-    "justification": "Based on the decision criterion of total cost over the next five years, I recommend buying from RentMax. The strongest reason for this recommendation is that the low vehicle depreciation rate and moderate maintenance costs indicate a lower total cost over the next five years. While the lease from FleetCo has some advantages, such as predictable expenses and included maintenance, the upfront purchase cost of 6,000,000 is a significant factor in the overall expense, making it a notable weakness of the buy from RentMax option. This was a close call, with the buy from RentMax option ultimately emerging as the better choice.",
-    "option_a_total_score": 0.4033383942949161,
-    "option_b_total_score": 0.49363128491620106
+    "decision": "OPTION_A",
+    "decision_label": "Lease from FleetCo",
+    "justification": "Based on the decision criterion of total cost over the next five years, I recommend leasing from FleetCo. The strongest reason for this recommendation is that the lease cost is a fixed upfront expense, which can be budgeted for and helps control costs over the next five years. While buying from RentMax had some notable weaknesses, including a high purchase cost and significant ongoing expenses, the lease option from FleetCo is the more cost-effective choice. This decision is a clear win for leasing from FleetCo.",
+    "option_a_total_score": 0.85,
+    "option_b_total_score": 0
   },
   "metadata": {
-    "input_tokens": 4797,
-    "output_tokens": 839,
-    "total_tokens": 5636,
+    "input_tokens": 5000,
+    "output_tokens": 851,
+    "total_tokens": 5851,
     "llm_calls": 7
   }
 }

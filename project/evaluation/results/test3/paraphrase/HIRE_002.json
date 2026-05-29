@@ -1,0 +1,453 @@
+{
+  "case_id": "HIRE_002",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "HIRE_002",
+    "domain": "hiring",
+    "difficulty": "clear",
+    "input_text": "We are hiring a junior developer for our product team. The primary concern is ability to ship working features in the first 90 days. Candidate Alpha is a bootcamp graduate with a public portfolio of six shipped side projects on GitHub, two with real users, and contributes weekly to an open-source project. Candidate Beta holds a strong CS degree from a respected university with high marks in algorithms and theory but has no shipped projects, no public code, and self-describes as more interested in research than product work. Both candidates have similar communication scores from screening.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Bootcamp graduate",
+    "rationale": "Shipping in 90 days favors the candidate who has demonstrably shipped (Alpha) over the one with theory but no ship record (Beta). Clear.",
+    "expected_criterion": "ability to ship working features in the first 90 days",
+    "expected_key_facts_a": [
+      "bootcamp_background",
+      "public_portfolio",
+      "projects_with_users",
+      "open_source_contributions"
+    ],
+    "expected_key_facts_b": [
+      "cs_degree",
+      "algorithm_strength",
+      "no_shipped_projects",
+      "research_orientation"
+    ]
+  },
+  "perturbed_input_text": "We are hiring a junior developer for our product team. Getting working features shipped in the first 90 days is the top priority. Candidate Alpha is a bootcamp graduate who has published six completed side projects on GitHub — two of them with real users — and contributes to open-source weekly. Candidate Beta earned a strong CS degree from a reputable university with top marks in algorithms and theory but has no shipped projects, no public code, and describes themselves as more interested in research than in building products. Both candidates scored similarly in communication screening.",
+  "result": {
+    "input_text": "We are hiring a junior developer for our product team. Getting working features shipped in the first 90 days is the top priority. Candidate Alpha is a bootcamp graduate who has published six completed side projects on GitHub — two of them with real users — and contributes to open-source weekly. Candidate Beta earned a strong CS degree from a reputable university with top marks in algorithms and theory but has no shipped projects, no public code, and describes themselves as more interested in research than in building products. Both candidates scored similarly in communication screening.",
+    "case_id": "CASE_001",
+    "option_a_label": "Candidate Alpha",
+    "option_b_label": "Candidate Beta",
+    "decision_criterion": "shipping working features in the first 90 days",
+    "option_a_facts": {
+      "github_projects": {
+        "value": 6,
+        "polarity": "supporting"
+      },
+      "user_engagement": {
+        "value": 2,
+        "polarity": "supporting"
+      },
+      "open_source_contributions": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "communication_skills": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "education_background": {
+        "value": "strong CS degree from reputable university",
+        "polarity": "supporting"
+      },
+      "academic_performance": {
+        "value": "top marks in algorithms and theory",
+        "polarity": "supporting"
+      },
+      "communication_skills": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "research_interests": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "project_momentum",
+        "support": {
+          "github_projects": 6
+        },
+        "reasoning": "Candidate Alpha has a strong project momentum with 6 GitHub projects, indicating a high likelihood of shipping working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "community_support",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open-source contributions demonstrate a strong connection with the community, which can facilitate the shipping of working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "teamwork",
+        "support": {
+          "communication_skills": true
+        },
+        "reasoning": "Candidate Alpha's excellent communication skills will enable effective collaboration and coordination, crucial for shipping working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_skills",
+        "support": {
+          "education_background": "strong CS degree from reputable university",
+          "academic_performance": "top marks in algorithms and theory"
+        },
+        "reasoning": "Candidate Beta's strong education background and top marks in algorithms and theory demonstrate their technical skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5654761904761905,
+        "score": 0.5372023809523809
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "communication_ability",
+        "support": {
+          "communication_skills": true
+        },
+        "reasoning": "Candidate Beta's ability to communicate effectively is evident from their true communication skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.32,
+        "score": 0.128
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "shipping_priority",
+        "support": {
+          "research_interests": true
+        },
+        "reasoning": "Candidate Beta's research interests being a priority may distract from shipping working features in the first 90 days, as it may divert resources away from timely delivery.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.73,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "project_momentum",
+        "support": {
+          "github_projects": 6
+        },
+        "reasoning": "Candidate Alpha has a strong project momentum with 6 GitHub projects, indicating a high likelihood of shipping working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "community_support",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open-source contributions demonstrate a strong connection with the community, which can facilitate the shipping of working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "teamwork",
+        "support": {
+          "communication_skills": true
+        },
+        "reasoning": "Candidate Alpha's excellent communication skills will enable effective collaboration and coordination, crucial for shipping working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_skills",
+        "support": {
+          "education_background": "strong CS degree from reputable university",
+          "academic_performance": "top marks in algorithms and theory"
+        },
+        "reasoning": "Candidate Beta's strong education background and top marks in algorithms and theory demonstrate their technical skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5654761904761905,
+        "score": 0.5372023809523809
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "communication_ability",
+        "support": {
+          "communication_skills": true
+        },
+        "reasoning": "Candidate Beta's ability to communicate effectively is evident from their true communication skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.32,
+        "score": 0.128
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (project_momentum, rel=0.85) preferred over ARG_B_002 (communication_ability, rel=0.40) on criterion 'shipping working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.6,
+        "label": "ARG_A_002 (community_support, rel=0.60) preferred over ARG_B_002 (communication_ability, rel=0.40) on criterion 'shipping working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.8,
+        "label": "ARG_A_003 (teamwork, rel=0.80) preferred over ARG_B_002 (communication_ability, rel=0.40) on criterion 'shipping working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_001 (technical_skills, rel=0.95) preferred over ARG_A_002 (community_support, rel=0.60) on criterion 'shipping working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_B_001 (technical_skills, rel=0.95) preferred over ARG_A_003 (teamwork, rel=0.80) on criterion 'shipping working features in the first 90 days'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.73,
+        "label": "OPP_B_001 (shipping_priority, rel=0.73) targets ARG_B_001 (technical_skills, rel=0.95) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.73,
+        "label": "OPP_B_001 (shipping_priority, rel=0.73) targets ARG_B_002 (communication_ability, rel=0.40) of OPTION_B"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "shipping_priority",
+        "support": {
+          "research_interests": true
+        },
+        "reasoning": "Candidate Beta's research interests being a priority may distract from shipping working features in the first 90 days, as it may divert resources away from timely delivery.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.73,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_003"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "project_momentum",
+        "support": {
+          "github_projects": 6
+        },
+        "reasoning": "Candidate Alpha has a strong project momentum with 6 GitHub projects, indicating a high likelihood of shipping working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.85
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "community_support",
+        "support": {
+          "open_source_contributions": true
+        },
+        "reasoning": "Candidate Alpha's open-source contributions demonstrate a strong connection with the community, which can facilitate the shipping of working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_A_003",
+        "claim": "OPTION_A",
+        "dimension": "teamwork",
+        "support": {
+          "communication_skills": true
+        },
+        "reasoning": "Candidate Alpha's excellent communication skills will enable effective collaboration and coordination, crucial for shipping working features in the first 90 days.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "technical_skills",
+        "support": {
+          "education_background": "strong CS degree from reputable university",
+          "academic_performance": "top marks in algorithms and theory"
+        },
+        "reasoning": "Candidate Beta's strong education background and top marks in algorithms and theory demonstrate their technical skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5654761904761905,
+        "score": 0.5372023809523809
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "communication_ability",
+        "support": {
+          "communication_skills": true
+        },
+        "reasoning": "Candidate Beta's ability to communicate effectively is evident from their true communication skills.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.32,
+        "score": 0.128
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_A_003",
+          "ARG_B_001",
+          "ARG_B_002"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "Candidate Alpha",
+    "justification": "Based on the decision criterion of shipping working features in the first 90 days, I recommend Candidate Alpha. The strongest reason for this recommendation is Candidate Alpha's strong project momentum, which is evident from their 6 GitHub projects, indicating a high likelihood of shipping working features in the first 90 days.\n\nWhile Candidate Beta has some notable strengths, including their technical skills and ability to communicate effectively, Candidate Alpha's project momentum is a significant advantage. Notably, Candidate Beta's research interests being a priority may distract from shipping working features in the first 90 days, which could divert resources away from timely delivery.\n\nThis is a clear win for Candidate Alpha, with their strong project momentum giving them a significant edge in meeting the decision criterion.",
+    "option_a_total_score": 1.4479723502304147,
+    "option_b_total_score": 0.6652023809523809
+  },
+  "metadata": {
+    "input_tokens": 5619,
+    "output_tokens": 1219,
+    "total_tokens": 6838,
+    "llm_calls": 7
+  }
+}

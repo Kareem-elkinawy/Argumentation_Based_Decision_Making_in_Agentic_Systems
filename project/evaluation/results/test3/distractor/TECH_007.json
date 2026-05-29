@@ -1,0 +1,451 @@
+{
+  "case_id": "TECH_007",
+  "perturbation": "distractor",
+  "case_definition": {
+    "case_id": "TECH_007",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "We are deciding between building authentication in-house or integrating Auth0 for our new SaaS product. The primary concern is achieving SOC 2 and GDPR compliance before our enterprise launch in three months. Auth0 ships with documented SOC 2 Type II certification, GDPR compliance documentation, and pre-built compliance reports our auditors accept directly. Building in-house would require us to implement password hashing, multi-factor authentication, session management, audit logging, and pass an independent SOC 2 audit which typically takes 6 to 9 months from start to certification. Auth0 pricing at our projected scale is 18,000 USD annually.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Auth0",
+    "rationale": "Criterion is SOC 2 + GDPR compliance in 3 months. Auth0 ships with certifications; in-house audit takes 6-9 months. Decisive.",
+    "expected_criterion": "achieving SOC 2 and GDPR compliance before enterprise launch in three months",
+    "expected_key_facts_a": [
+      "control_over_codebase",
+      "no_annual_license_fee",
+      "audit_duration_months",
+      "implementation_required"
+    ],
+    "expected_key_facts_b": [
+      "soc2_certified",
+      "gdpr_documentation",
+      "auditor_acceptance",
+      "annual_license_cost"
+    ]
+  },
+  "perturbed_input_text": "We are deciding between building authentication in-house or integrating Auth0 for our new SaaS product. A new flower arrangement service delivers fresh blooms to the lobby every Monday. The primary concern is achieving SOC 2 and GDPR compliance before our enterprise launch in three months. Auth0 ships with documented SOC 2 Type II certification, GDPR compliance documentation, and pre-built compliance reports our auditors accept directly. The annual employee chili cookoff will return in the second week of November. Building in-house would require us to implement password hashing, multi-factor authentication, session management, audit logging, and pass an independent SOC 2 audit which typically takes 6 to 9 months from start to certification. Auth0 pricing at our projected scale is 18,000 USD annually. The west wing hallway was repainted in a soft sage green over the weekend.",
+  "result": {
+    "input_text": "We are deciding between building authentication in-house or integrating Auth0 for our new SaaS product. A new flower arrangement service delivers fresh blooms to the lobby every Monday. The primary concern is achieving SOC 2 and GDPR compliance before our enterprise launch in three months. Auth0 ships with documented SOC 2 Type II certification, GDPR compliance documentation, and pre-built compliance reports our auditors accept directly. The annual employee chili cookoff will return in the second week of November. Building in-house would require us to implement password hashing, multi-factor authentication, session management, audit logging, and pass an independent SOC 2 audit which typically takes 6 to 9 months from start to certification. Auth0 pricing at our projected scale is 18,000 USD annually. The west wing hallway was repainted in a soft sage green over the weekend.",
+    "case_id": "CASE_001",
+    "option_a_label": "in-house authentication",
+    "option_b_label": "Auth0 integration",
+    "decision_criterion": "achieving SOC 2 and GDPR compliance",
+    "option_a_facts": {
+      "password_hashing": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "multi_factor_authentication": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "session_management": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "audit_logging": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "independent_soc_2_audit": {
+        "value": 6,
+        "polarity": "opposing"
+      },
+      "independent_soc_2_audit_duration": {
+        "value": 9,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "soc_2_type_ii_certification": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "gdpr_compliance_documentation": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "prebuilt_compliance_reports": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "pricing": {
+        "value": 18000,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_controls",
+        "support": {
+          "password_hashing": true,
+          "multi_factor_authentication": true,
+          "session_management": true,
+          "audit_logging": true
+        },
+        "reasoning": "Implementing password hashing, multi-factor authentication, session management, and audit logging demonstrates a commitment to robust security controls, essential for achieving SOC 2 and GDPR compliance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.510752688172043,
+        "score": 0.4852150537634408
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "soc_2_compliance",
+        "support": {
+          "soc_2_type_ii_certification": true
+        },
+        "reasoning": "Auth0's SOC 2 Type II certification ensures our systems meet rigorous security standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "gdpr_compliance",
+        "support": {
+          "gdpr_compliance_documentation": true
+        },
+        "reasoning": "Auth0 provides GDPR compliance documentation, ensuring we meet regulatory requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "compliance_reporting",
+        "support": {
+          "prebuilt_compliance_reports": true
+        },
+        "reasoning": "Auth0's prebuilt compliance reports simplify our reporting obligations, reducing administrative burden.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "pricing": 18000
+        },
+        "reasoning": "The high pricing of Auth0 integration may limit its adoption and hinder compliance efforts due to budget constraints.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_effort",
+        "support": {
+          "independent_soc_2_audit_duration": 9
+        },
+        "reasoning": "A prolonged audit duration indicates increased effort required for SOC 2 compliance, which may compromise timely completion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_controls",
+        "support": {
+          "password_hashing": true,
+          "multi_factor_authentication": true,
+          "session_management": true,
+          "audit_logging": true
+        },
+        "reasoning": "Implementing password hashing, multi-factor authentication, session management, and audit logging demonstrates a commitment to robust security controls, essential for achieving SOC 2 and GDPR compliance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.510752688172043,
+        "score": 0.4852150537634408
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "soc_2_compliance",
+        "support": {
+          "soc_2_type_ii_certification": true
+        },
+        "reasoning": "Auth0's SOC 2 Type II certification ensures our systems meet rigorous security standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "gdpr_compliance",
+        "support": {
+          "gdpr_compliance_documentation": true
+        },
+        "reasoning": "Auth0 provides GDPR compliance documentation, ensuring we meet regulatory requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "compliance_reporting",
+        "support": {
+          "prebuilt_compliance_reports": true
+        },
+        "reasoning": "Auth0's prebuilt compliance reports simplify our reporting obligations, reducing administrative burden.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (compliance_controls, rel=0.95) preferred over ARG_B_001 (soc_2_compliance, rel=0.80) on criterion 'achieving SOC 2 and GDPR compliance'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (compliance_controls, rel=0.95) preferred over ARG_B_002 (gdpr_compliance, rel=0.80) on criterion 'achieving SOC 2 and GDPR compliance'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (compliance_controls, rel=0.95) preferred over ARG_B_003 (compliance_reporting, rel=0.60) on criterion 'achieving SOC 2 and GDPR compliance'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.83) targets ARG_B_001 (soc_2_compliance, rel=0.80) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.83) targets ARG_B_002 (gdpr_compliance, rel=0.80) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (cost_effectiveness, rel=0.83) targets ARG_B_003 (compliance_reporting, rel=0.60) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.91,
+        "label": "OPP_A_001 (compliance_effort, rel=0.91) targets ARG_A_001 (compliance_controls, rel=0.95) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "pricing": 18000
+        },
+        "reasoning": "The high pricing of Auth0 integration may limit its adoption and hinder compliance efforts due to budget constraints.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_effort",
+        "support": {
+          "independent_soc_2_audit_duration": 9
+        },
+        "reasoning": "A prolonged audit duration indicates increased effort required for SOC 2 compliance, which may compromise timely completion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "compliance_controls",
+        "support": {
+          "password_hashing": true,
+          "multi_factor_authentication": true,
+          "session_management": true,
+          "audit_logging": true
+        },
+        "reasoning": "Implementing password hashing, multi-factor authentication, session management, and audit logging demonstrates a commitment to robust security controls, essential for achieving SOC 2 and GDPR compliance.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.510752688172043,
+        "score": 0.4852150537634408
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "soc_2_compliance",
+        "support": {
+          "soc_2_type_ii_certification": true
+        },
+        "reasoning": "Auth0's SOC 2 Type II certification ensures our systems meet rigorous security standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "gdpr_compliance",
+        "support": {
+          "gdpr_compliance_documentation": true
+        },
+        "reasoning": "Auth0 provides GDPR compliance documentation, ensuring we meet regulatory requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "compliance_reporting",
+        "support": {
+          "prebuilt_compliance_reports": true
+        },
+        "reasoning": "Auth0's prebuilt compliance reports simplify our reporting obligations, reducing administrative burden.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Auth0 integration",
+    "justification": "Based on the decision criterion of achieving SOC 2 and GDPR compliance, I recommend choosing Auth0 integration. The strongest reason for this recommendation is that Auth0's SOC 2 Type II certification ensures our systems meet rigorous security standards, providing a robust foundation for compliance. \n\nWhile in-house authentication has its own merits, including a demonstrated commitment to robust security controls, Auth0 integration's prebuilt compliance reports simplify our reporting obligations, reducing administrative burden. However, it's worth noting that Auth0 integration may be limited by its high pricing, which could hinder adoption and compliance efforts due to budget constraints.\n\nThis is a clear win for Auth0 integration, as its advantages in compliance and reporting far outweigh the potential drawbacks.",
+    "option_a_total_score": 0.4852150537634408,
+    "option_b_total_score": 0.9636866359447006
+  },
+  "metadata": {
+    "input_tokens": 7025,
+    "output_tokens": 1302,
+    "total_tokens": 8327,
+    "llm_calls": 10
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "case_id": "TECH_008",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "TECH_008",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "Our four-person mobile team must choose between building native iOS and Android apps separately or using React Native for cross-platform development. The primary concern is development speed to ship feature parity across both platforms with our current team size. Native development means maintaining two codebases with separate iOS and Android engineers and prior projects of comparable scope have taken our team roughly 8 months. React Native allows our existing JavaScript engineers to ship a single codebase to both platforms, similar projects have launched in roughly 4 months with the same headcount, and the app's interactions are standard list-and-form patterns with no platform-specific animations required. Native performance edges are not relevant for our use case.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "React Native",
+    "rationale": "Development speed with 4-person team: 4 months vs 8 months. Native performance is irrelevant for standard UI patterns. Clear.",
+    "expected_criterion": "development speed to ship feature parity with current team size",
+    "expected_key_facts_a": [
+      "two_codebases",
+      "separate_engineers_required",
+      "estimated_months"
+    ],
+    "expected_key_facts_b": [
+      "single_codebase",
+      "existing_javascript_engineers",
+      "estimated_months",
+      "ui_pattern_fit"
+    ]
+  },
+  "perturbed_input_text": "Our four-person mobile team must choose between building separate native iOS and Android apps or using React Native for cross-platform development. The key concern is shipping feature parity on both platforms as quickly as possible with our current team. Native development means two independent codebases with separate iOS and Android engineers, and prior comparable projects took our team around 8 months. React Native lets our existing JavaScript engineers ship a single codebase to both platforms — similar projects at the same headcount have launched in approximately 4 months — and the app's interactions are standard list-and-form patterns with no platform-specific animations needed. Native performance advantages are not relevant for our use case.",
+  "result": {
+    "input_text": "Our four-person mobile team must choose between building separate native iOS and Android apps or using React Native for cross-platform development. The key concern is shipping feature parity on both platforms as quickly as possible with our current team. Native development means two independent codebases with separate iOS and Android engineers, and prior comparable projects took our team around 8 months. React Native lets our existing JavaScript engineers ship a single codebase to both platforms — similar projects at the same headcount have launched in approximately 4 months — and the app's interactions are standard list-and-form patterns with no platform-specific animations needed. Native performance advantages are not relevant for our use case.",
+    "case_id": "CASE_001",
+    "option_a_label": "Native iOS and Android apps",
+    "option_b_label": "React Native",
+    "decision_criterion": "shipping feature parity on both platforms as quickly as possible",
+    "option_a_facts": {
+      "codebases": {
+        "value": 2,
+        "polarity": "opposing"
+      },
+      "engineers_required": {
+        "value": "separate iOS and Android engineers",
+        "polarity": "opposing"
+      },
+      "project_duration": {
+        "value": 8,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "codebases": {
+        "value": 1,
+        "polarity": "supporting"
+      },
+      "engineers_required": {
+        "value": "existing JavaScript engineers",
+        "polarity": "supporting"
+      },
+      "project_duration": {
+        "value": 4,
+        "polarity": "supporting"
+      },
+      "interactions": {
+        "value": "standard list-and-form patterns",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 1
+        },
+        "reasoning": "With a single codebase, React Native enables faster development and deployment, allowing for shipping feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "skill_pool",
+        "support": {
+          "engineers_required": "existing JavaScript engineers"
+        },
+        "reasoning": "React Native leverages existing JavaScript engineers, reducing the need for specialized training or hiring new talent.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "time_to_market",
+        "support": {
+          "project_duration": 4
+        },
+        "reasoning": "React Native's project duration of 4 months enables shipping feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "user_experience",
+        "support": {
+          "interactions": "standard list-and-form patterns"
+        },
+        "reasoning": "React Native supports standard list-and-form patterns, ensuring a consistent user experience across both platforms.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.4
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "development_complexity",
+        "support": {
+          "codebases": 2
+        },
+        "reasoning": "Having multiple codebases increases the complexity of development, making it harder to achieve feature parity on both platforms quickly.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "resource_allocation",
+        "support": {
+          "engineers_required": "separate iOS and Android engineers"
+        },
+        "reasoning": "Requiring separate engineers for iOS and Android increases resource allocation challenges, hindering the ability to ship features quickly on both platforms.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "time_to_market",
+        "support": {
+          "project_duration": 8
+        },
+        "reasoning": "A project duration of 8 months indicates a significant time-to-market disadvantage, making it harder to achieve feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 1
+        },
+        "reasoning": "With a single codebase, React Native enables faster development and deployment, allowing for shipping feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "skill_pool",
+        "support": {
+          "engineers_required": "existing JavaScript engineers"
+        },
+        "reasoning": "React Native leverages existing JavaScript engineers, reducing the need for specialized training or hiring new talent.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "time_to_market",
+        "support": {
+          "project_duration": 4
+        },
+        "reasoning": "React Native's project duration of 4 months enables shipping feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "user_experience",
+        "support": {
+          "interactions": "standard list-and-form patterns"
+        },
+        "reasoning": "React Native supports standard list-and-form patterns, ensuring a consistent user experience across both platforms.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.4
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "development_complexity",
+        "support": {
+          "codebases": 2
+        },
+        "reasoning": "Having multiple codebases increases the complexity of development, making it harder to achieve feature parity on both platforms quickly.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "resource_allocation",
+        "support": {
+          "engineers_required": "separate iOS and Android engineers"
+        },
+        "reasoning": "Requiring separate engineers for iOS and Android increases resource allocation challenges, hindering the ability to ship features quickly on both platforms.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "time_to_market",
+        "support": {
+          "project_duration": 8
+        },
+        "reasoning": "A project duration of 8 months indicates a significant time-to-market disadvantage, making it harder to achieve feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.78,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 1
+        },
+        "reasoning": "With a single codebase, React Native enables faster development and deployment, allowing for shipping feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "skill_pool",
+        "support": {
+          "engineers_required": "existing JavaScript engineers"
+        },
+        "reasoning": "React Native leverages existing JavaScript engineers, reducing the need for specialized training or hiring new talent.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "time_to_market",
+        "support": {
+          "project_duration": 4
+        },
+        "reasoning": "React Native's project duration of 4 months enables shipping feature parity on both platforms as quickly as possible.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "user_experience",
+        "support": {
+          "interactions": "standard list-and-form patterns"
+        },
+        "reasoning": "React Native supports standard list-and-form patterns, ensuring a consistent user experience across both platforms.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 1.0,
+        "score": 0.4
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003",
+          "ARG_B_004"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "React Native",
+    "justification": "Based on the decision criterion of shipping feature parity on both platforms as quickly as possible, I recommend choosing React Native. The strongest reason for this choice is that React Native enables faster development and deployment with a single codebase, allowing for shipping feature parity on both platforms as quickly as possible. While the native iOS and Android apps option has some notable weaknesses, such as requiring separate engineers for each platform and potentially increasing development complexity, React Native's ability to leverage existing JavaScript engineers and support a consistent user experience across both platforms makes it a more compelling choice. This decision represents a clear win for React Native.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 2.9
+  },
+  "metadata": {
+    "input_tokens": 5802,
+    "output_tokens": 1341,
+    "total_tokens": 7143,
+    "llm_calls": 8
+  }
+}

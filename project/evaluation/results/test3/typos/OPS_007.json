@@ -1,0 +1,560 @@
+{
+  "case_id": "OPS_007",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "OPS_007",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "Our company must choose between an on-premises data center in our owned building or moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements for our new government client. The colocation facility holds active SOC 2 Type II, ISO 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric access controls, and provides quarterly third-party penetration test reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months and significant capex to reach equivalent certification levels.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Tier-3 colocation",
+    "rationale": "Physical security certification criterion: colocation already has SOC2 + ISO + FedRAMP; on-prem needs 12-18 months and capex. Decisive against the client deadline.",
+    "expected_criterion": "meeting physical security certification requirements",
+    "expected_key_facts_a": [
+      "badge_access",
+      "guard_rounds",
+      "no_third_party_certifications",
+      "certification_timeline_months",
+      "capex_required"
+    ],
+    "expected_key_facts_b": [
+      "soc2_iso_fedramp_certified",
+      "armed_security",
+      "biometric_access",
+      "third_party_pentest_reports"
+    ]
+  },
+  "perturbed_input_text": "Our company must choose between an on-premises DATA CENTER in our oWned building OR moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements FOR our new GOVERNMENT client. The colocation facility holds active SOC 2 Type II, iso 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric accses controls, and provides quarterly third-party penetration TEST reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months AND significant capex to reach EQUIVALENT certification levels.",
+  "result": {
+    "input_text": "Our company must choose between an on-premises DATA CENTER in our oWned building OR moving to a Tier-3 colocation facility. The primary concern is meeting physical security certification requirements FOR our new GOVERNMENT client. The colocation facility holds active SOC 2 Type II, iso 27001, and FedRAMP Moderate certifications, employs 24-7 armed security staff, multi-factor biometric accses controls, and provides quarterly third-party penetration TEST reports we can share with the client. Our on-premises building has standard commercial security including badge access and night-only security guard rounds, no third-party physical security certifications, and our security team estimates 12 to 18 months AND significant capex to reach EQUIVALENT certification levels.",
+    "case_id": "CASE_001",
+    "option_a_label": "on-premises DATA CENTER",
+    "option_b_label": "Tier-3 colocation facility",
+    "decision_criterion": "meeting physical security certification requirements",
+    "option_a_facts": {
+      "third_party_physical_security_certifications": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "security_team_effort_to_reach_equivalent_certification": {
+        "value": 12,
+        "polarity": "opposing"
+      },
+      "security_team_time_to_reach_equivalent_certification": {
+        "value": 18,
+        "polarity": "opposing"
+      },
+      "security_team_capex_to_reach_equivalent_certification": {
+        "value": "significant",
+        "polarity": "opposing"
+      },
+      "security_team_security_standards": {
+        "value": "standard commercial",
+        "polarity": "opposing"
+      },
+      "security_guard_shifts": {
+        "value": "night-only",
+        "polarity": "opposing"
+      },
+      "security_guard_type": {
+        "value": "security guard",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "third_party_physical_security_certifications": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "security_standards": {
+        "value": "SOC 2 Type II, iso 27001, and FedRAMP Moderate",
+        "polarity": "supporting"
+      },
+      "security_staff_type": {
+        "value": "armed security staff",
+        "polarity": "supporting"
+      },
+      "access_controls": {
+        "value": "multi-factor biometric",
+        "polarity": "supporting"
+      },
+      "security_reports": {
+        "value": "quarterly third-party penetration TEST reports",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "physical_security_certifications",
+        "support": {
+          "third_party_physical_security_certifications": true
+        },
+        "reasoning": "The Tier-3 colocation facility has third-party physical security certifications, ensuring compliance with industry standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_standards",
+        "support": {
+          "security_standards": "SOC 2 Type II, iso 27001, and FedRAMP Moderate"
+        },
+        "reasoning": "The facility adheres to rigorous security standards, including SOC 2 Type II, iso 27001, and FedRAMP Moderate, guaranteeing high security levels.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "security_staff",
+        "support": {
+          "security_staff_type": "armed security staff"
+        },
+        "reasoning": "The presence of armed security staff ensures a high level of security and deterrence.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "access_controls": "multi-factor biometric"
+        },
+        "reasoning": "The use of multi-factor biometric access controls provides robust protection against unauthorized access.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "security_reporting",
+        "support": {
+          "security_reports": "quarterly third-party penetration TEST reports"
+        },
+        "reasoning": "Regular quarterly third-party penetration test reports enable continuous security improvement and risk assessment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_certification",
+        "support": {
+          "third_party_physical_security_certifications": false
+        },
+        "reasoning": "The fact third_party_physical_security_certifications=false reveals a lack of adherence to recognized physical security standards, undermining on-premises DATA CENTER's ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "certification_effort",
+        "support": {
+          "security_team_effort_to_reach_equivalent_certification": 12
+        },
+        "reasoning": "The fact security_team_effort_to_reach_equivalent_certification=12 indicates a substantial effort required to meet certification requirements, suggesting on-premises DATA CENTER may struggle to meet the necessary standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.7,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "certification_time",
+        "support": {
+          "security_team_time_to_reach_equivalent_certification": 18
+        },
+        "reasoning": "The fact security_team_time_to_reach_equivalent_certification=18 reveals a significant time constraint, making it challenging for on-premises DATA CENTER to meet the certification requirements within a reasonable timeframe.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_004",
+        "claim": "OPTION_A",
+        "dimension": "certification_cost",
+        "support": {
+          "security_team_capex_to_reach_equivalent_certification": "significant"
+        },
+        "reasoning": "The fact security_team_capex_to_reach_equivalent_certification='significant' indicates a substantial financial burden, which may hinder on-premises DATA CENTER's ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_005",
+        "claim": "OPTION_A",
+        "dimension": "security_standards",
+        "support": {
+          "security_team_security_standards": "standard commercial"
+        },
+        "reasoning": "The fact security_team_security_standards='standard commercial' suggests on-premises DATA CENTER may not adhere to the most stringent security standards, potentially compromising its ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.65,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_006",
+        "claim": "OPTION_A",
+        "dimension": "security_coverage",
+        "support": {
+          "security_guard_shifts": "night-only"
+        },
+        "reasoning": "The fact security_guard_shifts='night-only' indicates limited security coverage, which may not be sufficient to meet the certification requirements for on-premises DATA CENTER.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_007",
+        "claim": "OPTION_A",
+        "dimension": "security_quality",
+        "support": {
+          "security_guard_type": "security guard"
+        },
+        "reasoning": "The fact security_guard_type='security guard' suggests a lower level of security expertise, which may compromise on-premises DATA CENTER's ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.55,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "physical_security_certifications",
+        "support": {
+          "third_party_physical_security_certifications": true
+        },
+        "reasoning": "The Tier-3 colocation facility has third-party physical security certifications, ensuring compliance with industry standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_standards",
+        "support": {
+          "security_standards": "SOC 2 Type II, iso 27001, and FedRAMP Moderate"
+        },
+        "reasoning": "The facility adheres to rigorous security standards, including SOC 2 Type II, iso 27001, and FedRAMP Moderate, guaranteeing high security levels.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "security_staff",
+        "support": {
+          "security_staff_type": "armed security staff"
+        },
+        "reasoning": "The presence of armed security staff ensures a high level of security and deterrence.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "access_controls": "multi-factor biometric"
+        },
+        "reasoning": "The use of multi-factor biometric access controls provides robust protection against unauthorized access.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "security_reporting",
+        "support": {
+          "security_reports": "quarterly third-party penetration TEST reports"
+        },
+        "reasoning": "Regular quarterly third-party penetration test reports enable continuous security improvement and risk assessment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "physical_security_certification",
+        "support": {
+          "third_party_physical_security_certifications": false
+        },
+        "reasoning": "The fact third_party_physical_security_certifications=false reveals a lack of adherence to recognized physical security standards, undermining on-premises DATA CENTER's ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "certification_effort",
+        "support": {
+          "security_team_effort_to_reach_equivalent_certification": 12
+        },
+        "reasoning": "The fact security_team_effort_to_reach_equivalent_certification=12 indicates a substantial effort required to meet certification requirements, suggesting on-premises DATA CENTER may struggle to meet the necessary standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.7,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_003",
+        "claim": "OPTION_A",
+        "dimension": "certification_time",
+        "support": {
+          "security_team_time_to_reach_equivalent_certification": 18
+        },
+        "reasoning": "The fact security_team_time_to_reach_equivalent_certification=18 reveals a significant time constraint, making it challenging for on-premises DATA CENTER to meet the certification requirements within a reasonable timeframe.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_004",
+        "claim": "OPTION_A",
+        "dimension": "certification_cost",
+        "support": {
+          "security_team_capex_to_reach_equivalent_certification": "significant"
+        },
+        "reasoning": "The fact security_team_capex_to_reach_equivalent_certification='significant' indicates a substantial financial burden, which may hinder on-premises DATA CENTER's ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_005",
+        "claim": "OPTION_A",
+        "dimension": "security_standards",
+        "support": {
+          "security_team_security_standards": "standard commercial"
+        },
+        "reasoning": "The fact security_team_security_standards='standard commercial' suggests on-premises DATA CENTER may not adhere to the most stringent security standards, potentially compromising its ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.65,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_006",
+        "claim": "OPTION_A",
+        "dimension": "security_coverage",
+        "support": {
+          "security_guard_shifts": "night-only"
+        },
+        "reasoning": "The fact security_guard_shifts='night-only' indicates limited security coverage, which may not be sufficient to meet the certification requirements for on-premises DATA CENTER.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_007",
+        "claim": "OPTION_A",
+        "dimension": "security_quality",
+        "support": {
+          "security_guard_type": "security guard"
+        },
+        "reasoning": "The fact security_guard_type='security guard' suggests a lower level of security expertise, which may compromise on-premises DATA CENTER's ability to meet certification requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.55,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "physical_security_certifications",
+        "support": {
+          "third_party_physical_security_certifications": true
+        },
+        "reasoning": "The Tier-3 colocation facility has third-party physical security certifications, ensuring compliance with industry standards.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.95
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "security_standards",
+        "support": {
+          "security_standards": "SOC 2 Type II, iso 27001, and FedRAMP Moderate"
+        },
+        "reasoning": "The facility adheres to rigorous security standards, including SOC 2 Type II, iso 27001, and FedRAMP Moderate, guaranteeing high security levels.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "security_staff",
+        "support": {
+          "security_staff_type": "armed security staff"
+        },
+        "reasoning": "The presence of armed security staff ensures a high level of security and deterrence.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "access_control",
+        "support": {
+          "access_controls": "multi-factor biometric"
+        },
+        "reasoning": "The use of multi-factor biometric access controls provides robust protection against unauthorized access.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.8
+      },
+      {
+        "id": "ARG_B_005",
+        "claim": "OPTION_B",
+        "dimension": "security_reporting",
+        "support": {
+          "security_reports": "quarterly third-party penetration TEST reports"
+        },
+        "reasoning": "Regular quarterly third-party penetration test reports enable continuous security improvement and risk assessment.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 1.0,
+        "score": 0.6
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001",
+          "ARG_B_002",
+          "ARG_B_003",
+          "ARG_B_004",
+          "ARG_B_005"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Tier-3 colocation facility",
+    "justification": "Based on the decision criterion of meeting physical security certification requirements, I recommend choosing the Tier-3 colocation facility. The strongest reason for this recommendation is that the Tier-3 colocation facility has third-party physical security certifications, ensuring compliance with industry standards. \n\nWhile the on-premises DATA CENTER does not have any arguments in its favor, it is worth noting that the Tier-3 colocation facility's strongest point is somewhat mitigated by the fact that it requires a significant financial burden to maintain its security standards. This is a notable weakness of the winner, as it may impact the long-term sustainability of its security measures. \n\nThis was a clear win for the Tier-3 colocation facility, with a decisive advantage in terms of meeting physical security certification requirements.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 3.75
+  },
+  "metadata": {
+    "input_tokens": 7063,
+    "output_tokens": 2140,
+    "total_tokens": 9203,
+    "llm_calls": 8
+  }
+}

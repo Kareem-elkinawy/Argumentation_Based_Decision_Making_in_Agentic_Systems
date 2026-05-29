@@ -22,9 +22,9 @@
       "no_safety_stock"
     ]
   },
-  "perturbed_input_text": "Our hardware manufacturer must choose between sourcing components from LocalCo within our country or OverseasCo from a different continent. Several team members participate in an internal book club that meets monthly. The primary concern is supply chain resilience against shipping disruptions. LocalCo delivers within three days by truck, has a contractually guaranteed safety stock of 30 days, and has not missed a delivery in five years. An internal photography club has been hosting monthly exhibitions in the main lobby. OverseasCo offers prices 22 percent lower but ships by ocean freight averaging 35 days transit, has experienced three multi-week delays in the past 18 months due to port congestion, and offers no safety-stock guarantee. Our production line cannot operate without continuous component supply. Quarterly team-building activities have been moved to outdoor venues this year.",
+  "perturbed_input_text": "Our hardware manufacturer must choose between sourcing components from LocalCo within our country or OverseasCo from a different continent. The lobby aquarium was cleaned and restocked with three new tropical fish. The primary concern is supply chain resilience against shipping disruptions. LocalCo delivers within three days by truck, has a contractually guaranteed safety stock of 30 days, and has not missed a delivery in five years. An indoor herb planter was installed in the main kitchen by the wellness committee. OverseasCo offers prices 22 percent lower but ships by ocean freight averaging 35 days transit, has experienced three multi-week delays in the past 18 months due to port congestion, and offers no safety-stock guarantee. Our production line cannot operate without continuous component supply. The annual charity bake sale raised funds for a local animal shelter this year.",
   "result": {
-    "input_text": "Our hardware manufacturer must choose between sourcing components from LocalCo within our country or OverseasCo from a different continent. Several team members participate in an internal book club that meets monthly. The primary concern is supply chain resilience against shipping disruptions. LocalCo delivers within three days by truck, has a contractually guaranteed safety stock of 30 days, and has not missed a delivery in five years. An internal photography club has been hosting monthly exhibitions in the main lobby. OverseasCo offers prices 22 percent lower but ships by ocean freight averaging 35 days transit, has experienced three multi-week delays in the past 18 months due to port congestion, and offers no safety-stock guarantee. Our production line cannot operate without continuous component supply. Quarterly team-building activities have been moved to outdoor venues this year.",
+    "input_text": "Our hardware manufacturer must choose between sourcing components from LocalCo within our country or OverseasCo from a different continent. The lobby aquarium was cleaned and restocked with three new tropical fish. The primary concern is supply chain resilience against shipping disruptions. LocalCo delivers within three days by truck, has a contractually guaranteed safety stock of 30 days, and has not missed a delivery in five years. An indoor herb planter was installed in the main kitchen by the wellness committee. OverseasCo offers prices 22 percent lower but ships by ocean freight averaging 35 days transit, has experienced three multi-week delays in the past 18 months due to port congestion, and offers no safety-stock guarantee. Our production line cannot operate without continuous component supply. The annual charity bake sale raised funds for a local animal shelter this year.",
     "case_id": "CASE_001",
     "option_a_label": "LocalCo",
     "option_b_label": "OverseasCo",
@@ -55,10 +55,6 @@
       "delivery_reliability": {
         "value": false,
         "polarity": "opposing"
-      },
-      "safety_stock_guarantee": {
-        "value": false,
-        "polarity": "opposing"
       }
     },
     "option_a_arguments": [
@@ -69,13 +65,13 @@
         "support": {
           "delivery_time": 3
         },
-        "reasoning": "A delivery time of 3 days indicates a fast shipping process, contributing to supply chain resilience.",
+        "reasoning": "A delivery time of 3 days indicates that LocalCo can quickly respond to shipping disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.21
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
@@ -84,31 +80,47 @@
         "support": {
           "safety_stock": 30
         },
-        "reasoning": "Maintaining a safety stock of 30 units helps mitigate the impact of shipping disruptions.",
+        "reasoning": "Maintaining a safety stock of 30 units helps LocalCo mitigate the impact of shipping disruptions by ensuring a buffer against stockouts.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.68,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.68
+        "score": 0.92
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "delivery_reliability",
+        "dimension": "reliability",
         "support": {
           "delivery_reliability": true
         },
-        "reasoning": "A reliable delivery process ensures that goods are delivered as expected, even in the face of shipping disruptions.",
+        "reasoning": "LocalCo's reliable delivery record suggests that they can maintain supply chain resilience even in the face of shipping disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.95,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
-        "score": 0.95
+        "score": 0.88
       }
     ],
-    "option_b_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "price": "0.78"
+        },
+        "reasoning": "The low price of OverseasCo demonstrates cost-effectiveness.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.29,
+        "survival_factor": 0.23966942148760328,
+        "score": 0.0
+      }
+    ],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
@@ -117,41 +129,26 @@
         "support": {
           "delivery_time": 35
         },
-        "reasoning": "A delivery time of 35 days indicates a slow shipping process, which can make OverseasCo more vulnerable to shipping disruptions.",
+        "reasoning": "A delivery time of 35 days indicates a slow shipping process, which can make OverseasCo more vulnerable to disruptions in the supply chain.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.28,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "supply_chain_reliability",
+        "dimension": "supply_chain_resilience",
         "support": {
           "delivery_reliability": false
         },
-        "reasoning": "OverseasCo's unreliable delivery record suggests that it may struggle to maintain supply chain resilience in the face of shipping disruptions.",
+        "reasoning": "Inconsistent delivery reliability undermines OverseasCo's ability to maintain a resilient supply chain, making it more susceptible to disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
-        "survival_factor": 1.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_003",
-        "claim": "OPTION_B",
-        "dimension": "inventory_management",
-        "support": {
-          "safety_stock_guarantee": false
-        },
-        "reasoning": "OverseasCo's inability to guarantee safety stock levels implies that it may not have adequate inventory management strategies to mitigate the effects of shipping disruptions.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.51,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -164,13 +161,13 @@
         "support": {
           "delivery_time": 3
         },
-        "reasoning": "A delivery time of 3 days indicates a fast shipping process, contributing to supply chain resilience.",
+        "reasoning": "A delivery time of 3 days indicates that LocalCo can quickly respond to shipping disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.21
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
@@ -179,31 +176,87 @@
         "support": {
           "safety_stock": 30
         },
-        "reasoning": "Maintaining a safety stock of 30 units helps mitigate the impact of shipping disruptions.",
+        "reasoning": "Maintaining a safety stock of 30 units helps LocalCo mitigate the impact of shipping disruptions by ensuring a buffer against stockouts.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.68,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.68
+        "score": 0.92
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "delivery_reliability",
+        "dimension": "reliability",
         "support": {
           "delivery_reliability": true
         },
-        "reasoning": "A reliable delivery process ensures that goods are delivered as expected, even in the face of shipping disruptions.",
+        "reasoning": "LocalCo's reliable delivery record suggests that they can maintain supply chain resilience even in the face of shipping disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.95,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
-        "score": 0.95
+        "score": 0.88
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "price": "0.78"
+        },
+        "reasoning": "The low price of OverseasCo demonstrates cost-effectiveness.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.29,
+        "survival_factor": 0.23966942148760328,
+        "score": 0.0
       }
     ],
-    "all_attacks": [],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (shipping_speed, rel=0.85) preferred over ARG_B_001 (cost_effectiveness, rel=0.29) on criterion 'supply chain resilience against shipping disruptions'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.92,
+        "label": "ARG_A_002 (inventory_management, rel=0.92) preferred over ARG_B_001 (cost_effectiveness, rel=0.29) on criterion 'supply chain resilience against shipping disruptions'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.88,
+        "label": "ARG_A_003 (reliability, rel=0.88) preferred over ARG_B_001 (cost_effectiveness, rel=0.29) on criterion 'supply chain resilience against shipping disruptions'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (shipping_speed, rel=0.83) targets ARG_B_001 (cost_effectiveness, rel=0.29) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_B_002 (supply_chain_resilience, rel=0.92) targets ARG_B_001 (cost_effectiveness, rel=0.29) of OPTION_B"
+      }
+    ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
@@ -212,46 +265,52 @@
         "support": {
           "delivery_time": 35
         },
-        "reasoning": "A delivery time of 35 days indicates a slow shipping process, which can make OverseasCo more vulnerable to shipping disruptions.",
+        "reasoning": "A delivery time of 35 days indicates a slow shipping process, which can make OverseasCo more vulnerable to disruptions in the supply chain.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.28,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "supply_chain_reliability",
+        "dimension": "supply_chain_resilience",
         "support": {
           "delivery_reliability": false
         },
-        "reasoning": "OverseasCo's unreliable delivery record suggests that it may struggle to maintain supply chain resilience in the face of shipping disruptions.",
+        "reasoning": "Inconsistent delivery reliability undermines OverseasCo's ability to maintain a resilient supply chain, making it more susceptible to disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
-        "survival_factor": 1.0,
-        "score": 0.0
-      },
-      {
-        "id": "OPP_B_003",
-        "claim": "OPTION_B",
-        "dimension": "inventory_management",
-        "support": {
-          "safety_stock_guarantee": false
-        },
-        "reasoning": "OverseasCo's inability to guarantee safety stock levels implies that it may not have adequate inventory management strategies to mitigate the effects of shipping disruptions.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "opposing",
-        "base_strength": 0.51,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
-    "attack_relations": [],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_002",
+        "ARG_B_001"
+      ]
+    ],
     "accepted_arguments": [
       {
         "id": "ARG_A_001",
@@ -260,13 +319,13 @@
         "support": {
           "delivery_time": 3
         },
-        "reasoning": "A delivery time of 3 days indicates a fast shipping process, contributing to supply chain resilience.",
+        "reasoning": "A delivery time of 3 days indicates that LocalCo can quickly respond to shipping disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.21,
+        "base_strength": 0.85,
         "survival_factor": 1.0,
-        "score": 0.21
+        "score": 0.85
       },
       {
         "id": "ARG_A_002",
@@ -275,31 +334,47 @@
         "support": {
           "safety_stock": 30
         },
-        "reasoning": "Maintaining a safety stock of 30 units helps mitigate the impact of shipping disruptions.",
+        "reasoning": "Maintaining a safety stock of 30 units helps LocalCo mitigate the impact of shipping disruptions by ensuring a buffer against stockouts.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.68,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.68
+        "score": 0.92
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "delivery_reliability",
+        "dimension": "reliability",
         "support": {
           "delivery_reliability": true
         },
-        "reasoning": "A reliable delivery process ensures that goods are delivered as expected, even in the face of shipping disruptions.",
+        "reasoning": "LocalCo's reliable delivery record suggests that they can maintain supply chain resilience even in the face of shipping disruptions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.95,
+        "base_strength": 0.88,
         "survival_factor": 1.0,
-        "score": 0.95
+        "score": 0.88
       }
     ],
-    "defeated_arguments": [],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "cost_effectiveness",
+        "support": {
+          "price": "0.78"
+        },
+        "reasoning": "The low price of OverseasCo demonstrates cost-effectiveness.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.29,
+        "survival_factor": 0.23966942148760328,
+        "score": 0.0
+      }
+    ],
     "defeat_trace": [
       {
         "step": "gradual_semantics_with_derived_attacks",
@@ -308,19 +383,21 @@
           "ARG_A_002",
           "ARG_A_003"
         ],
-        "defeated": []
+        "defeated": [
+          "ARG_B_001"
+        ]
       }
     ],
     "decision": "OPTION_A",
     "decision_label": "LocalCo",
-    "justification": "Based on the decision criterion of supply chain resilience against shipping disruptions, I recommend choosing LocalCo. The strongest reason for this recommendation is LocalCo's reliable delivery process, which ensures that goods are delivered as expected, even in the face of shipping disruptions. While OverseasCo's slow shipping process and unreliable delivery record are notable weaknesses, LocalCo's ability to maintain a safety stock of 30 units helps mitigate the impact of shipping disruptions. This is a clear win for LocalCo, with its strong delivery reliability and inventory management strategies making it a more resilient choice in the face of shipping disruptions.",
-    "option_a_total_score": 1.84,
-    "option_b_total_score": 0
+    "justification": "Based on the decision criterion of supply chain resilience against shipping disruptions, I recommend LocalCo as the preferred option. The strongest reason for this recommendation is LocalCo's ability to quickly respond to shipping disruptions, as evidenced by their fast delivery time of just 3 days. This is a significant advantage over OverseasCo, which has a much slower delivery time of 35 days, making them more vulnerable to disruptions in the supply chain.\n\nWhile OverseasCo's low price is a notable advantage, it is not enough to outweigh the concerns about their shipping speed and reliability. LocalCo's reliable delivery record and ability to maintain a safety stock of 30 units also contribute to their resilience against shipping disruptions. This is a clear win for LocalCo, as their strengths in these areas far outweigh the benefits of OverseasCo's lower cost.",
+    "option_a_total_score": 2.65,
+    "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 4702,
-    "output_tokens": 1032,
-    "total_tokens": 5734,
+    "input_tokens": 5466,
+    "output_tokens": 1067,
+    "total_tokens": 6533,
     "llm_calls": 7
   }
 }

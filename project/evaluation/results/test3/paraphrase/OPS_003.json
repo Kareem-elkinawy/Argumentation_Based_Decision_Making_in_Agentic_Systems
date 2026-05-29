@@ -37,12 +37,8 @@
         "value": true,
         "polarity": "supporting"
       },
-      "sap_integration_stability": {
-        "value": "stable",
-        "polarity": "supporting"
-      },
-      "integration_time": {
-        "value": 0,
+      "stable_sap_integration": {
+        "value": true,
         "polarity": "supporting"
       }
     },
@@ -51,16 +47,24 @@
         "value": 0.4,
         "polarity": "supporting"
       },
+      "integration_time": {
+        "value": 4,
+        "polarity": "opposing"
+      },
       "native_sap_connector": {
         "value": false,
         "polarity": "opposing"
       },
-      "custom_integration_time": {
-        "value": 4,
+      "sap_certification": {
+        "value": false,
         "polarity": "opposing"
       },
-      "integration_time": {
-        "value": 6,
+      "established_enterprise": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "stable_sap_integration": {
+        "value": false,
         "polarity": "opposing"
       }
     },
@@ -68,12 +72,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "sap_integration",
+        "dimension": "erp_integration_certification",
         "support": {
-          "established_enterprise": true,
           "sap_certification": true
         },
-        "reasoning": "ManhattanWMS has established enterprise credentials and SAP certification, ensuring dependable integration with existing SAP S/4HANA ERP system.",
+        "reasoning": "ManhattanWMS's SAP certification ensures dependable integration with existing SAP S/4HANA ERP system.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -84,32 +87,18 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "integration_stability",
+        "dimension": "stable_integration_history",
         "support": {
-          "sap_integration_stability": "stable"
+          "established_enterprise": true,
+          "stable_sap_integration": true
         },
-        "reasoning": "The stable integration of ManhattanWMS with SAP S/4HANA ERP system ensures reliable operation and minimal downtime.",
+        "reasoning": "ManhattanWMS's established enterprise presence and stable SAP integration history demonstrate its ability to integrate reliably with SAP S/4HANA ERP system.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.85
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "implementation_speed",
-        "support": {
-          "integration_time": 0
-        },
-        "reasoning": "ManhattanWMS can be integrated quickly into the existing SAP S/4HANA ERP system, with an integration time of 0, indicating seamless and rapid integration.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.2,
-        "survival_factor": 1.0,
-        "score": 0.2
+        "score": 0.92
       }
     ],
     "option_b_arguments": [
@@ -120,7 +109,7 @@
         "support": {
           "cost": "0.4"
         },
-        "reasoning": "A cost of 0.4 suggests that CheapWMS is cost-effective.",
+        "reasoning": "The cost of CheapWMS is 0.4, indicating a cost-effective solution.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
@@ -133,30 +122,75 @@
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "sap_integration_complexity",
+        "dimension": "integration_complexity",
         "support": {
-          "native_sap_connector": false
+          "integration_time": 4
         },
-        "reasoning": "The lack of a native SAP connector increases the complexity of integrating CheapWMS with SAP S/4HANA, making dependable integration more challenging.",
+        "reasoning": "A longer integration time of 4 indicates that integrating CheapWMS with SAP S/4HANA may be more complex and time-consuming, which could negatively impact dependable integration.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.25,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "integration_efficiency",
+        "dimension": "integration_security",
         "support": {
-          "custom_integration_time": 4
+          "native_sap_connector": false
         },
-        "reasoning": "CheapWMS requires a custom integration time of 4, which is a significant overhead and negatively impacts the efficiency of the integration process.",
+        "reasoning": "The lack of a native SAP connector suggests that CheapWMS may not be able to integrate securely with SAP S/4HANA, which could compromise dependable integration.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.68,
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "integration_certification",
+        "support": {
+          "sap_certification": false
+        },
+        "reasoning": "The absence of SAP certification indicates that CheapWMS has not been validated to work reliably with SAP S/4HANA, which could undermine dependable integration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "vendor_maturity",
+        "support": {
+          "established_enterprise": false
+        },
+        "reasoning": "CheapWMS not being an established enterprise suggests that it may not have the necessary experience and expertise to provide dependable integration with SAP S/4HANA.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_005",
+        "claim": "OPTION_B",
+        "dimension": "integration_stability",
+        "support": {
+          "stable_sap_integration": false
+        },
+        "reasoning": "The lack of stable SAP integration indicates that CheapWMS may not be able to provide a reliable and consistent integration experience with SAP S/4HANA, which could compromise dependable integration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.89,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -165,12 +199,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "sap_integration",
+        "dimension": "erp_integration_certification",
         "support": {
-          "established_enterprise": true,
           "sap_certification": true
         },
-        "reasoning": "ManhattanWMS has established enterprise credentials and SAP certification, ensuring dependable integration with existing SAP S/4HANA ERP system.",
+        "reasoning": "ManhattanWMS's SAP certification ensures dependable integration with existing SAP S/4HANA ERP system.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -181,32 +214,18 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "integration_stability",
+        "dimension": "stable_integration_history",
         "support": {
-          "sap_integration_stability": "stable"
+          "established_enterprise": true,
+          "stable_sap_integration": true
         },
-        "reasoning": "The stable integration of ManhattanWMS with SAP S/4HANA ERP system ensures reliable operation and minimal downtime.",
+        "reasoning": "ManhattanWMS's established enterprise presence and stable SAP integration history demonstrate its ability to integrate reliably with SAP S/4HANA ERP system.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.85
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "implementation_speed",
-        "support": {
-          "integration_time": 0
-        },
-        "reasoning": "ManhattanWMS can be integrated quickly into the existing SAP S/4HANA ERP system, with an integration time of 0, indicating seamless and rapid integration.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.2,
-        "survival_factor": 1.0,
-        "score": 0.2
+        "score": 0.92
       },
       {
         "id": "ARG_B_001",
@@ -215,7 +234,7 @@
         "support": {
           "cost": "0.4"
         },
-        "reasoning": "A cost of 0.4 suggests that CheapWMS is cost-effective.",
+        "reasoning": "The cost of CheapWMS is 0.4, indicating a cost-effective solution.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
@@ -231,69 +250,130 @@
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
         "strength": 0.95,
-        "label": "ARG_A_001 (sap_integration, rel=0.95) preferred over ARG_B_001 (cost_effectiveness, rel=0.01) on criterion 'dependable integration with existing SAP S/4HANA ERP system'"
+        "label": "ARG_A_001 (erp_integration_certification, rel=0.95) preferred over ARG_B_001 (cost_effectiveness, rel=0.01) on criterion 'dependable integration with existing SAP S/4HANA ERP system'"
       },
       {
         "id": "ATK_002",
         "attacker_id": "ARG_A_002",
         "target_argument_id": "ARG_B_001",
         "attack_type": "preference",
-        "strength": 0.85,
-        "label": "ARG_A_002 (integration_stability, rel=0.85) preferred over ARG_B_001 (cost_effectiveness, rel=0.01) on criterion 'dependable integration with existing SAP S/4HANA ERP system'"
+        "strength": 0.92,
+        "label": "ARG_A_002 (stable_integration_history, rel=0.92) preferred over ARG_B_001 (cost_effectiveness, rel=0.01) on criterion 'dependable integration with existing SAP S/4HANA ERP system'"
       },
       {
         "id": "ATK_003",
-        "attacker_id": "ARG_A_003",
-        "target_argument_id": "ARG_B_001",
-        "attack_type": "preference",
-        "strength": 0.2,
-        "label": "ARG_A_003 (implementation_speed, rel=0.20) preferred over ARG_B_001 (cost_effectiveness, rel=0.01) on criterion 'dependable integration with existing SAP S/4HANA ERP system'"
-      },
-      {
-        "id": "ATK_004",
         "attacker_id": "OPP_B_001",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.25,
-        "label": "OPP_B_001 (sap_integration_complexity, rel=0.25) targets ARG_B_001 (cost_effectiveness, rel=0.01) of OPTION_B"
+        "strength": 0.83,
+        "label": "OPP_B_001 (integration_complexity, rel=0.83) targets ARG_B_001 (cost_effectiveness, rel=0.01) of OPTION_B"
       },
       {
-        "id": "ATK_005",
+        "id": "ATK_004",
         "attacker_id": "OPP_B_002",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.68,
-        "label": "OPP_B_002 (integration_efficiency, rel=0.68) targets ARG_B_001 (cost_effectiveness, rel=0.01) of OPTION_B"
+        "strength": 0.91,
+        "label": "OPP_B_002 (integration_security, rel=0.91) targets ARG_B_001 (cost_effectiveness, rel=0.01) of OPTION_B"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_003 (integration_certification, rel=0.85) targets ARG_B_001 (cost_effectiveness, rel=0.01) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_004",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_B_004 (vendor_maturity, rel=0.67) targets ARG_B_001 (cost_effectiveness, rel=0.01) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_005",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.89,
+        "label": "OPP_B_005 (integration_stability, rel=0.89) targets ARG_B_001 (cost_effectiveness, rel=0.01) of OPTION_B"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "sap_integration_complexity",
+        "dimension": "integration_complexity",
         "support": {
-          "native_sap_connector": false
+          "integration_time": 4
         },
-        "reasoning": "The lack of a native SAP connector increases the complexity of integrating CheapWMS with SAP S/4HANA, making dependable integration more challenging.",
+        "reasoning": "A longer integration time of 4 indicates that integrating CheapWMS with SAP S/4HANA may be more complex and time-consuming, which could negatively impact dependable integration.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.25,
+        "base_strength": 0.83,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "integration_efficiency",
+        "dimension": "integration_security",
         "support": {
-          "custom_integration_time": 4
+          "native_sap_connector": false
         },
-        "reasoning": "CheapWMS requires a custom integration time of 4, which is a significant overhead and negatively impacts the efficiency of the integration process.",
+        "reasoning": "The lack of a native SAP connector suggests that CheapWMS may not be able to integrate securely with SAP S/4HANA, which could compromise dependable integration.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.68,
+        "base_strength": 0.91,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "integration_certification",
+        "support": {
+          "sap_certification": false
+        },
+        "reasoning": "The absence of SAP certification indicates that CheapWMS has not been validated to work reliably with SAP S/4HANA, which could undermine dependable integration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_004",
+        "claim": "OPTION_B",
+        "dimension": "vendor_maturity",
+        "support": {
+          "established_enterprise": false
+        },
+        "reasoning": "CheapWMS not being an established enterprise suggests that it may not have the necessary experience and expertise to provide dependable integration with SAP S/4HANA.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_005",
+        "claim": "OPTION_B",
+        "dimension": "integration_stability",
+        "support": {
+          "stable_sap_integration": false
+        },
+        "reasoning": "The lack of stable SAP integration indicates that CheapWMS may not be able to provide a reliable and consistent integration experience with SAP S/4HANA, which could compromise dependable integration.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.89,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -308,15 +388,23 @@
         "ARG_B_001"
       ],
       [
-        "ARG_A_003",
-        "ARG_B_001"
-      ],
-      [
         "OPP_B_001",
         "ARG_B_001"
       ],
       [
         "OPP_B_002",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_004",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_005",
         "ARG_B_001"
       ]
     ],
@@ -324,12 +412,11 @@
       {
         "id": "ARG_A_001",
         "claim": "OPTION_A",
-        "dimension": "sap_integration",
+        "dimension": "erp_integration_certification",
         "support": {
-          "established_enterprise": true,
           "sap_certification": true
         },
-        "reasoning": "ManhattanWMS has established enterprise credentials and SAP certification, ensuring dependable integration with existing SAP S/4HANA ERP system.",
+        "reasoning": "ManhattanWMS's SAP certification ensures dependable integration with existing SAP S/4HANA ERP system.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
@@ -340,32 +427,18 @@
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "integration_stability",
+        "dimension": "stable_integration_history",
         "support": {
-          "sap_integration_stability": "stable"
+          "established_enterprise": true,
+          "stable_sap_integration": true
         },
-        "reasoning": "The stable integration of ManhattanWMS with SAP S/4HANA ERP system ensures reliable operation and minimal downtime.",
+        "reasoning": "ManhattanWMS's established enterprise presence and stable SAP integration history demonstrate its ability to integrate reliably with SAP S/4HANA ERP system.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.85,
+        "base_strength": 0.92,
         "survival_factor": 1.0,
-        "score": 0.85
-      },
-      {
-        "id": "ARG_A_003",
-        "claim": "OPTION_A",
-        "dimension": "implementation_speed",
-        "support": {
-          "integration_time": 0
-        },
-        "reasoning": "ManhattanWMS can be integrated quickly into the existing SAP S/4HANA ERP system, with an integration time of 0, indicating seamless and rapid integration.",
-        "status": "accepted",
-        "attacks": [],
-        "argument_role": "constructive",
-        "base_strength": 0.2,
-        "survival_factor": 1.0,
-        "score": 0.2
+        "score": 0.92
       }
     ],
     "defeated_arguments": [
@@ -376,7 +449,7 @@
         "support": {
           "cost": "0.4"
         },
-        "reasoning": "A cost of 0.4 suggests that CheapWMS is cost-effective.",
+        "reasoning": "The cost of CheapWMS is 0.4, indicating a cost-effective solution.",
         "status": "defeated",
         "attacks": [],
         "argument_role": "constructive",
@@ -390,8 +463,7 @@
         "step": "gradual_semantics_with_derived_attacks",
         "accepted": [
           "ARG_A_001",
-          "ARG_A_002",
-          "ARG_A_003"
+          "ARG_A_002"
         ],
         "defeated": [
           "ARG_B_001"
@@ -400,14 +472,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "ManhattanWMS",
-    "justification": "Based on the decision criterion of dependable integration with existing SAP S/4HANA ERP system, I recommend ManhattanWMS (Option A) as the best choice. The strongest reason for this recommendation is ManhattanWMS's established enterprise credentials and SAP certification, ensuring dependable integration with existing SAP S/4HANA ERP system. While CheapWMS (Option B) is cost-effective, its lack of a native SAP connector increases the complexity of integrating it with SAP S/4HANA, making dependable integration more challenging. This is a clear win for ManhattanWMS, given its strong credentials and stable integration with SAP S/4HANA ERP system.",
-    "option_a_total_score": 2.0,
+    "justification": "Based on the decision criterion of dependable integration with existing SAP S/4HANA ERP system, I recommend ManhattanWMS (Option A) as the best choice. The strongest reason for this recommendation is ManhattanWMS's SAP certification, which ensures dependable integration with existing SAP S/4HANA ERP system. While CheapWMS (Option B) is a cost-effective solution, its lack of SAP certification, native SAP connector, and stable SAP integration history raise concerns about its ability to integrate reliably with SAP S/4HANA. This is a clear win for ManhattanWMS, given its established enterprise presence and proven track record of stable SAP integration.",
+    "option_a_total_score": 1.87,
     "option_b_total_score": 0.0
   },
   "metadata": {
-    "input_tokens": 5141,
-    "output_tokens": 1088,
-    "total_tokens": 6229,
+    "input_tokens": 6069,
+    "output_tokens": 1376,
+    "total_tokens": 7445,
     "llm_calls": 7
   }
 }

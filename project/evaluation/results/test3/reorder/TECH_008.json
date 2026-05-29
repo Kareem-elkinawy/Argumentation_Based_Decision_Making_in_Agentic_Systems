@@ -1,0 +1,170 @@
+{
+  "case_id": "TECH_008",
+  "perturbation": "reorder",
+  "case_definition": {
+    "case_id": "TECH_008",
+    "domain": "tech",
+    "difficulty": "clear",
+    "input_text": "Our four-person mobile team must choose between building native iOS and Android apps separately or using React Native for cross-platform development. The primary concern is development speed to ship feature parity across both platforms with our current team size. Native development means maintaining two codebases with separate iOS and Android engineers and prior projects of comparable scope have taken our team roughly 8 months. React Native allows our existing JavaScript engineers to ship a single codebase to both platforms, similar projects have launched in roughly 4 months with the same headcount, and the app's interactions are standard list-and-form patterns with no platform-specific animations required. Native performance edges are not relevant for our use case.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "React Native",
+    "rationale": "Development speed with 4-person team: 4 months vs 8 months. Native performance is irrelevant for standard UI patterns. Clear.",
+    "expected_criterion": "development speed to ship feature parity with current team size",
+    "expected_key_facts_a": [
+      "two_codebases",
+      "separate_engineers_required",
+      "estimated_months"
+    ],
+    "expected_key_facts_b": [
+      "single_codebase",
+      "existing_javascript_engineers",
+      "estimated_months",
+      "ui_pattern_fit"
+    ]
+  },
+  "perturbed_input_text": "Native development means maintaining two codebases with separate iOS and Android engineers and prior projects of comparable scope have taken our team roughly 8 months. The primary concern is development speed to ship feature parity across both platforms with our current team size. Native performance edges are not relevant for our use case. React Native allows our existing JavaScript engineers to ship a single codebase to both platforms, similar projects have launched in roughly 4 months with the same headcount, and the app's interactions are standard list-and-form patterns with no platform-specific animations required. Our four-person mobile team must choose between building native iOS and Android apps separately or using React Native for cross-platform development.",
+  "result": {
+    "input_text": "Native development means maintaining two codebases with separate iOS and Android engineers and prior projects of comparable scope have taken our team roughly 8 months. The primary concern is development speed to ship feature parity across both platforms with our current team size. Native performance edges are not relevant for our use case. React Native allows our existing JavaScript engineers to ship a single codebase to both platforms, similar projects have launched in roughly 4 months with the same headcount, and the app's interactions are standard list-and-form patterns with no platform-specific animations required. Our four-person mobile team must choose between building native iOS and Android apps separately or using React Native for cross-platform development.",
+    "case_id": "CASE_001",
+    "option_a_label": "Native iOS and Android apps",
+    "option_b_label": "React Native cross-platform app",
+    "decision_criterion": "development speed",
+    "option_a_facts": {
+      "codebases": {
+        "value": 2,
+        "polarity": "opposing"
+      },
+      "development_time": {
+        "value": 8,
+        "polarity": "opposing"
+      },
+      "team_size": {
+        "value": "same",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "codebases": {
+        "value": 1,
+        "polarity": "supporting"
+      },
+      "development_time": {
+        "value": 4,
+        "polarity": "supporting"
+      },
+      "team_size": {
+        "value": "same",
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 1
+        },
+        "reasoning": "Having a single codebase (codebases=1) enables faster development.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 2
+        },
+        "reasoning": "A larger codebase size of 2 indicates a more complex system, which can slow down development speed.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 1
+        },
+        "reasoning": "Having a single codebase (codebases=1) enables faster development.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 2
+        },
+        "reasoning": "A larger codebase size of 2 indicates a more complex system, which can slow down development speed.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "codebases": 1
+        },
+        "reasoning": "Having a single codebase (codebases=1) enables faster development.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_B_001"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "React Native cross-platform app",
+    "justification": "Based on the decision criterion of development speed, I recommend choosing the React Native cross-platform app. The strongest reason for this choice is that having a single codebase enables faster development, which is a key advantage of this option. While the native iOS and Android apps option had a notable weakness in that a larger codebase size can slow down development speed, the React Native cross-platform app's benefits outweigh this concern. This was a clear win for the React Native option.",
+    "option_a_total_score": 0,
+    "option_b_total_score": 0.92
+  },
+  "metadata": {
+    "input_tokens": 4709,
+    "output_tokens": 802,
+    "total_tokens": 5511,
+    "llm_calls": 7
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "case_id": "BIZ_004",
+  "perturbation": "typos",
+  "case_definition": {
+    "case_id": "BIZ_004",
+    "domain": "business",
+    "difficulty": "clear",
+    "input_text": "Our consumer brand is choosing between TikTok and LinkedIn as the primary paid channel for our next campaign. The main concern is reaching Gen-Z consumers aged 18 to 24. TikTok reports that 60 percent of its active users are under 25 and our pilot campaign on the platform achieved a 4.2 percent engagement rate. LinkedIn skews professional with a median user age over 35 and our pilot there reached a 0.3 percent engagement rate among the under-25 segment. Campaign budget is fixed at 200,000 USD.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "TikTok",
+    "rationale": "TikTok's user demographics and pilot engagement (4.2%) dominate LinkedIn (0.3%) on the Gen-Z criterion. Unambiguous.",
+    "expected_criterion": "reaching Gen-Z consumers aged 18 to 24",
+    "expected_key_facts_a": [
+      "under_25_share",
+      "pilot_engagement_rate"
+    ],
+    "expected_key_facts_b": [
+      "professional_audience",
+      "median_user_age",
+      "pilot_engagement_rate"
+    ]
+  },
+  "perturbed_input_text": "Our consumer brand is choosing between TikTok and LinkedIn as the primary paid channel for our NEXT campaign. The main concern IS reaching Gen-Z consumers aegd 18 to 24. TikTok REPORTS thta 60 percent OF its active users are under 25 and our PILOT campaign on the platform achieved A 4.2 percent engagement rate. LinkedIn sews professional with a median user AGE over 35 and our pilot tere reached a 0.3 percent engagement rate among the under-25 segment. Campaign budget is fixed at 200,000 USD.",
+  "result": {
+    "input_text": "Our consumer brand is choosing between TikTok and LinkedIn as the primary paid channel for our NEXT campaign. The main concern IS reaching Gen-Z consumers aegd 18 to 24. TikTok REPORTS thta 60 percent OF its active users are under 25 and our PILOT campaign on the platform achieved A 4.2 percent engagement rate. LinkedIn sews professional with a median user AGE over 35 and our pilot tere reached a 0.3 percent engagement rate among the under-25 segment. Campaign budget is fixed at 200,000 USD.",
+    "case_id": "CASE_001",
+    "option_a_label": "TikTok",
+    "option_b_label": "LinkedIn",
+    "decision_criterion": "reaching Gen-Z consumers aged 18 to 24",
+    "option_a_facts": {
+      "user_age": {
+        "value": 60,
+        "polarity": "supporting"
+      },
+      "engagement_rate": {
+        "value": 4.2,
+        "polarity": "supporting"
+      }
+    },
+    "option_b_facts": {
+      "user_age": {
+        "value": 35,
+        "polarity": "opposing"
+      },
+      "engagement_rate": {
+        "value": 0.3,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "relevance_to_target_audience",
+        "support": {
+          "engagement_rate": 4.2
+        },
+        "reasoning": "The high engagement rate of 4.2 indicates that TikTok is effective at capturing the attention of its target audience, Gen-Z consumers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "option_b_arguments": [],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "demographic_relevance",
+        "support": {
+          "user_age": 35
+        },
+        "reasoning": "The fact that the average user age is 35 indicates that LinkedIn is not effectively reaching Gen-Z consumers aged 18 to 24, which is a key demographic for the decision criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "marketing_effectiveness",
+        "support": {
+          "engagement_rate": 0.3
+        },
+        "reasoning": "The low engagement rate of 0.3 suggests that LinkedIn's marketing efforts are not effective in capturing the attention of Gen-Z consumers, which is crucial for reaching this demographic.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "relevance_to_target_audience",
+        "support": {
+          "engagement_rate": 4.2
+        },
+        "reasoning": "The high engagement rate of 4.2 indicates that TikTok is effective at capturing the attention of its target audience, Gen-Z consumers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "all_attacks": [],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "demographic_relevance",
+        "support": {
+          "user_age": 35
+        },
+        "reasoning": "The fact that the average user age is 35 indicates that LinkedIn is not effectively reaching Gen-Z consumers aged 18 to 24, which is a key demographic for the decision criterion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_002",
+        "claim": "OPTION_B",
+        "dimension": "marketing_effectiveness",
+        "support": {
+          "engagement_rate": 0.3
+        },
+        "reasoning": "The low engagement rate of 0.3 suggests that LinkedIn's marketing efforts are not effective in capturing the attention of Gen-Z consumers, which is crucial for reaching this demographic.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.88,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "relevance_to_target_audience",
+        "support": {
+          "engagement_rate": 4.2
+        },
+        "reasoning": "The high engagement rate of 4.2 indicates that TikTok is effective at capturing the attention of its target audience, Gen-Z consumers.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.92
+      }
+    ],
+    "defeated_arguments": [],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001"
+        ],
+        "defeated": []
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "TikTok",
+    "justification": "Based on the decision criterion of reaching Gen-Z consumers aged 18 to 24, I recommend choosing TikTok as the best option. The strongest reason for this choice is that TikTok has a high engagement rate, indicating it is effective at capturing the attention of its target audience. While LinkedIn's average user age of 35 suggests it may not be effectively reaching Gen-Z consumers, and its low engagement rate of 0.3 implies its marketing efforts are not effective in this demographic, TikTok's strengths outweigh these concerns. This is a clear win for TikTok.",
+    "option_a_total_score": 0.92,
+    "option_b_total_score": 0
+  },
+  "metadata": {
+    "input_tokens": 4807,
+    "output_tokens": 667,
+    "total_tokens": 5474,
+    "llm_calls": 7
+  }
+}

@@ -31,11 +31,15 @@
     "option_b_label": "BudgetCater",
     "decision_criterion": "reliable dietary inclusion",
     "option_a_facts": {
-      "separate_halal_kosher_areas": {
+      "separate_halal_preparation": {
         "value": true,
         "polarity": "supporting"
       },
-      "daily_menu_tags": {
+      "separate_kosher_preparation": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "nut_free_preparation_lines": {
         "value": true,
         "polarity": "supporting"
       },
@@ -43,17 +47,17 @@
         "value": true,
         "polarity": "supporting"
       },
-      "nut_free_preparation": {
-        "value": true,
-        "polarity": "supporting"
-      },
-      "kosher_support": {
-        "value": true,
-        "polarity": "supporting"
-      },
       "references": {
         "value": 3,
         "polarity": "supporting"
+      },
+      "gluten_free_support": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "vegetarian_option": {
+        "value": false,
+        "polarity": "opposing"
       }
     },
     "option_b_facts": {
@@ -65,16 +69,16 @@
         "value": true,
         "polarity": "supporting"
       },
-      "kosher_support": {
+      "nut_handling": {
+        "value": "shared line",
+        "polarity": "opposing"
+      },
+      "kosher_preparation": {
         "value": false,
         "polarity": "opposing"
       },
-      "shared_equipment": {
+      "shared_kitchen_equipment": {
         "value": true,
-        "polarity": "opposing"
-      },
-      "nut_handling": {
-        "value": "shared line",
         "polarity": "opposing"
       }
     },
@@ -84,62 +88,62 @@
         "claim": "OPTION_A",
         "dimension": "dietary_inclusion",
         "support": {
-          "separate_halal_kosher_areas": true
+          "separate_halal_preparation": true,
+          "separate_kosher_preparation": true
         },
-        "reasoning": "PremiumCater's separate halal and kosher areas ensure reliable dietary inclusion for customers with specific requirements.",
+        "reasoning": "PremiumCater offers separate halal and kosher preparation, ensuring inclusion for those with dietary restrictions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.95,
+        "survival_factor": 0.6129032258064516,
+        "score": 0.582258064516129
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "transparency",
+        "dimension": "nutritional_safety",
         "support": {
-          "daily_menu_tags": true,
+          "nut_free_preparation_lines": true,
           "allergen_disclosure": true
         },
-        "reasoning": "The daily menu tags and allergen disclosure features provide transparency about the food served, supporting reliable dietary inclusion.",
+        "reasoning": "PremiumCater takes steps to prevent cross-contamination with nuts and provides allergen disclosure, ensuring a safe dining experience.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "food_safety",
+        "dimension": "transparency",
         "support": {
-          "nut_free_preparation": true,
-          "kosher_support": true
+          "references": 3
         },
-        "reasoning": "Nut-free preparation and kosher support further enhance the reliability of PremiumCater's dietary inclusion, ensuring a safe food environment.",
+        "reasoning": "PremiumCater's references demonstrate a commitment to transparency and accountability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.4,
+        "survival_factor": 0.3333333333333333,
+        "score": 0.13333333333333333
       },
       {
         "id": "ARG_A_004",
         "claim": "OPTION_A",
-        "dimension": "credibility",
+        "dimension": "gluten_sensitivity",
         "support": {
-          "references": 3
+          "gluten_free_support": true
         },
-        "reasoning": "The presence of multiple references (3) underscores PremiumCater's credibility in providing reliable dietary inclusion options.",
+        "reasoning": "PremiumCater supports gluten-free options, making it a suitable choice for those with gluten intolerance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.95,
+        "survival_factor": 0.6129032258064516,
+        "score": 0.582258064516129
       }
     ],
     "option_b_arguments": [
@@ -150,43 +154,73 @@
         "support": {
           "vegetarian_option": "value=true"
         },
-        "reasoning": "The presence of a vegetarian option supports BudgetCater's dietary inclusion.",
+        "reasoning": "The availability of a vegetarian option ensures dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 0.4273504273504274,
-        "score": 0.2136752136752137
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       }
     ],
     "opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "kosher_inclusion",
+        "dimension": "nut_handling_risk",
         "support": {
-          "kosher_support": false
+          "nut_handling": "shared line"
         },
-        "reasoning": "The fact kosher_support=false indicates a lack of support for kosher dietary inclusion, directly undermining BudgetCater's reliability in this area.",
+        "reasoning": "The fact that BudgetCater uses a shared line for nut handling increases the risk of cross-contamination, directly undermining reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.12,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "cross_contamination_risk",
+        "dimension": "kosher_inclusion",
         "support": {
-          "nut_handling": "shared line"
+          "kosher_preparation": false
         },
-        "reasoning": "The fact nut_handling='shared line' reveals a high risk of cross-contamination, which is a significant concern for reliable dietary inclusion.",
+        "reasoning": "The fact that BudgetCater does not prepare kosher food reveals a lack of consideration for kosher dietary inclusion, directly undermining reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "cross_contamination_risk",
+        "support": {
+          "shared_kitchen_equipment": true
+        },
+        "reasoning": "The fact that BudgetCater shares kitchen equipment increases the risk of cross-contamination, directly undermining reliable dietary inclusion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "dietary_inclusion",
+        "support": {
+          "vegetarian_option": false
+        },
+        "reasoning": "The fact vegetarian_option=false reveals a lack of consideration for vegetarian dietary needs, which is a critical aspect of reliable dietary inclusion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
@@ -197,62 +231,62 @@
         "claim": "OPTION_A",
         "dimension": "dietary_inclusion",
         "support": {
-          "separate_halal_kosher_areas": true
+          "separate_halal_preparation": true,
+          "separate_kosher_preparation": true
         },
-        "reasoning": "PremiumCater's separate halal and kosher areas ensure reliable dietary inclusion for customers with specific requirements.",
+        "reasoning": "PremiumCater offers separate halal and kosher preparation, ensuring inclusion for those with dietary restrictions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.95,
+        "survival_factor": 0.6129032258064516,
+        "score": 0.582258064516129
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "transparency",
+        "dimension": "nutritional_safety",
         "support": {
-          "daily_menu_tags": true,
+          "nut_free_preparation_lines": true,
           "allergen_disclosure": true
         },
-        "reasoning": "The daily menu tags and allergen disclosure features provide transparency about the food served, supporting reliable dietary inclusion.",
+        "reasoning": "PremiumCater takes steps to prevent cross-contamination with nuts and provides allergen disclosure, ensuring a safe dining experience.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "food_safety",
+        "dimension": "transparency",
         "support": {
-          "nut_free_preparation": true,
-          "kosher_support": true
+          "references": 3
         },
-        "reasoning": "Nut-free preparation and kosher support further enhance the reliability of PremiumCater's dietary inclusion, ensuring a safe food environment.",
+        "reasoning": "PremiumCater's references demonstrate a commitment to transparency and accountability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.4,
+        "survival_factor": 0.3333333333333333,
+        "score": 0.13333333333333333
       },
       {
         "id": "ARG_A_004",
         "claim": "OPTION_A",
-        "dimension": "credibility",
+        "dimension": "gluten_sensitivity",
         "support": {
-          "references": 3
+          "gluten_free_support": true
         },
-        "reasoning": "The presence of multiple references (3) underscores PremiumCater's credibility in providing reliable dietary inclusion options.",
+        "reasoning": "PremiumCater supports gluten-free options, making it a suitable choice for those with gluten intolerance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.95,
+        "survival_factor": 0.6129032258064516,
+        "score": 0.582258064516129
       },
       {
         "id": "ARG_B_001",
@@ -261,66 +295,184 @@
         "support": {
           "vegetarian_option": "value=true"
         },
-        "reasoning": "The presence of a vegetarian option supports BudgetCater's dietary inclusion.",
+        "reasoning": "The availability of a vegetarian option ensures dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 0.4273504273504274,
-        "score": 0.2136752136752137
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       }
     ],
     "all_attacks": [
       {
         "id": "ATK_001",
-        "attacker_id": "OPP_B_001",
+        "attacker_id": "ARG_A_001",
         "target_argument_id": "ARG_B_001",
-        "attack_type": "self_weakness",
-        "strength": 0.12,
-        "label": "OPP_B_001 (kosher_inclusion, rel=0.12) targets ARG_B_001 (dietary_inclusion, rel=0.50) of OPTION_B"
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (dietary_inclusion, rel=0.95) preferred over ARG_B_001 (dietary_inclusion, rel=0.80) on criterion 'reliable dietary inclusion'"
       },
       {
         "id": "ATK_002",
+        "attacker_id": "ARG_A_004",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_004 (gluten_sensitivity, rel=0.95) preferred over ARG_B_001 (dietary_inclusion, rel=0.80) on criterion 'reliable dietary inclusion'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.8,
+        "label": "ARG_B_001 (dietary_inclusion, rel=0.80) preferred over ARG_A_002 (nutritional_safety, rel=0.60) on criterion 'reliable dietary inclusion'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_B_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "preference",
+        "strength": 0.8,
+        "label": "ARG_B_001 (dietary_inclusion, rel=0.80) preferred over ARG_A_003 (transparency, rel=0.40) on criterion 'reliable dietary inclusion'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_B_001 (nut_handling_risk, rel=0.95) targets ARG_B_001 (dietary_inclusion, rel=0.80) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
         "attacker_id": "OPP_B_002",
         "target_argument_id": "ARG_B_001",
         "attack_type": "self_weakness",
-        "strength": 0.67,
-        "label": "OPP_B_002 (cross_contamination_risk, rel=0.67) targets ARG_B_001 (dietary_inclusion, rel=0.50) of OPTION_B"
+        "strength": 0.8,
+        "label": "OPP_B_002 (kosher_inclusion, rel=0.80) targets ARG_B_001 (dietary_inclusion, rel=0.80) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_003",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.95,
+        "label": "OPP_B_003 (cross_contamination_risk, rel=0.95) targets ARG_B_001 (dietary_inclusion, rel=0.80) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_A_001 (dietary_inclusion, rel=0.60) targets ARG_A_001 (dietary_inclusion, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_A_001 (dietary_inclusion, rel=0.60) targets ARG_A_002 (nutritional_safety, rel=0.60) of OPTION_A"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_003",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_A_001 (dietary_inclusion, rel=0.60) targets ARG_A_003 (transparency, rel=0.40) of OPTION_A"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_004",
+        "attack_type": "self_weakness",
+        "strength": 0.6,
+        "label": "OPP_A_001 (dietary_inclusion, rel=0.60) targets ARG_A_004 (gluten_sensitivity, rel=0.95) of OPTION_A"
       }
     ],
     "all_opposing_claims": [
       {
         "id": "OPP_B_001",
         "claim": "OPTION_B",
-        "dimension": "kosher_inclusion",
+        "dimension": "nut_handling_risk",
         "support": {
-          "kosher_support": false
+          "nut_handling": "shared line"
         },
-        "reasoning": "The fact kosher_support=false indicates a lack of support for kosher dietary inclusion, directly undermining BudgetCater's reliability in this area.",
+        "reasoning": "The fact that BudgetCater uses a shared line for nut handling increases the risk of cross-contamination, directly undermining reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.12,
+        "base_strength": 0.95,
         "survival_factor": 1.0,
         "score": 0.0
       },
       {
         "id": "OPP_B_002",
         "claim": "OPTION_B",
-        "dimension": "cross_contamination_risk",
+        "dimension": "kosher_inclusion",
         "support": {
-          "nut_handling": "shared line"
+          "kosher_preparation": false
         },
-        "reasoning": "The fact nut_handling='shared line' reveals a high risk of cross-contamination, which is a significant concern for reliable dietary inclusion.",
+        "reasoning": "The fact that BudgetCater does not prepare kosher food reveals a lack of consideration for kosher dietary inclusion, directly undermining reliable dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "opposing",
-        "base_strength": 0.67,
+        "base_strength": 0.8,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_B_003",
+        "claim": "OPTION_B",
+        "dimension": "cross_contamination_risk",
+        "support": {
+          "shared_kitchen_equipment": true
+        },
+        "reasoning": "The fact that BudgetCater shares kitchen equipment increases the risk of cross-contamination, directly undermining reliable dietary inclusion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.95,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "dietary_inclusion",
+        "support": {
+          "vegetarian_option": false
+        },
+        "reasoning": "The fact vegetarian_option=false reveals a lack of consideration for vegetarian dietary needs, which is a critical aspect of reliable dietary inclusion.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.6,
         "survival_factor": 1.0,
         "score": 0.0
       }
     ],
     "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_004",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_002"
+      ],
+      [
+        "ARG_B_001",
+        "ARG_A_003"
+      ],
       [
         "OPP_B_001",
         "ARG_B_001"
@@ -328,6 +480,26 @@
       [
         "OPP_B_002",
         "ARG_B_001"
+      ],
+      [
+        "OPP_B_003",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_004"
       ]
     ],
     "accepted_arguments": [
@@ -336,62 +508,62 @@
         "claim": "OPTION_A",
         "dimension": "dietary_inclusion",
         "support": {
-          "separate_halal_kosher_areas": true
+          "separate_halal_preparation": true,
+          "separate_kosher_preparation": true
         },
-        "reasoning": "PremiumCater's separate halal and kosher areas ensure reliable dietary inclusion for customers with specific requirements.",
+        "reasoning": "PremiumCater offers separate halal and kosher preparation, ensuring inclusion for those with dietary restrictions.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.95,
+        "survival_factor": 0.6129032258064516,
+        "score": 0.582258064516129
       },
       {
         "id": "ARG_A_002",
         "claim": "OPTION_A",
-        "dimension": "transparency",
+        "dimension": "nutritional_safety",
         "support": {
-          "daily_menu_tags": true,
+          "nut_free_preparation_lines": true,
           "allergen_disclosure": true
         },
-        "reasoning": "The daily menu tags and allergen disclosure features provide transparency about the food served, supporting reliable dietary inclusion.",
+        "reasoning": "PremiumCater takes steps to prevent cross-contamination with nuts and provides allergen disclosure, ensuring a safe dining experience.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.6,
+        "survival_factor": 0.4285714285714286,
+        "score": 0.2571428571428572
       },
       {
         "id": "ARG_A_003",
         "claim": "OPTION_A",
-        "dimension": "food_safety",
+        "dimension": "transparency",
         "support": {
-          "nut_free_preparation": true,
-          "kosher_support": true
+          "references": 3
         },
-        "reasoning": "Nut-free preparation and kosher support further enhance the reliability of PremiumCater's dietary inclusion, ensuring a safe food environment.",
+        "reasoning": "PremiumCater's references demonstrate a commitment to transparency and accountability.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.4,
+        "survival_factor": 0.3333333333333333,
+        "score": 0.13333333333333333
       },
       {
         "id": "ARG_A_004",
         "claim": "OPTION_A",
-        "dimension": "credibility",
+        "dimension": "gluten_sensitivity",
         "support": {
-          "references": 3
+          "gluten_free_support": true
         },
-        "reasoning": "The presence of multiple references (3) underscores PremiumCater's credibility in providing reliable dietary inclusion options.",
+        "reasoning": "PremiumCater supports gluten-free options, making it a suitable choice for those with gluten intolerance.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 1.0,
-        "score": 0.5
+        "base_strength": 0.95,
+        "survival_factor": 0.6129032258064516,
+        "score": 0.582258064516129
       },
       {
         "id": "ARG_B_001",
@@ -400,13 +572,13 @@
         "support": {
           "vegetarian_option": "value=true"
         },
-        "reasoning": "The presence of a vegetarian option supports BudgetCater's dietary inclusion.",
+        "reasoning": "The availability of a vegetarian option ensures dietary inclusion.",
         "status": "accepted",
         "attacks": [],
         "argument_role": "constructive",
-        "base_strength": 0.5,
-        "survival_factor": 0.4273504273504274,
-        "score": 0.2136752136752137
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
       }
     ],
     "defeated_arguments": [],
@@ -425,14 +597,14 @@
     ],
     "decision": "OPTION_A",
     "decision_label": "PremiumCater",
-    "justification": "Based on the decision criterion of reliable dietary inclusion, I recommend choosing PremiumCater. The strongest reason for this recommendation is that PremiumCater has separate halal and kosher areas, ensuring reliable dietary inclusion for customers with specific requirements. While BudgetCater does offer a vegetarian option, it falls short in terms of kosher inclusion, as it lacks support for kosher dietary inclusion, which is a notable weakness. This decision was a clear win for PremiumCater, given its comprehensive approach to dietary inclusion.",
-    "option_a_total_score": 2.0,
-    "option_b_total_score": 0.2136752136752137
+    "justification": "Based on the decision criterion of reliable dietary inclusion, I recommend PremiumCater (Option A) as the best choice. The strongest reason for this recommendation is that PremiumCater offers separate halal and kosher preparation, ensuring inclusion for those with dietary restrictions. While BudgetCater (Option B) has a vegetarian option, which is a positive aspect, it falls short in other areas, such as handling nuts and cross-contamination risks, which are significant concerns for reliable dietary inclusion. This was a clear win for PremiumCater.",
+    "option_a_total_score": 1.5549923195084485,
+    "option_b_total_score": 0.36571428571428577
   },
   "metadata": {
-    "input_tokens": 5011,
-    "output_tokens": 1165,
-    "total_tokens": 6176,
-    "llm_calls": 7
+    "input_tokens": 6716,
+    "output_tokens": 1353,
+    "total_tokens": 8069,
+    "llm_calls": 8
   }
 }

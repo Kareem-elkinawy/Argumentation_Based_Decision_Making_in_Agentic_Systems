@@ -1,0 +1,609 @@
+{
+  "case_id": "OPS_004",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "OPS_004",
+    "domain": "operations",
+    "difficulty": "clear",
+    "input_text": "We need to select a daily catering vendor for our 180-person office. The primary concern is reliable dietary inclusion for our diverse team, which includes documented vegan, halal, kosher, gluten-free, and severe nut-allergy requirements. PremiumCater provides separate sealed preparation areas for halal and kosher, daily menu tags with full allergen disclosure, has dedicated nut-free preparation lines, and references from three large tech offices with similar requirements. BudgetCater is 35 percent cheaper per meal, offers a vegetarian option daily, but does not currently support kosher preparation, runs all preparation through shared kitchen equipment, and lists nut handling on a shared line. HR has identified 11 employees with strict dietary or allergy requirements.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "PremiumCater",
+    "rationale": "Dietary inclusion + allergy safety criterion: PremiumCater handles all five requirements; BudgetCater misses kosher and creates allergen risk. Cost is off-criterion when safety is at stake.",
+    "expected_criterion": "reliable dietary inclusion for diverse team",
+    "expected_key_facts_a": [
+      "halal_kosher_separation",
+      "allergen_disclosure",
+      "nut_free_prep_line",
+      "peer_references"
+    ],
+    "expected_key_facts_b": [
+      "lower_per_meal_cost",
+      "vegetarian_only",
+      "no_kosher_support",
+      "shared_equipment",
+      "shared_nut_line"
+    ]
+  },
+  "perturbed_input_text": "We must select a daily catering vendor for our 180-person office. The primary concern is reliably accommodating the diverse dietary requirements of our team, which include documented vegan, halal, kosher, gluten-free, and severe nut-allergy needs. PremiumCater maintains separate sealed preparation areas for halal and kosher meals, labels daily menus with full allergen information, operates a dedicated nut-free preparation line, and is referenced by three large tech offices with comparable requirements. BudgetCater is 35 percent cheaper per meal and offers a daily vegetarian option, but does not support kosher preparation, runs all food through shared kitchen equipment, and handles nuts on a shared line. HR has identified 11 employees with strict dietary or allergy requirements.",
+  "result": {
+    "input_text": "We must select a daily catering vendor for our 180-person office. The primary concern is reliably accommodating the diverse dietary requirements of our team, which include documented vegan, halal, kosher, gluten-free, and severe nut-allergy needs. PremiumCater maintains separate sealed preparation areas for halal and kosher meals, labels daily menus with full allergen information, operates a dedicated nut-free preparation line, and is referenced by three large tech offices with comparable requirements. BudgetCater is 35 percent cheaper per meal and offers a daily vegetarian option, but does not support kosher preparation, runs all food through shared kitchen equipment, and handles nuts on a shared line. HR has identified 11 employees with strict dietary or allergy requirements.",
+    "case_id": "CASE_001",
+    "option_a_label": "PremiumCater",
+    "option_b_label": "BudgetCater",
+    "decision_criterion": "reliably accommodating diverse dietary requirements",
+    "option_a_facts": {
+      "separate_halal_preparation": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "separate_kosher_preparation": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "nut_free_preparation": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "allergen_labels": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "reference_by_comparable_offices": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "kosher_support": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "shared_equipment": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "nut_handling": {
+        "value": false,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "cost_per_meal": {
+        "value": 0.65,
+        "polarity": "supporting"
+      },
+      "vegetarian_option": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "separate_halal_preparation": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "separate_kosher_preparation": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "nut_free_preparation": {
+        "value": false,
+        "polarity": "opposing"
+      },
+      "allergen_labels": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "dietary_diversity",
+        "support": {
+          "separate_halal_preparation": true,
+          "separate_kosher_preparation": true,
+          "nut_free_preparation": true,
+          "allergen_labels": true
+        },
+        "reasoning": "PremiumCater accommodates diverse dietary requirements by providing separate halal and kosher preparation, nut-free preparation, and allergen labels.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "transparency",
+        "support": {
+          "reference_by_comparable_offices": true,
+          "kosher_support": true
+        },
+        "reasoning": "PremiumCater provides transparency by referencing comparable offices and supporting kosher dietary needs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39473684210526316,
+        "score": 0.23684210526315788
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "affordability",
+        "support": {
+          "cost_per_meal": 0.65
+        },
+        "reasoning": "BudgetCater's low cost per meal ($0.65) makes it a budget-friendly option for diverse dietary requirements.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "dietary_inclusivity",
+        "support": {
+          "vegetarian_option": true
+        },
+        "reasoning": "BudgetCater offers a vegetarian option, accommodating the dietary needs of vegetarians.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "food_safety",
+        "support": {
+          "allergen_labels": true
+        },
+        "reasoning": "BudgetCater provides allergen labels, ensuring that customers with allergies can make informed choices and safely accommodate their dietary requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "dietary_diversity",
+        "support": {
+          "separate_halal_preparation": false
+        },
+        "reasoning": "The fact that BudgetCater does not have separate halal preparation facilities indicates a lack of accommodation for halal dietary requirements, undermining its ability to reliably accommodate diverse dietary needs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cross_contamination_risk",
+        "support": {
+          "shared_equipment": false
+        },
+        "reasoning": "The fact that PremiumCater does not share equipment suggests a reduced risk of cross-contamination, but this also implies a lack of infrastructure to accommodate diverse dietary requirements, as separate equipment is often necessary for different diets.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "allergen_control",
+        "support": {
+          "nut_handling": false
+        },
+        "reasoning": "The fact that PremiumCater does not handle nuts properly indicates a failure to manage allergens effectively, which is crucial for accommodating diverse dietary requirements, particularly for customers with nut allergies.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "dietary_diversity",
+        "support": {
+          "separate_halal_preparation": true,
+          "separate_kosher_preparation": true,
+          "nut_free_preparation": true,
+          "allergen_labels": true
+        },
+        "reasoning": "PremiumCater accommodates diverse dietary requirements by providing separate halal and kosher preparation, nut-free preparation, and allergen labels.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "transparency",
+        "support": {
+          "reference_by_comparable_offices": true,
+          "kosher_support": true
+        },
+        "reasoning": "PremiumCater provides transparency by referencing comparable offices and supporting kosher dietary needs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39473684210526316,
+        "score": 0.23684210526315788
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "affordability",
+        "support": {
+          "cost_per_meal": 0.65
+        },
+        "reasoning": "BudgetCater's low cost per meal ($0.65) makes it a budget-friendly option for diverse dietary requirements.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "dietary_inclusivity",
+        "support": {
+          "vegetarian_option": true
+        },
+        "reasoning": "BudgetCater offers a vegetarian option, accommodating the dietary needs of vegetarians.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "food_safety",
+        "support": {
+          "allergen_labels": true
+        },
+        "reasoning": "BudgetCater provides allergen labels, ensuring that customers with allergies can make informed choices and safely accommodate their dietary requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (dietary_diversity, rel=0.95) preferred over ARG_B_001 (affordability, rel=0.20) on criterion 'reliably accommodating diverse dietary requirements'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (dietary_diversity, rel=0.95) preferred over ARG_B_002 (dietary_inclusivity, rel=0.60) on criterion 'reliably accommodating diverse dietary requirements'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_001 (dietary_diversity, rel=0.95) preferred over ARG_B_003 (food_safety, rel=0.80) on criterion 'reliably accommodating diverse dietary requirements'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.6,
+        "label": "ARG_A_002 (transparency, rel=0.60) preferred over ARG_B_001 (affordability, rel=0.20) on criterion 'reliably accommodating diverse dietary requirements'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_B_003",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "preference",
+        "strength": 0.8,
+        "label": "ARG_B_003 (food_safety, rel=0.80) preferred over ARG_A_002 (transparency, rel=0.60) on criterion 'reliably accommodating diverse dietary requirements'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (dietary_diversity, rel=0.85) targets ARG_B_001 (affordability, rel=0.20) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (dietary_diversity, rel=0.85) targets ARG_B_002 (dietary_inclusivity, rel=0.60) of OPTION_B"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (dietary_diversity, rel=0.85) targets ARG_B_003 (food_safety, rel=0.80) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_A_001 (cross_contamination_risk, rel=0.75) targets ARG_A_001 (dietary_diversity, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.75,
+        "label": "OPP_A_001 (cross_contamination_risk, rel=0.75) targets ARG_A_002 (transparency, rel=0.60) of OPTION_A"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_002 (allergen_control, rel=0.92) targets ARG_A_001 (dietary_diversity, rel=0.95) of OPTION_A"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_A_002",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_002 (allergen_control, rel=0.92) targets ARG_A_002 (transparency, rel=0.60) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "dietary_diversity",
+        "support": {
+          "separate_halal_preparation": false
+        },
+        "reasoning": "The fact that BudgetCater does not have separate halal preparation facilities indicates a lack of accommodation for halal dietary requirements, undermining its ability to reliably accommodate diverse dietary needs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "cross_contamination_risk",
+        "support": {
+          "shared_equipment": false
+        },
+        "reasoning": "The fact that PremiumCater does not share equipment suggests a reduced risk of cross-contamination, but this also implies a lack of infrastructure to accommodate diverse dietary requirements, as separate equipment is often necessary for different diets.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.75,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_002",
+        "claim": "OPTION_A",
+        "dimension": "allergen_control",
+        "support": {
+          "nut_handling": false
+        },
+        "reasoning": "The fact that PremiumCater does not handle nuts properly indicates a failure to manage allergens effectively, which is crucial for accommodating diverse dietary requirements, particularly for customers with nut allergies.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_B_003",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_002",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "dietary_diversity",
+        "support": {
+          "separate_halal_preparation": true,
+          "separate_kosher_preparation": true,
+          "nut_free_preparation": true,
+          "allergen_labels": true
+        },
+        "reasoning": "PremiumCater accommodates diverse dietary requirements by providing separate halal and kosher preparation, nut-free preparation, and allergen labels.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "transparency",
+        "support": {
+          "reference_by_comparable_offices": true,
+          "kosher_support": true
+        },
+        "reasoning": "PremiumCater provides transparency by referencing comparable offices and supporting kosher dietary needs.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.39473684210526316,
+        "score": 0.23684210526315788
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "dietary_inclusivity",
+        "support": {
+          "vegetarian_option": true
+        },
+        "reasoning": "BudgetCater offers a vegetarian option, accommodating the dietary needs of vegetarians.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "food_safety",
+        "support": {
+          "allergen_labels": true
+        },
+        "reasoning": "BudgetCater provides allergen labels, ensuring that customers with allergies can make informed choices and safely accommodate their dietary requirements.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "affordability",
+        "support": {
+          "cost_per_meal": 0.65
+        },
+        "reasoning": "BudgetCater's low cost per meal ($0.65) makes it a budget-friendly option for diverse dietary requirements.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.1739130434782609,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_002",
+          "ARG_B_003"
+        ],
+        "defeated": [
+          "ARG_B_001"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "PremiumCater",
+    "justification": "Based on the decision criterion of reliably accommodating diverse dietary requirements, I recommend PremiumCater (Option A) as the best choice. The strongest reason for this recommendation is that PremiumCater provides separate halal and kosher preparation, nut-free preparation, and allergen labels, making it well-equipped to accommodate diverse dietary needs. \n\nWhile BudgetCater (Option B) offers a vegetarian option and provides allergen labels, its lack of separate halal preparation facilities, as pointed out by the opposing claim, undermines its ability to reliably accommodate diverse dietary needs. \n\nThis is a clear win for PremiumCater, as its comprehensive approach to accommodating diverse dietary requirements outweighs BudgetCater's more limited offerings.",
+    "option_a_total_score": 0.7194624261187728,
+    "option_b_total_score": 0.5979723502304148
+  },
+  "metadata": {
+    "input_tokens": 9783,
+    "output_tokens": 2607,
+    "total_tokens": 12390,
+    "llm_calls": 12
+  }
+}

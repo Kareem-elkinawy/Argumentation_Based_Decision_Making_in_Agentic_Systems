@@ -1,0 +1,603 @@
+{
+  "case_id": "TECH_005",
+  "perturbation": "distractor",
+  "case_definition": {
+    "case_id": "TECH_005",
+    "domain": "tech",
+    "difficulty": "borderline",
+    "input_text": "We must pick the implementation language for a new latency-critical service between Rust and Go. The primary concern is achieving the lowest possible p99 latency under heavy concurrent load. Rust offers zero-cost abstractions, no garbage collector, and benchmarked p99 latencies 20 to 30 percent lower than Go for comparable workloads in independent studies. Go has a garbage collector that introduces small but measurable pause times, ships with mature concurrency primitives, has faster development velocity for our team given prior experience, and is currently used by every other service in our stack. Our team has limited prior Rust experience.",
+    "expected_decision": "OPTION_A",
+    "expected_winner_label": "Rust",
+    "rationale": "Pure p99 latency: Rust wins by 20-30% via no-GC and zero-cost abstractions. Borderline because Go's velocity, ecosystem fit, and team experience could plausibly outweigh raw latency for a less hot-path service. The criterion strictly tips Rust.",
+    "expected_criterion": "lowest possible p99 latency under heavy concurrent load",
+    "expected_key_facts_a": [
+      "zero_cost_abstractions",
+      "no_garbage_collector",
+      "p99_latency_advantage"
+    ],
+    "expected_key_facts_b": [
+      "garbage_collector_pauses",
+      "concurrency_primitives",
+      "team_experience",
+      "stack_consistency"
+    ]
+  },
+  "perturbed_input_text": "We must pick the implementation language for a new latency-critical service between Rust and Go. The cafeteria salad bar now features a daily rotating dressing selection. The primary concern is achieving the lowest possible p99 latency under heavy concurrent load. Rust offers zero-cost abstractions, no garbage collector, and benchmarked p99 latencies 20 to 30 percent lower than Go for comparable workloads in independent studies. A new succulent collection was placed across the windowsills of the south wing. Go has a garbage collector that introduces small but measurable pause times, ships with mature concurrency primitives, has faster development velocity for our team given prior experience, and is currently used by every other service in our stack. Our team has limited prior Rust experience. The annual charity 5K run was scheduled for the third Sunday of May this year.",
+  "result": {
+    "input_text": "We must pick the implementation language for a new latency-critical service between Rust and Go. The cafeteria salad bar now features a daily rotating dressing selection. The primary concern is achieving the lowest possible p99 latency under heavy concurrent load. Rust offers zero-cost abstractions, no garbage collector, and benchmarked p99 latencies 20 to 30 percent lower than Go for comparable workloads in independent studies. A new succulent collection was placed across the windowsills of the south wing. Go has a garbage collector that introduces small but measurable pause times, ships with mature concurrency primitives, has faster development velocity for our team given prior experience, and is currently used by every other service in our stack. Our team has limited prior Rust experience. The annual charity 5K run was scheduled for the third Sunday of May this year.",
+    "case_id": "CASE_001",
+    "option_a_label": "Rust",
+    "option_b_label": "Go",
+    "decision_criterion": "lowest possible p99 latency under heavy concurrent load",
+    "option_a_facts": {
+      "zero_cost_abstractions": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "no_garbage_collector": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "p99_latency_reduction": {
+        "value": 20,
+        "polarity": "supporting"
+      },
+      "garbage_collector_pause_times": {
+        "value": "small but measurable",
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "garbage_collector": {
+        "value": true,
+        "polarity": "opposing"
+      },
+      "mature_concurrency_primitives": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "development_velocity": {
+        "value": "faster",
+        "polarity": "supporting"
+      },
+      "prior_experience": {
+        "value": true,
+        "polarity": "supporting"
+      },
+      "current_usage_in_stack": {
+        "value": true,
+        "polarity": "supporting"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "concurrency",
+        "support": {
+          "zero_cost_abstractions": true
+        },
+        "reasoning": "Rust's zero-cost abstractions enable efficient concurrent programming, which is crucial for minimizing p99 latency under heavy load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.48022598870056493,
+        "score": 0.40819209039548016
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "latency_reduction",
+        "support": {
+          "p99_latency_reduction": 20
+        },
+        "reasoning": "Rust's p99 latency reduction of 20% directly contributes to achieving the lowest possible p99 latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "concurrency",
+        "support": {
+          "mature_concurrency_primitives": true
+        },
+        "reasoning": "The presence of mature concurrency primitives enables efficient handling of concurrent requests.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "development_velocity": "faster"
+        },
+        "reasoning": "Go's faster development velocity allows for quicker iteration and adaptation to changing requirements, which is beneficial for handling heavy concurrent loads.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "team_experience",
+        "support": {
+          "prior_experience": true
+        },
+        "reasoning": "The prior experience of developers with Go ensures that they can effectively utilize its concurrency features to minimize latency under heavy loads.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "current_usage_in_stack": true
+        },
+        "reasoning": "The current usage of Go in production environments demonstrates its readiness for heavy concurrent loads and provides a foundation for further optimization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.7,
+        "survival_factor": 0.42424242424242425,
+        "score": 0.29696969696969694
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "latency_under_concurrent_load",
+        "support": {
+          "garbage_collector": true
+        },
+        "reasoning": "The presence of a garbage collector can introduce pauses in the execution of the program, leading to increased latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "latency_under_concurrent_load",
+        "support": {
+          "garbage_collector_pause_times": "small but measurable"
+        },
+        "reasoning": "The fact that garbage collector pause times are small but measurable indicates that Rust's garbage collection mechanism introduces non-negligible latency under heavy concurrent load, which is detrimental to achieving the lowest possible p99 latency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "concurrency",
+        "support": {
+          "zero_cost_abstractions": true
+        },
+        "reasoning": "Rust's zero-cost abstractions enable efficient concurrent programming, which is crucial for minimizing p99 latency under heavy load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.48022598870056493,
+        "score": 0.40819209039548016
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "latency_reduction",
+        "support": {
+          "p99_latency_reduction": 20
+        },
+        "reasoning": "Rust's p99 latency reduction of 20% directly contributes to achieving the lowest possible p99 latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "concurrency",
+        "support": {
+          "mature_concurrency_primitives": true
+        },
+        "reasoning": "The presence of mature concurrency primitives enables efficient handling of concurrent requests.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "development_velocity": "faster"
+        },
+        "reasoning": "Go's faster development velocity allows for quicker iteration and adaptation to changing requirements, which is beneficial for handling heavy concurrent loads.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "team_experience",
+        "support": {
+          "prior_experience": true
+        },
+        "reasoning": "The prior experience of developers with Go ensures that they can effectively utilize its concurrency features to minimize latency under heavy loads.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "current_usage_in_stack": true
+        },
+        "reasoning": "The current usage of Go in production environments demonstrates its readiness for heavy concurrent loads and provides a foundation for further optimization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.7,
+        "survival_factor": 0.42424242424242425,
+        "score": 0.29696969696969694
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (concurrency, rel=0.85) preferred over ARG_B_002 (development_speed, rel=0.40) on criterion 'lowest possible p99 latency under heavy concurrent load'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (concurrency, rel=0.85) preferred over ARG_B_003 (team_experience, rel=0.60) on criterion 'lowest possible p99 latency under heavy concurrent load'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_004",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (concurrency, rel=0.85) preferred over ARG_B_004 (production_readiness, rel=0.70) on criterion 'lowest possible p99 latency under heavy concurrent load'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_002 (latency_reduction, rel=0.95) preferred over ARG_B_001 (concurrency, rel=0.80) on criterion 'lowest possible p99 latency under heavy concurrent load'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_002 (latency_reduction, rel=0.95) preferred over ARG_B_002 (development_speed, rel=0.40) on criterion 'lowest possible p99 latency under heavy concurrent load'"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_002 (latency_reduction, rel=0.95) preferred over ARG_B_003 (team_experience, rel=0.60) on criterion 'lowest possible p99 latency under heavy concurrent load'"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_004",
+        "attack_type": "preference",
+        "strength": 0.95,
+        "label": "ARG_A_002 (latency_reduction, rel=0.95) preferred over ARG_B_004 (production_readiness, rel=0.70) on criterion 'lowest possible p99 latency under heavy concurrent load'"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (latency_under_concurrent_load, rel=0.85) targets ARG_B_001 (concurrency, rel=0.80) of OPTION_B"
+      },
+      {
+        "id": "ATK_009",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (latency_under_concurrent_load, rel=0.85) targets ARG_B_002 (development_speed, rel=0.40) of OPTION_B"
+      },
+      {
+        "id": "ATK_010",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_003",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (latency_under_concurrent_load, rel=0.85) targets ARG_B_003 (team_experience, rel=0.60) of OPTION_B"
+      },
+      {
+        "id": "ATK_011",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_004",
+        "attack_type": "self_weakness",
+        "strength": 0.85,
+        "label": "OPP_B_001 (latency_under_concurrent_load, rel=0.85) targets ARG_B_004 (production_readiness, rel=0.70) of OPTION_B"
+      },
+      {
+        "id": "ATK_012",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (latency_under_concurrent_load, rel=0.92) targets ARG_A_001 (concurrency, rel=0.85) of OPTION_A"
+      },
+      {
+        "id": "ATK_013",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.92,
+        "label": "OPP_A_001 (latency_under_concurrent_load, rel=0.92) targets ARG_A_002 (latency_reduction, rel=0.95) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "latency_under_concurrent_load",
+        "support": {
+          "garbage_collector": true
+        },
+        "reasoning": "The presence of a garbage collector can introduce pauses in the execution of the program, leading to increased latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.85,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "latency_under_concurrent_load",
+        "support": {
+          "garbage_collector_pause_times": "small but measurable"
+        },
+        "reasoning": "The fact that garbage collector pause times are small but measurable indicates that Rust's garbage collection mechanism introduces non-negligible latency under heavy concurrent load, which is detrimental to achieving the lowest possible p99 latency.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.92,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_004"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_003"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_004"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_003"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_004"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "concurrency",
+        "support": {
+          "zero_cost_abstractions": true
+        },
+        "reasoning": "Rust's zero-cost abstractions enable efficient concurrent programming, which is crucial for minimizing p99 latency under heavy load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.48022598870056493,
+        "score": 0.40819209039548016
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "latency_reduction",
+        "support": {
+          "p99_latency_reduction": 20
+        },
+        "reasoning": "Rust's p99 latency reduction of 20% directly contributes to achieving the lowest possible p99 latency under heavy concurrent load.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.95,
+        "survival_factor": 0.5080213903743315,
+        "score": 0.48262032085561485
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "concurrency",
+        "support": {
+          "mature_concurrency_primitives": true
+        },
+        "reasoning": "The presence of mature concurrency primitives enables efficient handling of concurrent requests.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.8,
+        "survival_factor": 0.4571428571428572,
+        "score": 0.36571428571428577
+      },
+      {
+        "id": "ARG_B_003",
+        "claim": "OPTION_B",
+        "dimension": "team_experience",
+        "support": {
+          "prior_experience": true
+        },
+        "reasoning": "The prior experience of developers with Go ensures that they can effectively utilize its concurrency features to minimize latency under heavy loads.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.38709677419354843,
+        "score": 0.23225806451612904
+      },
+      {
+        "id": "ARG_B_004",
+        "claim": "OPTION_B",
+        "dimension": "production_readiness",
+        "support": {
+          "current_usage_in_stack": true
+        },
+        "reasoning": "The current usage of Go in production environments demonstrates its readiness for heavy concurrent loads and provides a foundation for further optimization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.7,
+        "survival_factor": 0.42424242424242425,
+        "score": 0.29696969696969694
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "development_speed",
+        "support": {
+          "development_velocity": "faster"
+        },
+        "reasoning": "Go's faster development velocity allows for quicker iteration and adaptation to changing requirements, which is beneficial for handling heavy concurrent loads.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.4,
+        "survival_factor": 0.2962962962962963,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002",
+          "ARG_B_001",
+          "ARG_B_003",
+          "ARG_B_004"
+        ],
+        "defeated": [
+          "ARG_B_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_B",
+    "decision_label": "Go",
+    "justification": "Based on the decision criterion of lowest possible p99 latency under heavy concurrent load, I recommend Go as the best choice. The strongest reason for this recommendation is that Go's production readiness, demonstrated by its current usage in production environments, provides a solid foundation for handling heavy concurrent loads. \n\nWhile Rust's zero-cost abstractions and p99 latency reduction are significant advantages, Go's team experience and prior knowledge of its concurrency features among developers also play a crucial role in minimizing latency under heavy loads. \n\nThis decision is a clear win for Go, with a strong advantage in production readiness and team experience.",
+    "option_a_total_score": 0.890812411251095,
+    "option_b_total_score": 0.8949420472001117
+  },
+  "metadata": {
+    "input_tokens": 6739,
+    "output_tokens": 1313,
+    "total_tokens": 8052,
+    "llm_calls": 8
+  }
+}

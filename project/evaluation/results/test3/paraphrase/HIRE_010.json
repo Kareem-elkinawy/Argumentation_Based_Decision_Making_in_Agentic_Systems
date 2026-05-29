@@ -1,0 +1,440 @@
+{
+  "case_id": "HIRE_010",
+  "perturbation": "paraphrase",
+  "case_definition": {
+    "case_id": "HIRE_010",
+    "domain": "hiring",
+    "difficulty": "borderline",
+    "input_text": "We must fill our VP of Engineering role and have two finalists. The primary concern is scaling the engineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has scaled engineering from 30 to 200 at a similar-stage SaaS company, brings a network of senior engineering leaders willing to follow her, but has been described in references as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of our current engineering director with three years at the company, strong existing culture fit, deep technical credibility with the existing team, but has only ever managed up to 25 people directly and has no prior experience leading 4x growth.",
+    "expected_decision": "OPTION_B",
+    "expected_winner_label": "Internal promotion",
+    "rationale": "4x scaling criterion. Alpha has the direct scaling outcome and recruiting network; Beta caps at 25 and has no scaling track record. But borderline because culture preservation + existing trust could plausibly outweigh raw scaling experience for a culture-sensitive org. Tipping to internal as defensible on continuity through transition.",
+    "expected_criterion": "scaling engineering organization from 20 to 80 in 18 months",
+    "expected_key_facts_a": [
+      "prior_scaling_experience",
+      "leader_recruiting_network",
+      "heavy_handed_reference"
+    ],
+    "expected_key_facts_b": [
+      "years_at_company",
+      "culture_fit",
+      "technical_credibility",
+      "max_team_managed",
+      "no_scaling_experience"
+    ]
+  },
+  "perturbed_input_text": "We must fill our VP of Engineering role and have narrowed to two candidates. What matters most is scaling the engineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has grown an engineering organization from 30 to 200 at a comparable-stage SaaS company, brings a network of senior engineering leaders willing to join with her, though references describe her as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of our current engineering director, with three years at the company, strong culture alignment, deep technical credibility with the existing team, but has managed at most 25 people and has no experience leading 4x growth.",
+  "result": {
+    "input_text": "We must fill our VP of Engineering role and have narrowed to two candidates. What matters most is scaling the engineering organization from 20 to 80 engineers over the next 18 months. Candidate Alpha is an external hire who has grown an engineering organization from 30 to 200 at a comparable-stage SaaS company, brings a network of senior engineering leaders willing to join with her, though references describe her as occasionally heavy-handed during scaling pushes. Candidate Beta is an internal promotion of our current engineering director, with three years at the company, strong culture alignment, deep technical credibility with the existing team, but has managed at most 25 people and has no experience leading 4x growth.",
+    "case_id": "CASE_001",
+    "option_a_label": "External Hire",
+    "option_b_label": "Internal Promotion",
+    "decision_criterion": "Scaling the engineering organization from 20 to 80 engineers over the next 18 months",
+    "option_a_facts": {
+      "growth_experience": {
+        "value": 170,
+        "polarity": "supporting"
+      },
+      "network_of_leaders": {
+        "value": "senior engineering leaders",
+        "polarity": "supporting"
+      },
+      "heavy_handed": {
+        "value": true,
+        "polarity": "opposing"
+      }
+    },
+    "option_b_facts": {
+      "culture_alignment": {
+        "value": "strong culture alignment",
+        "polarity": "supporting"
+      },
+      "technical_credibility": {
+        "value": "deep technical credibility",
+        "polarity": "supporting"
+      },
+      "management_experience": {
+        "value": 25,
+        "polarity": "opposing"
+      }
+    },
+    "option_a_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "growth_potential",
+        "support": {
+          "growth_experience": 170
+        },
+        "reasoning": "The candidate's 170 units of growth experience indicates a strong ability to scale the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.5592105263157895,
+        "score": 0.4753289473684211
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership_network",
+        "support": {
+          "network_of_leaders": "senior engineering leaders"
+        },
+        "reasoning": "The candidate's network of senior engineering leaders suggests they can effectively navigate and contribute to the organization's growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.47244094488188976,
+        "score": 0.28346456692913385
+      }
+    ],
+    "option_b_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "culture_alignment",
+        "support": {
+          "culture_alignment": "strong culture alignment"
+        },
+        "reasoning": "Internal promotion fosters a culture of growth and development, as seen in strong culture alignment.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "technical_credibility",
+        "support": {
+          "technical_credibility": "deep technical credibility"
+        },
+        "reasoning": "Internal promotion promotes technical credibility, as demonstrated by deep technical credibility.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
+      }
+    ],
+    "opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_ability",
+        "support": {
+          "management_experience": 25
+        },
+        "reasoning": "A management experience of 25 suggests that Internal Promotion may not have the necessary leadership ability to effectively scale the engineering organization from 20 to 80 engineers over the next 18 months.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "leadership_style",
+        "support": {
+          "heavy_handed": true
+        },
+        "reasoning": "External Hire's heavy-handed leadership style may hinder effective collaboration and communication with the existing team, making it challenging to scale the organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "all_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "growth_potential",
+        "support": {
+          "growth_experience": 170
+        },
+        "reasoning": "The candidate's 170 units of growth experience indicates a strong ability to scale the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.5592105263157895,
+        "score": 0.4753289473684211
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership_network",
+        "support": {
+          "network_of_leaders": "senior engineering leaders"
+        },
+        "reasoning": "The candidate's network of senior engineering leaders suggests they can effectively navigate and contribute to the organization's growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.47244094488188976,
+        "score": 0.28346456692913385
+      },
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "culture_alignment",
+        "support": {
+          "culture_alignment": "strong culture alignment"
+        },
+        "reasoning": "Internal promotion fosters a culture of growth and development, as seen in strong culture alignment.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "technical_credibility",
+        "support": {
+          "technical_credibility": "deep technical credibility"
+        },
+        "reasoning": "Internal promotion promotes technical credibility, as demonstrated by deep technical credibility.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
+      }
+    ],
+    "all_attacks": [
+      {
+        "id": "ATK_001",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (growth_potential, rel=0.85) preferred over ARG_B_001 (culture_alignment, rel=0.20) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_002",
+        "attacker_id": "ARG_A_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.85,
+        "label": "ARG_A_001 (growth_potential, rel=0.85) preferred over ARG_B_002 (technical_credibility, rel=0.20) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_003",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "preference",
+        "strength": 0.6,
+        "label": "ARG_A_002 (leadership_network, rel=0.60) preferred over ARG_B_001 (culture_alignment, rel=0.20) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_004",
+        "attacker_id": "ARG_A_002",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "preference",
+        "strength": 0.6,
+        "label": "ARG_A_002 (leadership_network, rel=0.60) preferred over ARG_B_002 (technical_credibility, rel=0.20) on criterion 'Scaling the engineering organization from 20 to 80 engineers over the next 18 months'"
+      },
+      {
+        "id": "ATK_005",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_001",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (leadership_ability, rel=0.83) targets ARG_B_001 (culture_alignment, rel=0.20) of OPTION_B"
+      },
+      {
+        "id": "ATK_006",
+        "attacker_id": "OPP_B_001",
+        "target_argument_id": "ARG_B_002",
+        "attack_type": "self_weakness",
+        "strength": 0.83,
+        "label": "OPP_B_001 (leadership_ability, rel=0.83) targets ARG_B_002 (technical_credibility, rel=0.20) of OPTION_B"
+      },
+      {
+        "id": "ATK_007",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_001",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (leadership_style, rel=0.67) targets ARG_A_001 (growth_potential, rel=0.85) of OPTION_A"
+      },
+      {
+        "id": "ATK_008",
+        "attacker_id": "OPP_A_001",
+        "target_argument_id": "ARG_A_002",
+        "attack_type": "self_weakness",
+        "strength": 0.67,
+        "label": "OPP_A_001 (leadership_style, rel=0.67) targets ARG_A_002 (leadership_network, rel=0.60) of OPTION_A"
+      }
+    ],
+    "all_opposing_claims": [
+      {
+        "id": "OPP_B_001",
+        "claim": "OPTION_B",
+        "dimension": "leadership_ability",
+        "support": {
+          "management_experience": 25
+        },
+        "reasoning": "A management experience of 25 suggests that Internal Promotion may not have the necessary leadership ability to effectively scale the engineering organization from 20 to 80 engineers over the next 18 months.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.83,
+        "survival_factor": 1.0,
+        "score": 0.0
+      },
+      {
+        "id": "OPP_A_001",
+        "claim": "OPTION_A",
+        "dimension": "leadership_style",
+        "support": {
+          "heavy_handed": true
+        },
+        "reasoning": "External Hire's heavy-handed leadership style may hinder effective collaboration and communication with the existing team, making it challenging to scale the organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "opposing",
+        "base_strength": 0.67,
+        "survival_factor": 1.0,
+        "score": 0.0
+      }
+    ],
+    "attack_relations": [
+      [
+        "ARG_A_001",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_001",
+        "ARG_B_002"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_001"
+      ],
+      [
+        "ARG_A_002",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_001"
+      ],
+      [
+        "OPP_B_001",
+        "ARG_B_002"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_001"
+      ],
+      [
+        "OPP_A_001",
+        "ARG_A_002"
+      ]
+    ],
+    "accepted_arguments": [
+      {
+        "id": "ARG_A_001",
+        "claim": "OPTION_A",
+        "dimension": "growth_potential",
+        "support": {
+          "growth_experience": 170
+        },
+        "reasoning": "The candidate's 170 units of growth experience indicates a strong ability to scale the engineering organization.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.85,
+        "survival_factor": 0.5592105263157895,
+        "score": 0.4753289473684211
+      },
+      {
+        "id": "ARG_A_002",
+        "claim": "OPTION_A",
+        "dimension": "leadership_network",
+        "support": {
+          "network_of_leaders": "senior engineering leaders"
+        },
+        "reasoning": "The candidate's network of senior engineering leaders suggests they can effectively navigate and contribute to the organization's growth.",
+        "status": "accepted",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.6,
+        "survival_factor": 0.47244094488188976,
+        "score": 0.28346456692913385
+      }
+    ],
+    "defeated_arguments": [
+      {
+        "id": "ARG_B_001",
+        "claim": "OPTION_B",
+        "dimension": "culture_alignment",
+        "support": {
+          "culture_alignment": "strong culture alignment"
+        },
+        "reasoning": "Internal promotion fosters a culture of growth and development, as seen in strong culture alignment.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
+      },
+      {
+        "id": "ARG_B_002",
+        "claim": "OPTION_B",
+        "dimension": "technical_credibility",
+        "support": {
+          "technical_credibility": "deep technical credibility"
+        },
+        "reasoning": "Internal promotion promotes technical credibility, as demonstrated by deep technical credibility.",
+        "status": "defeated",
+        "attacks": [],
+        "argument_role": "constructive",
+        "base_strength": 0.2,
+        "survival_factor": 0.19047619047619047,
+        "score": 0.0
+      }
+    ],
+    "defeat_trace": [
+      {
+        "step": "gradual_semantics_with_derived_attacks",
+        "accepted": [
+          "ARG_A_001",
+          "ARG_A_002"
+        ],
+        "defeated": [
+          "ARG_B_001",
+          "ARG_B_002"
+        ]
+      }
+    ],
+    "decision": "OPTION_A",
+    "decision_label": "External Hire",
+    "justification": "Based on the decision criterion of scaling the engineering organization from 20 to 80 engineers over the next 18 months, I recommend External Hire as the best option. The strongest reason for this recommendation is that External Hire has a strong ability to scale the organization, anchored in the candidate's 170 units of growth experience. This suggests that they can effectively navigate and contribute to the organization's growth.\n\nInternal Promotion, on the other hand, has a notable weakness in terms of leadership ability, as seen in the management experience of 25, which may not be sufficient to effectively scale the organization. While Internal Promotion can foster a culture of growth and development, this is not enough to outweigh the concerns about leadership ability.\n\nThis is a clear win for External Hire, as the evidence suggests that they have the necessary skills and experience to successfully scale the organization.",
+    "option_a_total_score": 0.7587935142975549,
+    "option_b_total_score": 0.0
+  },
+  "metadata": {
+    "input_tokens": 6122,
+    "output_tokens": 1143,
+    "total_tokens": 7265,
+    "llm_calls": 8
+  }
+}
