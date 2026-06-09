@@ -6,7 +6,8 @@ Reads CSVs from metrics_consistency.py and produces:
   fig_consistency_summary.png    headline bar: consistency-rate / stability / margin-std
   fig_consistency_per_case.png   per-case stability bars colored by full-agreement
   fig_consistency_verdicts.png   per-case verdict-sequence grid (heat-strip per case)
-  fig_consistency_overview.png   2x2 summary panel
+  fig_consistency_by_difficulty.png   consistency rate split by clear vs borderline
+  fig_consistency_score_margin.png    score margin per case grouped by domain
 
 Pure local computation, no LLM calls.
 
@@ -128,24 +129,49 @@ def plot_summary(agg: dict, save_to: Path) -> None:
 # 2. Per-case stability bar chart
 # ---------------------------------------------------------------------------
 
-def plot_per_case(per_case: list, save_to: Path) -> None:
-    if not per_case:
-        return
-    rows = sorted(per_case, key=lambda r: (r["difficulty"], -r["stability_pct"], r["case_id"]))
+def _plot_per_case_ax(ax, per_case: list) -> None:
+    """Shared per-case stability plotting logic used by both standalone and overview."""
+    domain_order = {"business": 0, "hiring": 1, "operations": 2, "tech": 3}
+    rows = sorted(per_case, key=lambda r: (domain_order.get(r["domain"], 99), r["case_id"]))
 
-    ids = [r["case_id"] for r in rows]
     stab = [r["stability_pct"] for r in rows]
-    diffs = [r["difficulty"] for r in rows]
     colors = [_stability_color(v) for v in stab]
 
-    fig, ax = plt.subplots(figsize=(11, 5))
-    rects = ax.bar(ids, stab, color=colors, edgecolor="black", linewidth=0.5)
-    _annotate(ax, rects)
-    ax.set_ylim(0, 110)
+    # Build x positions with a gap of 1.5 between each domain group of 10
+    gap = 1.5
+    x = []
+    for i in range(len(rows)):
+        group = i // 10
+        x.append(i + group * gap)
+    x = np.array(x)
+
+    ax.bar(x, stab, color=colors, edgecolor="black", linewidth=0.5, width=0.8)
+
+    # Y-axis: 3 equal steps
+    y_ticks = [0, 100 / 3, 200 / 3, 100]
+    ax.set_yticks(y_ticks)
+    ax.set_yticklabels(["0", "33", "67", "100"])
+    ax.set_ylim(0, 108)
     ax.set_ylabel("Stability (%)")
     ax.set_title("Per-case stability (modal-verdict-count / N)")
-    ax.set_xticks(range(len(ids)))
-    ax.set_xticklabels([f"{cid}\n({d})" for cid, d in zip(ids, diffs)], fontsize=9)
+
+    # X-axis: no individual labels, no tick marks
+    ax.set_xticks(x)
+    ax.set_xticklabels([""] * len(rows))
+    ax.tick_params(axis="x", length=0)
+
+    # Domain group labels centered under each group
+    domain_labels = {0: "Business", 10: "Hiring", 20: "Operations", 30: "Technology"}
+    for start_idx, label in domain_labels.items():
+        group = start_idx // 10
+        center = start_idx + 4.5 + group * gap
+        ax.text(center, -6, label, ha="center", va="top", fontsize=10)
+
+    # Vertical separators between domain groups
+    for g in range(1, 4):
+        sep = g * 10 + (g - 1) * gap + gap / 2 - 0.5 - gap / 2
+        sep = (g * 10 - 0.5) + (g - 1) * gap + gap / 2
+        ax.axvline(x=sep, color="gray", linewidth=0.8, linestyle="--", alpha=0.5)
 
     legend_elems = [
         Patch(facecolor=CORRECT_COLOR, label="100% (all runs agree)"),
@@ -154,7 +180,14 @@ def plot_per_case(per_case: list, save_to: Path) -> None:
         Patch(facecolor=WRONG_COLOR,   label="<60%"),
     ]
     ax.legend(handles=legend_elems, loc="lower right", fontsize=9)
-    fig.savefig(save_to)
+
+
+def plot_per_case(per_case: list, save_to: Path) -> None:
+    if not per_case:
+        return
+    fig, ax = plt.subplots(figsize=(11, 4))
+    _plot_per_case_ax(ax, per_case)
+    fig.savefig(save_to, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -211,64 +244,56 @@ def plot_verdict_grid(per_case: list, save_to: Path) -> None:
 # 4. 2x2 overview
 # ---------------------------------------------------------------------------
 
-def plot_overview(agg: dict, per_case: list, save_to: Path) -> None:
-    fig, axes = plt.subplots(2, 2, figsize=(13, 9))
-
-    # ----- (0,0) Headline -----
-    ax = axes[0, 0]
-    labels = ["Consistency\nrate", "Per-case\nstability"]
-    values = [agg.get("consistency_rate_pct", 0.0), agg.get("mean_stability_pct", 0.0)]
-    colors = [_stability_color(v) for v in values]
-    rects = ax.bar(labels, values, color=colors, edgecolor="black", linewidth=0.5)
-    _annotate(ax, rects)
-    ax.set_ylim(0, 110)
-    ax.set_ylabel("Score (%)")
-    ax.set_title("Headline metrics")
-
-    # ----- (0,1) By difficulty -----
-    ax = axes[0, 1]
+def plot_consistency_by_difficulty(agg: dict, save_to: Path) -> None:
     clear_pct = agg.get("clear__consistency_rate_pct")
     bord_pct = agg.get("borderline__consistency_rate_pct")
-    if clear_pct is not None and bord_pct is not None:
-        rects = ax.bar(["clear", "borderline"], [clear_pct, bord_pct],
-                       color=[CORRECT_COLOR, ACCENT_COLOR], edgecolor="black", linewidth=0.5)
-        _annotate(ax, rects)
-        ax.set_ylim(0, 110)
-        ax.set_ylabel("Consistency rate (%)")
-        ax.set_title("Consistency by difficulty")
-    else:
-        ax.set_visible(False)
+    if clear_pct is None or bord_pct is None:
+        return
 
-    # ----- (1,0) Per-case stability -----
-    ax = axes[1, 0]
-    rows = sorted(per_case, key=lambda r: (r["difficulty"], -r["stability_pct"]))
-    ids = [r["case_id"] for r in rows]
-    stab = [r["stability_pct"] for r in rows]
-    colors = [_stability_color(v) for v in stab]
-    rects = ax.bar(ids, stab, color=colors, edgecolor="black", linewidth=0.5)
-    _annotate(ax, rects, offset=0.8)
+    fig, ax = plt.subplots(figsize=(6, 4.5))
+    rects = ax.bar(["clear", "borderline"], [clear_pct, bord_pct],
+                   color=[CORRECT_COLOR, ACCENT_COLOR], edgecolor="black", linewidth=0.5)
+    _annotate(ax, rects)
     ax.set_ylim(0, 110)
-    ax.set_ylabel("Stability (%)")
-    ax.set_title("Per-case stability")
-    ax.tick_params(axis="x", labelsize=8, rotation=45)
+    ax.set_ylabel("Consistency rate (%)")
+    ax.set_title("Consistency rate by difficulty")
+    fig.tight_layout()
+    fig.savefig(save_to, bbox_inches="tight")
+    plt.close(fig)
 
-    # ----- (1,1) Margin spread -----
-    ax = axes[1, 1]
-    ids = [r["case_id"] for r in rows]
-    means = [r["margin_mean"] for r in rows]
-    stds = [r["margin_std"] for r in rows]
-    x = np.arange(len(ids))
+
+def plot_score_margin(per_case: list, save_to: Path) -> None:
+    domain_order = {"business": 0, "hiring": 1, "operations": 2, "tech": 3}
+    margin_rows = sorted(per_case, key=lambda r: (domain_order.get(r["domain"], 99), r["case_id"]))
+    means = [r["margin_mean"] for r in margin_rows]
+    stds = [r["margin_std"] for r in margin_rows]
+
+    gap = 1.5
+    x = np.array([i + (i // 10) * gap for i in range(len(margin_rows))])
+
+    fig, ax = plt.subplots(figsize=(11, 4.5))
     ax.errorbar(x, means, yerr=stds, fmt="o", color=NEUTRAL_COLOR,
                 ecolor=ACCENT_COLOR, capsize=4)
+
     ax.set_xticks(x)
-    ax.set_xticklabels(ids, rotation=45, fontsize=8)
+    ax.set_xticklabels([""] * len(margin_rows))
+    ax.tick_params(axis="x", length=0)
+
+    domain_labels = {0: "Business", 10: "Hiring", 20: "Operations", 30: "Technology"}
+    for start_idx, label in domain_labels.items():
+        group = start_idx // 10
+        center = start_idx + 4.5 + group * gap
+        ax.text(center, -0.6, label, ha="center", va="top", fontsize=9)
+
+    for g in range(1, 4):
+        sep = (g * 10 - 0.5) + (g - 1) * gap + gap / 2
+        ax.axvline(x=sep, color="gray", linewidth=0.8, linestyle="--", alpha=0.5)
+
     ax.set_ylabel("|score_A - score_B|")
     ax.set_title("Score margin per case (mean +/- std)")
     ax.axhline(0, color="black", linewidth=0.7)
-
-    fig.suptitle("Test 2 - Consistency overview", fontsize=15, fontweight="bold")
     fig.tight_layout()
-    fig.savefig(save_to)
+    fig.savefig(save_to, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -286,7 +311,8 @@ def main() -> int:
         "fig_consistency_summary.png":  lambda p: plot_summary(agg, p),
         "fig_consistency_per_case.png": lambda p: plot_per_case(per_case, p),
         "fig_consistency_verdicts.png": lambda p: plot_verdict_grid(per_case, p),
-        "fig_consistency_overview.png": lambda p: plot_overview(agg, per_case, p),
+        "fig_consistency_by_difficulty.png": lambda p: plot_consistency_by_difficulty(agg, p),
+        "fig_consistency_score_margin.png":  lambda p: plot_score_margin(per_case, p),
     }
 
     print(f"Writing figures to: {FIGURES_DIR.relative_to(PLOTS_DIR.parent)}")

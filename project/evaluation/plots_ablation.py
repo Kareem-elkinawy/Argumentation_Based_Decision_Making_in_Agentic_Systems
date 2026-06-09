@@ -6,7 +6,7 @@ Reads CSVs from metrics_ablation.py and produces:
   fig_ablation_accuracy.png       accuracy per ablation vs baseline bar chart
   fig_ablation_drop.png           accuracy drop per ablation
   fig_ablation_by_domain.png      accuracy per ablation broken down by domain
-  fig_ablation_overview.png       2x2 summary panel
+  fig_ablation_clear_vs_borderline.png   clear vs borderline accuracy per ablation
 
 Requires: matplotlib, numpy
 
@@ -206,62 +206,9 @@ def plot_by_domain(rows: list, save_to: Path) -> None:
 # 4. 2x2 overview
 # ─────────────────────────────────────────────────────────────────────────────
 
-def plot_overview(rows: list, save_to: Path) -> None:
-    ablation_rows = [r for r in rows if r["ablation"] != "baseline"]
-    baseline_acc = next((r["accuracy_pct"] for r in rows if r["ablation"] == "baseline"), None)
+def plot_clear_vs_borderline(rows: list, save_to: Path) -> None:
+    fig, ax = plt.subplots(figsize=(9, 5))
 
-    fig, axes = plt.subplots(2, 2, figsize=(14, 9))
-
-    # ── (0,0) Accuracy all ablations + baseline ──────────────────────────────
-    ax = axes[0, 0]
-    labels = [r["ablation"] for r in rows]
-    accs   = [r["accuracy_pct"] if r["accuracy_pct"] is not None else 0.0 for r in rows]
-    colors = [_acc_color(r["ablation"]) for r in rows]
-    rects = ax.bar(labels, accs, color=colors, edgecolor="black", linewidth=0.5)
-    _annotate(ax, rects)
-    if baseline_acc is not None:
-        ax.axhline(baseline_acc, color="black", linestyle="--", linewidth=1.2)
-    ax.set_ylim(0, 110)
-    ax.set_ylabel("Accuracy (%)")
-    ax.set_title("Accuracy per ablation")
-    ax.tick_params(axis="x", rotation=15, labelsize=9)
-
-    # ── (0,1) Accuracy drop ───────────────────────────────────────────────────
-    ax = axes[0, 1]
-    if ablation_rows:
-        drop_labels = [r["ablation"] for r in ablation_rows]
-        drops  = [r["accuracy_drop"] if r["accuracy_drop"] is not None else 0.0
-                  for r in ablation_rows]
-        colors = [_drop_color(d) for d in drops]
-        rects = ax.bar(drop_labels, drops, color=colors, edgecolor="black", linewidth=0.5)
-        _annotate(ax, rects, fmt="{:.1f}%")
-        ax.axhline(0, color="black", linewidth=0.8)
-        upper = max(drops, default=0) + 10
-        ax.set_ylim(min(min(drops, default=0), 0) - 3, max(upper, 15))
-    ax.set_ylabel("Drop (pp)")
-    ax.set_title("Accuracy drop vs baseline")
-    ax.tick_params(axis="x", rotation=15, labelsize=9)
-
-    # ── (1,0) By domain (baseline + all ablations) ───────────────────────────
-    ax = axes[1, 0]
-    x = np.arange(len(rows))
-    n_domains = len(DOMAINS)
-    width = 0.18
-    for i, domain in enumerate(DOMAINS):
-        col_key = f"{domain}_accuracy_pct"
-        vals = [r.get(col_key) if r.get(col_key) is not None else 0.0 for r in rows]
-        offset = (i - n_domains / 2 + 0.5) * width
-        ax.bar(x + offset, vals, width, label=domain,
-               color=DOMAIN_COLORS[domain], edgecolor="black", linewidth=0.4)
-    ax.set_xticks(x)
-    ax.set_xticklabels([r["ablation"] for r in rows], rotation=15, fontsize=9)
-    ax.set_ylim(0, 115)
-    ax.set_ylabel("Accuracy (%)")
-    ax.set_title("By domain")
-    ax.legend(loc="lower right", fontsize=8)
-
-    # ── (1,1) Clear vs borderline ────────────────────────────────────────────
-    ax = axes[1, 1]
     x = np.arange(len(rows))
     width = 0.35
     clear_vals = [r.get("clear_accuracy_pct") if r.get("clear_accuracy_pct") is not None else 0.0
@@ -278,12 +225,11 @@ def plot_overview(rows: list, save_to: Path) -> None:
     ax.set_xticklabels([r["ablation"] for r in rows], rotation=15, fontsize=9)
     ax.set_ylim(0, 115)
     ax.set_ylabel("Accuracy (%)")
-    ax.set_title("Clear vs borderline")
+    ax.set_title("Clear vs borderline accuracy per ablation")
     ax.legend(loc="lower right", fontsize=9)
 
-    fig.suptitle("Test 4 - Ablation overview", fontsize=15, fontweight="bold")
     fig.tight_layout()
-    fig.savefig(save_to)
+    fig.savefig(save_to, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -303,7 +249,7 @@ def main() -> int:
         "fig_ablation_accuracy.png":  lambda p: plot_accuracy(rows, p),
         "fig_ablation_drop.png":      lambda p: plot_drop(rows, p),
         "fig_ablation_by_domain.png": lambda p: plot_by_domain(rows, p),
-        "fig_ablation_overview.png":  lambda p: plot_overview(rows, p),
+        "fig_ablation_clear_vs_borderline.png": lambda p: plot_clear_vs_borderline(rows, p),
     }
 
     print(f"Writing figures to: {FIGURES_DIR.relative_to(PLOTS_DIR.parent)}")

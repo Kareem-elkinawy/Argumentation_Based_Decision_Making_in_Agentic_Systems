@@ -6,7 +6,7 @@ Reads CSVs from metrics_noise.py and produces:
   fig_noise_flip_rates.png       per-perturbation flip rate, with LLM noise floor line
   fig_noise_accuracy.png         accuracy under each perturbation vs Test 1 baseline
   fig_noise_net_robustness.png   flip_rate - noise_floor per perturbation
-  fig_noise_overview.png         2x2 summary panel
+  fig_noise_flip_correct.png     raw flip and correct counts per perturbation
 
 Requires: matplotlib, numpy
 
@@ -194,76 +194,26 @@ def plot_net_robustness(rows: list, save_to: Path) -> None:
     plt.close(fig)
 
 
-def plot_overview(rows: list, noise_floor: float, baseline_acc: float,
+def plot_flip_correct_counts(rows: list, noise_floor: float, baseline_acc: float,
                   save_to: Path) -> None:
     rows = _ordered(rows)
     labels = [r["perturbation"] for r in rows]
 
-    fig, axes = plt.subplots(2, 2, figsize=(13, 9))
+    fig, ax = plt.subplots(figsize=(7, 5))
 
-    # (0,0) Flip rate
-    ax = axes[0, 0]
-    flips = [r["flip_rate_pct"] for r in rows]
-    colors = [_flip_color(f, noise_floor) for f in flips]
-    rects = ax.bar(labels, flips, color=colors, edgecolor="black", linewidth=0.5)
-    _annotate(ax, rects)
-    ax.axhline(noise_floor, color="black", linestyle="--", linewidth=1.3,
-               label=f"Noise floor: {noise_floor:.1f}%")
-    ax.set_ylim(0, max(100, max(flips, default=0) + 10))
-    ax.set_ylabel("Flip rate (%)")
-    ax.set_title("Flip rate per perturbation")
-    ax.legend(loc="upper right", fontsize=9)
-
-    # (0,1) Accuracy
-    ax = axes[0, 1]
-    acc_labels = ["clean"] + labels
-    accs = [baseline_acc if baseline_acc is not None else 0.0] + [r["accuracy_pct"] for r in rows]
-
-    def _acc_color(v):
-        if v >= 85: return CORRECT_COLOR
-        if v >= 70: return NEUTRAL_COLOR
-        if v >= 55: return ACCENT_COLOR
-        return WRONG_COLOR
-    acc_colors = [_acc_color(v) for v in accs]
-    acc_colors[0] = "#9b9b9b"
-    rects = ax.bar(acc_labels, accs, color=acc_colors, edgecolor="black", linewidth=0.5)
-    _annotate(ax, rects)
-    if baseline_acc is not None:
-        ax.axhline(baseline_acc, color="black", linestyle=":", linewidth=1.2)
-    ax.set_ylim(0, 110)
-    ax.set_ylabel("Accuracy (%)")
-    ax.set_title("Accuracy under perturbation")
-
-    # (1,0) Net robustness
-    ax = axes[1, 0]
-    nets = [r["net_robustness_pct"] for r in rows]
-
-    def _net_color(v):
-        if v <= 5: return CORRECT_COLOR
-        if v <= 15: return NEUTRAL_COLOR
-        if v <= 30: return ACCENT_COLOR
-        return WRONG_COLOR
-    rects = ax.bar(labels, nets, color=[_net_color(v) for v in nets],
-                   edgecolor="black", linewidth=0.5)
-    _annotate(ax, rects, fmt="{:+.1f}%")
-    ax.axhline(0, color="black", linewidth=0.8)
-    ax.set_ylim(min(min(nets, default=0), 0) - 5, max(max(nets, default=0) + 10, 20))
-    ax.set_ylabel("Net robustness (%)")
-    ax.set_title("Net robustness (flip - noise floor)")
-
-    # (1,1) Per-perturbation flips vs correct (stacked-style)
-    ax = axes[1, 1]
     n_vals = [r["n"] for r in rows]
     flips = [r["flips"] for r in rows]
     correct = [r["correct"] for r in rows]
     x = np.arange(len(labels))
     width = 0.35
+
     rects1 = ax.bar(x - width / 2, flips, width, label="Flips vs clean",
                     color=WRONG_COLOR, edgecolor="black", linewidth=0.4)
     rects2 = ax.bar(x + width / 2, correct, width, label="Correct vs truth",
                     color=CORRECT_COLOR, edgecolor="black", linewidth=0.4)
     _annotate(ax, rects1, fmt="{:.0f}", offset=0.15)
     _annotate(ax, rects2, fmt="{:.0f}", offset=0.15)
+
     ax.set_xticks(x)
     ax.set_xticklabels(labels)
     ax.set_ylim(0, max(n_vals, default=10) + 2)
@@ -271,9 +221,8 @@ def plot_overview(rows: list, noise_floor: float, baseline_acc: float,
     ax.set_title("Raw counts: flips vs correct")
     ax.legend(loc="upper right", fontsize=9)
 
-    fig.suptitle("Test 3 - Noise / Robustness overview", fontsize=15, fontweight="bold")
     fig.tight_layout()
-    fig.savefig(save_to)
+    fig.savefig(save_to, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -291,7 +240,7 @@ def main() -> int:
         "fig_noise_flip_rates.png":     lambda p: plot_flip_rates(rows, noise_floor, p),
         "fig_noise_accuracy.png":       lambda p: plot_accuracy(rows, baseline_acc, p),
         "fig_noise_net_robustness.png": lambda p: plot_net_robustness(rows, p),
-        "fig_noise_overview.png":       lambda p: plot_overview(rows, noise_floor, baseline_acc, p),
+        "fig_noise_flip_correct_counts.png": lambda p: plot_flip_correct_counts(rows, noise_floor, baseline_acc, p),
     }
 
     print(f"Writing figures to: {FIGURES_DIR.relative_to(PLOTS_DIR.parent)}")
