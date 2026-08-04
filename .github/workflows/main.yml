@@ -1,3 +1,12 @@
+
+
+
+
+
+
+
+
+
 name: CI/CD
 
 on:
@@ -11,7 +20,64 @@ env:
   LOCAL_TAG: argumentation-system:ci
 
 jobs:
+  # =================================================================
+  # SECURITY SCAN — runs first, on every push and PR.
+  # No Docker build needed here — these tools only need source code.
+  # If this job fails, build-test-deploy never starts (see `needs:`).
+  # =================================================================
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code (full history for secret scanning)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # secret scanning must see full git history, not just the latest commit
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # -------------------------------------------------------------
+      # SECRET SCANNING — checks the entire git history for leaked
+      # API keys, tokens, and credentials, not just the current diff.
+      # -------------------------------------------------------------
+      - name: Gitleaks — scan full git history for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # -------------------------------------------------------------
+      # SAST — analyzes your Python source for insecure code patterns.
+      # -ll = report medium and high severity only (skip low-noise findings)
+      # -r project = recursively scan the project source
+      # -x excludes test/cache directories from analysis
+      # -------------------------------------------------------------
+      - name: Install Bandit
+        run: pip install bandit
+
+      - name: Bandit — SAST scan
+        run: |
+          bandit -r project -ll -x project/test_cases,project/ui_static \
+            -f screen
+
+      # -------------------------------------------------------------
+      # SCA (source-level) — checks requirements.txt against known
+      # CVE databases (PyPI Advisory DB + OSV) before we even build.
+      # -------------------------------------------------------------
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      - name: pip-audit — dependency vulnerability scan
+        run: pip-audit -r requirements.txt --desc
+
+  # =================================================================
+  # BUILD → TEST → DEPLOY — unchanged from before, but now gated
+  # behind security-scan passing, plus an image-level SCA gate
+  # (Trivy) inserted right after build, before anything ships.
+  # =================================================================
   build-test-deploy:
+    needs: security-scan
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -34,6 +100,21 @@ jobs:
           cache-to: type=gha,mode=max
 
       # -----------------------------------------------------------
+      # SCA (image-level) — scans the ACTUAL built image: OS packages
+      # in the Alpine base layer plus your installed Python deps.
+      # This is a hard gate: CRITICAL/HIGH vulnerabilities fail the
+      # build here, before the image is ever pushed to Docker Hub.
+      # -----------------------------------------------------------
+      - name: Trivy — container image vulnerability scan
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          image-ref: ${{ env.LOCAL_TAG }}
+          format: table
+          exit-code: '1'
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true      # don't fail on CVEs with no available fix yet
+
+      # -----------------------------------------------------------
       # 2. TEST — run the actual built image and verify it works
       # -----------------------------------------------------------
       - name: Debug — inspect /app directory structure
@@ -49,9 +130,11 @@ jobs:
           import agents.critic_b
           import agents.judge
           import argumentation.argument
+          import argumentation.semantics
           import argumentation.attack_graph
           import argumentation.conflict_detector
           import argumentation.fact_validator
+          # TODO: add correct json_utils import here (path confirmed by Kareem)
           print('All core modules imported successfully')
           "
 
