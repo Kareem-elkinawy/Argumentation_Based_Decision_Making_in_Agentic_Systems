@@ -113,4 +113,5 @@ def run_api():
 
 if __name__ == "__main__":
     print("Starting UI server at http://localhost:5000")
-    app.run(host="0.0.0.0", debug=False, port=5000)
+    app.run(host="0.0.0.0", debug=False, port=5000)  # nosec B104 -- required for Docker container network reachability; container network isolation is the actual security boundary, not the bind address
+
