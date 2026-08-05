@@ -70,6 +70,8 @@ jobs:
   build-test-deploy:
     needs: security-scan
     runs-on: ubuntu-latest
+    outputs:
+      status: ${{ job.status }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -166,3 +168,56 @@ jobs:
           docker tag ${{ env.LOCAL_TAG }} ${{ env.IMAGE_NAME }}:${{ github.sha }}
           docker push ${{ env.IMAGE_NAME }}:latest
           docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+  # =================================================================
+  # NOTIFY — sends one summary email at the end of the pipeline.
+  # `if: always()` means this runs even if security-scan or
+  # build-test-deploy failed — you get notified either way.
+  # =================================================================
+  notify:
+    needs: [security-scan, build-test-deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build email body
+        id: report
+        run: |
+          SEC_STATUS="${{ needs.security-scan.result }}"
+          BUILD_STATUS="${{ needs.build-test-deploy.result }}"
+
+          if [ "$SEC_STATUS" = "success" ] && [ "$BUILD_STATUS" = "success" ]; then
+            OVERALL="✅ PASSED"
+          else
+            OVERALL="❌ FAILED"
+          fi
+
+          {
+            echo "body<<EOF_BODY"
+            echo "CI/CD Pipeline Report — Argumentation-Based Decision Making System"
+            echo ""
+            echo "Overall status: $OVERALL"
+            echo "Branch: ${{ github.ref_name }}"
+            echo "Commit: ${{ github.sha }}"
+            echo "Triggered by: ${{ github.actor }}"
+            echo ""
+            echo "--- Stage results ---"
+            echo "Security scan (Gitleaks + Bandit + pip-audit): $SEC_STATUS"
+            echo "Build / Trivy scan / Test / Deploy: $BUILD_STATUS"
+            echo ""
+            echo "Full logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "EOF_BODY"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "subject=[CI/CD] $OVERALL - ${{ github.repository }} (${{ github.ref_name }})" >> "$GITHUB_OUTPUT"
+
+      - name: Send email report
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: ${{ steps.report.outputs.subject }}
+          body: ${{ steps.report.outputs.body }}
+          to: ${{ secrets.EMAIL_TO }}
+          from: GitHub Actions CI/CD
