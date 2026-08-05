@@ -236,12 +236,36 @@ jobs:
           docker push ${{ env.IMAGE_NAME }}:latest
           docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
+
+
+# ============================================================
+# DEPLOY TO KUBERNETES
+# ============================================================
+  deploy:
+    needs: build-test-deploy
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Update Kubernetes deployment image
+        run: |
+          kubectl set image deployment/argumentation-app \
+          argumentation-system=${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+      - name: Verify rollout
+        run: |
+          kubectl rollout status deployment/argumentation-app
+
+
   # =================================================================
   # NOTIFY — downloads every report artifact and embeds them
   # directly in one HTML email. Runs regardless of prior outcomes.
   # =================================================================
   notify:
-    needs: [security-scan, build-test-deploy]
+    needs: [security-scan, build-test-deploy, deploy]
     if: always()
     runs-on: ubuntu-latest
     steps:
