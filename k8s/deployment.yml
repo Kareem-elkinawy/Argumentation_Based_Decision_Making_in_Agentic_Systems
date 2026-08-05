@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  labels:
+    app: argumentation-app
+  name: argumentation-app
+
+
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: argumentation-app
+
+  strategy: {}
+
+  template:
+    metadata:
+      labels:
+        app: argumentation-app
+
+    spec:
+      containers:
+      - image: kareemelkinawy/argumentation-system:latest
+        name: argumentation-system
+
+        envFrom:
+        - secretRef:
+            name: argumentation-secret
+
+        resources: {}
+status: {}
