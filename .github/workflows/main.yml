@@ -238,26 +238,23 @@ jobs:
 
 
 
-# ============================================================
-# DEPLOY TO KUBERNETES
-# ============================================================
+  # ============================================================
+  # DEPLOY TO AZURE VM (via Ansible)
+  # Supersedes the old Kubernetes/Minikube deploy job.
+  # Runs on the self-hosted runner so the SSH key and vault
+  # password never leave your machine as GitHub Secrets.
+  # ============================================================
   deploy:
     needs: build-test-deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: self-hosted
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Update Kubernetes deployment image
+      - name: Run Ansible deploy playbook
+        working-directory: ansible
         run: |
-          kubectl set image deployment/argumentation-app \
-          argumentation-system=${{ env.IMAGE_NAME }}:${{ github.sha }}
-
-      - name: Verify rollout
-        run: |
-          kubectl rollout status deployment/argumentation-app
+          ansible-playbook deploy.yml --vault-password-file=/home/kareem/.vault_pass.txt
 
 
   # =================================================================

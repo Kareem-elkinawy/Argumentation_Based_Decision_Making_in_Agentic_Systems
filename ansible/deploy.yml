@@ -1,0 +1,51 @@
+---
+- name: Deploy Argumentation System
+  hosts: azure_vm
+  become: true
+
+  vars_files:
+    - vault.yml
+
+  vars:
+    docker_image: "kareemelkinawy/argumentation-system:latest"
+    container_name: "argumentation-system"
+    app_port: 5000
+
+  tasks:
+
+    - name: Pull latest application image
+      community.docker.docker_image:
+        name: "{{ docker_image }}"
+        source: pull
+
+    - name: Stop existing application container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        state: absent
+
+    - name: Start application container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ docker_image }}"
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "{{ app_port }}:{{ app_port }}"
+        env:
+          GROQ_API_KEY: "{{ groq_api_key }}"
+
+    - name: Wait for application port
+      wait_for:
+        host: 127.0.0.1
+        port: "{{ app_port }}"
+        delay: 5
+        timeout: 60
+
+    - name: Verify application container
+      command: docker ps --filter "name={{ container_name }}" --format "{{ '{{' }}.Names{{ '}}' }}"
+      register: container_status
+      changed_when: false
+
+    - name: Show deployment result
+      debug:
+        msg: "Application container {{ container_status.stdout }} is running on port {{ app_port }}"

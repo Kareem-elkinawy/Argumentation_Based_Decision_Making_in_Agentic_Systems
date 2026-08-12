@@ -1,0 +1,36 @@
+loki:
+  serviceName: loki
+  servicePort: 3100
+  serviceScheme: http
+  servicePath: /api/prom/push
+
+config:
+  port: 2020
+  batchWait: 1
+  batchSize: 1048576
+  loglevel: info
+  lineFormat: json
+  k8sLoggingExclude: "Off"
+  k8sLoggingParser: "Off"
+  memBufLimit: "5MB"
+  bufChunkSize: "32k"
+  bufMaxSize: "32k"
+
+  removeKeys:
+    - kubernetes
+    - stream
+
+  autoKubernetesLabels: true
+
+  labels: '{job="kubernetes"}'
+
+  labelMap:
+    kubernetes:
+      namespace_name: namespace
+      labels:
+        app: app
+        release: release
+      host: node
+      container_name: container
+      pod_name: pod_name
+    stream: stream

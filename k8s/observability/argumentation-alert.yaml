@@ -1,0 +1,22 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: argumentation-app-alerts
+  namespace: monitoring
+  labels:
+    release: prometheus
+spec:
+  groups:
+    - name: argumentation-app.rules
+      rules:
+        - alert: ArgumentationAppUnavailable
+          expr: kube_deployment_status_replicas_available{
+                  namespace="default",
+                  deployment="argumentation-app"
+                } < 1
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Argumentation app is unavailable"
+            description: "The argumentation-app deployment has no available replicas."
