@@ -1,0 +1,272 @@
+{
+  "version": 4,
+  "terraform_version": "1.15.8",
+  "serial": 160,
+  "lineage": "ed16362b-af5c-e343-ae00-d95de5d1c29c",
+  "outputs": {
+    "aks_cluster_name": {
+      "value": "argumentation-aks",
+      "type": "string"
+    },
+    "resource_group": {
+      "value": "argumentation-devops-rg",
+      "type": "string"
+    },
+    "ssh_command": {
+      "value": "ssh kareem@20.74.243.167",
+      "type": "string"
+    },
+    "vm_name": {
+      "value": "argumentation-vm",
+      "type": "string"
+    },
+    "vm_public_ip": {
+      "value": "20.74.243.167",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "azurerm_network_security_group",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/792047cd-78c1-4ead-8d24-2925c63ca540/resourceGroups/argumentation-devops-rg/providers/Microsoft.Network/networkSecurityGroups/argumentation-nsg",
+            "location": "uaenorth",
+            "name": "argumentation-nsg",
+            "resource_group_name": "argumentation-devops-rg",
+            "security_rule": [
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "22",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "SSH",
+                "priority": 1001,
+                "protocol": "Tcp",
+                "source_address_prefix": "196.46.22.252/32",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              },
+              {
+                "access": "Allow",
+                "description": "",
+                "destination_address_prefix": "*",
+                "destination_address_prefixes": [],
+                "destination_application_security_group_ids": [],
+                "destination_port_range": "5000",
+                "destination_port_ranges": [],
+                "direction": "Inbound",
+                "name": "APP",
+                "priority": 1002,
+                "protocol": "Tcp",
+                "source_address_prefix": "*",
+                "source_address_prefixes": [],
+                "source_application_security_group_ids": [],
+                "source_port_range": "*",
+                "source_port_ranges": []
+              }
+            ],
+            "tags": {},
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "argumentation-nsg",
+            "resource_group_name": "argumentation-devops-rg",
+            "subscription_id": "792047cd-78c1-4ead-8d24-2925c63ca540"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azurerm_public_ip",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allocation_method": "Static",
+            "ddos_protection_mode": "VirtualNetworkInherited",
+            "ddos_protection_plan_id": null,
+            "domain_name_label": "",
+            "domain_name_label_scope": "",
+            "edge_zone": "",
+            "fqdn": "",
+            "id": "/subscriptions/792047cd-78c1-4ead-8d24-2925c63ca540/resourceGroups/argumentation-devops-rg/providers/Microsoft.Network/publicIPAddresses/argumentation-public-ip",
+            "idle_timeout_in_minutes": 4,
+            "ip_address": "20.74.243.167",
+            "ip_tags": null,
+            "ip_version": "IPv4",
+            "location": "uaenorth",
+            "name": "argumentation-public-ip",
+            "public_ip_prefix_id": null,
+            "resource_group_name": "argumentation-devops-rg",
+            "reverse_fqdn": "",
+            "sku": "Standard",
+            "sku_tier": "Regional",
+            "tags": null,
+            "timeouts": null,
+            "zones": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "argumentation-public-ip",
+            "resource_group_name": "argumentation-devops-rg",
+            "subscription_id": "792047cd-78c1-4ead-8d24-2925c63ca540"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azurerm_resource_group",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "/subscriptions/792047cd-78c1-4ead-8d24-2925c63ca540/resourceGroups/argumentation-devops-rg",
+            "location": "uaenorth",
+            "managed_by": "",
+            "name": "argumentation-devops-rg",
+            "tags": {},
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "argumentation-devops-rg",
+            "subscription_id": "792047cd-78c1-4ead-8d24-2925c63ca540"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo1NDAwMDAwMDAwMDAwLCJkZWxldGUiOjU0MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjo1NDAwMDAwMDAwMDAwfX0="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address_prefixes": [
+              "10.0.1.0/24"
+            ],
+            "default_outbound_access_enabled": true,
+            "delegation": [],
+            "id": "/subscriptions/792047cd-78c1-4ead-8d24-2925c63ca540/resourceGroups/argumentation-devops-rg/providers/Microsoft.Network/virtualNetworks/argumentation-vnet/subnets/argumentation-subnet",
+            "ip_address_pool": [],
+            "name": "argumentation-subnet",
+            "private_endpoint_network_policies": "Disabled",
+            "private_link_service_network_policies_enabled": true,
+            "resource_group_name": "argumentation-devops-rg",
+            "service_endpoint_policy_ids": [],
+            "service_endpoints": [],
+            "sharing_scope": "",
+            "timeouts": null,
+            "virtual_network_name": "argumentation-vnet"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "argumentation-subnet",
+            "resource_group_name": "argumentation-devops-rg",
+            "subscription_id": "792047cd-78c1-4ead-8d24-2925c63ca540",
+            "virtual_network_name": "argumentation-vnet"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.main",
+            "azurerm_virtual_network.main"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "azurerm_virtual_network",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/azurerm\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address_space": [
+              "10.0.0.0/16"
+            ],
+            "bgp_community": "",
+            "ddos_protection_plan": [],
+            "dns_servers": [],
+            "edge_zone": "",
+            "encryption": [],
+            "flow_timeout_in_minutes": 0,
+            "guid": "26c1be46-fc75-45b4-9322-fdd0d4ac0969",
+            "id": "/subscriptions/792047cd-78c1-4ead-8d24-2925c63ca540/resourceGroups/argumentation-devops-rg/providers/Microsoft.Network/virtualNetworks/argumentation-vnet",
+            "ip_address_pool": [],
+            "location": "uaenorth",
+            "name": "argumentation-vnet",
+            "private_endpoint_vnet_policies": "Disabled",
+            "resource_group_name": "argumentation-devops-rg",
+            "subnet": [
+              {
+                "address_prefixes": [
+                  "10.0.1.0/24"
+                ],
+                "default_outbound_access_enabled": true,
+                "delegation": [],
+                "id": "/subscriptions/792047cd-78c1-4ead-8d24-2925c63ca540/resourceGroups/argumentation-devops-rg/providers/Microsoft.Network/virtualNetworks/argumentation-vnet/subnets/argumentation-subnet",
+                "name": "argumentation-subnet",
+                "private_endpoint_network_policies": "Disabled",
+                "private_link_service_network_policies_enabled": true,
+                "route_table_id": "",
+                "security_group": "",
+                "service_endpoint_policy_ids": [],
+                "service_endpoints": []
+              }
+            ],
+            "tags": {},
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "name": "argumentation-vnet",
+            "resource_group_name": "argumentation-devops-rg",
+            "subscription_id": "792047cd-78c1-4ead-8d24-2925c63ca540"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxODAwMDAwMDAwMDAwLCJkZWxldGUiOjE4MDAwMDAwMDAwMDAsInJlYWQiOjMwMDAwMDAwMDAwMCwidXBkYXRlIjoxODAwMDAwMDAwMDAwfX0=",
+          "dependencies": [
+            "azurerm_resource_group.main"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}

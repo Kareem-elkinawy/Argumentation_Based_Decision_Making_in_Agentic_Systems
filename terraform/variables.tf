@@ -26,3 +26,9 @@ variable "ssh_public_key_path" {
   description = "Path to the SSH public key"
   type        = string
 }
+
+variable "aks_node_vm_size" {
+  description = "VM size for AKS system node pool. Must be >=4 vCPU / >=4GB RAM; B-series not supported for system pools."
+  type        = string
+  default     = "Standard_D4s_v5"
+}
