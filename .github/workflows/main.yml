@@ -189,7 +189,7 @@ jobs:
             echo "No tests/ directory found, skipping pytest." | tee pytest-report.txt
           fi
 
-      - name: Smoke test — container starts and serves on port 8080
+      - name: Smoke test — container starts and serves on port 5000
         run: |
           set +e
           {
@@ -237,24 +237,101 @@ jobs:
           docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
 
-
-  # ============================================================
-  # DEPLOY TO AZURE VM (via Ansible)
-  # Supersedes the old Kubernetes/Minikube deploy job.
-  # Runs on the self-hosted runner so the SSH key and vault
-  # password never leave your machine as GitHub Secrets.
-  # ============================================================
+# ============================================================
+# DEPLOY TO AZURE AKS
+# ============================================================
   deploy:
     needs: build-test-deploy
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Run Ansible deploy playbook
-        working-directory: ansible
+
+    # ---------------------------------------------------------
+    # Authenticate GitHub Actions with Azure
+    # ---------------------------------------------------------
+      - name: Azure login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+    # ---------------------------------------------------------
+    # Get AKS credentials
+    # This configures kubectl to talk to our AKS cluster.
+    # ---------------------------------------------------------
+      - name: Get AKS credentials
         run: |
-          ansible-playbook deploy.yml --vault-password-file=/home/kareem/.vault_pass.txt
+          az aks get-credentials \
+            --resource-group argumentation-devops-rg \
+            --name argumentation-aks \
+            --overwrite-existing
+
+    # ---------------------------------------------------------
+    # Verify AKS connection
+    # ---------------------------------------------------------
+      - name: Verify AKS cluster
+        run: |
+          kubectl cluster-info
+          kubectl get nodes
+
+    # ---------------------------------------------------------
+    # Create/update Kubernetes Secret
+    #
+    # The Groq API key comes from GitHub Secrets.
+    # It is never stored in the repository.
+    # ---------------------------------------------------------
+      - name: Configure application secret
+        run: |
+          kubectl create secret generic argumentation-secret \
+            --from-literal=GROQ_API_KEY="${{ secrets.GROQ_API_KEY }}" \
+            --dry-run=client \
+            -o yaml | kubectl apply -f -
+
+    # ---------------------------------------------------------
+    # Deploy Kubernetes resources
+    # ---------------------------------------------------------
+      - name: Apply Kubernetes manifests
+        run: |
+          kubectl apply -f k8s/deployment.yml
+          kubectl apply -f k8s/service.yml
+          kubectl apply -f k8s/ingress.yml
+
+    # ---------------------------------------------------------
+    # Deploy the exact image produced by this Git commit.
+    #
+    # We intentionally use github.sha instead of latest.
+    # ---------------------------------------------------------
+      - name: Update application image
+        run: |
+          kubectl set image deployment/argumentation-app \
+            argumentation-system=${{ env.IMAGE_NAME }}:${{ github.sha }}
+
+    # ---------------------------------------------------------
+    # Wait for Kubernetes rolling update
+    # ---------------------------------------------------------
+      - name: Wait for deployment
+        run: |
+          kubectl rollout status deployment/argumentation-app \
+            --timeout=5m
+
+    # ---------------------------------------------------------
+    # Verify final state
+    # ---------------------------------------------------------
+      - name: Verify application
+        run: |
+          echo "=== Nodes ==="
+          kubectl get nodes
+
+          echo "=== Pods ==="
+          kubectl get pods -o wide
+
+          echo "=== Deployment ==="
+          kubectl get deployment argumentation-app
+
+          echo "=== Service ==="
+          kubectl get service argumentation-service
 
 
   # =================================================================
